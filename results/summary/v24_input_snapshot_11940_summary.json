@@ -1,0 +1,52 @@
+{
+  "signed_footprint": "f84ad43b9df45589abb6e734136ce8b70eeacd35fdf5b545371583d691bd58df",
+  "slurm_job": "62365449",
+  "registered_new_core_count": 15235,
+  "completed_new_inputs": 11940,
+  "remaining_new_inputs": 3295,
+  "failed_unrepaired_inputs": 57,
+  "time_opportunity_in_completed_new_inputs_sqdeg": 8073.908060475187,
+  "input_rectangles_nominal_sqdeg": 9499.517805698248,
+  "input_rows_including_halo": 5707299534,
+  "reference_rows_including_halo": 674274750,
+  "cores_with_local_reference_rows": 11587,
+  "input_bytes": 3848227349761,
+  "peak_individual_rss_mib": 80044.84765625,
+  "signed_reference_packs": {
+    "cores": 11555,
+    "reference_rows": 623182881,
+    "engine": "1.1.3",
+    "meaning": "Hash-partitioned signed measurements before global identity and reference conflict resolution."
+  },
+  "intake_summary_sha256": "3c5a36494cac921cbd962e174737d3f5bbae5918cf98c0cf6354a17f84fa3071",
+  "pack_summary_sha256": "1ee676ab4724367f74f91c2fbae0ed2e4c25ef5fc0376ddf593b8dd393d45af0",
+  "cache_only_inputs": [
+    {
+      "archive_requests": 0,
+      "job": "62363367",
+      "normalized_with_halo": 43613267,
+      "reference_with_halo": 3934071,
+      "groups": 3817,
+      "time_area": 0.995035145775867,
+      "receipt_sha256": "e45e1d98ed2a0aa41e97f1fc57c72b440db11f26bd37f30abc5df8eabcc11af9"
+    },
+    {
+      "archive_requests": 0,
+      "job": "62363368",
+      "normalized_with_halo": 14163099,
+      "reference_with_halo": 1549215,
+      "groups": 3724,
+      "time_area": 0.9941388668920323,
+      "receipt_sha256": "785c260bd7ad12a34df13c75c0b9b0745c6839bc259b3ca75748f2ad77562559"
+    },
+    {
+      "archive_requests": 0,
+      "job": "62363369",
+      "normalized_with_halo": 11550310,
+      "reference_with_halo": 3527030,
+      "groups": 2316,
+      "time_area": 0.9999492312032947,
+      "receipt_sha256": "9731748d99597f979127632182bd3869bfb1772aefa1d63f587b34d078c48406"
+    }
+  ]
+}

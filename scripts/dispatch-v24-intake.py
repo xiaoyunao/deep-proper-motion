@@ -1,6 +1,7 @@
 """Dispatch immutable footprint blocks; accounting only, suitable for the login host."""
 import argparse
 import fcntl
+from itertools import zip_longest
 import json
 import math
 import os
@@ -99,6 +100,30 @@ def runnable_jobs(active, queue):
     return active - held
 
 
+def intake_ranges(start, end, block, history, occupied, interleave):
+    ranges = [(i, min(i + block, end)) for i in range(start, end, block)]
+    if not interleave:
+        return ranges
+    fresh, prior = [], []
+    active_fresh = active_retry = 0
+    for bounds in ranges:
+        key = f"{bounds[0]}-{bounds[1]}"
+        jobs = history.get(key, [])
+        if jobs:
+            prior.append(bounds)
+            if occupied.intersection(jobs):
+                if len(jobs) == 1:
+                    active_fresh += 1
+                else:
+                    active_retry += 1
+        else:
+            fresh.append(bounds)
+    # Preserve each class's registered order and reserve an opportunity for
+    # untouched sky while a dense or interrupted block is being retried.
+    first, second = (prior, fresh) if active_fresh > active_retry else (fresh, prior)
+    return [bounds for pair in zip_longest(first, second) for bounds in pair if bounds is not None]
+
+
 def dispatch(a):
     work=a.work;root=work/"registration"
     ledger=work/"private_intake_dispatch.json"
@@ -118,11 +143,13 @@ def dispatch(a):
             queue=command("squeue","-h","-u",os.environ["USER"],"-t","PENDING","-o","%i|%r")
             occupied=runnable_jobs(active,queue)
         slots=a.concurrent-len(occupied & {job for attempts in history.values() for job in attempts})
+        if slots<=0:return "live"
         capacity=scratch_fraction()
         if capacity>=.95:
             return "quota-review"
-        for start in range(a.start,a.end,a.block):
-            end=min(start+a.block,a.end)
+        submitted=False
+        for start,end in intake_ranges(a.start,a.end,a.block,history,occupied,getattr(a,"interleave_new",False)):
+            if slots<=0:return "live"
             label=f"{start}-{end}";past=history.get(label,[])
             if any(job in active for job in past):continue
             if any((root/f"v24_batch_{job}_summary.json").is_file() and
@@ -137,7 +164,6 @@ def dispatch(a):
             if len(current)>=2 and not recent and all(usage[j][0] not in ACTIVE for j in current):
                 continue  # Inspect repeated current-transport failures without a batch exit.
 
-            if slots<=0:return "live"
             # Slurm may apportion a larger minimum fraction for memory. Use a
             # conservative reservation for each new request, then use actual TRES.
             progress=root/"v24_intake_progress_summary.json"
@@ -154,8 +180,9 @@ def dispatch(a):
             with (work/"private_allocations.txt").open("a") as stream:stream.write(j+"\n")
             history.setdefault(label,[]).append(j);save(ledger,history)
             print("Submitted",label,j,flush=True)
+            submitted=True
             slots-=1;reserved+=upper
-        return "live" if any(j in active for tries in history.values() for j in tries) else "assigned"
+        return "live" if submitted or any(j in active for tries in history.values() for j in tries) else "assigned"
 
 
 if __name__=="__main__":
@@ -165,6 +192,7 @@ if __name__=="__main__":
     p.add_argument("--workers",type=int,default=10);p.add_argument("--mem",type=int,default=40)
     p.add_argument("--minutes",type=int,default=180);p.add_argument("--block",type=int,default=192)
     p.add_argument("--concurrent",type=int,default=2);p.add_argument("--ceiling",type=float,default=48.)
+    p.add_argument("--interleave-new",action="store_true",help="Alternate untouched registered ranges with retries while both classes remain")
     p.add_argument("--runnable-slots",action="store_true",help="Count runnable ordinary batches separately from explicitly held dense verification parents")
     p.add_argument("--recovered-jobs",type=Path,help="Frozen accounted job IDs predating a verified archive-transport recovery")
     p.add_argument("--early-launcher",type=Path,help="Immutable checkout used by the first registered blocks")

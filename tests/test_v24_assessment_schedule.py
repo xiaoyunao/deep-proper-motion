@@ -59,3 +59,32 @@ def test_only_explicitly_held_intake_jobs_release_concurrency():
     active = {"11", "12", "13", "14"}
     assert runnable(active, "11|JobHeldUser\n12|Priority\n13|Dependency") == {"12", "13", "14"}
     assert runnable(active, "") == active
+
+
+def test_fresh_ranges_can_start_alongside_retries_without_changing_scope():
+    ranges = dispatch["intake"]["intake_ranges"]
+    history = {"0-4": ["10", "20"], "4-8": ["30"]}
+    original = [(0, 4), (4, 8), (8, 12), (12, 16), (16, 18)]
+    assert ranges(0, 18, 4, history, {"20"}, False) == original
+    with_retry = ranges(0, 18, 4, history, {"20"}, True)
+    with_first_attempt = ranges(0, 18, 4, history, {"30"}, True)
+    assert with_retry[0] == (8, 12)
+    assert with_first_attempt[0] == (0, 4)
+    assert sorted(with_retry) == sorted(with_first_attempt) == original
+
+
+def test_intake_keeps_watching_after_last_submission(tmp_path):
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    run = dispatch["intake"]["dispatch"]
+    args = SimpleNamespace(
+        work=tmp_path, start=0, end=1, block=1, concurrent=1, workers=1,
+        launcher="worker.sh", early_launcher=None, recovered_jobs=None,
+        mem=4, minutes=10, ceiling=48, catalogues="catalogues", sas="sas", account="test",
+    )
+    with patch.dict(run.__globals__, {
+        "accounts": lambda _: {}, "scratch_fraction": lambda: 0.3, "command": lambda *cmd: "101",
+    }):
+        assert run(args) == "live"
+    assert json.loads((tmp_path/"private_intake_dispatch.json").read_text()) == {"0-1": ["101"]}

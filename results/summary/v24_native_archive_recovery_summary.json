@@ -1,0 +1,29 @@
+{
+  "footprint_sha256": "f84ad43b9df45589abb6e734136ce8b70eeacd35fdf5b545371583d691bd58df",
+  "availability_job": 62368121,
+  "production_core_witness_job": 62368642,
+  "initial_native_valid": true,
+  "initial_tap_valid": false,
+  "availability": {
+    "native": {
+      "valid": true,
+      "status": 200
+    },
+    "counted-tap": {
+      "valid": false,
+      "error": "ReadTimeout"
+    }
+  },
+  "adopted_transport": "native",
+  "normalized_detections_including_halo": 208317,
+  "reference_measurements_including_halo": 25612,
+  "independent_archive_objects": 8,
+  "matched_measurements": 36,
+  "returned_measurements": 36,
+  "signed_acquisition_sha256": "e697ab09cd387bda96021a4152f8bc386f2d6bfd1d664e87538f62ff177d3509",
+  "receipt_sha256": [
+    "5f041cacd5275909dfe950af222ff3b39de0868272693162357071b6233e8b94",
+    "45d86e802402a8b5de9c0ac00b99e9957e54472a386dbafea9a9be9074d1023a",
+    "fb691c7f571869e38ffa6904b93e53d6000f186d43c7fc33b32e8532c40600d5"
+  ]
+}

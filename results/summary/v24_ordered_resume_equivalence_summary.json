@@ -1,0 +1,30 @@
+{
+  "numeric_sha256": "92af7ea7a76a8348fe80fd6bf82d9dc4ba0e508b39d881283196817d56d7c9fb",
+  "solver_binding_sha256": "3f89e2b8b1a6cfeab0ba448b0ffffe7a2e4be55ead7242a825706ab98207fa35",
+  "driver_sha256": "92c542b7bdb61bac34aa907f38a68a69f02c8557aa21fc9b85be083fe44d8fea",
+  "operator_sha256": "b6b5449200039b274d81f4932da3dda35920a3fc3edaa985970e8651f6dff36a",
+  "component": 2,
+  "rows": 27578658,
+  "matched_npy_contents": {
+    "irls-006": [
+      "weight",
+      "point",
+      "iterations",
+      "relative_normal_residual"
+    ],
+    "robust": [
+      "weight",
+      "point"
+    ],
+    "draw-000": [
+      "point"
+    ]
+  },
+  "byte_equal": true,
+  "irls_iterations": 131,
+  "native_ordered_solve_seconds": [
+    18.93983643897809,
+    9.665794876171276
+  ],
+  "slurm_job": "62398051"
+}

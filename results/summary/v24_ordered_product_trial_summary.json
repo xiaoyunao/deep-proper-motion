@@ -1,0 +1,32 @@
+{
+  "numeric_sha256": "92af7ea7a76a8348fe80fd6bf82d9dc4ba0e508b39d881283196817d56d7c9fb",
+  "operator_sha256": "b6b5449200039b274d81f4932da3dda35920a3fc3edaa985970e8651f6dff36a",
+  "component": 2,
+  "rows": 27578658,
+  "sources": 2374858,
+  "groups": 7493,
+  "threads": 16,
+  "matched_products": 5,
+  "byte_equal": true,
+  "compilation_and_index_seconds": 1.5824979050084949,
+  "timed_serial_parallel_seconds": [
+    [
+      0.1631783079355955,
+      0.1284448781516403
+    ],
+    [
+      0.16887573199346662,
+      0.09288910892792046
+    ],
+    [
+      0.16724800202064216,
+      0.07752254488877952
+    ],
+    [
+      0.16462705004960299,
+      0.06981520191766322
+    ]
+  ],
+  "slurm_job": "62398051",
+  "scope": "Same source and group reduction order. First product omitted from timing. Fixed robust weights; point and uncertainty outputs require separate validation."
+}

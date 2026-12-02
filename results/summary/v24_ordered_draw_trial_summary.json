@@ -1,0 +1,40 @@
+{
+  "numeric_sha256": "92af7ea7a76a8348fe80fd6bf82d9dc4ba0e508b39d881283196817d56d7c9fb",
+  "operator_sha256": "b6b5449200039b274d81f4932da3dda35920a3fc3edaa985970e8651f6dff36a",
+  "component": 2,
+  "rows": 27578658,
+  "sources": 2374858,
+  "groups": 7493,
+  "threads": 32,
+  "matched_products": 5,
+  "byte_equal": true,
+  "compilation_and_index_seconds": 0.4051957649644464,
+  "timed_serial_parallel_seconds": [
+    [
+      0.16471710987389088,
+      0.061191902961581945
+    ],
+    [
+      0.1654656392056495,
+      0.05789407296106219
+    ],
+    [
+      0.1608567200601101,
+      0.0584938928950578
+    ],
+    [
+      0.16247913893312216,
+      0.05873080203309655
+    ]
+  ],
+  "solved_draw": {
+    "index": 44,
+    "byte_equal_to_native_and_archive": true,
+    "iterations": 148,
+    "serial_seconds": 69.28205005987547,
+    "ordered_seconds": 17.5912813951727,
+    "relative_normal_residual": 7.641029615480367e-11
+  },
+  "slurm_job": "62398051",
+  "scope": "Same source and group reduction order. First product omitted from timing. Optional draw uses fixed final robust weights and the native convergence criteria."
+}

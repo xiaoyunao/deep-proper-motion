@@ -1,5 +1,10 @@
 # 工作记录
 
+## 2026-12-02 · 新旧全域物理参考图闭合
+
+- Slurm 62393119 核验 102/102 个经度边界核心，需重取 0 个。62393294 用时 7 分 41 秒，核验并绑定 18,110 个新旧输入。62393295 用时 43 分 43 秒，完成 64 个分包的跨天区检测去重和物理组连通检查。全局参考图的输入签名与绑定结果一致。[绑定](results/summary/v24_graph_registration_summary.json) · [参考图](results/summary/v24_global_reference_graph_summary.json)
+- 4 个连通分量进入参考零点求解，最大分量与其余三个分配至两个独立 Slurm 作业。后续检查 48 次同步重采样、局部支持、留出星系及源级质量。
+
 ## 2026-12-02 · 计算节点完成全量输入盘点和参考分包
 
 - Slurm 62384224 运行 `footprint_reference_packs_v24` 和 `footprint_progress_v24`。全量回执中 7,822,783,864 条规范检测、770,948,505 条参考测量，未修复失败核心数为零。分包行数等于提取行数。保存不可变快照，核对本地副本 SHA256；后续核验跨核心检测身份与共同物理组。[输入](results/summary/v24_input_snapshot_15235_summary.json) · [分包](results/summary/v24_reference_packs_15235_summary.json)

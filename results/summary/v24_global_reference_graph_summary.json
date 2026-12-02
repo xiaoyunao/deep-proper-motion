@@ -1,0 +1,94 @@
+{
+  "plan_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "input_shard_measurements": 1089642822,
+  "conflict_detection_count": 0,
+  "unique_measurements": 871000141,
+  "physical_exposure_conflicts": 0,
+  "clean_measurements": 871000141,
+  "clean_holdout_measurements": 261217795,
+  "training_measurements": 609776946,
+  "peeling": [
+    {
+      "before": 609782346,
+      "after": 609776946
+    },
+    {
+      "before": 609776946,
+      "after": 609776946
+    }
+  ],
+  "components": [
+    {
+      "component": 0,
+      "status": "ready",
+      "groups": 166106,
+      "reference_sources": 31648327,
+      "measurements": 609707301,
+      "center_deg": [
+        0.0,
+        90.0
+      ],
+      "center_inherited": false,
+      "old_domain_count": 3,
+      "maximum_theta_deg": 115.03181932394783,
+      "nsc_gauge_group_count": 161740,
+      "projection_kind": "stereographic",
+      "maximum_linear_scale": 3.4669346434480226,
+      "wide_chart_qualification_sha256": "3b1b526db6bad950adbcc5632cd9706ed8d785d12a0495a3cfd555462cbbbfda"
+    },
+    {
+      "component": 1,
+      "status": "ready",
+      "groups": 34,
+      "reference_sources": 1685,
+      "measurements": 19440,
+      "center_deg": [
+        279.1409900706493,
+        17.564848566008525
+      ],
+      "center_inherited": false,
+      "old_domain_count": 0,
+      "maximum_theta_deg": 1.1185458582672447,
+      "nsc_gauge_group_count": 24
+    },
+    {
+      "component": 2,
+      "status": "ready",
+      "groups": 18,
+      "reference_sources": 302,
+      "measurements": 889,
+      "center_deg": [
+        299.6247218793454,
+        16.269173412294
+      ],
+      "center_inherited": false,
+      "old_domain_count": 0,
+      "maximum_theta_deg": 7.0056819710853375,
+      "nsc_gauge_group_count": 8
+    },
+    {
+      "component": 3,
+      "status": "ready",
+      "groups": 300,
+      "reference_sources": 6184,
+      "measurements": 49316,
+      "center_deg": [
+        98.37187867934864,
+        45.13118213506802
+      ],
+      "center_inherited": false,
+      "old_domain_count": 0,
+      "maximum_theta_deg": 3.4719832725740907,
+      "nsc_gauge_group_count": 294
+    }
+  ],
+  "old_retained_group_count": 51706,
+  "new_solved_group_count": 166458,
+  "restored_or_new_groups": 114752,
+  "old_retained_groups_lost": 0,
+  "scope_of_group_change": "Old graph-plane SE-filtered groups vs new peeled pre-SE solvable groups; native12mas target support is a separate downstream selection.",
+  "elapsed_seconds": 2555.979616347002,
+  "peak_rss_mib": 61413.34375,
+  "slurm_job": "62393295",
+  "support_definition": "Graph peeling is pre-SE. No group-level planar SE rejection. Native12mas support evaluated at each target measurement."
+}

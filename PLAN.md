@@ -1,6 +1,6 @@
 # v2.4 完整共同足迹与 Stripe 82
 
-全域四个参考分量已通过统一规范和协方差检验。主分量的 48 次签名抽样在原生程序中全部复用。继续主分量的独立留出星系检验，再按注册范围运行恒星拟合、索引和 J2015.5 归属。[参考验收](results/summary/v24_full_reference_admission_summary.json)
+四分量参考图和独立留出星系检验均已完成。主分量在 53,923 个严格共同星系上的早晚位置差 P68 与旧图相差 +0.35%。当前按已登记范围拟合恒星，再做索引、跨区去重和 J2015.5 归属。[主参考分量留出检验](results/summary/v24_main_held_reference_summary.json)
 
 主分量继续原生稳健迭代。48 次参考扰动均使用同一最终权重。独立序号入口已通过真实小分量的逐字节核对，可在实测墙时需要时分配原作业来不及完成的抽样。[抽样核对](results/summary/v24_disjoint_draw_equivalence_summary.json)
 

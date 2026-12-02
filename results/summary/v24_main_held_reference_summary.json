@@ -1,0 +1,159 @@
+{
+  "component": 0,
+  "reference_model_sha256": "925ab313d3f4d505890ac5a3cc9213dda99d6fe379ec8bb400b142167cd6a02a",
+  "old_reference_model_sha256": "b2a16f6a0b3c17f974df1902da3a8f5c385e5dccae27c953ab5513fac6519cb3",
+  "predecessor_actual_overlap_rows": 1250253,
+  "validation_physical_sources": 211808,
+  "validation_measurements": 4103241,
+  "native12mas_supported_measurements": 4101542,
+  "old_archived_group_measurements": 1249472,
+  "sample": "Physical holdout identity sha256(v22-held-readout:ID) first byte<04,1/64; reference training/holdout split unchanged",
+  "position_mas": {
+    "raw_new_support": {
+      "n": 211799,
+      "median": [
+        -0.031852377789370785,
+        -13.53821366402354
+      ],
+      "nmad": [
+        85.54726550403645,
+        84.7407333831799
+      ],
+      "absolute_radial_p68": 138.99407929204258,
+      "equal_mean": [
+        -0.6829014652261246,
+        -13.170670407865375
+      ],
+      "median_object_interval95": [
+        [
+          -0.45815365382799056,
+          0.4024943565856305
+        ],
+        [
+          -13.929974861084958,
+          -13.14628840344868
+        ]
+      ]
+    },
+    "new_all_supported": {
+      "n": 211799,
+      "median": [
+        0.15318799630891877,
+        -1.2279486129328134
+      ],
+      "nmad": [
+        82.40928438572716,
+        81.41024911906773
+      ],
+      "absolute_radial_p68": 134.5359791251639,
+      "equal_mean": [
+        -0.6525467594187523,
+        -0.3861351773089669
+      ],
+      "median_object_interval95": [
+        [
+          -0.3268231993208473,
+          0.5999984659141373
+        ],
+        [
+          -1.6295317806107366,
+          -0.8018332936064727
+        ]
+      ]
+    },
+    "old_strict_common": {
+      "n": 53923,
+      "median": [
+        -0.1429758767265186,
+        -1.355843990166434
+      ],
+      "nmad": [
+        84.20846829917012,
+        83.3281692531921
+      ],
+      "absolute_radial_p68": 137.50045885959568,
+      "equal_mean": [
+        -0.9601653330929255,
+        -0.6276639596979812
+      ],
+      "median_object_interval95": [
+        [
+          -0.9834646925746179,
+          0.6801105355762977
+        ],
+        [
+          -2.0694823614241846,
+          -0.5103549501852147
+        ]
+      ]
+    },
+    "new_strict_common": {
+      "n": 53923,
+      "median": [
+        -0.05323032579419943,
+        -1.5783083100865591
+      ],
+      "nmad": [
+        84.69399544718677,
+        83.95119494628496
+      ],
+      "absolute_radial_p68": 137.98794441275325,
+      "equal_mean": [
+        -1.156760033031909,
+        -0.8785932783239553
+      ],
+      "median_object_interval95": [
+        [
+          -0.8608503404985891,
+          0.9104358275765159
+        ],
+        [
+          -2.3419992725622016,
+          -0.7320670418739386
+        ]
+      ]
+    },
+    "old_archived_support": {
+      "n": 53923,
+      "median": [
+        -0.1429758767265186,
+        -1.355843990166434
+      ],
+      "nmad": [
+        84.20846829917012,
+        83.3281692531921
+      ],
+      "absolute_radial_p68": 137.50045885959568,
+      "equal_mean": [
+        -0.9601772224814111,
+        -0.6276217284944435
+      ],
+      "median_object_interval95": [
+        [
+          -0.9834646925746179,
+          0.6801105355762977
+        ],
+        [
+          -2.0694823614241846,
+          -0.5103549501852147
+        ]
+      ]
+    }
+  },
+  "exits": {
+    "old_strict_common_missing_cross_survey": 157885,
+    "new_strict_common_missing_cross_survey": 157885,
+    "old_archived_support_missing_cross_survey": 157885,
+    "raw_new_support_missing_cross_survey": 9,
+    "new_all_supported_missing_cross_survey": 9
+  },
+  "strict_same_physical_detections_and_objects": {
+    "n": 53923,
+    "radial_p68_new_over_old": 1.003545337646148
+  },
+  "elapsed_seconds": 676.089834708022,
+  "peak_rss_mib": 15195.375,
+  "slurm_job": "62424250",
+  "scope": "Complete new graph, reference-source heldout sample, native E/N cross-survey median position difference. Strict old/new entries use identical detections (new native support AND old group presence). New-all and old-archived supports separate; no Gaia or QSO fitted. Object intervals condition on shared physical observations; not independent sky confidence.",
+  "predecessor_comparison": "Actual old holdout detection/reference/group identity in both graph versions. Each old offset was applied in its original chart, transformed through ICRS, and assessed on its own native SE. Strict pairs pass both native support thresholds. Predecessor SHA binds all corrected sky shards."
+}

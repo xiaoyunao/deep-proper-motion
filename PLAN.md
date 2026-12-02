@@ -1,5 +1,7 @@
 # v2.4 完整共同足迹与 Stripe 82
 
+分量 1、2、3 的零点和留出星系结果均已取得。后续复用这三个检验回执，集中计算主分量及其留出样本，再做全图验收。分量 2 缺乏通过局部参考筛选的跨巡天留出对象，保留该项质量限制。[小分量检验](results/summary/v24_small_components_held_summary.json)
+
 全域物理参考图已完成。4 个连通分量分别求共同零点，最大分量单独运行，其余三个并行于主作业。随后按目标天球局部坐标验收 12 mas 参考支持、留出星系位置与恒星自行归属。[已冻结的参考图](results/summary/v24_global_reference_graph_summary.json)
 
 最终输入盘点中 14,313 个新区核心有本地参考星系行，922 个为零。统一参考图计算共享观测组后，再统计可测面积和可用源数。[新区全量盘点](results/summary/v24_input_snapshot_15235_summary.json)

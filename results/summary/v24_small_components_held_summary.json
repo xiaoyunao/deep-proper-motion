@@ -1,0 +1,47 @@
+{
+  "graph_sha256": "6b1b7af325c46be8453e3e680ebf59be62077b80a8ad107bb02a71363bed2dca",
+  "slurm": "62402215",
+  "units": "mas; SDSS minus NSC positions at held galaxy locations",
+  "draws_per_component": 48,
+  "components": [
+    {
+      "component": 1,
+      "training_groups": 34,
+      "training_measurements": 19440,
+      "held_objects": 12,
+      "held_rows": 133,
+      "supported_rows": 133,
+      "held_objects_with_both_surveys": 12,
+      "new_radial_p68_mas": 192.10109410016915,
+      "strict_predecessor_common": 0,
+      "validation_receipt_sha256": "e4d72053b90d0e04a7bf79c3d6ae665550da7a77fb30729463fe56dc7ff4c0bc",
+      "solution_receipt_sha256": "a2b19b1be0c9e43c3990ff53552c9bc383f8c75ef25ea30e21502d5d4c8389c2"
+    },
+    {
+      "component": 2,
+      "training_groups": 18,
+      "training_measurements": 889,
+      "held_objects": 3,
+      "held_rows": 8,
+      "supported_rows": 1,
+      "held_objects_with_both_surveys": 0,
+      "new_radial_p68_mas": null,
+      "strict_predecessor_common": 0,
+      "validation_receipt_sha256": "01654e9c726a0f664acb678df9e9cf6ca90e844f1d2260571b6cb22fa8bb5547",
+      "solution_receipt_sha256": "f42200579633ee69e9d9883b21c4f7a69a7b5aafe54349d752369b8c7ea147aa"
+    },
+    {
+      "component": 3,
+      "training_groups": 300,
+      "training_measurements": 49316,
+      "held_objects": 44,
+      "held_rows": 375,
+      "supported_rows": 374,
+      "held_objects_with_both_surveys": 44,
+      "new_radial_p68_mas": 172.15038375560272,
+      "strict_predecessor_common": 0,
+      "validation_receipt_sha256": "b6261fc1872cc9fbef92c8f24486c7a36e2ce3541323897aad763d3ef6cd6f12",
+      "solution_receipt_sha256": "fc1955039adaf87a0f6798d075059269fb7aa4ef1fe9476abb07218f9beb0494"
+    }
+  ]
+}

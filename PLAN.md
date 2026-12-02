@@ -1,6 +1,6 @@
 # v2.4 完整共同足迹与 Stripe 82
 
-主分量第 4 次求解的独立回算已通过，506 次迭代得到相同的权重、点值与收敛残差。并行节点继续剩余权重更新。两路最终权重与相同抽样核验后，合并签名相符的独立抽样，再进入全图验收。[完整分量核验](results/summary/v24_main_ordered_step_3_summary.json)
+主分量共七次稳健求解已完成。独立节点与原生作业产出的最终零点和权重逐字节相同。续算 48 次共同参考扰动，核对两条路径在相同序号的独立抽样，再进行参考图验收。[完整分量最终权重核验](results/summary/v24_main_final_robust_equivalence_summary.json)
 
 主分量继续原生稳健迭代。48 次参考扰动均使用同一最终权重。独立序号入口已通过真实小分量的逐字节核对，可在实测墙时需要时分配原作业来不及完成的抽样。[抽样核对](results/summary/v24_disjoint_draw_equivalence_summary.json)
 

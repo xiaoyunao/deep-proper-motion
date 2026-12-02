@@ -1,0 +1,30 @@
+{
+  "component": 3,
+  "reference_measurements": 49316,
+  "reference_sources": 6184,
+  "groups": 300,
+  "compared_to_native_pre_gauge": true,
+  "byte_equal": true,
+  "ranges_half_open": [
+    [
+      5,
+      9
+    ],
+    [
+      44,
+      48
+    ]
+  ],
+  "total_draws": 8,
+  "code_sha256": "d7593b5cf3ae0455571dac18df7a0c64fcbe9c9e983486a3bac799ecbb438850",
+  "solution_sha256": "05180316e6012b9884f3d457ad5a741c74e1a219bdb5be6a09a8d487a77aec8c",
+  "numeric_sha256": "7c859361ede84548573430ab412c593cf65590b944adb99a5818bcfaeb7e9507",
+  "robust_sha256": "fc496036d2fca9ca5509f7843721c4fb8c9823f2beb471c8e628c938fc33bb3b",
+  "slurm_parent": "62398051",
+  "slurm_step_seconds": [
+    24,
+    17
+  ],
+  "workers": 4,
+  "scope": "Disjoint random-draw index recovery at fixed weights on a completed physical component. No large-component wall-time gain inferred."
+}

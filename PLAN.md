@@ -1,5 +1,7 @@
 # v2.4 完整共同足迹与 Stripe 82
 
+主分量继续原生稳健迭代。48 次参考扰动均使用同一最终权重。独立序号入口已通过真实小分量的逐字节核对，可在实测墙时需要时分配原作业来不及完成的抽样。[抽样核对](results/summary/v24_disjoint_draw_equivalence_summary.json)
+
 分量 1、2、3 的零点和留出星系结果均已取得。后续复用这三个检验回执，集中计算主分量及其留出样本，再做全图验收。分量 2 缺乏通过局部参考筛选的跨巡天留出对象，保留该项质量限制。[小分量检验](results/summary/v24_small_components_held_summary.json)
 
 全域物理参考图已完成。4 个连通分量分别求共同零点，最大分量单独运行，其余三个并行于主作业。随后按目标天球局部坐标验收 12 mas 参考支持、留出星系位置与恒星自行归属。[已冻结的参考图](results/summary/v24_global_reference_graph_summary.json)

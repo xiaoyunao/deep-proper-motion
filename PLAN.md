@@ -1,6 +1,6 @@
 # v2.4 完整共同足迹与 Stripe 82
 
-主分量的 7 次稳健求解与 48 次同步误差抽样全部完成。原生和并行的最终点值、权重及共同抽样逐字节相同。用原生产程序施加统一规范，随后验收四分量参考图并评估主分量的留出星系。[48 次抽样核验](results/summary/v24_main_distributed_draws_summary.json)
+全域四个参考分量已通过统一规范和协方差检验。主分量的 48 次签名抽样在原生程序中全部复用。继续主分量的独立留出星系检验，再按注册范围运行恒星拟合、索引和 J2015.5 归属。[参考验收](results/summary/v24_full_reference_admission_summary.json)
 
 主分量继续原生稳健迭代。48 次参考扰动均使用同一最终权重。独立序号入口已通过真实小分量的逐字节核对，可在实测墙时需要时分配原作业来不及完成的抽样。[抽样核对](results/summary/v24_disjoint_draw_equivalence_summary.json)
 

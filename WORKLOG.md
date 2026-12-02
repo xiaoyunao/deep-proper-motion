@@ -1,5 +1,9 @@
 # 工作记录
 
+## 2026-12-02 · 计算节点完成全量输入盘点和参考分包
+
+- Slurm 62384224 运行 `footprint_reference_packs_v24` 和 `footprint_progress_v24`。全量回执中 7,822,783,864 条规范检测、770,948,505 条参考测量，未修复失败核心数为零。分包行数等于提取行数。保存不可变快照，核对本地副本 SHA256；后续核验跨核心检测身份与共同物理组。[输入](results/summary/v24_input_snapshot_15235_summary.json) · [分包](results/summary/v24_reference_packs_15235_summary.json)
+
 ## 2026-12-02 · 冻结清单内的最后一批新区检测与参考输入完成
 
 - 对照冻结清单核验 4 个先导和 15,231 个批次核心，缺失、多出、两组重复均为零。Slurm 62383848 用时 37 分 49 秒，完成最后 174 个核心，失败 0 个。[输入核验](results/summary/v24_new_intake_closure_summary.json) · [末批回执](results/summary/v24_tail_packet_62383848_0_summary.json)

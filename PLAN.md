@@ -1,6 +1,6 @@
 # v2.4 完整共同足迹与 Stripe 82
 
-主分量第一次零点求解已收敛。保留原生作业，在独立节点检查并行矩阵乘积是否在完整分量上保持原累加顺序、逐值结果和实际耗时收益；优先复用已签名的权重迭代。未获全分量同轮对照前，候选目录单独计账。[归档对照](results/summary/v24_ordered_resume_equivalence_summary.json)
+主分量第 4 次求解的独立回算已通过，506 次迭代得到相同的权重、点值与收敛残差。并行节点继续剩余权重更新。两路最终权重与相同抽样核验后，合并签名相符的独立抽样，再进入全图验收。[完整分量核验](results/summary/v24_main_ordered_step_3_summary.json)
 
 主分量继续原生稳健迭代。48 次参考扰动均使用同一最终权重。独立序号入口已通过真实小分量的逐字节核对，可在实测墙时需要时分配原作业来不及完成的抽样。[抽样核对](results/summary/v24_disjoint_draw_equivalence_summary.json)
 

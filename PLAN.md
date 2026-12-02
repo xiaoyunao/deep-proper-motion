@@ -1,6 +1,6 @@
 # v2.4 完整共同足迹与 Stripe 82
 
-四分量参考图和独立留出星系检验均已完成。主分量在 53,923 个严格共同星系上的早晚位置差 P68 与旧图相差 +0.35%。当前按已登记范围拟合恒星，再做索引、跨区去重和 J2015.5 归属。[主参考分量留出检验](results/summary/v24_main_held_reference_summary.json)
+首批旧区与新区均完成 192 个核心的盲恒星拟合。继续按固定的 95 个范围处理其余核心，对超出常规内存的范围使用整节点。完成后核验索引、跨区去重和 J2015.5 归属，再进行光谱匹配与亮端恒星检验。[首批旧区](results/summary/v24_first_old_source_range_summary.json) · [首批新区](results/summary/v24_first_new_source_range_summary.json)
 
 主分量继续原生稳健迭代。48 次参考扰动均使用同一最终权重。独立序号入口已通过真实小分量的逐字节核对，可在实测墙时需要时分配原作业来不及完成的抽样。[抽样核对](results/summary/v24_disjoint_draw_equivalence_summary.json)
 

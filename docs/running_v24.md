@@ -167,3 +167,9 @@ python scripts/v24-compare-reference-steps.py "$native_component" "$candidate_di
 各计算节点从相同的冻结数值输入、最终权重和随机种子出发，分别写入互不重叠的序号区间。在原生写入作业结束后，调度器应持有生产调度锁，并确认该分量没有其他写入进程。运行 `scripts/v24-adopt-reference-draws.py` 可检查输入签名、独立重算的最终权重和第 0 个抽样、区间完整性以及已有同序号的抽样。默认只读；带 `--install-while-native-stopped` 时仅为缺失且完成验证的文件建立硬链接。所有输入和检查点均位于同一个人 PScratch 文件系统。
 
 原生产入口继续处理所有 48 个规范变换前的抽样，并在同一个物理参考系下统一施加规范。科学图签名及局部参考误差沿用原验收流程。[主分量实测回执](../results/summary/v24_main_distributed_draws_summary.json)
+
+### 已验收参考图的恒星批次
+
+使用 `scripts/v24-source-range-resources.py WORK OUTPUT` 在 Slurm 上从已登记核心的实际检测文件尺寸与已有内存回执生成资源清单；传入 `--completed START STOP JOB` 可核查一个完整批次的参考图签名和盲拟合计数。全域有 95 个互不重叠的范围，源数按最终归属汇总。
+
+通过首个完整真实范围后，`scripts/dispatch-v24-source-wave.py WORK LAUNCHER ACCOUNTING INVENTORY FIRST_RANGE ACCOUNT --concurrent 10 --watch` 可与原生产调度器共用资源账本和调度锁。它只登记尚未分配的范围，原调度器继续处理已有范围的重试。共享与整节点使用相同的科学入口；大内存进程的最大预留来自实际输入。排队与运行合计受并发约束，实际计费与在途时限共同受 48 节点小时约束。

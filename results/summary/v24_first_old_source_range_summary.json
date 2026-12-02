@@ -1,0 +1,20 @@
+{
+  "start": 0,
+  "stop": 192,
+  "core_checks": 192,
+  "preownership_rows": 706137,
+  "preownership_by_class": {
+    "r_existing": 586068,
+    "extra_r_anchor": 115361,
+    "non_r_anchor": 4708
+  },
+  "batch_sha256": "3c81ac77b827ee900f631d428035911fa56ebb427fa1d5668a91e49780da0744",
+  "source_receipt_set_sha256": "8747b2cc412c2f01082c893de588da4009daebfba5a23785c63de63e8c998101",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "elapsed_seconds": 880.2131182118319,
+  "workers": 20,
+  "memory_budget_gib": 86.0,
+  "slurm_job": "62425007",
+  "audit_slurm_job": "62425496",
+  "scope": "Completed origin cells. The rows precede global ownership, de-duplication and spectroscopy."
+}

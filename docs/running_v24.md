@@ -2,6 +2,22 @@
 
 科研计算和缓存读取使用 Slurm CPU 分配。设置私有变量 `DPM_CHECKOUT`、`DPM_PYTHON`、`DPM_RUNTIME`、`DPM_ACCOUNT`、`DPM_SAS`、`DPM_SPECTRA` 和 `DPM_XIAO`。运行代码使用固定 Git checkout。已经成功的私有配置及资源账户以实际回执为准。项目目录 `base=$PSCRATCH/deep-proper-motion`，本轮 `work=$base/v2.4`。公开输出限于明确选定的汇总、科研图与报告。
 
+全域群体误差步骤可让另一个 Slurm 分配从同一任务队列末端开始处理。主进程运行原 `footprint_public_errors_v24`，辅助分配在相同生产源码环境下运行 `scripts/v24-share-qso-errors.py "$work/joint" --workers 8`。辅助程序调用同一科学函数，在自己的临时目录完成并核验光谱成员后，原子链接到共享的逐块缓存。主进程统一汇总全部分母及同步扰动。两个分配均计入项目账本。
+
+## 读取最终科研目录
+
+在分配的 Slurm 计算节点上，以只读方式打开 `$PSCRATCH/deep-proper-motion/v2.4/joint/catalogue/catalogue.duckdb`。最终逐源表为 `accepted`，统一归属回执为同目录的 `v22_catalogue_ownership_summary.json`，文件名沿用生产实现。v2.4 最终归属回执 SHA256 为 `b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f`。
+
+| 字段 | 科学含义 |
+|---|---|
+| `src`, `owner`, `core`, `slot` | 当前版本的唯一源键、J2015.5 归属块、原始拟合块和从零开始的源记录序号 |
+| `ra_deg`, `dec_deg`, `pm_e`, `pm_n` | J2015.5 的 ICRS 赤经、赤纬（度），以及 μα*、μδ（mas/yr） |
+| `cov_00` 至 `cov_33` 的十个上三角元素 | 协方差顺序为东向位置扰动、东向自行、北向位置扰动、北向自行。位置扰动用 mas，自行用 mas/yr，按对称性补齐 4×4 |
+| `kind`, `sdss_runs`, `sdss_years`, `nsc_span`, `nsc_nights`, `joint_span`, `maximum_group_leverage` | 锚点类别、真实扫描及独立年份、NSC 时基与夜数、联合时基和最大观测组杠杆 |
+| `component`, `reference_model_sha256`, `member_sha256` | 物理参考连通分量、参考解版本、用于核对完全相同检测集合的签名 |
+
+可用 `DESCRIBE accepted` 查看完整列名。按 `core` 和 `slot` 在 `joint/sources/<core>/private_standard_motion.json.gz` 回接源记录，包括 `detection_ids`、`physical_groups` 和 `robust_weight`。以 `joint/registration/private_full_coordinate_plan.json` 查该来源块的已签名输入。对于多源平均，要在相同参考分量内合并对同步扰动的响应后计算协方差。逐源、逐检测及这些私有映射保留在 PScratch。[归属字段实现](../src/deep_pm/full_coordinate_catalogue.py) · [状态顺序和单位](../src/deep_pm/standard_motion.py)
+
 ## 几何和数据入口
 
 下列模块名和参数交给 [Slurm worker](../scripts/v24-worker.sh)，每行代表一次作业。运行时 `--workers` 不超过分配 CPU 数。HLC、曝光、CCD 表可以独立取得。只有原生 CCD 获取完成后才生成其几何分片。

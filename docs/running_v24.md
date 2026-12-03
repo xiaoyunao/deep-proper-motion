@@ -65,15 +65,15 @@ full_coordinate_batch "$work/joint" --core-range START END --workers WORKERS --m
 全域目录归属核验后运行以下评价。谱样本的输入是冻结的 DR16Q 与 DESI 光谱并集。程序按物理源交集计算差值，保留每个星等档分母。地图固定 RING NSIDE=32，三目录严格共同 QSO 至少 30 颗显示质量值，低支持区只表示覆盖。改善百分比为 100 × [1 − P68(本目录) / P68(对照)]，Xiao 与 NSC 各有独立色标，同一参考的色标跨星等保持一致。
 
 ```bash
-footprint_qso_v24 "$work/joint" "$DPM_SPECTRA/spectra_union.csv" "$DPM_XIAO" "$work/joint/qso" --workers WORKERS
-footprint_qso_readout_v24 "$work/joint/qso" "$work/joint/qso/v24_spectral_quality_summary.json"
-footprint_qso_figures_v24 "$work/joint/qso/v24_spectral_quality_summary.json" "$work/joint/figures"
+footprint_qso_v24 "$work/joint" "$DPM_SPECTRA_FILE" "$DPM_XIAO" "$work/joint/assessment/qso" --workers WORKERS
+footprint_qso_readout_v24 "$work/joint/assessment/qso" "$work/joint/assessment/qso/v24_qso_quality_summary.json"
+footprint_qso_figures_v24 "$work/joint/assessment/qso/v24_qso_quality_summary.json" "$work/joint/assessment/figures"
 full_coordinate_ngc "$work/joint" --history-root "$base"
 ```
 
 亮端沿用已保存的五参数 Gaia 表观位置预测。亮端控制在最终盲目录中按实际检测集合回接，核对参考图、图心、稳健权重和自行。归属后缺失、星等退出和估计器变化均单列。它的空间适用范围限于原有控制天区。
 
-`footprint_public_errors_v24 "$work/joint" "$work/joint/qso" "$work/joint/qso" --workers WORKERS` 按严格共同 QSO 的实际成员重建影响矩阵，先在每个参考分量内对 48 个同步扰动求群体和，再合并独立分量的均值协方差。以实际 SDSS run 同步重权对照三目录 P68。每个核心的私有误差回执可恢复。
+`footprint_public_errors_v24 "$work/joint" "$work/joint/assessment/qso" "$work/joint/assessment/qso" --workers WORKERS` 按严格共同 QSO 的实际成员重建影响矩阵，先在每个参考分量内对 48 个同步扰动求群体和，再合并独立分量的均值协方差。以实际 SDSS run 同步重权对照三目录 P68。每个核心的私有误差回执可恢复。
 
 目录归属闭合后，用同一实际多边形网格核算成功交付面积。先在两个分辨率分别运行原生参考支持积分，再运行 `footprint_output_area_v24 "$base" "$OUTPUT" --bins 40` 及 `--bins 20` 对照。交付面积使用同一核心两巡天均有签名检测的几何交集。产出面积使用至少有一个最终归属源的核心内、共同参考及实际时基同时合格的面积。源选择完备性仍由独立验证统计量描述。
 
@@ -220,3 +220,20 @@ python scripts/v24-release-table.py "$w" "$w/joint/assessment/v24_science_table.
 ```
 
 入口校验统一归属、原生面积、参考图、光谱配对和 HLC 配对版本，再按各自共同样本列出精度、零点、尾部、深度与时间支持。计费按去重后的分配编号结算。对外同步目标为 `reports/v24_science_table.md`。
+
+### 同步最终成果
+
+在已完成的 PScratch 工作目录生成上面的中文总表后，在 NERSC 上执行：
+
+```sh
+python scripts/v24-public-release.py prepare "$work/joint" "$work/public-final"
+```
+
+在本地仓库中运行以下命令。令 `DPM_REMOTE_RELEASE` 指向远端的 `public-final` 目录，`DPM_HOST` 为已认证的 SSH 目标。
+
+```sh
+python3 scripts/v24-public-release.py files | rsync -a --files-from=- "$DPM_HOST:$DPM_REMOTE_RELEASE/" ./
+python3 scripts/v24-public-release.py verify .
+```
+
+允许列表包含 13 份去标识汇总、六组 PDF 与 PNG、中文总表，以及覆盖这些文件的 SHA256 清单。较大的 JSON 采用 gzip。发布前核对所有本地文件哈希、最终归属版本和实际渲染的图件。历史 F1 几何图与前代 F5 恒星图可在报告内的固定提交链接查看。

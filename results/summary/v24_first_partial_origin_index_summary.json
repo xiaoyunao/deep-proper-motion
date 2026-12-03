@@ -1,0 +1,130 @@
+{
+  "ranges": [
+    {
+      "start": 9600,
+      "stop": 9792,
+      "checked": 60,
+      "source_receipt_set_sha256": "07aceda8cd967c4cb91c6373e9bcdea89450482e049a36bd7576affd073d9f8d",
+      "origin_science": 237811,
+      "inside_union": 237811,
+      "transferred": 1,
+      "exterior": 0
+    },
+    {
+      "start": 9984,
+      "stop": 10176,
+      "checked": 135,
+      "source_receipt_set_sha256": "4e5f0cee41cef926f41af4e8373152a19e427445d1b01983fb03c70f426d364b",
+      "origin_science": 856538,
+      "inside_union": 856538,
+      "transferred": 10,
+      "exterior": 0
+    },
+    {
+      "start": 10176,
+      "stop": 10368,
+      "checked": 45,
+      "source_receipt_set_sha256": "9886177c6e80d6ac587c52201112ebf9fa98786ea3513b75425c58efbe7271e9",
+      "origin_science": 241788,
+      "inside_union": 241788,
+      "transferred": 2,
+      "exterior": 0
+    },
+    {
+      "start": 10560,
+      "stop": 10752,
+      "checked": 8,
+      "source_receipt_set_sha256": "2cc5b5bc89db42b5442e21b2e96681fc9a9344937964fd47fd9614e42def035c",
+      "origin_science": 111525,
+      "inside_union": 111525,
+      "transferred": 3,
+      "exterior": 0
+    },
+    {
+      "start": 10752,
+      "stop": 10944,
+      "checked": 122,
+      "source_receipt_set_sha256": "c3f542ab7a279bd1e00e24e6d0f3477777f882ab8d18043515bc8bc263975549",
+      "origin_science": 778457,
+      "inside_union": 778457,
+      "transferred": 11,
+      "exterior": 0
+    },
+    {
+      "start": 11136,
+      "stop": 11328,
+      "checked": 88,
+      "source_receipt_set_sha256": "83b227f16240a20e052fdae4dc0729830429ea00bd520a274d8bea17ea603a22",
+      "origin_science": 454341,
+      "inside_union": 454341,
+      "transferred": 2,
+      "exterior": 0
+    },
+    {
+      "start": 11328,
+      "stop": 11520,
+      "checked": 113,
+      "source_receipt_set_sha256": "2f4418cb684db14cf5d5b1d4f0489062b548bc10e6150a906eebd26fead15f26",
+      "origin_science": 609548,
+      "inside_union": 609548,
+      "transferred": 7,
+      "exterior": 0
+    },
+    {
+      "start": 11520,
+      "stop": 11712,
+      "checked": 82,
+      "source_receipt_set_sha256": "2da40defd2408274f930ed2ae60da07302a8f754b465f40548f1f6dbc31b080a",
+      "origin_science": 452006,
+      "inside_union": 452006,
+      "transferred": 6,
+      "exterior": 0
+    },
+    {
+      "start": 11904,
+      "stop": 12096,
+      "checked": 179,
+      "source_receipt_set_sha256": "c78fd6465eb99fa0c7f817ff9d9d527e89a755804407c3cb734cca1a9c101388",
+      "origin_science": 674090,
+      "inside_union": 674090,
+      "transferred": 9,
+      "exterior": 0
+    },
+    {
+      "start": 12288,
+      "stop": 12480,
+      "checked": 140,
+      "source_receipt_set_sha256": "af3c7dde13a72b7bc5616092e07b5a86ff5399480b4e240b76d2b96b9c25e71d",
+      "origin_science": 428377,
+      "inside_union": 428377,
+      "transferred": 9,
+      "exterior": 0
+    },
+    {
+      "start": 12480,
+      "stop": 12672,
+      "checked": 178,
+      "source_receipt_set_sha256": "b4a1aeaab8fe80bd8baafedd236ff39bbee0e1f86a27a55071023f442658cec7",
+      "origin_science": 630563,
+      "inside_union": 630563,
+      "transferred": 10,
+      "exterior": 0
+    },
+    {
+      "start": 12672,
+      "stop": 12864,
+      "checked": 72,
+      "source_receipt_set_sha256": "48f45b2e2140d6b9a0af2ac3c377f0bf4250bd0d60eed7facefee7551c84c7c8",
+      "origin_science": 304952,
+      "inside_union": 304952,
+      "transferred": 4,
+      "exterior": 0
+    }
+  ],
+  "signed_missing_only": true,
+  "busy_range_starts": [],
+  "registration_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "slurm_job": "62470389",
+  "scope": "Canonical indexing of signed origins. Checked counts describe the actual indexed cohort. Index ownership remains preliminary until catalogue-wide detection conflicts close."
+}

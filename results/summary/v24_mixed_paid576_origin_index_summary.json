@@ -1,0 +1,38 @@
+{
+  "ranges": [
+    {
+      "start": 4608,
+      "stop": 4800,
+      "checked": 192,
+      "source_receipt_set_sha256": "bbbd49f4c04dbe95f6899b1f33cfb9028d12d34be0e46220a6c3f8d9e060316e",
+      "origin_science": 918990,
+      "inside_union": 918990,
+      "transferred": 9,
+      "exterior": 0
+    },
+    {
+      "start": 4800,
+      "stop": 4992,
+      "checked": 192,
+      "source_receipt_set_sha256": "98d39e013424d4183b66ff24093c0d8367309e18e0902947481ac7ec3572c852",
+      "origin_science": 942501,
+      "inside_union": 942501,
+      "transferred": 11,
+      "exterior": 0
+    },
+    {
+      "start": 6336,
+      "stop": 6528,
+      "checked": 192,
+      "source_receipt_set_sha256": "69a4d9d47564f7bda5e01c17fc65e0f7ffec238d3ebbb251257095ea1d094bf2",
+      "origin_science": 1222701,
+      "inside_union": 1222701,
+      "transferred": 17,
+      "exterior": 0
+    }
+  ],
+  "registration_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "slurm_job": "62470352",
+  "scope": "Canonical global indexing of individually signed completed origin ranges. Index ownership remains preliminary until catalogue-wide detection conflicts close."
+}

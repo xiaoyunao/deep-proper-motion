@@ -33,3 +33,28 @@ def test_spectral_cache_preserves_header_only_and_populated_inputs(tmp_path, mon
         proof.write_text(json.dumps(old))
         with pytest.raises(ValueError,match="Changed post-freeze"):
             qso.per_core(task)
+
+
+def test_duplicate_positions_allow_one_float_step_only_with_stable_lookup():
+    import numpy as np
+    from deep_pm.footprint_qso_v24 import unique
+
+    a = 288.0
+    data = pd.DataFrame(dict(q=[1,1], external=["x","x"], ra=[a,np.nextafter(a,np.inf)],
+                             dec=1., valid=True, pm_e=1., pm_n=2., se_e=.5, se_n=.6,
+                             separation=[.25,.25000000001]))
+    audit = {}
+    assert unique(data,True,audit).external.tolist()==["x"]
+    assert audit["one_ulp_coordinate_pair_groups"]==1
+    for col, value in [("ra",np.nextafter(data.ra.iloc[1],np.inf)),("pm_e",1.00001)]:
+        changed=data.copy()
+        changed.loc[1,col]=value
+        with pytest.raises(ValueError,match="Conflicting"):
+            unique(changed,True)
+    changed=data.copy()
+    changed["separation"]=[1.,np.nextafter(1.,np.inf)]
+    with pytest.raises(ValueError,match="radius"):
+        unique(changed,True)
+    other=data.iloc[[0]].assign(external="y",separation=.550000000005)
+    with pytest.raises(ValueError,match="margin"):
+        unique(pd.concat([data,other],ignore_index=True),True)

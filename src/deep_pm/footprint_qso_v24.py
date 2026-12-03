@@ -44,15 +44,43 @@ def candidates(data,limit,reverse=False,workers=1):
     return out
 
 
-def unique(cand,reverse):
+def check_repeat_coordinates(cand, duplicate, key):
+    grouped=duplicate.groupby(key)
+    if (grouped[["valid",*PM]].nunique(dropna=False)>1).any().any():
+        raise ValueError("Conflicting repeated published catalogue state")
+    bounds=grouped[["ra","dec"]].agg(["min","max"])
+    changed=np.zeros(len(bounds),bool)
+    for axis in ("ra","dec"):
+        lo,hi=bounds[axis]["min"],bounds[axis]["max"]
+        if (hi>np.nextafter(lo,np.inf)).any():
+            raise ValueError("Conflicting repeated published sky coordinates")
+        changed |= (hi!=lo).to_numpy()
+    # For adjacent binary64 coordinates keep the frozen input order only if
+    # neither positional acceptance nor the competing-neighbour margin changes.
+    for q,external in bounds.index[changed]:
+        alternatives=cand.loc[cand.q==q,["external","separation"]]
+        same=alternatives.external==external
+        sep=alternatives.loc[same,"separation"]
+        near,far=sep.min(),sep.max()
+        if near<=1.<far:
+            raise ValueError("Numerical ambiguity at published lookup radius")
+        others=alternatives.loc[~same,"separation"]
+        if (((others-near>.3)!=(others-far>.3)) | ((near-others>.3)!=(far-others>.3))).any():
+            raise ValueError("Numerical ambiguity at published competitor margin")
+    return int(changed.sum())
+
+
+def unique(cand,reverse,audit=None):
     if not len(cand):return cand
     if not reverse:
         return cand.loc[~cand.q.duplicated(keep=False)&cand.valid].copy()
     # Overlapping acquisition haloes may contain one physical object many times.
     key=["q","external"]
     duplicate=cand.loc[cand.duplicated(key,keep=False)]
-    if len(duplicate) and (duplicate.groupby(key)[["ra","dec","valid",*PM]].nunique(dropna=False)>1).any().any():
-        raise ValueError("Conflicting repeated published catalogue state")
+    if len(duplicate):
+        adjacent=check_repeat_coordinates(cand,duplicate,key)
+        if audit is not None:
+            audit["one_ulp_coordinate_pair_groups"]=adjacent
     cand=cand.drop_duplicates(key).sort_values(["q","separation","external"])
     order=cand.groupby("q").cumcount()
     first=cand.loc[order==0].copy()
@@ -90,8 +118,10 @@ _PRE_EMPTY_SCHEMA = "bdcb10af6f27701833a1195adc1c98256de32f5912bdfd66be3aa7dcc0e
 
 
 def compatible_pairing_ticket(previous,current):
-    # The earlier implementation could only sign successful, nonempty NSC inputs.
-    return previous == current or previous == dict(current,implementation=_PRE_EMPTY_SCHEMA)
+    # Both predecessors generated identical signed per-core candidate shards.
+    # The newer change operates only in the subsequent across-halo reduction.
+    allowed=(current["implementation"],_PRE_EMPTY_SCHEMA,"6e178d2315173aa9246ca895754839c7a305a4839445b68a184f1bb2a44a57f1")
+    return any(previous==dict(current,implementation=v) for v in allowed)
 
 
 def per_core(task):
@@ -152,7 +182,7 @@ def run(root,spectra,xiao,output,workers):
         if previous!=ticket:
             if not compatible_pairing_ticket(previous,ticket) or (output/"v24_spectral_pairing_summary.json").exists():
                 raise ValueError("Changed scientific QSO validation inputs")
-            save_json(output/"private_input_binding_before_empty_schema.json",previous)
+            save_json(output/("private_input_binding_"+previous["implementation"]+".json"),previous)
     save_json(proof,ticket)
     final=output/"private_final_spectral_pairing.parquet"
     receipt=output/"v24_spectral_pairing_summary.json"
@@ -192,6 +222,7 @@ def run(root,spectra,xiao,output,workers):
                     dec=v["DEC"][good].astype(float),**{col:v[name][good].astype(float) for col,name in zip(PM,["PMRA","PMDEC","PMRA_ERR","PMDEC_ERR"])}))
             data["valid"]=valid(data);part=candidates(data,1.,True,workers)
             if len(part):parts.append(part)
+    repeat_audit={}
     for method in ("xiao","nsc","r"):
         if method!="xiao":
             combined=pd.concat([pd.read_parquet(output/"inputs"/entry["core"]/(method+".parquet")) for entry in entries],ignore_index=True)
@@ -201,7 +232,7 @@ def run(root,spectra,xiao,output,workers):
             if len(connected)!=len(combined) and (combined.groupby(["q","external"])[PM].nunique()>1).any().any():
                 raise ValueError("Competing r-control halo copies")
             combined=connected
-        accepted=unique(combined,method!="r")
+        accepted=unique(combined,method!="r",repeat_audit.setdefault(method,{}))
         columns=["q","external",*PM]
         merged=merged.merge(accepted[columns].rename(columns={c:method+"_"+c for c in columns[1:]}),on="q",how="left",validate="one_to_one")
     if list(ticket["xiao_stat"])!=[xiao.stat().st_size,xiao.stat().st_mtime_ns]:raise ValueError("Xiao catalogue changed")
@@ -210,6 +241,7 @@ def run(root,spectra,xiao,output,workers):
     save_json(receipt,dict(catalogue=n,spectroscopic_archive_rows=len(cat),nominal_spectroscopic_parent=len(merged),matched={m:int(merged[m+"_pm_e"].notna().sum()) for m in ("ours","xiao","nsc","r")},
               strict_three_catalogue=int(merged[["ours_pm_e","xiao_pm_e","nsc_pm_e"]].notna().all(axis=1).sum()),
               private_pair_sha256=digest(final),closure_sha256=digest(closure),input_signature=digest(proof),
+              published_repeat_audit=repeat_audit,
               selection="Frozen DR16Q/DESI union; blind and physical-r to QSO 0.5 arcsec, published positional lookup 1 arcsec, "
                         "0.3 arcsec competitor margin and one-to-one claims. Published NSC/Xiao states evaluated after source closure."))
 

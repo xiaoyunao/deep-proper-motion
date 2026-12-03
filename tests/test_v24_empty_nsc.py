@@ -39,13 +39,14 @@ def test_duplicate_positions_allow_one_float_step_only_with_stable_lookup():
     import numpy as np
     from deep_pm.footprint_qso_v24 import unique
 
-    a = 288.0
-    data = pd.DataFrame(dict(q=[1,1], external=["x","x"], ra=[a,np.nextafter(a,np.inf)],
+    a = 120.0
+    data = pd.DataFrame(dict(q=[1,1], external=["x","x"], ra=[a,a+np.spacing(360.)],
                              dec=1., valid=True, pm_e=1., pm_n=2., se_e=.5, se_n=.6,
                              separation=[.25,.25000000001]))
     audit = {}
     assert unique(data,True,audit).external.tolist()==["x"]
-    assert audit["one_ulp_coordinate_pair_groups"]==1
+    assert audit["coordinate_roundoff_groups"]==1
+    assert audit["maximum_ra_spread_deg"]==np.spacing(360.)
     for col, value in [("ra",np.nextafter(data.ra.iloc[1],np.inf)),("pm_e",1.00001)]:
         changed=data.copy()
         changed.loc[1,col]=value

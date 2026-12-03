@@ -50,12 +50,16 @@ def check_repeat_coordinates(cand, duplicate, key):
         raise ValueError("Conflicting repeated published catalogue state")
     bounds=grouped[["ra","dec"]].agg(["min","max"])
     changed=np.zeros(len(bounds),bool)
-    for axis in ("ra","dec"):
-        lo,hi=bounds[axis]["min"],bounds[axis]["max"]
-        if (hi>np.nextafter(lo,np.inf)).any():
+    ranges={}
+    # One binary64 step at the full angular domain bounds the absolute
+    # representation error independently of where the RA origin was placed.
+    for axis,extent in (("ra",360.),("dec",90.)):
+        width=bounds[axis]["max"]-bounds[axis]["min"]
+        ranges["maximum_"+axis+"_spread_deg"]=float(width.max())
+        if (width>np.spacing(extent)).any():
             raise ValueError("Conflicting repeated published sky coordinates")
-        changed |= (hi!=lo).to_numpy()
-    # For adjacent binary64 coordinates keep the frozen input order only if
+        changed |= (width>0).to_numpy()
+    # For coordinates within that absolute rounding scale keep the frozen input order only if
     # neither positional acceptance nor the competing-neighbour margin changes.
     for q,external in bounds.index[changed]:
         alternatives=cand.loc[cand.q==q,["external","separation"]]
@@ -67,7 +71,7 @@ def check_repeat_coordinates(cand, duplicate, key):
         others=alternatives.loc[~same,"separation"]
         if (((others-near>.3)!=(others-far>.3)) | ((near-others>.3)!=(far-others>.3))).any():
             raise ValueError("Numerical ambiguity at published competitor margin")
-    return int(changed.sum())
+    return dict(coordinate_roundoff_groups=int(changed.sum()),**ranges)
 
 
 def unique(cand,reverse,audit=None):
@@ -78,9 +82,9 @@ def unique(cand,reverse,audit=None):
     key=["q","external"]
     duplicate=cand.loc[cand.duplicated(key,keep=False)]
     if len(duplicate):
-        adjacent=check_repeat_coordinates(cand,duplicate,key)
+        spreads=check_repeat_coordinates(cand,duplicate,key)
         if audit is not None:
-            audit["one_ulp_coordinate_pair_groups"]=adjacent
+            audit.update(spreads)
     cand=cand.drop_duplicates(key).sort_values(["q","separation","external"])
     order=cand.groupby("q").cumcount()
     first=cand.loc[order==0].copy()
@@ -118,9 +122,10 @@ _PRE_EMPTY_SCHEMA = "bdcb10af6f27701833a1195adc1c98256de32f5912bdfd66be3aa7dcc0e
 
 
 def compatible_pairing_ticket(previous,current):
-    # Both predecessors generated identical signed per-core candidate shards.
+    # The approved predecessors generated identical signed per-core candidate shards.
     # The newer change operates only in the subsequent across-halo reduction.
-    allowed=(current["implementation"],_PRE_EMPTY_SCHEMA,"6e178d2315173aa9246ca895754839c7a305a4839445b68a184f1bb2a44a57f1")
+    allowed=(current["implementation"],_PRE_EMPTY_SCHEMA,"6e178d2315173aa9246ca895754839c7a305a4839445b68a184f1bb2a44a57f1",
+             "49707375a089a2672ef59cd25a1ee52b6c2c4aecabacbd5c9f3403f096c12df6")
     return any(previous==dict(current,implementation=v) for v in allowed)
 
 
@@ -191,6 +196,24 @@ def run(root,spectra,xiao,output,workers):
         return
     with ProcessPoolExecutor(max_workers=workers,mp_context=get_context("fork")) as pool:
         for _ in pool.map(per_core,[(e,root,output,key,checksum) for e in entries],chunksize=4):pass
+    # Verify signed external halo states before scanning the large science catalogues.
+    columns=["q","external",*PM]
+    repeat_audit={}
+    cat["q"]=np.arange(len(cat))
+    cat["in_nominal"]=owns_spectrum(cat,entries)
+    merged=cat
+    for method in ("nsc","r"):
+        combined=pd.concat([pd.read_parquet(output/"inputs"/entry["core"]/(method+".parquet"))
+                            for entry in entries],ignore_index=True)
+        if method=="r":
+            connected=combined.drop_duplicates(["q","external"])
+            if len(connected)!=len(combined) and (combined.groupby(["q","external"])[PM].nunique()>1).any().any():
+                raise ValueError("Competing r-control halo copies")
+            combined=connected
+        accepted=unique(combined,method=="nsc",repeat_audit.setdefault(method,{}))
+        merged=merged.merge(accepted[columns].rename(columns={c:method+"_"+c for c in columns[1:]}),
+                            on="q",how="left",validate="one_to_one")
+        del combined,accepted
     db=duckdb.connect(str(root/"catalogue/catalogue.duckdb"),read_only=True)
     db.execute(f"SET threads={workers}")
     db.execute("SET memory_limit='4GB'")
@@ -206,10 +229,7 @@ def run(root,spectra,xiao,output,workers):
     db.close()
     if n!=owner["retained_common_epoch_solutions"]:raise ValueError("Source catalogue count changed")
     ours=unique(pd.concat(parts,ignore_index=True),False)
-    # Query-level identity is the frozen order of the union of spectroscopy.
-    cat["q"]=np.arange(len(cat))
-    cat["in_nominal"]=owns_spectrum(cat,entries)
-    merged=cat.merge(ours.drop(columns=["ra","dec","valid"]).rename(columns={c:"ours_"+c for c in ["external","separation",*PM]}),
+    merged=merged.merge(ours.drop(columns=["ra","dec","valid"]).rename(columns={c:"ours_"+c for c in ["external","separation",*PM]}),
                      on="q",how="left",validate="one_to_one")
     parts=[]
     with fits.open(xiao,memmap=True,character_as_bytes=True) as f:
@@ -222,19 +242,9 @@ def run(root,spectra,xiao,output,workers):
                     dec=v["DEC"][good].astype(float),**{col:v[name][good].astype(float) for col,name in zip(PM,["PMRA","PMDEC","PMRA_ERR","PMDEC_ERR"])}))
             data["valid"]=valid(data);part=candidates(data,1.,True,workers)
             if len(part):parts.append(part)
-    repeat_audit={}
-    for method in ("xiao","nsc","r"):
-        if method!="xiao":
-            combined=pd.concat([pd.read_parquet(output/"inputs"/entry["core"]/(method+".parquet")) for entry in entries],ignore_index=True)
-        else:combined=pd.concat(parts,ignore_index=True)
-        if method=="r":
-            connected=combined.drop_duplicates(["q","external"])
-            if len(connected)!=len(combined) and (combined.groupby(["q","external"])[PM].nunique()>1).any().any():
-                raise ValueError("Competing r-control halo copies")
-            combined=connected
-        accepted=unique(combined,method!="r",repeat_audit.setdefault(method,{}))
-        columns=["q","external",*PM]
-        merged=merged.merge(accepted[columns].rename(columns={c:method+"_"+c for c in columns[1:]}),on="q",how="left",validate="one_to_one")
+    accepted=unique(pd.concat(parts,ignore_index=True),True,repeat_audit.setdefault("xiao",{}))
+    merged=merged.merge(accepted[columns].rename(columns={c:"xiao_"+c for c in columns[1:]}),
+                        on="q",how="left",validate="one_to_one")
     if list(ticket["xiao_stat"])!=[xiao.stat().st_size,xiao.stat().st_mtime_ns]:raise ValueError("Xiao catalogue changed")
     merged=merged[merged.in_nominal].copy()
     merged.to_parquet(final,index=False,compression="zstd")

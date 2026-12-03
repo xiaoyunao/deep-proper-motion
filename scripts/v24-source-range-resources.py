@@ -92,12 +92,14 @@ def closed_jobs(work, output, jobs_file):
         text=True,
     )
     charges = {}
+    elapsed = {}
     for line in allocations.splitlines():
         job, state, seconds, resources = line.split("|")[:4]
         if state.split()[0] not in {"COMPLETED", "TIMEOUT", "CANCELLED", "FAILED", "OUT_OF_MEMORY"}:
             raise ValueError("The selected fit cohort is still running")
         tres = dict(x.split("=", 1) for x in resources.split(",") if "=" in x)
-        charges[job] = int(seconds) * int(tres["billing"]) / (256 * 3600)
+        elapsed[job] = int(seconds)
+        charges[job] = elapsed[job] * int(tres["billing"]) / (256 * 3600) if elapsed[job] else 0.
     if set(charges) != set(jobs):
         raise ValueError("Incomplete Slurm accounting")
     root = work / "joint"
@@ -109,6 +111,7 @@ def closed_jobs(work, output, jobs_file):
     cores = read(plan_path)["cores"]
     proofs, by_class, by_range = [], Counter(), Counter()
     by_job = Counter()
+    input_per_job = Counter()
     origin_controls = {}
     input_bytes = origin = 0
     seen = set()
@@ -144,17 +147,38 @@ def closed_jobs(work, output, jobs_file):
                           cores_with_positive_net=int(all_band>physical_r),
                           cores_with_zero_net=int(all_band==physical_r),
                           cores_with_negative_net=int(all_band<physical_r))
-        input_bytes += (Path(entry["source"]) / "detections.csv").stat().st_size
+        size = (Path(entry["source"]) / "detections.csv").stat().st_size
+        input_bytes += size
+        input_per_job[row["slurm_job"]] += size
         origin += row["research_solutions"]
     full = sum(count == min(192, len(cores) - k * 192) for k, count in by_range.items())
     if sum(v["all_band"] for k,v in origin_controls.items() if k != "preselected_r_comparison") != origin:
         raise ValueError("Old and extended footprint counts do not close")
+    inventory_file = work / "registration/private_source_wave_resources_v24.json"
+    forecast = None
+    if inventory_file.is_file() and input_bytes:
+        inv = read(inventory_file)
+        if (inv["registration_sha256"] != digest(plan_path) or inv["admission_sha256"] != digest(admission)
+                or inv["registered_cores"] != len(cores)):
+            raise ValueError("Resource inventory belongs to another footprint")
+        total_bytes = sum(round(b["input_gib"] * 2**30) for b in inv["chunks"])
+        if total_bytes < input_bytes:
+            raise ValueError("Finished input volume exceeds registered input")
+        forecast = dict(inventory_sha256=digest(inventory_file), total_input_bytes=total_bytes,
+                        bytes_outside_completed_cohort=total_bytes-input_bytes,
+                        further_fit_node_hours_at_cohort_rate=(total_bytes-input_bytes)/input_bytes*sum(charges.values()),
+                        scope="Input-volume extrapolation at the measured charged rate of this fixed cohort. "
+                              "Includes partial and timed-out parents in that rate. Excludes post-fit ownership, "
+                              "validation and queue time. Work done by other allocations lies outside this cohort.")
     save_json(output, dict(registered_cores=len(cores), closed_origin_receipts=len(proofs),
               registered_ranges=(len(cores)+191)//192, complete_ranges=full,
               partial_ranges=len(by_range)-full, origin_rows=origin, origin_by_class=dict(by_class),
               normalized_input_bytes_of_closed_cores=input_bytes,
               paid_source_node_hours=sum(charges.values()), distinct_source_allocations=len(charges),
               cores_per_allocation={j:by_job[j] for j in jobs},
+              resources_per_allocation={j:dict(input_bytes=input_per_job[j], elapsed_seconds=elapsed[j],
+                                               billed_node_hours=charges[j]) for j in jobs},
+              fit_volume_forecast=forecast,
               job_set_sha256=digest(jobs_file), registration_sha256=digest(plan_path),
               reference_admission_sha256=digest(admission),
               source_receipt_set_sha256=hashlib.sha256("\n".join(proofs).encode()).hexdigest(),

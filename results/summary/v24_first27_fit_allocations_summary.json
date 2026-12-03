@@ -1,0 +1,228 @@
+{
+  "registered_cores": 18110,
+  "closed_origin_receipts": 10108,
+  "registered_ranges": 95,
+  "complete_ranges": 45,
+  "partial_ranges": 13,
+  "origin_rows": 36509854,
+  "origin_by_class": {
+    "r_existing": 23526689,
+    "extra_r_anchor": 10620463,
+    "non_r_anchor": 2362702
+  },
+  "normalized_input_bytes_of_closed_cores": 960150556099,
+  "paid_source_node_hours": 9.339398871527779,
+  "distinct_source_allocations": 27,
+  "cores_per_allocation": {
+    "62425007": 192,
+    "62425012": 192,
+    "62425496": 192,
+    "62425497": 192,
+    "62428564": 192,
+    "62428618": 190,
+    "62428621": 192,
+    "62428623": 192,
+    "62428653": 192,
+    "62428656": 192,
+    "62428667": 192,
+    "62428787": 192,
+    "62428902": 101,
+    "62429533": 192,
+    "62430303": 122,
+    "62430305": 88,
+    "62430306": 179,
+    "62430316": 192,
+    "62459502": 332,
+    "62459510": 370,
+    "62459513": 264,
+    "62464683": 1449,
+    "62467193": 1918,
+    "62459504": 160,
+    "62468117": 1270,
+    "62468699": 977,
+    "62459506": 192
+  },
+  "resources_per_allocation": {
+    "62425007": {
+      "input_bytes": 16904903595,
+      "elapsed_seconds": 905,
+      "billed_node_hours": 0.05106336805555556
+    },
+    "62425012": {
+      "input_bytes": 49428615022,
+      "elapsed_seconds": 999,
+      "billed_node_hours": 0.2775
+    },
+    "62425496": {
+      "input_bytes": 15216049605,
+      "elapsed_seconds": 913,
+      "billed_node_hours": 0.05151475694444444
+    },
+    "62425497": {
+      "input_bytes": 13395721169,
+      "elapsed_seconds": 875,
+      "billed_node_hours": 0.049370659722222224
+    },
+    "62428564": {
+      "input_bytes": 14534728415,
+      "elapsed_seconds": 1436,
+      "billed_node_hours": 0.08102430555555555
+    },
+    "62428618": {
+      "input_bytes": 103893260517,
+      "elapsed_seconds": 9015,
+      "billed_node_hours": 2.504166666666667
+    },
+    "62428621": {
+      "input_bytes": 46492349558,
+      "elapsed_seconds": 2039,
+      "billed_node_hours": 0.17257161458333334
+    },
+    "62428623": {
+      "input_bytes": 31596618664,
+      "elapsed_seconds": 2688,
+      "billed_node_hours": 0.2275
+    },
+    "62428653": {
+      "input_bytes": 42334034816,
+      "elapsed_seconds": 3977,
+      "billed_node_hours": 1.1047222222222222
+    },
+    "62428656": {
+      "input_bytes": 59392604541,
+      "elapsed_seconds": 3483,
+      "billed_node_hours": 0.29478515625
+    },
+    "62428667": {
+      "input_bytes": 26966097896,
+      "elapsed_seconds": 2396,
+      "billed_node_hours": 0.20278645833333334
+    },
+    "62428787": {
+      "input_bytes": 51370411888,
+      "elapsed_seconds": 1915,
+      "billed_node_hours": 0.5319444444444444
+    },
+    "62428902": {
+      "input_bytes": 39248657992,
+      "elapsed_seconds": 3074,
+      "billed_node_hours": 0.26016927083333335
+    },
+    "62429533": {
+      "input_bytes": 28556930198,
+      "elapsed_seconds": 2738,
+      "billed_node_hours": 0.23173177083333332
+    },
+    "62430303": {
+      "input_bytes": 10083522450,
+      "elapsed_seconds": 2539,
+      "billed_node_hours": 0.07162977430555556
+    },
+    "62430305": {
+      "input_bytes": 7192283123,
+      "elapsed_seconds": 2652,
+      "billed_node_hours": 0.07481770833333333
+    },
+    "62430306": {
+      "input_bytes": 12217962962,
+      "elapsed_seconds": 2479,
+      "billed_node_hours": 0.06993706597222223
+    },
+    "62430316": {
+      "input_bytes": 9832435957,
+      "elapsed_seconds": 2201,
+      "billed_node_hours": 0.06209418402777778
+    },
+    "62459502": {
+      "input_bytes": 38111496753,
+      "elapsed_seconds": 1435,
+      "billed_node_hours": 0.39861111111111114
+    },
+    "62459510": {
+      "input_bytes": 61806351422,
+      "elapsed_seconds": 1752,
+      "billed_node_hours": 0.4866666666666667
+    },
+    "62459513": {
+      "input_bytes": 40660476937,
+      "elapsed_seconds": 680,
+      "billed_node_hours": 0.18888888888888888
+    },
+    "62464683": {
+      "input_bytes": 57403461214,
+      "elapsed_seconds": 2188,
+      "billed_node_hours": 0.6077777777777778
+    },
+    "62467193": {
+      "input_bytes": 39440699009,
+      "elapsed_seconds": 1473,
+      "billed_node_hours": 0.4091666666666667
+    },
+    "62459504": {
+      "input_bytes": 41505090016,
+      "elapsed_seconds": 2987,
+      "billed_node_hours": 0.25280598958333333
+    },
+    "62468117": {
+      "input_bytes": 42937418936,
+      "elapsed_seconds": 1202,
+      "billed_node_hours": 0.3338888888888889
+    },
+    "62468699": {
+      "input_bytes": 38034172663,
+      "elapsed_seconds": 670,
+      "billed_node_hours": 0.18611111111111112
+    },
+    "62459506": {
+      "input_bytes": 21594200781,
+      "elapsed_seconds": 1845,
+      "billed_node_hours": 0.15615234375
+    }
+  },
+  "fit_volume_forecast": {
+    "inventory_sha256": "603dd8d71c5eb95e8d877596edbbe69f4945110c5621f2a6cb2c5a156ebf46f8",
+    "total_input_bytes": 2381992265138,
+    "bytes_outside_completed_cohort": 1421841709039,
+    "further_fit_node_hours_at_cohort_rate": 13.830275646396405,
+    "scope": "Input-volume extrapolation at the measured charged rate of this fixed cohort. Includes partial and timed-out parents in that rate. Excludes post-fit ownership, validation and queue time. Work done by other allocations lies outside this cohort."
+  },
+  "job_set_sha256": "6519814b2c0bc753869989074ad9ed688eb322e8501f63fc3f4c230faccd02e7",
+  "registration_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "source_receipt_set_sha256": "6ec07b33f391b45e32c17dfc9d9d1491a89aa6ac600af75ce6a412d432e309a2",
+  "origin_r_yield": {
+    "previous_footprint": {
+      "cores": 2752,
+      "all_band": 15331690,
+      "physical_r": 11859049,
+      "legacy_r": 11859189,
+      "net": 3472641,
+      "cores_with_positive_net": 2752,
+      "cores_with_zero_net": 0,
+      "cores_with_negative_net": 0
+    },
+    "preselected_r_comparison": {
+      "cores": 158,
+      "all_band": 509396,
+      "physical_r": 311258,
+      "legacy_r": 311263,
+      "net": 198138,
+      "cores_with_positive_net": 152,
+      "cores_with_zero_net": 6,
+      "cores_with_negative_net": 0
+    },
+    "extended_footprint": {
+      "cores": 7356,
+      "all_band": 21178164,
+      "physical_r": 11692052,
+      "legacy_r": 11692182,
+      "net": 9486112,
+      "cores_with_positive_net": 6878,
+      "cores_with_zero_net": 473,
+      "cores_with_negative_net": 5
+    }
+  },
+  "origin_r_scope": "All-band and physical-r origin solutions on the same frozen inputs. The preselected comparison is an overlapping subset with r rows retained. Net is a count difference before ownership, identity validation and spectroscopy.",
+  "audit_job": "62472658",
+  "scope": "Frozen set of terminal source allocations including partial batches and nested steps. Each origin and billed allocation counted once. Origin rows precede J2015.5 ownership and member conflict closure. No count-to-area conversion."
+}

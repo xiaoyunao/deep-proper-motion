@@ -209,3 +209,14 @@ srun --exact --overlap --mpi=none --resv-ports=0 --network=no_vni \
 ```
 
 脚本在当前 Slurm 步骤允许的 Linux CPU 集内，按物理包和物理核编号去重，每核仅选一个硬件线程。已提交的普通整节点作业可核对 `CPUs/Task`、`NumCPUs`、`ReqTRES` 和 `TresPerTask`；运行后再检查 Python 子进程的实际掩码。共享节点沿用实际获配资源。通过单独核池在真实 192 块上复核 292,685 条记录，计量与原始归属回执相连。[NERSC CPU 绑定说明](https://docs.nersc.gov/jobs/affinity/) · [实测汇总](../results/summary/v24_regular_physical_affinity_summary.json)
+
+## 最终公开总表
+
+全部 Slurm 分配进入终态后，在 NERSC 执行以下汇总命令。输入为已经在计算节点生成的公开聚合回执与 Slurm 结算记录。
+
+```bash
+w="$PSCRATCH/deep-proper-motion/v2.4"
+python scripts/v24-release-table.py "$w" "$w/joint/assessment/v24_science_table.md"
+```
+
+入口校验统一归属、原生面积、参考图、光谱配对和 HLC 配对版本，再按各自共同样本列出精度、零点、尾部、深度与时间支持。计费按去重后的分配编号结算。对外同步目标为 `reports/v24_science_table.md`。

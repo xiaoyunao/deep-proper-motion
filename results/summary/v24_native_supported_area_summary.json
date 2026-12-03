@@ -1,0 +1,27 @@
+{
+  "resolutions": [
+    {
+      "resolution_deg": 0.05,
+      "geometry_intersection_sqdeg": 13299.035273258318,
+      "geometry_time_sqdeg": 12727.500779271659,
+      "reference_overlap_sqdeg": 12860.385175244544,
+      "reference_and_time_sqdeg": 12409.601436193998,
+      "native_shards": 9,
+      "native_public_summary_sha256": "f960beddfd708a39ab869478bf42275947e5ad8d185f2410af19b20d6b3d306b",
+      "job": "62459892"
+    },
+    {
+      "resolution_deg": 0.025,
+      "geometry_intersection_sqdeg": 13300.828644408895,
+      "geometry_time_sqdeg": 12729.390275125266,
+      "reference_overlap_sqdeg": 12862.029868052705,
+      "reference_and_time_sqdeg": 12411.973276727076,
+      "native_shards": 7,
+      "native_public_summary_sha256": "5fccb8bf3ea02832708bbf8e26b422566b58edc4c9bee9b76aad7ea7c2f92126",
+      "job": "62464129"
+    }
+  ],
+  "geometry_sha256": "f6c962be6a66ae239fc4175fc7f2d862766b6bc2fb697f2a6d4b29c2e17ff595",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "scope": "Spherical SDSS field and NSC CCD overlap on a single connected reference component, both native-axis reference SE at most 12 mas, NSC span at least 0.6 yr and joint span at least 5 yr. Scientific source output area and independent validation require catalogue closure."
+}

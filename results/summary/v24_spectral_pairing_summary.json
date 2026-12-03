@@ -1,0 +1,25 @@
+{
+  "catalogue": 85860706,
+  "spectroscopic_archive_rows": 1964261,
+  "nominal_spectroscopic_parent": 1756353,
+  "matched": {
+    "ours": 1129077,
+    "xiao": 1015854,
+    "nsc": 1695526,
+    "r": 11395
+  },
+  "strict_three_catalogue": 631765,
+  "private_pair_sha256": "2e6ef1de7ff80f21aa1d413e766eb4b242028318579cd20aad1e89daf4f223d2",
+  "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "input_signature": "fe829fbdd4d55775fc990c9bce13020d2c404fac5e33e2ab8ac580dce0c6cb90",
+  "published_repeat_audit": {
+    "nsc": {
+      "coordinate_roundoff_groups": 3,
+      "maximum_ra_spread_deg": 5.684341886080802e-14,
+      "maximum_dec_spread_deg": 0.0
+    },
+    "r": {},
+    "xiao": {}
+  },
+  "selection": "Frozen DR16Q/DESI union; blind and physical-r to QSO 0.5 arcsec, published positional lookup 1 arcsec, 0.3 arcsec competitor margin and one-to-one claims. Published NSC/Xiao states evaluated after source closure."
+}

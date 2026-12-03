@@ -1,0 +1,47 @@
+{
+  "physical_cores": 128,
+  "hardware_threads": 256,
+  "original_steps": {
+    "concurrent_source": {
+      "python_processes": 15,
+      "allowed_logical": 18,
+      "allowed_physical": 9
+    },
+    "primary_source": {
+      "python_processes": 38,
+      "allowed_logical": 96,
+      "allowed_physical": 48
+    },
+    "concurrent_index": {
+      "python_processes": 2,
+      "allowed_logical": 4,
+      "allowed_physical": 2
+    },
+    "resumed_source": {
+      "python_processes": 2,
+      "allowed_logical": 6,
+      "allowed_physical": 3
+    }
+  },
+  "original_union_physical": 48,
+  "snapshot_seconds": 3,
+  "system_busy_logical_equivalents": 50.6,
+  "target_pool": {
+    "physical_low": 96,
+    "physical_high_exclusive": 100,
+    "num_physical": 4,
+    "duplicates_per_core": 0,
+    "logical_allowed_by_new_step": 256
+  },
+  "sample_job": "62470119",
+  "verified_index_step": "62470119.8",
+  "index_seconds": 34,
+  "index_max_rss": "776220K",
+  "indexed_records": 292685,
+  "indexed_cores": 192,
+  "transfers": 6,
+  "exterior": 0,
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "frozen_index_receipt_sha256": "a9ff07a844ab27c9fb4fc9e1b8405c762000f16e8f99a171c328fd9711d4155a",
+  "scope": "Observed native Linux CPU masks and a three-second all-node activity sample. A separate index used four distinct physical cores outside the prior masks and validated the frozen sources. No scientific speedup factor or changed selection is inferred."
+}

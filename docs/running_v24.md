@@ -196,3 +196,16 @@ python scripts/v24-preloaded-source-worker.py "$work/joint" "$start" "$stop" \
 当某个连续范围通过多次 Slurm 分配补齐时，可先建全域编号索引。在计算分配内运行 `python scripts/v24-index-closed-sources.py "$work/joint" "$result" --range "$start" "$stop" --workers "$workers"`。每个登记范围加锁，逐块核查盲选定义、物理参考签名及源回执，以原 `index_core` 生成或重读索引。最终检测成员冲突仍由全域归属程序统一处理。
 
 已有整节点运行单一预载拟合池时，`v24-fill-regular-step.py` 可在该分配内的独立 18-CPU Slurm 步骤处理一段未派发的范围。程序核对节点计费、实际剩余内存与墙时、主池资源和其他步骤，并与主调度器共用登记锁。辅助步骤的源回执记在同一父作业内；节点退出时未完成的核心可独立恢复。
+
+
+在 Perlmutter 的一个已获配 CPU 整节点上，先核对 Slurm 的 256 个逻辑 CPU 和 Linux 拓扑中的 128 个物理核。96 个逻辑 CPU 的默认单步实际覆盖 48 个物理核；重叠的辅助步骤可能再次绑定其子集。预载调度器对常规整节点请求 256 个逻辑 CPU，单独给科学程序传入 96 个 worker 及原有内存预算。多个并行池可在全节点步骤内显式指定互不重叠的物理核区间。下面示例在已获配整节点内运行 96 个 worker 的主池，前 32 个物理核可供按实际内存安排的其他步骤使用。
+
+```bash
+srun --exact --overlap --mpi=none --resv-ports=0 --network=no_vni \
+  -N1 -n1 -c256 --cpu-bind=cores \
+  "$DPM_PYTHON" "$DPM_CHECKOUT/scripts/v24-bind-physical-pool.py" 32 96 \
+  "$DPM_PYTHON" "$WARM_WORKER" "$ROOT" "$START" "$STOP" \
+  --workers 96 --memory-gib 350 --hours "$FIT_HOURS"
+```
+
+脚本在当前 Slurm 步骤允许的 Linux CPU 集内，按物理包和物理核编号去重，每核仅选一个硬件线程。已提交的普通整节点作业可核对 `CPUs/Task`、`NumCPUs`、`ReqTRES` 和 `TresPerTask`；运行后再检查 Python 子进程的实际掩码。共享节点沿用实际获配资源。通过单独核池在真实 192 块上复核 292,685 条记录，计量与原始归属回执相连。[NERSC CPU 绑定说明](https://docs.nersc.gov/jobs/affinity/) · [实测汇总](../results/summary/v24_regular_physical_affinity_summary.json)

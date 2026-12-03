@@ -88,8 +88,11 @@ def submit(args, inventory):
             bound = minutes/60 if qos == "regular" else max(cpus, 2*mem)*minutes/(256*60)
             if spent + bound > 48:
                 continue
+            # Perlmutter counts two hardware threads per physical core. A regular
+            # CPU node is fully billed even when the scientific pool has fewer workers.
+            allocation_cpus = 256 if warm else cpus
             cmd = ["sbatch","--parsable","-A",args.account,"-q",qos,"-C","cpu","-N1","-n1",
-                   "-c",str(cpus),"-t",str(minutes),"-J","dpm24-sources","-o",str(w/"logs/production-%j.log")]
+                   "-c",str(allocation_cpus),"-t",str(minutes),"-J","dpm24-sources","-o",str(w/"logs/production-%j.log")]
             if mem is not None:
                 cmd.extend(["--mem",f"{mem}G"])
             hours = max(.25,(minutes-12)/60)
@@ -108,7 +111,7 @@ def submit(args, inventory):
                 label = f"sources-{batch['start']}-{batch['stop']}"
                 attempt = dict(job=job, progress=0, expected=batch["stop"]-batch["start"],
                                worker_budget_gib=worker_budget, workers=cpus, qos=qos,
-                               wall_minutes=minutes, source_wave=True)
+                               wall_minutes=minutes, source_wave=True, requested_logical_cpus=allocation_cpus)
                 if warm:
                     attempt.update(combined_range=[lo,hi], preloaded_reference=True)
                 history[label] = [attempt]

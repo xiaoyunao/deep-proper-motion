@@ -1,0 +1,22 @@
+{
+  "job": "62470142",
+  "previous_placement_summary_sha256": "8c6af93b2283d600c1f4b4fd90378bea4cdf74de1d15f9e09cdacec5d0affcff",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "main_pool_workers": 96,
+  "main_observed_logical": 256,
+  "main_observed_physical": 128,
+  "snapshot_seconds": 3,
+  "busy_logical_equivalents": 69.0,
+  "physical_over_half_busy": 71,
+  "primary_signed_at_readout": {
+    "checked": 128,
+    "origin_rows": 514858,
+    "receipts_sha256": "5e236dafc480c752483a3a110a03da31371fc7193239444409707e88bc57a038"
+  },
+  "ten_physical_core_step_signed_at_readout": {
+    "checked": 1,
+    "origin_rows": 504,
+    "receipts_sha256": "1441073e517e85f3808fb82ddd106feed4afce0be827ae7507d48c2bab47b884"
+  },
+  "scope": "Primary process CPU masks on an actual full regular node after the queued resource update. The auxiliary source pool uses ten independent physical cores within the same paid node. Receipt counts are a live lower bound before global ownership. This is not a matched throughput comparison."
+}

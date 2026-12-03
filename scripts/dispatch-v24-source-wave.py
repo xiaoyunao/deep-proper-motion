@@ -18,10 +18,14 @@ def resources(batch):
         # The dense 209 GiB worker cannot run with the usual 86 GiB pooled limit.
         # Leave over a third of a 476 GiB regular node outside the reservation.
         return "regular", 48, None, max(300, math.ceil(peak + 10)), 150
-    if (batch["start"] // 192) % 3 == 0:
-        return "regular", 80, None, 336, 75
-    minutes = 90 if batch["input_gib"] > 55 else 60
-    return "shared", 40, 144, 122, minutes
+    # Shared-node pilots measured 88–192 closed cores in 41–44 minutes
+    # for sparse ranges and 192 in 34–58 minutes on 144 GiB for denser data.
+    # Keep the frozen per-worker bounds; only change the pool size and wall time.
+    if batch["input_gib"] <= 20 and peak <= 40:
+        return "shared", 18, 64, 54, 110
+    if batch["input_gib"] <= 40 and peak <= 72:
+        return "shared", 24, 96, 82, 115
+    return "shared", 40, 144, 122, 125
 
 
 def submit(args, inventory):

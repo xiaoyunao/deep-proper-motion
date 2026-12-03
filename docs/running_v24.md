@@ -173,3 +173,5 @@ python scripts/v24-compare-reference-steps.py "$native_component" "$candidate_di
 使用 `scripts/v24-source-range-resources.py WORK OUTPUT` 在 Slurm 上从已登记核心的实际检测文件尺寸与已有内存回执生成资源清单；传入 `--completed START STOP JOB` 可核查一个完整批次的参考图签名和盲拟合计数。全域有 95 个互不重叠的范围，源数按最终归属汇总。
 
 通过首个完整真实范围后，`scripts/dispatch-v24-source-wave.py WORK LAUNCHER ACCOUNTING INVENTORY FIRST_RANGE ACCOUNT --concurrent 10 --watch` 可与原生产调度器共用资源账本和调度锁。它只登记尚未分配的范围，原调度器继续处理已有范围的重试。共享与整节点使用相同的科学入口；大内存进程的最大预留来自实际输入。排队与运行合计受并发约束，实际计费与在途时限共同受 48 节点小时约束。
+
+源拟合使用登录会话以外的 Slurm 依赖续接。首次调用 `scripts/v24-source-successor.py WORK LAUNCHER WAVE ACCOUNTING CALLBACK ACCOUNT` 时，CALLBACK 为执行同一命令的持久可执行批脚本。每次从真实作业计费和注册范围重建状态，选择一个在途源作业作为 afterany 依赖；优先选择运行中的作业。相同回调重复启动时沿用已有依赖。回调在等待依赖时不占计算节点，启动后的消耗计入 48 节点小时。所有新范围已登记后结束此链，部分范围续算、全域归属和科学验收仍由生产与评价调度器推进。

@@ -2,7 +2,7 @@
 
 SDSS 与 NSC DR2 暗端普通源多历元自行的实验性研究代码。v2.4 已完成实际 SDSS × NSC 共同足迹的盲目录。产出面积为 12,411.59 平方度，共 85,860,706 个自行解。Stripe 82 上已有 356,164 颗与本目录、Xiao2025 地基样本和 NSC DR2 共同匹配的 HLC 恒星。
 
-[v2.4 全域科学报告](reports/experiment_A_v2.4_full_footprint.md) · [当前科学证据](PROJECT_CONTEXT.md) · [生产和验收](PLAN.md) · [冻结的实际方法](docs/method_status_v22.md) · [工作记录](WORKLOG.md)
+[v2.4 全域科学报告与六组图](reports/experiment_A_v2.4_full_footprint.md) · [面积、精度、样本量与资源总表](reports/v24_science_table.md) · [当前科学证据](PROJECT_CONTEXT.md) · [生产和验收](PLAN.md) · [冻结的实际方法](docs/method_status_v22.md) · [工作记录](WORKLOG.md)
 
 ---
 

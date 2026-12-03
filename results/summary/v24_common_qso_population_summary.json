@@ -1,0 +1,129 @@
+{
+  "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "pairing_sha256": "beec5193385417f516c17ec4d8c0044a395badb304034390e39cb91859696f9a",
+  "magnitude": {
+    "21": {
+      "n": 402722,
+      "physical_reference_components": 1,
+      "mean_pm": [
+        -0.16581068769638438,
+        -0.8630528715784079
+      ],
+      "mean_measurement_covariance": [
+        [
+          7.059806777762375e-05,
+          8.853252086975785e-15
+        ],
+        [
+          8.853252095867353e-15,
+          7.065492070965616e-05
+        ]
+      ],
+      "mean_common_reference_covariance": [
+        [
+          9.284985012242322e-07,
+          -2.5494606164251874e-07
+        ],
+        [
+          -2.5494606164251874e-07,
+          1.4157688502665582e-06
+        ]
+      ],
+      "modeled_mean_se": [
+        0.008457338013751608,
+        0.008489445774602882
+      ],
+      "physical_run_sensitivity": {
+        "n": 402722,
+        "sdss_runs": 689,
+        "draws": 64,
+        "P68_reweight_95": {
+          "ours": [
+            6.211869677247385,
+            6.5110577389773265
+          ],
+          "xiao": [
+            7.061605904871989,
+            7.5218721023089135
+          ],
+          "nsc": [
+            22.59971101168522,
+            27.33486090879335
+          ]
+        },
+        "improvement_percent_reweight_95": {
+          "xiao": [
+            10.948458866544996,
+            14.323584259664056
+          ],
+          "nsc": [
+            71.32462868680113,
+            76.91814660060092
+          ]
+        }
+      }
+    },
+    "22": {
+      "n": 62190,
+      "physical_reference_components": 1,
+      "mean_pm": [
+        -0.21832991187287135,
+        -0.506030215047957
+      ],
+      "mean_measurement_covariance": [
+        [
+          0.0006322910181840864,
+          2.503263803868303e-13
+        ],
+        [
+          2.5032638023881935e-13,
+          0.0006268158708218565
+        ]
+      ],
+      "mean_common_reference_covariance": [
+        [
+          1.2467482288728313e-06,
+          -2.7861907708489147e-07
+        ],
+        [
+          -2.7861907708489147e-07,
+          2.092999977216543e-06
+        ]
+      ],
+      "modeled_mean_se": [
+        0.025170176129955056,
+        0.025078055562564518
+      ],
+      "physical_run_sensitivity": {
+        "n": 62190,
+        "sdss_runs": 679,
+        "draws": 64,
+        "P68_reweight_95": {
+          "ours": [
+            7.746544086868373,
+            8.126718519789609
+          ],
+          "xiao": [
+            10.021622642227012,
+            10.964273125215236
+          ],
+          "nsc": [
+            21.47814688677515,
+            25.51919580756286
+          ]
+        },
+        "improvement_percent_reweight_95": {
+          "xiao": [
+            21.794777557213322,
+            26.09202685903045
+          ],
+          "nsc": [
+            62.76385010915511,
+            69.08256245519647
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Unweighted mean of strict 3-way QSO motions. Same-reference perturbations summed before covariance; disconnected components contribute independent matrices. Field residual/colour systematics are additional. Positive physical SDSS run reweighting is descriptive sensitivity; equal run share for a multi-run star."
+}

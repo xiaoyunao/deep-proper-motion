@@ -80,15 +80,91 @@ def check(work, output, start, stop, job):
                           scope="Completed origin cells. The rows precede global ownership, de-duplication and spectroscopy."))
 
 
+def closed_jobs(work, output, jobs_file):
+    """Count each origin once, including saved cores of timed-out allocations."""
+    import subprocess
+
+    jobs = read(jobs_file)
+    if not jobs or len(jobs) != len(set(jobs)) or not all(j.isdigit() for j in jobs):
+        raise ValueError("Invalid frozen list of Slurm jobs")
+    allocations = subprocess.check_output(
+        ["sacct", "-nPX", "-j", ",".join(jobs), "-o", "JobIDRaw,State,ElapsedRaw,AllocTRES"],
+        text=True,
+    )
+    charges = {}
+    for line in allocations.splitlines():
+        job, state, seconds, resources = line.split("|")[:4]
+        if state.split()[0] not in {"COMPLETED", "TIMEOUT", "CANCELLED", "FAILED", "OUT_OF_MEMORY"}:
+            raise ValueError("The selected fit cohort is still running")
+        tres = dict(x.split("=", 1) for x in resources.split(",") if "=" in x)
+        charges[job] = int(seconds) * int(tres["billing"]) / (256 * 3600)
+    if set(charges) != set(jobs):
+        raise ValueError("Incomplete Slurm accounting")
+    root = work / "joint"
+    plan_path = root / "registration/private_full_coordinate_plan.json"
+    admission = root / "admission/v24_reference_admission_summary.json"
+    graphs = read(admission)
+    if digest(plan_path) != graphs["graph_registration_sha256"]:
+        raise ValueError("Changed registration")
+    cores = read(plan_path)["cores"]
+    proofs, by_class, by_range = [], Counter(), Counter()
+    by_job = Counter()
+    input_bytes = origin = 0
+    seen = set()
+    for i, entry in enumerate(cores):
+        name = entry["core"]
+        if name in seen:
+            raise ValueError("Repeated physical origin")
+        seen.add(name)
+        path = root / "sources" / name / "v22_source_core_summary.json"
+        if not path.is_file():
+            continue
+        row = read(path)
+        if row["slurm_job"] not in charges:
+            continue
+        ticket = row["ticket"]
+        if row["core"] != name or ticket["spectral_evaluation"] != "after-global-closure":
+            raise ValueError("Changed blind sample")
+        if any(graphs["graphs"].get(k) != v for k, v in ticket["graphs"].items()):
+            raise ValueError("Changed physical reference")
+        if sum(row["by_class"].values()) != row["research_solutions"]:
+            raise ValueError("Origin membership count differs")
+        proofs.append(digest(path))
+        by_range[i//192] += 1
+        by_job[row["slurm_job"]] += 1
+        by_class.update(row["by_class"])
+        input_bytes += (Path(entry["source"]) / "detections.csv").stat().st_size
+        origin += row["research_solutions"]
+    full = sum(count == min(192, len(cores) - k * 192) for k, count in by_range.items())
+    save_json(output, dict(registered_cores=len(cores), closed_origin_receipts=len(proofs),
+              registered_ranges=(len(cores)+191)//192, complete_ranges=full,
+              partial_ranges=len(by_range)-full, origin_rows=origin, origin_by_class=dict(by_class),
+              normalized_input_bytes_of_closed_cores=input_bytes,
+              paid_source_node_hours=sum(charges.values()), distinct_source_allocations=len(charges),
+              cores_per_allocation={j:by_job[j] for j in jobs},
+              job_set_sha256=digest(jobs_file), registration_sha256=digest(plan_path),
+              reference_admission_sha256=digest(admission),
+              source_receipt_set_sha256=hashlib.sha256("\n".join(proofs).encode()).hexdigest(),
+              audit_job=os.environ["SLURM_JOB_ID"],
+              scope="Frozen set of terminal source allocations including partial batches and nested steps. "
+                    "Each origin and billed allocation counted once. Origin rows precede J2015.5 ownership "
+                    "and member conflict closure. No count-to-area conversion."))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--completed", nargs=3, metavar=("START","STOP","JOB"))
+    p.add_argument("--closed-jobs", type=Path)
     a = p.parse_args()
     if not os.getenv("SLURM_JOB_ID"):
         p.error("Use Slurm")
-    if a.completed:
+    if a.completed and a.closed_jobs:
+        p.error("Choose one source audit")
+    if a.closed_jobs:
+        closed_jobs(a.work, a.output, a.closed_jobs)
+    elif a.completed:
         start, stop, job = a.completed
         check(a.work, a.output, int(start), int(stop), job)
     else:

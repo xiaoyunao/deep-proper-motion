@@ -58,7 +58,7 @@ def accounts(work):
 
 
 def scratch_fraction():
-    for line in command("showquota").splitlines():
+    for line in command("showquota", "-N", os.environ["PSCRATCH"]).splitlines():
         if not re.search(r"\|\s*pscratch\s*\|",line):continue
         pct=re.findall(r"([\d.]+)%",line)
         if len(pct)==2:return max(float(v) for v in pct)/100

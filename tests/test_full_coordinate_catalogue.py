@@ -25,6 +25,26 @@ def test_physical_claim_quarantine_preserves_unaffected_sources(tmp_path,monkeyp
     pd.DataFrame(dict(src=[0,0,1,1,2,2],detection_id=['shared','a','shared','b','c','d'])).to_parquet(dest/'claims.parquet')
     pd.DataFrame(dict(src=[4],member_sha256=['third'],n_members=[2])).to_parquet(dest/'old.parquet')
     save_json(dest/'private_index_receipt.json',dict(files={name:digest(dest/name) for name in ('science.parquet','claims.parquet','old.parquet')},origin_science=3))
+    from deep_pm import full_coordinate_catalogue as catalogue
+    original_database = catalogue.database
+
+    class FailingCheckpoint:
+        def __init__(self, root):
+            self.db = original_database(root)
+
+        def execute(self, sql, *args):
+            if sql == 'CHECKPOINT':
+                raise OSError('checkpoint interrupted')
+            return self.db.execute(sql, *args)
+
+        def close(self):
+            self.db.close()
+
+    with monkeypatch.context() as patch:
+        patch.setattr(catalogue, 'database', FailingCheckpoint)
+        with pytest.raises(OSError, match='checkpoint interrupted'):
+            close(root)
+    assert not (root/'catalogue/v22_catalogue_ownership_summary.json').exists()
     close(root)
     out=read(root/'catalogue/v22_catalogue_ownership_summary.json')
     assert out['competing_source_quarantine']==2 and out['retained_common_epoch_solutions']==1

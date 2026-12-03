@@ -233,8 +233,14 @@ def close(root):
         else:spatial64=[]
         public=dict(nside=128,spatial=spatial,plot_nside=64,plot_spatial_nside64=spatial64,scope='Source-occupied pixels and conditional error/support diagnostics; neither geometric effective area nor certified spatial zero area.')
         check_aggregate(public);save_json(dest/'v22_catalogue_spatial_support_summary.json',public)
-    check_aggregate(result);save_json(dest/'v22_catalogue_ownership_summary.json',result)
-    save_json(dest/'private_owned_counts.json',dict(by_core));db.execute('CHECKPOINT');db.close()
+    check_aggregate(result)
+    save_json(dest/'private_owned_counts.json',dict(by_core))
+    try:
+        db.execute('CHECKPOINT')
+    finally:
+        db.close()
+    # Downstream readers start as soon as this atomic receipt is visible.
+    save_json(dest/'v22_catalogue_ownership_summary.json',result)
 
 
 if __name__=='__main__':

@@ -86,6 +86,14 @@ def owns_spectrum(cat,entries):
     return mask
 
 
+_PRE_EMPTY_SCHEMA = "bdcb10af6f27701833a1195adc1c98256de32f5912bdfd66be3aa7dcc0e8260a"
+
+
+def compatible_pairing_ticket(previous,current):
+    # The earlier implementation could only sign successful, nonempty NSC inputs.
+    return previous == current or previous == dict(current,implementation=_PRE_EMPTY_SCHEMA)
+
+
 def per_core(task):
     entry,root,cache,plan_sha,survey_sha=task
     label=entry["core"];source=Path(entry["source"]);folder=cache/"inputs"/label
@@ -97,10 +105,13 @@ def per_core(task):
     if ticket["input_sha256"]!=entry["source_receipt_sha256"]:raise ValueError("Changed acquisition before validation")
     if proof.exists():
         r=json.loads(proof.read_text())
-        if ticket!=r["ticket"] or any(digest(p)!=r["files"][p.name] for p in files):raise ValueError("Changed post-freeze spectral cache")
+        if not compatible_pairing_ticket(r["ticket"],ticket) or any(digest(p)!=r["files"][p.name] for p in files):raise ValueError("Changed post-freeze spectral cache")
         return
     data=pd.read_csv(source/"official_nsc.csv",usecols=["id","ra","dec","pmra","pmdec","pmraerr","pmdecerr","deltamjd"],
                      dtype={"id":str}).rename(columns=dict(zip(["id","pmra","pmdec","pmraerr","pmdecerr"],["external",*PM])))
+    if data.empty:
+        # Header-only CSVs have object dtype, including the sky coordinates.
+        data=data.astype({n:float for n in ["ra","dec",*PM,"deltamjd"]})
     data["valid"]=valid(data)&data.deltamjd.gt(0)
     candidates(data,1.,True).to_parquet(files[0],index=False)
     rows=[]
@@ -136,7 +147,12 @@ def run(root,spectra,xiao,output,workers):
     ticket=dict(closure=digest(closure),registered=key,spectra=checksum,xiao_stat=[xiao.stat().st_size,xiao.stat().st_mtime_ns],
                 implementation=digest(Path(__file__)),workers_scientifically_interchangeable=True)
     proof=output/"private_input_binding.json"
-    if proof.exists() and json.loads(proof.read_text())!=ticket:raise ValueError("Changed scientific QSO validation inputs")
+    if proof.exists():
+        previous=json.loads(proof.read_text())
+        if previous!=ticket:
+            if not compatible_pairing_ticket(previous,ticket) or (output/"v24_spectral_pairing_summary.json").exists():
+                raise ValueError("Changed scientific QSO validation inputs")
+            save_json(output/"private_input_binding_before_empty_schema.json",previous)
     save_json(proof,ticket)
     final=output/"private_final_spectral_pairing.parquet"
     receipt=output/"v24_spectral_pairing_summary.json"

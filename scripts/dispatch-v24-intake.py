@@ -37,24 +37,32 @@ def accounts(work):
     ids=sorted(set((work/"private_allocations.txt").read_text().split()))
     if not ids or not all(k.isdigit() for k in ids):raise ValueError("Invalid Slurm ledger")
     result={}
-    for start in range(0,len(ids),100):
-        chunk=ids[start:start+100]
-        reply=command("sacct","-nPX","-j",",".join(chunk),"-o","JobIDRaw,State,ElapsedRaw,AllocTRES,ReqTRES,TimelimitRaw")
-        for line in reply.splitlines():
-            key,state,elapsed,alloc,req,limit=line.split("|")[:6]
-            def bill(tres):
-                m=re.search(r"(?:^|,)billing=(\d+)",tres)
-                if m:return int(m.group(1))
-                m=re.search(r"(?:^|,)cpu=(\d+)",tres)
-                return int(m.group(1)) if m else 0
-            live=state.split()[0] in ACTIVE
-            if live and not limit.isdigit():raise ValueError("Missing running job wall limit")
-            charged=bill(alloc)*int(elapsed)/SCALE
-            reserved_threads=(bill(alloc) or pending_threads(req)) if live else 0
-            reserve=reserved_threads*int(limit)*60/SCALE if live else charged
-            result[key]=(state.split()[0],charged,max(charged,reserve))
-    if set(ids)!=set(result):raise RuntimeError("Waiting for complete Slurm accounting")
-    return result
+    # A just-submitted job can be visible to squeue before the accounting database.
+    # Requery only the missing allocation IDs, and keep the budget closed on timeout.
+    missing = ids
+    for attempt in range(11):
+        for start in range(0,len(missing),100):
+            chunk=missing[start:start+100]
+            reply=command("sacct","-nPX","-j",",".join(chunk),"-o","JobIDRaw,State,ElapsedRaw,AllocTRES,ReqTRES,TimelimitRaw")
+            for line in reply.splitlines():
+                key,state,elapsed,alloc,req,limit=line.split("|")[:6]
+                def bill(tres):
+                    m=re.search(r"(?:^|,)billing=(\d+)",tres)
+                    if m:return int(m.group(1))
+                    m=re.search(r"(?:^|,)cpu=(\d+)",tres)
+                    return int(m.group(1)) if m else 0
+                live=state.split()[0] in ACTIVE
+                if live and not limit.isdigit():raise ValueError("Missing running job wall limit")
+                charged=bill(alloc)*int(elapsed)/SCALE
+                reserved_threads=(bill(alloc) or pending_threads(req)) if live else 0
+                reserve=reserved_threads*int(limit)*60/SCALE if live else charged
+                result[key]=(state.split()[0],charged,max(charged,reserve))
+        missing = [job for job in missing if job not in result]
+        if not missing:
+            return result
+        if attempt < 10:
+            time.sleep(4)
+    raise RuntimeError("Waiting for complete Slurm accounting")
 
 
 def scratch_fraction():

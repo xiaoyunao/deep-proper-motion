@@ -1,5 +1,7 @@
 # 完整足迹上的 SDSS–NSC 暗端自行
 
+44 个终态分配的源回执已用冻结参考图核验。全波段在 16,217 块产生 73,093,673 条归属前记录，physical-r 为 49,931,490 条。对应 11,118.170 平方度共同参考和时间支持区；实际使用面积与独立源数由最终归属确定。[面积](results/summary/v24_first44_fit_area_summary.json) · [同输入产出](results/summary/v24_first44_fit_allocations_summary.json)
+
 32 个已结束分配在 8,315.266 平方度共同参考和时间支持区内完成源拟合。分块合计 50,736,964 条归属前记录。最初高密度范围的两个未完成核心现均已取得原生回执。[源拟合回执汇总](results/summary/v24_first32_fit_allocations_summary.json) · [面积](results/summary/v24_first32_fit_area_summary.json)
 
 12 月 3 日，29 个已结束的源拟合分配共完成 10,943 个分块。原生精细网格积分得其中 7,120.473 deg² 同时具备参考和时间支持，含扩展天区 4,510.912 deg²。已有 41,123,942 条归属前记录。全域唯一目录和外部精度验收继续进行。[面积](results/summary/v24_first29_fit_area_summary.json) · [同源输入产出](results/summary/v24_first29_fit_allocations_summary.json)

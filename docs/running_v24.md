@@ -175,3 +175,16 @@ python scripts/v24-compare-reference-steps.py "$native_component" "$candidate_di
 通过首个完整真实范围后，`scripts/dispatch-v24-source-wave.py WORK LAUNCHER ACCOUNTING INVENTORY FIRST_RANGE ACCOUNT --concurrent 10 --watch` 可与原生产调度器共用资源账本和调度锁。它只登记尚未分配的范围，原调度器继续处理已有范围的重试。共享与整节点使用相同的科学入口；大内存进程的最大预留来自实际输入。排队与运行合计受并发约束，实际计费与在途时限共同受 48 节点小时约束。
 
 源拟合使用登录会话以外的 Slurm 依赖续接。首次调用 `scripts/v24-source-successor.py WORK LAUNCHER WAVE ACCOUNTING CALLBACK ACCOUNT` 时，CALLBACK 为执行同一命令的持久可执行批脚本。每次从真实作业计费和注册范围重建状态，选择一个在途源作业作为 afterany 依赖；优先选择运行中的作业。相同回调重复启动时沿用已有依赖。回调在等待依赖时不占计算节点，启动后的消耗计入 48 节点小时。所有新范围已登记后结束此链，部分范围续算、全域归属和科学验收仍由生产与评价调度器推进。
+
+### 在整节点复用只读主参考图
+
+在冻结的科学 checkout 中分配两个 CPU 并运行 `python scripts/verify-v24-source-worker.py`。脚本按输入文件大小从已完成的主分量核心选出三个样本，先记录选样及图签名，再分别重放独立进程和预载后 fork 的新子进程。原产物、重放产物分别校验原始文件 SHA，再比较解压后的内容、选择漏斗、支持和门槛。结果位于该作业独立的 PScratch 试验目录。原科学目录继续只读。
+
+本轮三个小核心共 8,518 个科学解通过逐字节比较。每组各新建一个子进程，常规启动累计 338.65 秒，预载后累计 119.28 秒，预载一次用 1.22 秒。试验与其他步骤共享节点，计时适用于这批输入。后续把已核验的 `verified.json` 绑定到本版本 `joint/admission/v22_fork_worker_equivalence_summary.json`（现有批处理程序读取的文件名）。该回执绑定本轮参考图和八项实现签名。[真实比较汇总](../results/summary/v24_preloaded_source_equivalence_summary.json)
+
+在已登记的不重叠范围、已分配的 CPU 节点内运行下列入口。CPU 数、总内存和新任务接纳时间按本次 Slurm 分配传入；设置单线程 BLAS。主分量先按签名读入，其他图依照检测所属物理组加载。每核心保留独立进程和原生科学回执。多范围共用节点时，按实际 Slurm 父分配计费一次；被限时终止时从已写出的核心回执恢复。
+
+```bash
+python scripts/v24-preloaded-source-worker.py "$work/joint" "$start" "$stop" \
+    --workers "$workers" --memory-gib "$pool_gib" --hours "$admission_hours"
+```

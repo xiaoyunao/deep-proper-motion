@@ -1,0 +1,25 @@
+{
+  "registered_cores": 18110,
+  "closed_origin_receipts": 1449,
+  "registered_ranges": 95,
+  "complete_ranges": 8,
+  "partial_ranges": 5,
+  "origin_rows": 4085020,
+  "origin_by_class": {
+    "r_existing": 2677786,
+    "extra_r_anchor": 976337,
+    "non_r_anchor": 430897
+  },
+  "normalized_input_bytes_of_closed_cores": 57403461214,
+  "paid_source_node_hours": 0.6077777777777778,
+  "distinct_source_allocations": 1,
+  "cores_per_allocation": {
+    "62464683": 1449
+  },
+  "job_set_sha256": "866de4a350360fb4461b2aed729f0da3ec3bbc9aeccc121ca6e54cd3e886b5a4",
+  "registration_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "source_receipt_set_sha256": "dba5bd101e35d3e98f45c8feeea5a3a431cefbbd6585569475905e392f616ba0",
+  "audit_job": "62467193",
+  "scope": "Frozen set of terminal source allocations including partial batches and nested steps. Each origin and billed allocation counted once. Origin rows precede J2015.5 ownership and member conflict closure. No count-to-area conversion."
+}

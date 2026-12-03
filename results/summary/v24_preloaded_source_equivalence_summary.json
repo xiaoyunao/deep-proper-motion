@@ -1,0 +1,46 @@
+{
+  "all_scientific_outputs_decompressed_byte_identical": true,
+  "source_cores": 3,
+  "scientific_solutions": 8518,
+  "by_size": [
+    {
+      "input_mib": 27.523110389709473,
+      "science": 2533,
+      "timing": {
+        "cold": 179.47864035703242,
+        "warm": 31.54941211408004
+      }
+    },
+    {
+      "input_mib": 29.735190391540527,
+      "science": 2281,
+      "timing": {
+        "warm": 29.51297329016961,
+        "cold": 76.24089930811897
+      }
+    },
+    {
+      "input_mib": 31.27302360534668,
+      "science": 3704,
+      "timing": {
+        "cold": 82.92945756111294,
+        "warm": 58.213114857207984
+      }
+    }
+  ],
+  "shared_preload_seconds": 1.2216755989938974,
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "selection_sha256": "eab9481da29baf88c8a5bbdd59d65dba6eb604dc04a51ba7d252abbcc8dc42a9",
+  "worker_entry_sha256": "1e58ab81eac3dce36406d57fbc6be5e3d49b5df47c6a53b0efe892ea7a45d34d",
+  "scientific_implementation_sha256": {
+    "full_coordinate_sources.py": "2d97330a06624eb3ae0337380f49a5aebeddc0bbac79c0e4cc823e37f4f5db6d",
+    "coordinate_metric.py": "b4b8704bc65dde0e3ce6bf2c83b6039a0f1ac77289c3332c2b7afb0526f9aca5",
+    "nsc_science_catalogue.py": "3cf96b6b4961f444352af6287ac913c0d275b3f2e4a52951f6c76968034c77e4",
+    "pilot_production.py": "401a5c34d3724862b01c7eb74217b6627e97b51afabb2535d2a53f2bf8a9abdc",
+    "full_reference_run.py": "2b32a0b163d6e4f348bf14612cc9d5be3d4eb4d8594cded2e204402568b09a62",
+    "standard_motion.py": "08fe62e6b61ee74327dd95489e980cae3e49980ebbd34b9f6a6b68f58a162204",
+    "stereographic.py": "4252c5b3b2aeec0d46dc4f4df9992baa4680f38b56b818a502ea3f0412128116",
+    "full_coordinate_batch.py": "12e116a5108f2b6d139d0a8355f264c928444e4118aae631a104276482ef9bdf"
+  },
+  "scope": "Cold subprocess and fresh fork with read-only reference state preloaded, same actual source cores, legacy controls and all output bytes after decompression. Small single-node timing under concurrent load; independent reference admission required for other graphs."
+}

@@ -2,6 +2,7 @@
 
 ## 2026-12-03 · 全域源拟合过半
 
+- 在已计费整节点内用 4 个 CPU 运行 `v24-index-closed-sources.py`，用时 5 分 56 秒，峰值 RSS 约 5.3 GiB。另 960 块含 2,379,184 条记录，32 条跨块移交、0 条落在登记范围外。累计已核验 7,358 块、24,922,456 条记录、345 条移交。[这 960 块的回执](results/summary/v24_third960_origin_index_summary.json)
 - 12:16（北京时间）检查 Slurm 和分块回执，累计 9,255/18,110 块完成。两个源拟合作业在运行，另有待调度的整节点和共享作业。运行中的整节点也用于索引和计数。
 - 在 Slurm 上执行 `v24-source-range-resources.py --closed-jobs`。25 个已结束分配合计 8.997 节点小时。8,939 块记录 32,079,202 个归属前解，同输入 physical-r 为 21,088,486。公开回执与远端 SHA-256 相同。下一步继续完成未签名的源拟合和索引，全域归属闭合后测量独立源数、面积及外部精度。[批次汇总](results/summary/v24_first25_fit_allocations_summary.json)
 

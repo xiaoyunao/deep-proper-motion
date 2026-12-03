@@ -1,0 +1,58 @@
+{
+  "ranges": [
+    {
+      "start": 14592,
+      "stop": 14784,
+      "checked": 192,
+      "source_receipt_set_sha256": "c05367d8bcf73a909b85be02a699acd809f91b3a73adc179e020b8875b12313a",
+      "origin_science": 496636,
+      "inside_union": 496636,
+      "transferred": 5,
+      "exterior": 0
+    },
+    {
+      "start": 14784,
+      "stop": 14976,
+      "checked": 192,
+      "source_receipt_set_sha256": "b8642bd200a141b622f3d8787253192e9dbc1b657dd9606185ea9d09eb542236",
+      "origin_science": 504716,
+      "inside_union": 504716,
+      "transferred": 8,
+      "exterior": 0
+    },
+    {
+      "start": 14976,
+      "stop": 15168,
+      "checked": 192,
+      "source_receipt_set_sha256": "94ba17c3bd3947fdba40b6d8c0c970bb6081155007525b587451d412940f734b",
+      "origin_science": 524507,
+      "inside_union": 524507,
+      "transferred": 7,
+      "exterior": 0
+    },
+    {
+      "start": 15168,
+      "stop": 15360,
+      "checked": 192,
+      "source_receipt_set_sha256": "78e6f5c0d890d3fcac5c93526659ba53e4e1e4a51261831915ecbbf0d4065a8b",
+      "origin_science": 432667,
+      "inside_union": 432667,
+      "transferred": 8,
+      "exterior": 0
+    },
+    {
+      "start": 15360,
+      "stop": 15552,
+      "checked": 192,
+      "source_receipt_set_sha256": "9bb13a73bd969d8af8c8854d08ea395e30116f67318806f52dd310ea666c8d8f",
+      "origin_science": 420658,
+      "inside_union": 420658,
+      "transferred": 4,
+      "exterior": 0
+    }
+  ],
+  "registration_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "slurm_job": "62468699",
+  "scope": "Canonical global indexing of individually signed completed origin ranges. Index ownership remains preliminary until catalogue-wide detection conflicts close."
+}

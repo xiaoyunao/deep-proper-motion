@@ -1,0 +1,43 @@
+{
+  "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "native_area_sha256": "f960beddfd708a39ab869478bf42275947e5ad8d185f2410af19b20d6b3d306b",
+  "resolution_deg": 0.05,
+  "accepted": 85860706,
+  "retained_owner_count": 17026,
+  "sdss_normalized_with_halo": 1012096376,
+  "nsc_normalized_with_halo": 8845149804,
+  "signed_csv_fallback_cores": 0,
+  "square_degrees": {
+    "geometry": {
+      "unregistered": 235.2475663100054,
+      "signed_without_both_surveys_or_output": 47.73124505126661,
+      "both_surveys": 239.6425223916314,
+      "productive_without_both_local_surveys": 0.0,
+      "both_surveys_and_productive": 12776.413939505439
+    },
+    "time": {
+      "unregistered": 0.0,
+      "signed_without_both_surveys_or_output": 35.261902446205475,
+      "both_surveys": 142.45712036361493,
+      "productive_without_both_local_surveys": 0.0,
+      "both_surveys_and_productive": 12549.78175646183
+    },
+    "common_reference": {
+      "unregistered": 82.50179912191237,
+      "signed_without_both_surveys_or_output": 0.646711002347996,
+      "both_surveys": 50.28154061681317,
+      "productive_without_both_local_surveys": 0.0,
+      "both_surveys_and_productive": 12726.955124503073
+    },
+    "time_and_reference": {
+      "unregistered": 0.0,
+      "signed_without_both_surveys_or_output": 0.012492115363385594,
+      "both_surveys": 0.3691443831817133,
+      "productive_without_both_local_surveys": 0.0,
+      "both_surveys_and_productive": 12409.219799695144
+    }
+  },
+  "delivered_geometry_sqdeg": 13016.056461897071,
+  "productive_supported_area_sqdeg": 12409.219799695144,
+  "scope": "Actual sampled polygon intersection in J2015.5 owner rectangles. Delivered requires both surveys in that signed core input including halo. Productive means native common physical reference/time geometry within an owner with at least one globally accepted source. Sub-cell variations, missing detections and stellar selection remain; source counts do not define polygon area."
+}

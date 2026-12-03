@@ -1,0 +1,481 @@
+{
+  "frozen_cluster_sha256": "37df148da244255eecc97373e289a068f87342822803b76f3af8f18968745059",
+  "physical_reference_map_sha256": "69bcefe1be08ef20cfe0c69ba472d45bc7217b85d13a14d1470a304bc7b60387",
+  "fixed_original_dark": {
+    "frozen_denominator": 197,
+    "new_computable": 197,
+    "old": {
+      "n": 197,
+      "weighted_mean": [
+        -8.371628457185766,
+        -3.0995621791595087
+      ],
+      "median": [
+        -8.759297415110845,
+        -3.0574680769875555
+      ],
+      "independent_covariance": [
+        [
+          0.07865490906019089,
+          0.007739913339119132
+        ],
+        [
+          0.007739913339119132,
+          0.10825091704685826
+        ]
+      ],
+      "synchronous_reference_covariance": [
+        [
+          0.001036715391914892,
+          3.290244802632345e-05
+        ],
+        [
+          3.290244802632345e-05,
+          0.0018039249160477036
+        ]
+      ],
+      "independent_standard_error": [
+        0.28045482534659816,
+        0.32901507115458745
+      ],
+      "reference_common_standard_error": [
+        0.032198065033708034,
+        0.042472637262686005
+      ],
+      "reference_domains": 1,
+      "effective_independent_weights": 178.64486399141978,
+      "offset_from_bright_reference": [
+        -3.0356284571857657,
+        -2.2905621791595085
+      ]
+    },
+    "new": {
+      "n": 197,
+      "weighted_mean": [
+        -8.56434790367356,
+        -2.9842597935321096
+      ],
+      "median": [
+        -8.952893513025034,
+        -2.9691718418960886
+      ],
+      "independent_covariance": [
+        [
+          0.13851276590257028,
+          -1.1687786025773884e-09
+        ],
+        [
+          -1.1687786023475427e-09,
+          0.14730064136214746
+        ]
+      ],
+      "synchronous_reference_covariance": [
+        [
+          0.001264132840822869,
+          5.504252735934178e-05
+        ],
+        [
+          5.504252735934178e-05,
+          0.0011428399006665922
+        ]
+      ],
+      "independent_standard_error": [
+        0.37217303220756104,
+        0.38379765679606154
+      ],
+      "reference_common_standard_error": [
+        0.0355546458402115,
+        0.03380591517274147
+      ],
+      "reference_domains": 1,
+      "effective_independent_weights": 178.64486399141978,
+      "offset_from_bright_reference": [
+        -3.2283479036735603,
+        -2.1752597935321094
+      ]
+    }
+  },
+  "fixed_optical_target_bright": {
+    "frozen_denominator": 868,
+    "new_computable": 868,
+    "old": {
+      "n": 868,
+      "weighted_mean": [
+        -7.748432703825256,
+        -4.663501504147619
+      ],
+      "median": [
+        -7.829954801616033,
+        -4.784431536638551
+      ],
+      "independent_covariance": [
+        [
+          0.012142614816193534,
+          0.0011490362314531335
+        ],
+        [
+          0.0011490362314531333,
+          0.01658362856087405
+        ]
+      ],
+      "synchronous_reference_covariance": [
+        [
+          0.0013156582270946887,
+          8.3906371720264e-05
+        ],
+        [
+          8.3906371720264e-05,
+          0.0021936167156715574
+        ]
+      ],
+      "independent_standard_error": [
+        0.11019353345906253,
+        0.12877743808941863
+      ],
+      "reference_common_standard_error": [
+        0.036272003350996326,
+        0.046836062128146054
+      ],
+      "reference_domains": 1,
+      "effective_independent_weights": 792.2627012982912,
+      "offset_from_bright_reference": [
+        -2.4124327038252558,
+        -3.8545015041476187
+      ]
+    },
+    "new": {
+      "n": 868,
+      "weighted_mean": [
+        -7.930613873884277,
+        -4.639828348747469
+      ],
+      "median": [
+        -7.985729670091016,
+        -4.74614751262823
+      ],
+      "independent_covariance": [
+        [
+          0.021555923862984064,
+          -6.752838957133677e-11
+        ],
+        [
+          -6.752838958011923e-11,
+          0.022701944413441585
+        ]
+      ],
+      "synchronous_reference_covariance": [
+        [
+          0.0013551862185013006,
+          -9.253352197989571e-05
+        ],
+        [
+          -9.253352197989571e-05,
+          0.0011938762334589583
+        ]
+      ],
+      "independent_standard_error": [
+        0.14681935793002251,
+        0.15067164435766137
+      ],
+      "reference_common_standard_error": [
+        0.036812853984733385,
+        0.03455251414092697
+      ],
+      "reference_domains": 1,
+      "effective_independent_weights": 792.2627012982912,
+      "offset_from_bright_reference": [
+        -2.5946138738842768,
+        -3.8308283487474686
+      ]
+    }
+  },
+  "fixed_optical_target_bright_and_dark": {
+    "frozen_denominator": 1065,
+    "new_computable": 1065,
+    "old": {
+      "n": 1065,
+      "weighted_mean": [
+        -7.831459457201136,
+        -4.455141925427095
+      ],
+      "median": [
+        -7.883998703445691,
+        -4.539069985936288
+      ],
+      "independent_covariance": [
+        [
+          0.010518771105358912,
+          0.0010006447795454843
+        ],
+        [
+          0.0010006447795454846,
+          0.014380596904415965
+        ]
+      ],
+      "synchronous_reference_covariance": [
+        [
+          0.0012705330020901676,
+          7.661073972182775e-05
+        ],
+        [
+          7.661073972182775e-05,
+          0.002133093091091165
+        ]
+      ],
+      "independent_standard_error": [
+        0.10256106037555829,
+        0.11991912651623161
+      ],
+      "reference_common_standard_error": [
+        0.03564453677760685,
+        0.04618542076338771
+      ],
+      "reference_domains": 1,
+      "effective_independent_weights": 954.5204511613399,
+      "offset_from_bright_reference": [
+        -2.495459457201136,
+        -3.646141925427095
+      ]
+    },
+    "new": {
+      "n": 1065,
+      "weighted_mean": [
+        -8.015044614487824,
+        -4.419261245410357
+      ],
+      "median": [
+        -8.051457859133295,
+        -4.572786460397924
+      ],
+      "independent_covariance": [
+        [
+          0.018653390108166253,
+          -7.147900766068863e-11
+        ],
+        [
+          -7.147900766320732e-11,
+          0.01967037006971498
+        ]
+      ],
+      "synchronous_reference_covariance": [
+        [
+          0.001338567792292835,
+          -7.165897950819432e-05
+        ],
+        [
+          -7.165897950819432e-05,
+          0.0011793826253700841
+        ]
+      ],
+      "independent_standard_error": [
+        0.13657741434134069,
+        0.14025109650093642
+      ],
+      "reference_common_standard_error": [
+        0.03658644273898236,
+        0.034342140663768825
+      ],
+      "reference_domains": 1,
+      "effective_independent_weights": 954.5204511613399,
+      "offset_from_bright_reference": [
+        -2.6790446144878235,
+        -3.6102612454103564
+      ]
+    }
+  },
+  "exits": {
+    "fixed_new_native_support_exit": 0,
+    "fixed_new_formal_error_exit": 0
+  },
+  "bright_same_physical_members": {
+    "n": 6471,
+    "old_residual_to_same_estimator_apparent_five_parameter_prediction": {
+      "n": 6471,
+      "median": [
+        -0.1317888113097503,
+        -0.7523601893245893
+      ],
+      "nmad": [
+        3.2029672922483603,
+        3.4055106373623776
+      ],
+      "absolute_radial_p68": 5.0004445737062895,
+      "equal_mean": [
+        -0.27810887822317726,
+        -0.6967553799404502
+      ],
+      "median_object_interval95": [
+        [
+          -0.2263539192561236,
+          -0.03176502391693381
+        ],
+        [
+          -0.8583542584321486,
+          -0.6564022430318501
+        ]
+      ]
+    },
+    "new_residual_to_same_estimator_apparent_five_parameter_prediction": {
+      "n": 6471,
+      "median": [
+        -0.1336420171281809,
+        -0.5909213252682086
+      ],
+      "nmad": [
+        3.309204405874782,
+        3.3889386166663016
+      ],
+      "absolute_radial_p68": 5.035951395658379,
+      "equal_mean": [
+        -0.25813784588328625,
+        -0.53072733315904
+      ],
+      "median_object_interval95": [
+        [
+          -0.23813344116533175,
+          -0.027067312874181404
+        ],
+        [
+          -0.6948229613963185,
+          -0.4965812201895883
+        ]
+      ],
+      "within_1sigma": [
+        0.7773141709163962,
+        0.746407046824293
+      ],
+      "within_2sigma": [
+        0.9879462216040797,
+        0.9720290526966465
+      ]
+    },
+    "scope": "Saved Gaia5-parameter apparent positions include known annual parallax; evaluated only after fits. Old and new estimators each applied to the same frozen apparent5-parameter predicted positions. New axis coverage conditions on Gaia prediction, excludes correlated Gaia truth uncertainty; no faint-Gaia acceptance."
+  },
+  "frozen_optical415": {
+    "denominator": 415,
+    "final_unique_known_position_matches": 37,
+    "known_position_gate_mas": 700,
+    "by_half_mag": {
+      "22": {
+        "optical": 212,
+        "matched": 37
+      },
+      "22.5": {
+        "optical": 203,
+        "matched": 0
+      }
+    }
+  },
+  "slurm_job": "62491737",
+  "scope": "Fixed original optical/bright identities, original per-source inverse-variance weights held identical for old/new cohort means; quality failures retained with explicit counts. Common reference perturbations combined before covariance, not divided bysqrtN. Photometric candidates include foreground/background, not cluster-member truth. New blind optical matching is known-position conditional recovery; main frozen catalogue unchanged.",
+  "bright_in_final_blind_catalogue": {
+    "fixed_apparent_predictions": 6471,
+    "exact_member_matches": 6460,
+    "usable_observed_r_lt21": 6460,
+    "changed_estimator": 0,
+    "verified_identical_estimator": {
+      "n": 6460,
+      "median": [
+        -0.13624499369304655,
+        -0.5921322107407256
+      ],
+      "nmad": [
+        3.3104028317928127,
+        3.3846164325315624
+      ],
+      "absolute_radial_p68": 5.0326340520516855,
+      "equal_mean": [
+        -0.2560422225251404,
+        -0.5314114159316606
+      ],
+      "median_object_interval95": [
+        [
+          -0.23075036764389284,
+          -0.04014843816357051
+        ],
+        [
+          -0.6827668653370207,
+          -0.4920304941760164
+        ]
+      ],
+      "within_1sigma": [
+        0.7772445820433437,
+        0.746749226006192
+      ],
+      "within_2sigma": [
+        0.9880804953560371,
+        0.9722910216718266
+      ]
+    },
+    "single_run": {
+      "n": 5298,
+      "median": [
+        -0.17554312409959172,
+        -0.4617012391072849
+      ],
+      "nmad": [
+        3.242731436061105,
+        3.4821891792169604
+      ],
+      "absolute_radial_p68": 5.138848434432023,
+      "equal_mean": [
+        -0.30340755789814566,
+        -0.4340426015278674
+      ],
+      "median_object_interval95": [
+        [
+          -0.2651698132572357,
+          -0.04364172697235025
+        ],
+        [
+          -0.5582130996074378,
+          -0.33541839375368304
+        ]
+      ],
+      "within_1sigma": [
+        0.8010570026425066,
+        0.7606644016610041
+      ],
+      "within_2sigma": [
+        0.9890524726311816,
+        0.9760286900717252
+      ]
+    },
+    "multiple_runs": {
+      "n": 1162,
+      "median": [
+        -0.022731904008805426,
+        -1.0598027283333038
+      ],
+      "nmad": [
+        3.52368332830968,
+        2.9523842279201284
+      ],
+      "absolute_radial_p68": 4.614770173070046,
+      "equal_mean": [
+        -0.04008564179692867,
+        -0.9753528778174575
+      ],
+      "median_object_interval95": [
+        [
+          -0.25373274328651263,
+          0.17774462916347714
+        ],
+        [
+          -1.2550939982473397,
+          -0.8760440296574064
+        ]
+      ],
+      "within_1sigma": [
+        0.6686746987951807,
+        0.6833046471600689
+      ],
+      "within_2sigma": [
+        0.9836488812392427,
+        0.955249569707401
+      ]
+    },
+    "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+    "scope": "Frozen bright Gaia controls with annual parallax in observed epochs. These local stellar checks condition on the external positions and measured membership. Changed estimators remain in the exit count. Faint Gaia PMs are excluded."
+  }
+}

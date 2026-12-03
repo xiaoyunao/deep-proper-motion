@@ -109,6 +109,7 @@ def closed_jobs(work, output, jobs_file):
     cores = read(plan_path)["cores"]
     proofs, by_class, by_range = [], Counter(), Counter()
     by_job = Counter()
+    origin_controls = {}
     input_bytes = origin = 0
     seen = set()
     for i, entry in enumerate(cores):
@@ -133,9 +134,21 @@ def closed_jobs(work, output, jobs_file):
         by_range[i//192] += 1
         by_job[row["slurm_job"]] += 1
         by_class.update(row["by_class"])
+        region = "previous_footprint" if entry.get("predecessor") else "extended_footprint"
+        for label in ([region, "preselected_r_comparison"] if entry.get("save_r_comparison") else [region]):
+            totals = origin_controls.setdefault(label, Counter())
+            physical_r = row["physical_r_control_solutions"]
+            all_band = row["research_solutions"]
+            totals.update(cores=1, all_band=all_band, physical_r=physical_r,
+                          legacy_r=row["r_control_solutions"], net=all_band-physical_r,
+                          cores_with_positive_net=int(all_band>physical_r),
+                          cores_with_zero_net=int(all_band==physical_r),
+                          cores_with_negative_net=int(all_band<physical_r))
         input_bytes += (Path(entry["source"]) / "detections.csv").stat().st_size
         origin += row["research_solutions"]
     full = sum(count == min(192, len(cores) - k * 192) for k, count in by_range.items())
+    if sum(v["all_band"] for k,v in origin_controls.items() if k != "preselected_r_comparison") != origin:
+        raise ValueError("Old and extended footprint counts do not close")
     save_json(output, dict(registered_cores=len(cores), closed_origin_receipts=len(proofs),
               registered_ranges=(len(cores)+191)//192, complete_ranges=full,
               partial_ranges=len(by_range)-full, origin_rows=origin, origin_by_class=dict(by_class),
@@ -145,24 +158,76 @@ def closed_jobs(work, output, jobs_file):
               job_set_sha256=digest(jobs_file), registration_sha256=digest(plan_path),
               reference_admission_sha256=digest(admission),
               source_receipt_set_sha256=hashlib.sha256("\n".join(proofs).encode()).hexdigest(),
+              origin_r_yield=origin_controls,
+              origin_r_scope="All-band and physical-r origin solutions on the same frozen inputs. "
+                             "The preselected comparison is an overlapping subset with r rows retained. "
+                             "Net is a count difference before ownership, identity validation and spectroscopy.",
               audit_job=os.environ["SLURM_JOB_ID"],
               scope="Frozen set of terminal source allocations including partial batches and nested steps. "
                     "Each origin and billed allocation counted once. Origin rows precede J2015.5 ownership "
                     "and member conflict closure. No count-to-area conversion."))
 
 
+def measure_storage(root, cohort, output):
+    jobs = json.loads(cohort.read_text())
+    accepted = set(jobs["cores_per_allocation"])
+    plan = root / "registration/private_full_coordinate_plan.json"
+    if digest(plan) != jobs["registration_sha256"]:
+        raise ValueError("Changed footprint registration")
+    counts = dict(cores=0, origin_rows=0, input_bytes=0, science_file_bytes=0,
+                  science_link_bytes=0, indexed_cores=0, indexed_rows=0,
+                  compact_index_bytes=0, claims_bytes=0, other_index_bytes=0)
+    for item in json.loads(plan.read_text())["cores"]:
+        core = item["core"]
+        folder = root / "sources" / core
+        receipt = folder / "v22_source_core_summary.json"
+        if not receipt.is_file():
+            continue
+        source = json.loads(receipt.read_text())
+        if source["slurm_job"] not in accepted:
+            continue
+        if source["core"] != core:
+            raise ValueError("Origin mismatch")
+        counts["cores"] += 1
+        counts["origin_rows"] += source["research_solutions"]
+        counts["input_bytes"] += (Path(item["source"]) / "detections.csv").stat().st_size
+        for name in source["private_output_sha256"]:
+            path = folder / name
+            counts["science_link_bytes" if path.is_symlink() else "science_file_bytes"] += path.stat().st_size
+        dest = root / "catalogue/index" / core
+        index = dest / "private_index_receipt.json"
+        if not index.is_file():
+            continue
+        proof = json.loads(index.read_text())
+        if proof["ticket"]["source_summary_sha256"] != digest(receipt) or proof["origin_science"] != source["research_solutions"]:
+            raise ValueError("Index and source receipt differ")
+        counts["indexed_cores"] += 1
+        counts["indexed_rows"] += proof["origin_science"]
+        for name in proof["files"]:
+            key = {"science.parquet": "compact_index_bytes", "claims.parquet": "claims_bytes"}.get(name, "other_index_bytes")
+            counts[key] += (dest / name).stat().st_size
+    for key, expected in [("cores", "closed_origin_receipts"), ("origin_rows", "origin_rows"),
+                          ("input_bytes", "normalized_input_bytes_of_closed_cores")]:
+        if counts[key] != jobs[expected]:
+            raise ValueError("Frozen cohort total changed: " + key)
+    save_json(output, dict(counts, cohort_sha256=digest(cohort), job=os.environ["SLURM_JOB_ID"],
+              scope="Logical bytes of signed origin products and completed index products. Linked science volume separate. Input includes halo. The index may cover a smaller number of rows; global conflict partitions, database, scratch spill and validation are additional."))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("work", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--completed", nargs=3, metavar=("START","STOP","JOB"))
-    p.add_argument("--closed-jobs", type=Path)
+    audit = p.add_mutually_exclusive_group()
+    audit.add_argument("--completed", nargs=3, metavar=("START","STOP","JOB"))
+    audit.add_argument("--closed-jobs", type=Path)
+    audit.add_argument("--storage-cohort", type=Path)
     a = p.parse_args()
     if not os.getenv("SLURM_JOB_ID"):
         p.error("Use Slurm")
-    if a.completed and a.closed_jobs:
-        p.error("Choose one source audit")
-    if a.closed_jobs:
+    if a.storage_cohort:
+        measure_storage(a.work / "joint", a.storage_cohort, a.output)
+    elif a.closed_jobs:
         closed_jobs(a.work, a.output, a.closed_jobs)
     elif a.completed:
         start, stop, job = a.completed

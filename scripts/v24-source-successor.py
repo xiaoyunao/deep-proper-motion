@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 
-def advance(work, launcher, wave, accounting, callback, account):
+def advance(work, launcher, wave, accounting, callback, account, warm_launcher=None, concurrent=12):
     ops = runpy.run_path(str(accounting))
     # Concurrent local monitors share private_dispatch.lock with the wave.
     # This separate lock prevents manual recovery from creating two successors.
@@ -21,10 +21,13 @@ def advance(work, launcher, wave, accounting, callback, account):
             if usage[job][0] in ops["ACTIVE"] and job != os.getenv("SLURM_JOB_ID"):
                 print("Already armed", job)
                 return
-        subprocess.run([sys.executable, str(wave), str(work), str(launcher), str(accounting),
-                        str(work / "registration/private_source_wave_resources_v24.json"),
-                        str(work / "registration/v24_first_new_source_range_summary.json"),
-                        account, "--concurrent", "12"], check=True)
+        command = [sys.executable, str(wave), str(work), str(launcher), str(accounting),
+                   str(work / "registration/private_source_wave_resources_v24.json"),
+                   str(work / "registration/v24_first_new_source_range_summary.json"),
+                   account, "--concurrent", str(concurrent)]
+        if warm_launcher:
+            command.extend(["--warm-launcher", str(warm_launcher)])
+        subprocess.run(command, check=True)
         with (work / "private_dispatch.lock").open("a") as dispatch:
             fcntl.flock(dispatch, fcntl.LOCK_EX)
             history = ops["summary"](work / "private_production_dispatch.json")
@@ -61,5 +64,10 @@ if __name__ == "__main__":
     for name in ("work", "launcher", "wave", "accounting", "callback"):
         parser.add_argument(name, type=Path)
     parser.add_argument("account")
+    parser.add_argument("--warm-launcher", type=Path)
+    parser.add_argument("--concurrent", type=int, default=12)
     args = parser.parse_args()
-    advance(args.work, args.launcher, args.wave, args.accounting, args.callback, args.account)
+    if args.concurrent < 1:
+        parser.error("Set a positive allocation count")
+    advance(args.work, args.launcher, args.wave, args.accounting, args.callback, args.account,
+            args.warm_launcher, args.concurrent)

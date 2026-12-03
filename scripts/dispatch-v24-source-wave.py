@@ -28,6 +28,21 @@ def resources(batch):
     return "shared", 40, 144, 122, 125
 
 
+def regular_packs(remaining):
+    """Combine only adjoining, unassigned registration ranges on a full CPU node."""
+    group = []
+    size = 0.
+    for batch in sorted(remaining, key=lambda b: b["start"]):
+        if group and (group[-1]["stop"] != batch["start"] or len(group) >= 5
+                      or size + batch["input_gib"] > 60):
+            yield group
+            group, size = [], 0.
+        group.append(batch)
+        size += batch["input_gib"]
+    if group:
+        yield group
+
+
 def submit(args, inventory):
     w = args.work
     root = w / "joint"
@@ -38,8 +53,10 @@ def submit(args, inventory):
         history = read(ledger)
         usage = ops["accounts"](w)
         active = {job for job, (state, _, _) in usage.items() if state in ops["ACTIVE"]}
-        underway = sum(a["job"] in active for label, attempts in history.items()
-                       if label.startswith("sources-") for a in attempts)
+        warm = getattr(args, "warm_launcher", None)
+        source_jobs = {a["job"] for label, attempts in history.items()
+                       if label.startswith("sources-") for a in attempts}
+        underway = len(source_jobs & active)
         if underway >= args.concurrent:
             return "running"
         remaining = [b for b in inventory["chunks"] if
@@ -52,9 +69,19 @@ def submit(args, inventory):
         # Give the oversized worker a full-node range early, retaining every core.
         # The rest follow registration order. Retries stay with the main controller.
         remaining.sort(key=lambda b: (b["max_worker_gib"] <= 86, b["start"]))
-        for batch in remaining:
-            lo, hi = batch["start"], batch["stop"]
-            qos, cpus, mem, worker_budget, minutes = resources(batch)
+        groups = regular_packs(remaining) if warm else ([b] for b in remaining)
+        for group in groups:
+            lo, hi = group[0]["start"], group[-1]["stop"]
+            if warm:
+                size = sum(b["input_gib"] for b in group)
+                # The first 53.5 GiB packed allocation used 36.5 minutes.
+                # Include startup/drain time and keep all completed core receipts.
+                minutes = min(150, max(25, math.ceil(12 + size)))
+                qos, cpus, mem, worker_budget = "regular", 96, None, 350
+                if max(b["max_worker_gib"] for b in group) > worker_budget:
+                    continue
+            else:
+                qos, cpus, mem, worker_budget, minutes = resources(group[0])
             if worker_budget > 375:
                 print("Range needs a measured larger worker allocation", lo, hi, flush=True)
                 continue
@@ -66,21 +93,29 @@ def submit(args, inventory):
             if mem is not None:
                 cmd.extend(["--mem",f"{mem}G"])
             hours = max(.25,(minutes-12)/60)
-            cmd.extend([str(args.launcher), "full_coordinate_batch", str(root), "--core-range", str(lo), str(hi),
-                        "--workers", str(cpus), "--memory-gib", str(worker_budget), "--hours", str(hours),
-                        "--memory-model", "receipt-validated"])
+            fit_args = ["--workers", str(cpus), "--memory-gib", str(worker_budget), "--hours", str(hours)]
+            if warm:
+                cmd.extend([str(warm), str(lo), str(hi), *fit_args])
+            else:
+                cmd.extend([str(args.launcher), "full_coordinate_batch", str(root), "--core-range",
+                            str(lo), str(hi), *fit_args, "--memory-model", "receipt-validated"])
             job = ops["command"](*cmd).split(";")[0]
             if not job.isdigit():
                 raise RuntimeError("Unconfirmed Slurm allocation")
-            label = f"sources-{lo}-{hi}"
             with (w/"private_allocations.txt").open("a") as receipt:
                 receipt.write(job+"\n")
-            history[label] = [dict(job=job, progress=0, expected=hi-lo, worker_budget_gib=worker_budget,
-                                   workers=cpus, qos=qos, wall_minutes=minutes, source_wave=True)]
+            for batch in group:
+                label = f"sources-{batch['start']}-{batch['stop']}"
+                attempt = dict(job=job, progress=0, expected=batch["stop"]-batch["start"],
+                               worker_budget_gib=worker_budget, workers=cpus, qos=qos,
+                               wall_minutes=minutes, source_wave=True)
+                if warm:
+                    attempt.update(combined_range=[lo,hi], preloaded_reference=True)
+                history[label] = [attempt]
             ops["save"](ledger,history)
             spent += bound
             underway += 1
-            print("Submitted", label, job, qos, cpus, worker_budget, minutes, round(spent,3), flush=True)
+            print("Submitted", lo, hi, job, qos, cpus, worker_budget, minutes, round(spent,3), flush=True)
             if underway >= args.concurrent:
                 break
         return "running" if underway else "budget or allocation review"
@@ -94,12 +129,20 @@ def main():
     parser.add_argument("account")
     parser.add_argument("--concurrent",type=int,default=10)
     parser.add_argument("--watch",action="store_true")
+    parser.add_argument("--warm-launcher", type=Path,
+                        help="Use the verified preloaded worker on adjoining ranges in a regular CPU allocation")
     a = parser.parse_args()
     if a.concurrent < 1:
         parser.error("Set a positive maximum simultaneous range count")
     inv = read(a.inventory)
     root = a.work/"joint"
     admitted = root/"admission/v24_reference_admission_summary.json"
+    if a.warm_launcher:
+        proof = read(root / "admission/v22_fork_worker_equivalence_summary.json")
+        if (not a.warm_launcher.is_file() or not proof["all_scientific_outputs_decompressed_byte_identical"]
+                or proof["source_cores"] < 3 or proof["scientific_solutions"] <= 0
+                or proof["reference_admission_sha256"] != hashlib.sha256(admitted.read_bytes()).hexdigest()):
+            raise ValueError("Preloaded workers require the current real-source comparison")
     pilot = read(a.first_range)
     if (hashlib.sha256(admitted.read_bytes()).hexdigest() != inv["admission_sha256"]
             or inv["admission_sha256"] != pilot["reference_admission_sha256"]

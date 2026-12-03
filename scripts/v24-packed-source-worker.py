@@ -1,4 +1,5 @@
 """Run several disjoint registered sparse source ranges on one regular CPU node."""
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -30,6 +31,11 @@ def run(plan_file):
         key = f"sources-{r['start']}-{r['stop']}"
         if r["stop"] != r["start"] + 192 or history[key][-1]["job"] != job:
             raise ValueError("Missing matching dispatch")
+    warm = None
+    if "preloaded_worker" in plan:
+        warm = work / plan["preloaded_worker"]
+        if sha256(warm.read_bytes()).hexdigest() != plan["preloaded_worker_sha256"]:
+            raise ValueError("Preloaded worker content changed")
     running = []
     for r in ranges:
         lo, hi = r["start"], r["stop"]
@@ -37,6 +43,10 @@ def run(plan_file):
         args = [sys.executable, "-um", "deep_pm.full_coordinate_batch", str(root), "--core-range",
                 str(lo), str(hi), "--workers", str(r["workers"]), "--memory-gib", str(r["pool_gib"]),
                 "--hours", str(plan["admission_hours"]), "--memory-model", "receipt-validated"]
+        if warm:
+            args = [sys.executable, "-u", str(warm), str(root), str(lo), str(hi),
+                    "--workers", str(r["workers"]), "--memory-gib", str(r["pool_gib"]),
+                    "--hours", str(plan["admission_hours"])]
         with log.open("x") as output:
             running.append((lo, hi, subprocess.Popen(args, stdout=output, stderr=subprocess.STDOUT)))
     failures = []

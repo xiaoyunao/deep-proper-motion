@@ -107,6 +107,14 @@
 !/results/summary/v24_geometric_sky_summary.json.gz
 
 !/results/summary/v24_predecessor_stripe82_comparison_summary.json.gz
+!/figures/v24/F2_trajectories.pdf
+!/figures/v24/F2_trajectories.png
+!/figures/v24/F3_qso_precision.pdf
+!/figures/v24/F3_qso_precision.png
+!/figures/v24/F4_qso_spatial_quality.pdf
+!/figures/v24/F4_qso_spatial_quality.png
+!/figures/v24/F6_time_support.pdf
+!/figures/v24/F6_time_support.png
 !/figures/v24/F5_stripe82.pdf
 !/figures/v24/F5_stripe82.png
 
@@ -121,3 +129,5 @@
 !/scripts/v24-packed-source-worker.py
 !/scripts/v24-preloaded-source-worker.py
 !/scripts/verify-v24-source-worker.py
+!/scripts/v24-index-closed-sources.py
+!/scripts/v24-fill-regular-step.py

@@ -188,3 +188,11 @@ python scripts/v24-compare-reference-steps.py "$native_component" "$candidate_di
 python scripts/v24-preloaded-source-worker.py "$work/joint" "$start" "$stop" \
     --workers "$workers" --memory-gib "$pool_gib" --hours "$admission_hours"
 ```
+
+`dispatch-v24-source-wave.py --warm-launcher <launcher>` 接受执行上述独立子进程入口的整节点脚本。已核验的冻结图和真实重放回执必须一致。相邻、未分配、总输入不超过 60 GiB 的范围最多五个合并；单独超过此值的范围独立运行。使用原范围标签记录同一个父作业 ID。并发按实际付费分配计数。Slurm 接续脚本支持相同的 `--warm-launcher` 和 `--concurrent` 参数。
+
+`v24-source-range-resources.py "$work" "$output" --storage-cohort "$closed_allocations_summary"` 核对已结束分配对应的逻辑文件尺寸，分别记录科学文件、已完成索引的行数与字节数。在 `--closed-jobs` 模式下，`origin_r_yield` 按原覆盖区和扩展区报告全波段与 physical-r 的区块内计数；预先保存逐源 r 对照的子集单列且已计入前两行。
+
+当某个连续范围通过多次 Slurm 分配补齐时，可先建全域编号索引。在计算分配内运行 `python scripts/v24-index-closed-sources.py "$work/joint" "$result" --range "$start" "$stop" --workers "$workers"`。每个登记范围加锁，逐块核查盲选定义、物理参考签名及源回执，以原 `index_core` 生成或重读索引。最终检测成员冲突仍由全域归属程序统一处理。
+
+已有整节点运行单一预载拟合池时，`v24-fill-regular-step.py` 可在该分配内的独立 18-CPU Slurm 步骤处理一段未派发的范围。程序核对节点计费、实际剩余内存与墙时、主池资源和其他步骤，并与主调度器共用登记锁。辅助步骤的源回执记在同一父作业内；节点退出时未完成的核心可独立恢复。

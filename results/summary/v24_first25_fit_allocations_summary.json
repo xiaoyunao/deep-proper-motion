@@ -1,0 +1,82 @@
+{
+  "registered_cores": 18110,
+  "closed_origin_receipts": 8939,
+  "registered_ranges": 95,
+  "complete_ranges": 39,
+  "partial_ranges": 17,
+  "origin_rows": 32079202,
+  "origin_by_class": {
+    "r_existing": 21067169,
+    "extra_r_anchor": 9138346,
+    "non_r_anchor": 1873687
+  },
+  "normalized_input_bytes_of_closed_cores": 900522182655,
+  "paid_source_node_hours": 8.997135416666666,
+  "distinct_source_allocations": 25,
+  "cores_per_allocation": {
+    "62425007": 192,
+    "62425012": 192,
+    "62425496": 192,
+    "62425497": 192,
+    "62428564": 192,
+    "62428618": 190,
+    "62428621": 192,
+    "62428623": 192,
+    "62428653": 192,
+    "62428656": 192,
+    "62428667": 192,
+    "62428787": 192,
+    "62428902": 101,
+    "62429533": 192,
+    "62430303": 122,
+    "62430305": 88,
+    "62430306": 179,
+    "62430316": 192,
+    "62459502": 332,
+    "62459510": 370,
+    "62459513": 264,
+    "62464683": 1449,
+    "62467193": 1918,
+    "62459504": 160,
+    "62468117": 1270
+  },
+  "job_set_sha256": "5ecbd3cff5cecea8ab39df5a4c812709663de59a504d205e39e428d1b5191431",
+  "registration_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "reference_admission_sha256": "dd03d98117e0f71dfdb13647c766ad5b70bb6a6a9e49ffb0a1b80ea59b247a71",
+  "source_receipt_set_sha256": "59c0655394cfbb6214d12b1904d438d489d2330f95c2f53a035f8e38c98d7aff",
+  "origin_r_yield": {
+    "previous_footprint": {
+      "cores": 2565,
+      "all_band": 14049119,
+      "physical_r": 11175391,
+      "legacy_r": 11175531,
+      "net": 2873728,
+      "cores_with_positive_net": 2565,
+      "cores_with_zero_net": 0,
+      "cores_with_negative_net": 0
+    },
+    "preselected_r_comparison": {
+      "cores": 145,
+      "all_band": 454122,
+      "physical_r": 284781,
+      "legacy_r": 284786,
+      "net": 169341,
+      "cores_with_positive_net": 139,
+      "cores_with_zero_net": 6,
+      "cores_with_negative_net": 0
+    },
+    "extended_footprint": {
+      "cores": 6374,
+      "all_band": 18030083,
+      "physical_r": 9913095,
+      "legacy_r": 9913225,
+      "net": 8116988,
+      "cores_with_positive_net": 5920,
+      "cores_with_zero_net": 449,
+      "cores_with_negative_net": 5
+    }
+  },
+  "origin_r_scope": "All-band and physical-r origin solutions on the same frozen inputs. The preselected comparison is an overlapping subset with r rows retained. Net is a count difference before ownership, identity validation and spectroscopy.",
+  "audit_job": "62468699",
+  "scope": "Frozen set of terminal source allocations including partial batches and nested steps. Each origin and billed allocation counted once. Origin rows precede J2015.5 ownership and member conflict closure. No count-to-area conversion."
+}

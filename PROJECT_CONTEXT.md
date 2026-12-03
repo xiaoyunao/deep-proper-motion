@@ -1,5 +1,7 @@
 # 完整足迹上的 SDSS–NSC 暗端自行
 
+12 月 3 日，29 个已结束的源拟合分配共完成 10,943 个分块。原生精细网格积分得其中 7,120.473 deg² 同时具备参考和时间支持，含扩展天区 4,510.912 deg²。已有 41,123,942 条归属前记录。全域唯一目录和外部精度验收继续进行。[面积](results/summary/v24_first29_fit_area_summary.json) · [同源输入产出](results/summary/v24_first29_fit_allocations_summary.json)
+
 主程序的科学参数保持冻结。本次在整节点上实测 Slurm 的 96 个逻辑 CPU 曾将主池限制在 48 个物理核；调整后已在另一实际生产节点核实主池可以使用全部 128 个物理核。快照核验 514,858 条归属前记录。该检查量化了可用核数，实际耗时仍依赖输入密度。[实际拟合回执](results/summary/v24_full_cpu_source_placement_summary.json)
 
 12 月 3 日 12:40（北京时间）按 27 个已结束分配核实，源拟合覆盖 10,108 块，占注册分块的 55.8%，占归一化检测输入字节的 40.3%。全波段有 36,509,854 条归属前记录，相同输入的 physical-r 有 23,551,101 条。面积、独立源数和外部精度仍以全域最终归属为准。[逐分配统计](results/summary/v24_first27_fit_allocations_summary.json)

@@ -124,7 +124,7 @@ Slurm 62100666 完成 5 个密集核心的测量分页预取，另外 11 个因�
 
 同一份 749,479 条真实输入在独立进程中重放，9 个科学文件逐字节一致。及早释放已落盘的表，使取数峰值从 1,746 降至 1,117 MiB；耗时分别为 58.0 和 60.1 秒。共同参考、源拟合及目录索引的内存需求仍按各自实测回执装箱。[内存对照](../results/summary/v24_intake_memory_summary.json)
 
-**图 1　原生足迹与观测时基。** 上图显示每个 1° 显示格中被 SDSS 扫描和 NSC CCD 共同覆盖的面积份额。中图以共同覆盖面积为分母，显示满足 NSC 时基 ≥0.6 年且联合时基 ≥5 年的比例。下图以满足时基的面积为分母，显示联合时基 ≥15 年的份额，全域有 5,526.29 deg²。灰色表示分母为零。面积按真实扫描与 CCD 边界在 0.025° 网格上做球面积分。东西方向按赤经向左增大，各图共同使用 ICRS 赤道坐标。该图测量的是源提取及参考支持筛选前的机会。[PDF](../figures/v24/F1_coverage.pdf) · [PNG](../figures/v24/F1_coverage.png) · [聚合表](../results/summary/v24_geometric_sky_summary.json.gz)
+**图 1　原生足迹与观测时基。** 上图显示每个 1° 显示格中被 SDSS 扫描和 NSC CCD 共同覆盖的面积份额。中图以共同覆盖面积为分母，显示满足 NSC 时基 ≥0.6 年且联合时基 ≥5 年的比例。下图以满足时基的面积为分母，显示联合时基 ≥15 年的份额，全域有 5,526.29 deg²。灰色表示分母为零。面积按真实扫描与 CCD 边界在 0.025° 网格上做球面积分。东西方向按赤经向左增大，各图共同使用 ICRS 赤道坐标。该图测量的是源提取及参考支持筛选前的机会。[PDF](https://github.com/xiaoyunao/deep-proper-motion/blob/a5c9b3181a6c3b5a5ed520a3b9861e1119af2466/figures/v24/F1_coverage.pdf) · [PNG](https://github.com/xiaoyunao/deep-proper-motion/blob/a5c9b3181a6c3b5a5ed520a3b9861e1119af2466/figures/v24/F1_coverage.png) · [聚合表](../results/summary/v24_geometric_sky_summary.json.gz)
 
 前代最小完整参考分量含 27,578,658 条测量、2,374,858 个训练星系和 7,493 个物理观测组。在同一组稳健权重和同一随机序列上重放四次参考扰动，串行与四进程输出和归档值均逐字节一致。计时从 95.44 秒降至 45.06 秒，约 2.12 倍。并行计时包含进程启动与检查点写入。该结果支持在内存允许的分量上并行计算 48 次扰动；数字只描述扰动步骤。完整核验作业连同校验输入、预热及双份计算共计 197 秒、约 0.0021 计费节点小时。[真实扰动重放](../results/summary/v24_parallel_draw_check_summary.json)
 
@@ -148,7 +148,7 @@ Bramich 等发表的八个完整 HLC FITS 合计 3,700,548 行。根据 HLC 自�
 
 ΔP68 表示相对于同一 HLC 测量的二维自行差值模长的第 68 百分位，单位 mas/yr。这四个有暗端统计支持的档均显示本目录差值较小。在 22–22.5 等，三者差值模长超过 20 mas/yr 的比例分别为 33.7%、40.3%、38.7%。同档本目录差值的东、北向中位为 −1.18、+1.44 mas/yr。HLC 误差与共享的 SDSS 输入会进入此量，不能用它估计本目录独立绝对精度。共同样本有 107,596 颗使用至少五个 SDSS run，仅 90 颗使用一个 run；普通扫描的代表性据此受限。逐档分母、Wilson 区间与按真实 run 重权的 P68 敏感性见[完整公开汇总](../results/summary/v24_predecessor_stripe82_comparison_summary.json.gz)。
 
-**图 5　同一批 Stripe 82 恒星的自行比较。** 上排前两幅显示冻结前代盲目录与 HLC 两轴自行密度，虚线为一比一；其余面板给各方法相对于 HLC 的二维差值 P68、两轴中位差和实际分母。趋势要求每档至少 20 颗共同星。最暗的 23–24 等档保留计数。此处验证的是已冻结旧域；扩展目录的同源测量另行闭合。[PDF](../figures/v24/F5_stripe82.pdf) · [PNG](../figures/v24/F5_stripe82.png)
+**图 5　同一批 Stripe 82 恒星的自行比较。** 上排前两幅显示冻结前代盲目录与 HLC 两轴自行密度，虚线为一比一；其余面板给各方法相对于 HLC 的二维差值 P68、两轴中位差和实际分母。趋势要求每档至少 20 颗共同星。最暗的 23–24 等档保留计数。此处验证的是已冻结旧域；扩展目录的同源测量另行闭合。[PDF](https://github.com/xiaoyunao/deep-proper-motion/blob/a5c9b3181a6c3b5a5ed520a3b9861e1119af2466/figures/v24/F5_stripe82.pdf) · [PNG](https://github.com/xiaoyunao/deep-proper-motion/blob/a5c9b3181a6c3b5a5ed520a3b9861e1119af2466/figures/v24/F5_stripe82.png)
 
 ### 同一恒星只保留最早 SDSS run
 

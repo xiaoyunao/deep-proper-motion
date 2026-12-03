@@ -1,0 +1,25 @@
+{
+  "cohort_sha256": "732235eb5da543f57903731a9617a21262e2aa1752e8d308359cc39c49cc15b0",
+  "origin_receipts": 18110,
+  "source_receipt_set_sha256": "eeae5f65ef79a748b9f5a01386acedfe825f80601dfc2a5453313810f3d0b332",
+  "slurm_job": "62489509",
+  "native_area": [
+    {
+      "resolution_deg": 0.05,
+      "completed_sqdeg": 12409.60143619383,
+      "previous_footprint_completed_sqdeg": 2727.846703031894,
+      "extension_completed_sqdeg": 9681.754733161937,
+      "full_supported_sqdeg": 12409.60143619383,
+      "native_receipt_sha256": "f960beddfd708a39ab869478bf42275947e5ad8d185f2410af19b20d6b3d306b"
+    },
+    {
+      "resolution_deg": 0.025,
+      "completed_sqdeg": 12411.973276726658,
+      "previous_footprint_completed_sqdeg": 2728.9926023756684,
+      "extension_completed_sqdeg": 9682.980674350989,
+      "full_supported_sqdeg": 12411.973276726658,
+      "native_receipt_sha256": "5fccb8bf3ea02832708bbf8e26b422566b58edc4c9bee9b76aad7ea7c2f92126"
+    }
+  ],
+  "scope": "Native common-reference and time support within fitted origin rectangles. Includes zero-yield fits. Final J2015.5 ownership, productive area and validation are separate."
+}

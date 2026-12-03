@@ -1,0 +1,15 @@
+{
+  "cores": 18110,
+  "origin_rows": 85860706,
+  "input_bytes": 2381992265138,
+  "science_file_bytes": 144778752433,
+  "science_link_bytes": 0,
+  "indexed_cores": 18008,
+  "indexed_rows": 84860951,
+  "compact_index_bytes": 22657678391,
+  "claims_bytes": 7428228097,
+  "other_index_bytes": 37312576,
+  "cohort_sha256": "732235eb5da543f57903731a9617a21262e2aa1752e8d308359cc39c49cc15b0",
+  "job": "62489509",
+  "scope": "Logical bytes of signed origin products and completed index products. Linked science volume separate. Input includes halo. The index may cover a smaller number of rows; global conflict partitions, database, scratch spill and validation are additional."
+}

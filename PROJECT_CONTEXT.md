@@ -1,5 +1,7 @@
 # 完整足迹上的 SDSS–NSC 暗端自行
 
+v2.4 全足迹的源拟合已完成。18,110 个块产生 85,860,706 条全波段记录，同输入 physical-r 为 58,374,609 条，净增 47.1%。其中扩展区有 6 个块的全波段产出下降。覆盖 12,411.973 平方度共同参考及时间支持区。最终唯一源数和全域外部精度等待检测冲突处理与统一评价。[完整分块产出](results/summary/v24_all_fit_allocations_summary.json) · [原生面积](results/summary/v24_all_fit_area_summary.json)
+
 44 个终态分配的源回执已用冻结参考图核验。全波段在 16,217 块产生 73,093,673 条归属前记录，physical-r 为 49,931,490 条。对应 11,118.170 平方度共同参考和时间支持区；实际使用面积与独立源数由最终归属确定。[面积](results/summary/v24_first44_fit_area_summary.json) · [同输入产出](results/summary/v24_first44_fit_allocations_summary.json)
 
 32 个已结束分配在 8,315.266 平方度共同参考和时间支持区内完成源拟合。分块合计 50,736,964 条归属前记录。最初高密度范围的两个未完成核心现均已取得原生回执。[源拟合回执汇总](results/summary/v24_first32_fit_allocations_summary.json) · [面积](results/summary/v24_first32_fit_area_summary.json)

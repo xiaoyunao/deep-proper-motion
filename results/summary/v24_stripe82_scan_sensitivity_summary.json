@@ -1,0 +1,32 @@
+{
+  "scope": "final-frozen-v24",
+  "by_magnitude": {
+    "21": {
+      "n": 96,
+      "difference_all_minus_earliest": -0.111429235603687,
+      "paired_object_interval": [
+        -1.4818176760142112,
+        1.1668844990223726
+      ],
+      "actual_leave_one_core_range": [
+        -0.30121174728883027,
+        0.08210350455080473
+      ],
+      "cores": 4
+    },
+    "22": {
+      "n": 96,
+      "difference_all_minus_earliest": -0.03158066960774519,
+      "paired_object_interval": [
+        -2.2519372307253764,
+        1.884968641837382
+      ],
+      "actual_leave_one_core_range": [
+        -2.2430831769830277,
+        0.9467591470846983
+      ],
+      "cores": 4
+    }
+  },
+  "interpretation": "Paired radial P68 difference (mas/yr). Intervals resample fixed stars conditional on the fields. Leave-one-core sensitivity includes shared early observations and has few regions."
+}

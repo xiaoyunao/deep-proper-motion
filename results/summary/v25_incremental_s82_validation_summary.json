@@ -1,0 +1,156 @@
+{
+  "baseline": "54c9ce5286b8b74797cf1bcc69c8b177fbcb0f26",
+  "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "pair_sha256": "9e78453c5820d7213004921f09902fcad164dcb6f9e1cb39e14cf25e4302b55d",
+  "cores": 8,
+  "candidate_solutions": 287922,
+  "identity_conflicts": 7,
+  "by_r": {
+    "21-22": {
+      "parent": 10071,
+      "recovered_original": {
+        "n": 10071,
+        "k": 8565,
+        "rate": 0.8504617217753947,
+        "wilson95": [
+          0.8433632316628932,
+          0.8572929552212911
+        ]
+      },
+      "new_match": 1464,
+      "expanded": {
+        "n": 10071,
+        "k": 10029,
+        "rate": 0.9958296097706285,
+        "wilson95": [
+          0.9943680569994009,
+          0.9969130505813255
+        ]
+      },
+      "shifted_negative_pairs": 3,
+      "only_new_delta_to_hlc": {
+        "n": 1464,
+        "median": [
+          -1.024477838409973,
+          0.831647532763562
+        ],
+        "nmad": [
+          8.577686607129541,
+          8.80497647012582
+        ],
+        "radial_p68": 13.680698350453072,
+        "tail_gt20": {
+          "n": 1464,
+          "k": 179,
+          "rate": 0.12226775956284153,
+          "wilson95": [
+            0.106468284185707,
+            0.14004434607574362
+          ]
+        }
+      },
+      "modes": {
+        "joint_multi_epoch": 1437,
+        "nsc_only": 27
+      }
+    },
+    "22-22.5": {
+      "parent": 1661,
+      "recovered_original": {
+        "n": 1661,
+        "k": 1321,
+        "rate": 0.7953040337146298,
+        "wilson95": [
+          0.7752293754270838,
+          0.8140159216565799
+        ]
+      },
+      "new_match": 318,
+      "expanded": {
+        "n": 1661,
+        "k": 1639,
+        "rate": 0.9867549668874173,
+        "wilson95": [
+          0.9800266270611936,
+          0.9912370277647843
+        ]
+      },
+      "shifted_negative_pairs": 1,
+      "only_new_delta_to_hlc": {
+        "n": 318,
+        "median": [
+          -0.12850033238610506,
+          1.2945903294482646
+        ],
+        "nmad": [
+          15.76430898851203,
+          14.314943000568642
+        ],
+        "radial_p68": 24.60340008746398,
+        "tail_gt20": {
+          "n": 318,
+          "k": 135,
+          "rate": 0.42452830188679247,
+          "wilson95": [
+            0.3714217776383251,
+            0.47943646736254036
+          ]
+        }
+      },
+      "modes": {
+        "joint_multi_epoch": 310,
+        "nsc_only": 8
+      }
+    },
+    "22.5-23": {
+      "parent": 285,
+      "recovered_original": {
+        "n": 285,
+        "k": 108,
+        "rate": 0.37894736842105264,
+        "wilson95": [
+          0.3245877750922026,
+          0.43652685062074426
+        ]
+      },
+      "new_match": 174,
+      "expanded": {
+        "n": 285,
+        "k": 282,
+        "rate": 0.9894736842105263,
+        "wilson95": [
+          0.9695140497873003,
+          0.996413767982089
+        ]
+      },
+      "shifted_negative_pairs": 1,
+      "only_new_delta_to_hlc": {
+        "n": 174,
+        "median": [
+          -2.150821823471591,
+          1.6477988265887418
+        ],
+        "nmad": [
+          14.313039446160182,
+          11.967286152113854
+        ],
+        "radial_p68": 21.727339997702728,
+        "tail_gt20": {
+          "n": 174,
+          "k": 61,
+          "rate": 0.3505747126436782,
+          "wilson95": [
+            0.2836009342372594,
+            0.4240038034610061
+          ]
+        }
+      },
+      "modes": {
+        "joint_multi_epoch": 169,
+        "nsc_only": 5
+      }
+    }
+  },
+  "slurm_job": "62874518",
+  "scope": "New finite solutions selected in eight metadata-only S82 cores before comparison. Reciprocal 0.7 arcsec with 0.3 arcsec competition margin, same fixed HLC parent and 7 arcsec positional negative control. Baseline-neighbor conflicts rejected. No global identity closure."
+}

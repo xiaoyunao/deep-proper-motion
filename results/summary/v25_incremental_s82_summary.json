@@ -1,0 +1,30 @@
+{
+  "baseline": "54c9ce5286b8b74797cf1bcc69c8b177fbcb0f26",
+  "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "cores": 8,
+  "elapsed_seconds": 45.070993795001414,
+  "modes": {
+    "joint_multi_epoch": 144002,
+    "no_solution": 439476,
+    "joint_two_epoch": 2314,
+    "nsc_only": 141606
+  },
+  "exit_counts": {
+    "finite_candidate": 287922,
+    "v24_claim_conflict": 64220,
+    "association_ambiguous": 3243,
+    "time_rank": 340349,
+    "cross_owner_deferred": 20711,
+    "numerical_covariance": 1481,
+    "no_reference": 9472
+  },
+  "finite_shapes": {
+    "finite_out_of_range": 146315,
+    "valid_below_threshold": 136280,
+    "valid_pointlike": 5327
+  },
+  "qualified_detections": 21967721,
+  "qualified_without_component": 51771,
+  "slurm_job": "62874518",
+  "scope": "Pilot subsets with no morphology gate; fixed 1 arcsec static candidates and conservative member competition. Baseline-claimed observations excluded from incremental finite fits. Candidate counts precede all-source identity reconciliation and external completeness validation."
+}

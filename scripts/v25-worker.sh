@@ -12,4 +12,4 @@ export TMPDIR="$work/tmp" MPLCONFIGDIR="$work/mpl"
 mkdir -p "$TMPDIR" "$MPLCONFIGDIR"
 module=$1
 shift
-exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$python" -um "deep_pm.$module" "$@"
+exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$python" -um "deep_pm.$module" "$@" </dev/null

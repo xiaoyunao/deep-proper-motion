@@ -14,7 +14,7 @@ from .io import digest, save_json
 from .paper_readout_v25 import BASELINE, CLOSURE
 
 
-def core(task):
+def core(task, memory_limit="768MB"):
     root,output,entry=task
     label=entry["core"]
     source=Path(entry["source"])
@@ -34,6 +34,7 @@ def core(task):
             "c260651e27f5827e5ceecc9f6b4c1456530753504a962134904f3e39f40c87d3",
             "e2345fb1337fbc9af50e831ccfeee9574db37fa73d225ceaa6c4d5149f409d29",
             "a8b3896c3b670737693cd71087edc167446fe61ad05e700c8d094cfba8c00a6d",
+            "9ba33324b424a94dbc168d6fda53729e8ac06b413ac5e3e08166778cb3fac943",
         )]
         if r["ticket"] not in (ticket, *prior) or r["digest"] != digest(target):
             raise ValueError("Changed signed member links")
@@ -48,7 +49,7 @@ def core(task):
     # checkout. Isolate spill files so concurrent core reductions cannot
     # delete another worker's spill on connection close.
     with TemporaryDirectory(prefix="spill-", dir=folder) as spill, duckdb.connect(
-            config={"threads": "1", "memory_limit": "768MB",
+            config={"threads": "1", "memory_limit": memory_limit,
                     "preserve_insertion_order": "false", "temp_directory": spill}) as db:
         lex=lambda p:str(p).replace("'","''")
         attrs=lex(source/"external_labels.csv")
@@ -78,6 +79,16 @@ def core(task):
     return summary
 
 
+def regular_core(task):
+    try:
+        return core(task)
+    except duckdb.OutOfMemoryException:
+        # A few dense cores need a larger hash table. Defer this task until
+        # all regular workers exit so the large limit is safe on a shared node.
+        print("Defer dense member core", task[2]["core"], flush=True)
+        return None
+
+
 def run(base, output, workers, start, stop, pilot):
     root=base/"joint"
     closed=root/"catalogue/v22_catalogue_ownership_summary.json"
@@ -100,11 +111,15 @@ def run(base, output, workers, start, stop, pilot):
         selection=entries[start:stop]
         tag=f"{start}-{stop}"
     t=monotonic()
+    tasks = [(root, output, e) for e in selection]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        reports=list(pool.map(core,[(root,output,e) for e in selection],chunksize=2))
+        reports = list(pool.map(regular_core, tasks, chunksize=2))
+    deferred = [i for i, result in enumerate(reports) if result is None]
+    for i in deferred:
+        reports[i] = core(tasks[i], memory_limit="8GB")
     totals={k:sum(r[k] for r in reports) for k in ("evidence_rows","linked_measurements","all_claimed_measurements")}
     save_json(output/"public"/f"v25_member_links_{tag}_summary.json",dict(baseline=BASELINE,closure_sha256=CLOSURE,
-        registration_sha256=signature,cores=len(reports),**totals,elapsed_seconds=monotonic()-t,
+        registration_sha256=signature,cores=len(reports),dense_serial_cores=len(deferred),**totals,elapsed_seconds=monotonic()-t,
         slurm_job=os.environ["SLURM_JOB_ID"],
         scope="Physical member-to-input alias incidences. A split alias or combined track can have multiple links; full catalogue identity requires additional conflict checks and geometric ownership."))
 

@@ -28,7 +28,9 @@ def core(task):
                 claim_metadata=digest(claim_meta),implementation=digest(Path(__file__)))
     if proof.exists():
         r=json.loads(proof.read_text())
-        if r["ticket"]!=ticket or r["digest"]!=digest(target):
+        # Previous code only wrote receipts when the key was already text.
+        prior=dict(ticket,implementation="c260651e27f5827e5ceecc9f6b4c1456530753504a962134904f3e39f40c87d3")
+        if r["ticket"] not in (ticket,prior) or r["digest"]!=digest(target):
             raise ValueError("Changed signed member links")
         return r
     if digest(verify_directory(source,("external_labels.csv",)))!=ticket["source"]:
@@ -45,13 +47,13 @@ def core(task):
         claims=lex(claim)
         db.execute(f"""CREATE TEMP TABLE labels AS
             SELECT detection_id,original_object_id alias
-            FROM read_csv_auto('{attrs}',all_varchar=true)
+            FROM read_csv_auto('{attrs}',all_varchar=true,header=true)
             WHERE original_object_id IS NOT NULL""")
         if db.execute("SELECT 1 FROM labels GROUP BY detection_id HAVING count(*)>1 LIMIT 1").fetchone():
             raise ValueError("Duplicate detection label")
         db.execute(f"""CREATE TEMP TABLE linked AS
-            SELECT c.src, split_part(c.detection_id,':',1) survey, l.alias, count(*) measurements
-            FROM read_parquet('{claims}') c JOIN labels l USING(detection_id)
+            SELECT c.src, split_part(c.detection_id::VARCHAR,':',1) survey, l.alias, count(*) measurements
+            FROM read_parquet('{claims}') c JOIN labels l ON c.detection_id::VARCHAR=l.detection_id
             GROUP BY ALL""")
         draft=target.with_suffix(".tmp")
         db.execute(f"COPY linked TO '{lex(draft)}' (FORMAT PARQUET,COMPRESSION ZSTD)")

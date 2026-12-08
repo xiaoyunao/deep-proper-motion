@@ -1,0 +1,37 @@
+{
+  "baseline": "54c9ce5286b8b74797cf1bcc69c8b177fbcb0f26",
+  "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "pair_sha256": "9e78453c5820d7213004921f09902fcad164dcb6f9e1cb39e14cf25e4302b55d",
+  "cores": 397,
+  "bins": {
+    "22-22.5": {
+      "parent": 42441,
+      "outcomes": {
+        "recovered_v24": 32991,
+        "joint_measurements_present_blind_exit_unresolved": 4417,
+        "shape_on_diagnostic_members": 4816,
+        "no_raw_sdss_candidate": 49,
+        "no_retrieved_nsc_member_at_epoch": 26,
+        "pre_normalization_sdss_candidate": 29,
+        "insufficient_v24_time": 87,
+        "measurement_quality": 26
+      }
+    },
+    "22.5-23": {
+      "parent": 8204,
+      "outcomes": {
+        "recovered_v24": 3969,
+        "joint_measurements_present_blind_exit_unresolved": 2799,
+        "shape_on_diagnostic_members": 1370,
+        "measurement_quality": 26,
+        "no_raw_sdss_candidate": 3,
+        "pre_normalization_sdss_candidate": 18,
+        "no_retrieved_nsc_member_at_epoch": 5,
+        "insufficient_v24_time": 14
+      }
+    }
+  },
+  "elapsed_seconds": 562.9437821339816,
+  "slurm_job": "62870371",
+  "scope": "Signed private HLC control. Position propagated by external HLC PM to each epoch for diagnostic evidence only. Sequential candidate evidence, not a reproduction of the blind track selection and not image-level detection completeness."
+}

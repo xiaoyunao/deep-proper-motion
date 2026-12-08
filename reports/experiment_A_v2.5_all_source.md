@@ -1,0 +1,27 @@
+# 形态中性的全源样本与暗端测量
+
+## 科学基线
+
+v2.4 的联合多历元目录包含 85,860,706 个唯一推荐解，在 12,411.59 deg² 实际产出。严格同源 QSO 的二维自行 P68 相对 Xiao2025 在 21–22、22–23 等改善 12.2%、23.7%。同一数据下，全 NSC 波段比 physical-r 多 27,486,097 条分块合格解。该快照固定为 `54c9ce5`。[基线科学报告](experiment_A_v2.4_full_footprint.md)
+
+早期源数差额同时包含天区、星等、旧目录的 Gaia 匹配政策和测量质量。用同一原生支持掩膜比较两份目录，再用真实 SDSS 物理测量和 NSC 别名核对共同身份。当前 96 块已完成的小样本中有 4,250,825 条形态筛选前的 NSC 归属矩形内别名，其中 2,767,741 条自身拥有有限发布 PM。别名可对应拆分或合并，后续唯一物理源数以成员核对为准。[先导计数](../results/summary/v25_nsc_alias_pilot96_summary.json)
+
+## Stripe 82 的暗端分母与精度
+
+最暗档 22.5–23 等有 8,204 颗固定机会恒星，原目录恢复率 48.38%，Xiao 地基为 92.52%。四路共同 3,637 颗恒星的二维 HLC 差值 P68 为本目录 20.64、Xiao 22.65、NSC 22.58 mas/yr。配对反映重复扫描条件，两侧共享部分 SDSS 测量。恢复率与同源精度应同时报告。[HLC 固定分母](../results/summary/v24_stripe82_comparison_summary.json.gz)
+
+## Gaia DR4 的真实对照
+
+ESA 的 `gaiadr4.gaia_source` 已可查询。八个按几何选定的半径 0.2° 圈用于先导，以两年的 ICRS 自行将地基源传播至 Gaia J2017.5。采用双向唯一匹配、0.3″ 邻源裕量。可靠 PM 需要正式六参数解、`unreliable_astrometry=false`、有限正定两轴 PM 协方差，且最大主轴标准误差 ≤1 mas/yr。0.7″ 和 1″ 的门槛在下表给出相同计数。[官方字段定义](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html)
+
+| 地基观测 r | 地基推荐源 | 主 DR4 表对应 | 有有限 DR4 PM | 有可靠 DR4 PM | 地基解超出该可靠 PM 口径 |
+|---|---:|---:|---:|---:|---:|
+| 20–21 | 1,050 | 1,004 | 999 | 890 | 160 |
+| 21–22 | 975 | 370 | 278 | 83 | 892 |
+| 22–23 | 266 | 5 | 2 | 0 | 266 |
+
+八圈合计 4,549 个既有推荐解，实际结果只适用于这些圈和此质量定义。DR4 的补充表有不同的收录口径，全域结果还需一次相同的分区对照。跨目录比较保留 Gaia 的 G、BP−RP 和地基的观测 r、颜色定义。暗恒星的外部自行验证以 HLC 为主。[先导分区统计](../results/summary/v25_gaia_dr4_pilot_summary.json) · [ESA 批量数据说明](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_archive/sec_cu9arch_changes_compared_with_previous_version/ssec_cu9arch_bulk_download.html)
+
+## 论文图
+
+已从一次计算节点读出制作两轴真实密度、Stripe 82 自行与残差、天空源密度与时基、QSO 零点和同口径改善。所有图配有 PDF 和 300 dpi PNG。[七张图与完整图注](v25_paper_figures.md) · [方法和增量预算](../docs/running_v25.md)

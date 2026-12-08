@@ -56,3 +56,7 @@ M0 固定为现有物理参考解和原生二维稳健运动。先用独立留�
 - v2.5 的 `private_alias_closure/private_alias_inventory.duckdb` 中 `supported` 保存原生共同支持内的 NSC 发布身份。原始每个发布身份带位置及官方 PM 存在状态，可由原签名子表取回发布值。NSC 发布别名以原发布位置分区，未自行传播的原表位置不得标为 J2015.5。
 - `member_links` 保存映射至原推荐目录的确切物理成员证据。空回执、一次测量在归档别名中的竞争、NSC 分裂与合并都需保留。完全未回接的别名仍须结合位置、时间及成员做后续歧义评价。
 - `private_incremental` 与 `stripe82-pilot/private_incremental` 含新拟合候选及互斥退出状态。候选在各自已运行核心保留原检测与参考支持；拟合协方差、位置与自行是条件结果。候选和别名均不能计入已发布唯一源总数。
+
+### 私有输入状态查询
+
+最终 NSC 与 Xiao 库分别可在 NERSC 的 `private_alias_closure/private_alias_inventory.duckdb` 和 `private_xiao_linkage/comparison.duckdb` 读取 `input_identity_ledger`。状态 `v24_exact` 通过 `v24_source` 回接原物理目录的 `accepted.src`。其余条目保留互斥的输入身份状态。源参数与完整 4×4 条件协方差由原推荐源或新有限拟合的签名记录提供，不从发布表的输入条目虚构参数。 [核验汇总](../results/summary/v25_mother_inventory_states_summary.json)

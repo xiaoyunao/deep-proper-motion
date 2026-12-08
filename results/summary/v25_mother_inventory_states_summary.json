@@ -1,0 +1,30 @@
+{
+  "baseline": "54c9ce5286b8b74797cf1bcc69c8b177fbcb0f26",
+  "closure_sha256": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "registration_sha256": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "inputs_sha256": {
+    "v25_alias_link_closure_summary.json": "2c1aca31f5fff6599b2b55f626a5733a8178dd1af36b428addb16c80e9032858",
+    "v25_xiao_member_closure_summary.json": "0c513a0df6836399520d215e9fcac992b90172b0aa21e56cf31b4d6856aeefe7"
+  },
+  "catalogues": {
+    "nsc": {
+      "parent": 665187381,
+      "states": {
+        "published_nsc_only_candidate": 332033590,
+        "unresolved_association_or_pm": 247342870,
+        "v24_exact": 84590046,
+        "competing_member_evidence": 1220875
+      }
+    },
+    "xiao": {
+      "parent": 262548338,
+      "states": {
+        "v24_exact": 70040337,
+        "competing_member_evidence": 73610,
+        "no_exact_sdss_member": 192434391
+      }
+    }
+  },
+  "slurm_job": "62880784",
+  "scope": "One mutually exclusive inventory state per published input identity/row. Exact associations are links to the frozen v2.4 physical-source index. Other states await cross-catalogue identity resolution and do not estimate a unique physical-source union."
+}

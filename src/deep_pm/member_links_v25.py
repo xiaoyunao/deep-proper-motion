@@ -4,6 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import monotonic
 
 import duckdb
@@ -29,8 +30,11 @@ def core(task):
     if proof.exists():
         r=json.loads(proof.read_text())
         # Previous code only wrote receipts when the key was already text.
-        prior=dict(ticket,implementation="c260651e27f5827e5ceecc9f6b4c1456530753504a962134904f3e39f40c87d3")
-        if r["ticket"] not in (ticket,prior) or r["digest"]!=digest(target):
+        prior = [dict(ticket, implementation=version) for version in (
+            "c260651e27f5827e5ceecc9f6b4c1456530753504a962134904f3e39f40c87d3",
+            "e2345fb1337fbc9af50e831ccfeee9574db37fa73d225ceaa6c4d5149f409d29",
+        )]
+        if r["ticket"] not in (ticket, *prior) or r["digest"] != digest(target):
             raise ValueError("Changed signed member links")
         return r
     if digest(verify_directory(source,("external_labels.csv",)))!=ticket["source"]:
@@ -39,9 +43,12 @@ def core(task):
         raise ValueError("Changed final membership evidence")
     # Every accepted physical claim is already unique in the frozen closure.
     # Keep every alias for global ambiguity detection instead of voting a winner.
-    with duckdb.connect() as db:
-        db.execute("set threads=1")
-        db.execute("set memory_limit='2GB'")
+    # A DuckDB in-memory database defaults to a shared .tmp beneath the
+    # checkout. Isolate spill files so concurrent core reductions cannot
+    # delete another worker's spill on connection close.
+    with TemporaryDirectory(prefix="spill-", dir=folder) as spill, duckdb.connect(
+            config={"threads": "1", "memory_limit": "768MB",
+                    "preserve_insertion_order": "false", "temp_directory": spill}) as db:
         lex=lambda p:str(p).replace("'","''")
         attrs=lex(source/"external_labels.csv")
         claims=lex(claim)

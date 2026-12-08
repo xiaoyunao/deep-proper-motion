@@ -4,13 +4,14 @@ import fcntl
 import os
 from pathlib import Path
 import runpy
+import re
 
 BUDGET = 9.443
 EXTRA = 0.25  # reserved until the final summary is ready
 OPS = runpy.run_path(str(Path(__file__).with_name("dispatch-v24-intake.py")))
 
 
-def submit(work, cpus, gib, minutes, name, launcher_args, final):
+def submit(work, cpus, gib, minutes, name, launcher_args, final, after):
     work.mkdir(parents=True, exist_ok=True)
     (work / "logs").mkdir(exist_ok=True)
     ledger = work / "private_allocations.txt"
@@ -23,7 +24,10 @@ def submit(work, cpus, gib, minutes, name, launcher_args, final):
             raise ValueError(f"Budget: {committed:.4f} committed plus {bound:.4f} CPU-node-hours")
         if OPS["scratch_fraction"]() >= .95:
             raise ValueError("PScratch quota check")
-        argv = ["sbatch","--parsable","-A",os.environ["DPM_ACCOUNT"],"-q","shared","-C","cpu",
+        if after and not all(job in usage for job in after):
+            raise ValueError("Dependency must already be in the v2.5 allocation ledger")
+        dependencies = ["--dependency=afterok:"+":".join(after),"--kill-on-invalid-dep=yes"] if after else []
+        argv = ["sbatch",*dependencies,"--parsable","-A",os.environ["DPM_ACCOUNT"],"-q","shared","-C","cpu",
                 "-N1","-n1","-c",str(cpus),"--mem",f"{gib}G","-t",str(minutes),
                 "-J",f"dpm25-{name}","-o",str(work / "logs/%x-%j.log"),*launcher_args]
         job = OPS["command"](*argv).split(";")[0]
@@ -37,6 +41,7 @@ def submit(work, cpus, gib, minutes, name, launcher_args, final):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--final", action="store_true")
+    p.add_argument("--after", default="", help="Comma-delimited successful parent allocations")
     p.add_argument("work", type=Path)
     for key in ("name","cpus","gib","minutes"):
         p.add_argument(key, type=str if key == "name" else int)
@@ -44,4 +49,6 @@ if __name__ == "__main__":
     a = p.parse_args()
     if min(a.cpus,a.gib,a.minutes) < 1 or not a.launcher_args:
         p.error("Specify positive allocation parameters and a launcher")
-    submit(a.work, a.cpus, a.gib, a.minutes, a.name, a.launcher_args, a.final)
+    if a.after and not re.fullmatch(r"\d+(,\d+)*",a.after):
+        p.error("Use comma-delimited Slurm allocation IDs")
+    submit(a.work, a.cpus, a.gib, a.minutes, a.name, a.launcher_args, a.final, a.after.split(",") if a.after else [])

@@ -1,0 +1,42 @@
+{
+  "baseline": "54c9ce5286b8b74797cf1bcc69c8b177fbcb0f26",
+  "source_sha256": "919c8ed746d9b81efc7c2cf428e16257148ae7ab7397ca84ec253da4b544b398",
+  "implementation_sha256": "e50a7e8e59210383099ea0c01d93a714f1cc69e3898c0abc23b7efdea4ed0dbc",
+  "cones": 8,
+  "ground_magnitude_bins": [
+    "20-21",
+    "21-22",
+    "22-23"
+  ],
+  "series": [
+    "ground_recommended_with_r",
+    "gaia_source_match",
+    "gaia_finite_pm",
+    "gaia_reliable_pm"
+  ],
+  "counts": [
+    [
+      1050,
+      1004,
+      999,
+      890
+    ],
+    [
+      975,
+      370,
+      278,
+      83
+    ],
+    [
+      266,
+      5,
+      2,
+      0
+    ]
+  ],
+  "output_sha256": {
+    "pdf": "9b7c158987a3e6424f6c9a8963384e2fab96aded57b98d19008086ba3c94d8b8",
+    "png": "792cde87a4c28621db5dc385bfc0db6bf4bf5085ab22cbcc62d0ca9133d05191"
+  },
+  "dpi": 300
+}

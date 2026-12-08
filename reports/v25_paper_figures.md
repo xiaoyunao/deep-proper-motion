@@ -16,4 +16,6 @@
 
 **图 4b　Stripe 82 的恢复率与外部差值。** 横轴是 HLC clipped PSF r。左图在四路共同星上计算相对 HLC 的二维自行差值 P68，右图用同一个满足实际观测机会的 HLC 母样本作分母，各目录独立计数。22–22.5、22.5–23 等有 42,441、8,204 个母样本和 30,487、3,637 个四路共同对象。本目录在最暗一档的二维差值散布较小，同时恢复率只有 48.38%。[PDF](../figures/v25/P4b_s82_depth.pdf) · [PNG](../figures/v25/P4b_s82_depth.png)
 
+**图 5　真实 Gaia DR4 小区互补。** 八个预选圈内，20–21、21–22、22–23 等分别有 1,050、975、266 个已推荐地基源。三条曲线采用同一分母，依次要求 Gaia 主表对应、有限自行、可靠六参数自行。误差条为按对象计数的 95% Wilson 区间。同一天区的相关性和全足迹选择未包含在区间内。[PDF](../figures/v25/P5_gaia_dr4_complement.pdf) · [PNG](../figures/v25/P5_gaia_dr4_complement.png) · [图件清单](../figures/v25/v25_gaia_figure_manifest.json)
+
 [Xiao et al. (2025) 原论文及科学图](https://arxiv.org/html/2405.04016v2)

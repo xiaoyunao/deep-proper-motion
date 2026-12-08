@@ -24,4 +24,4 @@ ESA 的 `gaiadr4.gaia_source` 已可查询。八个按几何选定的半径 0.2�
 
 ## 论文图
 
-已从一次计算节点读出制作两轴真实密度、Stripe 82 自行与残差、天空源密度与时基、QSO 零点和同口径改善。所有图配有 PDF 和 300 dpi PNG。[七张图与完整图注](v25_paper_figures.md) · [方法和增量预算](../docs/running_v25.md)
+已从一次计算节点读出制作两轴真实密度、Stripe 82 自行与残差、天空源密度与时基、QSO 零点和同口径改善。所有图配有 PDF 和 300 dpi PNG。[论文图与完整图注](v25_paper_figures.md) · [方法和增量预算](../docs/running_v25.md)

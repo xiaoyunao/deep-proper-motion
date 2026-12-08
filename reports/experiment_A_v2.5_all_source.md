@@ -34,6 +34,8 @@ Xiao 各档使用 DESI r，本目录使用 NSC 或 SDSS 的观测 r。表内是�
 
 物理成员检索先导在 96 个核心回接全部 7,539,287 条冻结源已用测量，得到 1,321,826 条源与输入别名的关联记录。一源可回接多个 NSC 别名或多个 SDSS run 对象；各条连接保留，以全域归并区分唯一与竞争。 [96 核先导](../results/summary/v25_member_links_pilot96_summary.json)
 
+全域四个范围已收齐 **18,110/18,110 核心**的成员回执。原推荐目录的 **1,661,268,943 条**已用物理测量全部有原发布身份，合计 **273,868,506 条**冻结源与发布别名的连接。三个曾受存储读取影响的标签文件，均由已签名的底层测量及检测重建，与原登记的 SHA256 完全一致。源与别名的连接可以多对多，互惠唯一的 NSC/Xiao 选择在独立归并阶段计数。 [第一范围](../results/summary/v25_member_links_0-4528_summary.json) · [第二范围](../results/summary/v25_member_links_4528-9056_summary.json) · [第三范围](../results/summary/v25_member_links_9056-13584_summary.json) · [第四范围](../results/summary/v25_member_links_13584-18110_summary.json)
+
 ## Stripe 82 的暗端分母与精度
 
 最暗档 22.5–23 等有 8,204 颗固定机会恒星，原目录恢复率 48.38%，Xiao 地基为 92.52%。四路共同 3,637 颗恒星的二维 HLC 差值 P68 为本目录 20.64、Xiao 22.65、NSC 22.58 mas/yr。配对反映重复扫描条件，两侧共享部分 SDSS 测量。恢复率与同源精度应同时报告。[HLC 固定分母](../results/summary/v24_stripe82_comparison_summary.json.gz)

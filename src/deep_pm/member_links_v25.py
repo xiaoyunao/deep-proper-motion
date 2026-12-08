@@ -33,6 +33,7 @@ def core(task):
         prior = [dict(ticket, implementation=version) for version in (
             "c260651e27f5827e5ceecc9f6b4c1456530753504a962134904f3e39f40c87d3",
             "e2345fb1337fbc9af50e831ccfeee9574db37fa73d225ceaa6c4d5149f409d29",
+            "a8b3896c3b670737693cd71087edc167446fe61ad05e700c8d094cfba8c00a6d",
         )]
         if r["ticket"] not in (ticket, *prior) or r["digest"] != digest(target):
             raise ValueError("Changed signed member links")
@@ -52,16 +53,20 @@ def core(task):
         lex=lambda p:str(p).replace("'","''")
         attrs=lex(source/"external_labels.csv")
         claims=lex(claim)
-        db.execute(f"""CREATE TEMP TABLE labels AS
-            SELECT detection_id,original_object_id alias
-            FROM read_csv_auto('{attrs}',all_varchar=true,header=true)
-            WHERE original_object_id IS NOT NULL""")
-        if db.execute("SELECT 1 FROM labels GROUP BY detection_id HAVING count(*)>1 LIMIT 1").fetchone():
-            raise ValueError("Duplicate detection label")
-        db.execute(f"""CREATE TEMP TABLE linked AS
-            SELECT c.src, split_part(c.detection_id::VARCHAR,':',1) survey, l.alias, count(*) measurements
-            FROM read_parquet('{claims}') c JOIN labels l ON c.detection_id::VARCHAR=l.detection_id
-            GROUP BY ALL""")
+        # Only requested, already unique physical claims can enter this
+        # reduction. Probe their small hash table while reading labels, then
+        # check matched-label uniqueness. A large unclaimed input does not
+        # require a full-size temporary grouping.
+        db.execute(f"""CREATE TEMP TABLE evidence AS
+            SELECT c.src, c.detection_id::VARCHAR detection_id, l.original_object_id alias
+            FROM read_csv_auto('{attrs}',all_varchar=true,header=true) l
+            JOIN read_parquet('{claims}') c ON c.detection_id::VARCHAR=l.detection_id
+            WHERE l.original_object_id IS NOT NULL""")
+        if db.execute("SELECT 1 FROM evidence GROUP BY detection_id HAVING count(*)>1 LIMIT 1").fetchone():
+            raise ValueError("Duplicate label on a frozen physical claim")
+        db.execute("""CREATE TEMP TABLE linked AS
+            SELECT src, split_part(detection_id,':',1) survey, alias, count(*) measurements
+            FROM evidence GROUP BY ALL""")
         draft=target.with_suffix(".tmp")
         db.execute(f"COPY linked TO '{lex(draft)}' (FORMAT PARQUET,COMPRESSION ZSTD)")
         incidences=db.execute("SELECT count(*), coalesce(sum(measurements),0) FROM linked").fetchone()

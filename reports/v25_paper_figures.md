@@ -12,10 +12,19 @@
 
 **图 3b　相对 Xiao2025 与 NSC DR2 的自行改善。** 取与图 3a 相同的像素和成对对象。颜色为 100 × (1 − 新目录 P68 / 参照目录 P68)。蓝色表示 P68 降低，红色表示升高。上排相对 Xiao 的独立色限为 ±50%，下排相对 NSC 为 ±90%，同一排两星等档共用色限。有限值越界按色条端点显示，统计使用原值。[PDF](../figures/v25/P3b_qso_gain.pdf) · [PNG](../figures/v25/P3b_qso_gain.png)
 
+**图 3c　独立留出星系的自行零点。** 使用 40 个元数据选定核心中 29,821 个留出参考星系的自由自行。50 个 HEALPix NSIDE=16、RING 像素各有至少 30 个对象，合计 29,731 个星系，东西与南北面板采用共同的 ±5 mas/yr 范围。与图 3a QSO 的取样与像素尺度各自独立。 [PDF](../figures/v25/P3c_held_galaxy_zero.pdf) · [PNG](../figures/v25/P3c_held_galaxy_zero.png)
+
 **图 4a　Stripe 82 恒星同源自行。** 四路严格共同 356,164 颗 HLC 恒星。横轴为本工作，纵轴上排为 HLC，自行分量左右分别为东、北。下排为本工作减 HLC。颜色为二维格内计数，红三角为中位数、黑条为 NMAD。两目录可共享部分 SDSS 扫描，差值受交叉协方差影响。[PDF](../figures/v25/P4a_s82_motion.pdf) · [PNG](../figures/v25/P4a_s82_motion.png)
 
 **图 4b　Stripe 82 的恢复率与外部差值。** 横轴是 HLC clipped PSF r。左图在四路共同星上计算相对 HLC 的二维自行差值 P68，右图用同一个满足实际观测机会的 HLC 母样本作分母，各目录独立计数。22–22.5、22.5–23 等有 42,441、8,204 个母样本和 30,487、3,637 个四路共同对象。本目录在最暗一档的二维差值散布较小，同时恢复率只有 48.38%。[PDF](../figures/v25/P4b_s82_depth.pdf) · [PNG](../figures/v25/P4b_s82_depth.png)
 
+**图 6　DECam g 色差的投影位置残差。** 两面板来自两个不共享曝光的切分，分别有 202、177 次曝光及 59,045、48,233 个有效测量项。对每条测量，将物理 DCR 预测量残差化，消去各源位置和自行；横轴为二维精度归一后的预测向量长度，纵轴为在该方向上的归一残差。共用对数计数色条。黑线斜率为 −22.10、−23.55 mas 每单位颜色乘 tan(z)，阴影为固定参考与样本下的曝光重权敏感区间。密度绘图截去 258、279 个横轴超界测量项，模型保持完整分母。 [PDF](../figures/v25/P6_dcr_projected_residual.pdf) · [PNG](../figures/v25/P6_dcr_projected_residual.png) · [清单](../figures/v25/v25_dcr_figure_manifest.json)
+
+<details>
+<summary>暂停方向的历史图件</summary>
+
 **图 5　真实 Gaia DR4 小区互补。** 八个预选圈内，20–21、21–22、22–23 等分别有 1,050、975、266 个已推荐地基源。三条曲线采用同一分母，依次要求 Gaia 主表对应、有限自行、可靠六参数自行。误差条为按对象计数的 95% Wilson 区间。同一天区的相关性和全足迹选择未包含在区间内。[PDF](../figures/v25/P5_gaia_dr4_complement.pdf) · [PNG](../figures/v25/P5_gaia_dr4_complement.png) · [图件清单](../figures/v25/v25_gaia_figure_manifest.json)
+
+</details>
 
 [Xiao et al. (2025) 原论文及科学图](https://arxiv.org/html/2405.04016v2)

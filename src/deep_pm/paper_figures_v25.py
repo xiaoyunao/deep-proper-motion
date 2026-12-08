@@ -35,7 +35,7 @@ def sky_lon(ra):
     return -np.deg2rad((np.asarray(ra)-270.+180.)%360.-180.)
 
 
-def sky(ax, ra, dec, values, norm, cmap, size=.8):
+def sky(ax, ra, dec, values, norm, cmap, size=.8, label_lat=None):
     lon = sky_lon(ra)
     dec=np.asarray(dec)
     finite = np.isfinite(values)
@@ -53,12 +53,13 @@ def sky(ax, ra, dec, values, norm, cmap, size=.8):
     for idx in np.split(np.arange(len(g_lon)),np.nonzero(abs(np.diff(g_lon))>np.pi)[0]+1):
         ax.plot(g_lon[idx],g_lat[idx],color="#8347a0",lw=.7,zorder=4)
     # Anchor the caption to a smooth, visible segment of the projected b=0 line.
-    i=np.argmin(np.hypot(g_lon+.12,g_lat+.30))
+    i=np.argmin(np.hypot(g_lon+.12,g_lat-(-.30 if label_lat is None else label_lat)))
     xy=ax.transData.transform(np.column_stack((g_lon[i:i+2],g_lat[i:i+2])))
     dx,dy=xy[1]-xy[0]
     angle=(np.degrees(np.arctan2(dy,dx))+90)%180-90
+    anchor = {} if label_lat is None else {"va": "center", "rotation_mode": "anchor"}
     ax.annotate("Galactic Plane",(g_lon[i],g_lat[i]),xytext=(1,4),textcoords="offset points",
-                color="#8347a0",fontsize=6.5,rotation=angle,ha="center",zorder=5)
+                color="#8347a0",fontsize=6.5,rotation=angle,ha="center",zorder=5,**anchor)
     return points
 
 

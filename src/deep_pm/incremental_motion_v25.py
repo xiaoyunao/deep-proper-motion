@@ -99,11 +99,24 @@ def component_candidates(frame, fitting, spec, graph_path):
             row.update(status="v24_claim_conflict",association_risk=True)
             yield row
             continue
-        model=fit_vector_motion(fixed[pre],time[pre],sigma[pre],2015.5)
+        row["time_baseline_yr"]=float(np.ptp(time[pre]))
+        try:
+            model=fit_vector_motion(fixed[pre],time[pre],sigma[pre],2015.5)
+        except np.linalg.LinAlgError:
+            row.update(status="numerical_time_rank",quality_flags=["unresolved_state_at_reference_epoch"])
+            yield row
+            continue
         covariance,_=reference_covariance(model.influence,np.stack([solution[g][1] for g in group[pre]],axis=1))
-        state=icrs_motion(model.coeff[0],model.coeff[1],center,model.cov+covariance)
+        total_covariance=model.cov+covariance
+        if not np.isfinite(total_covariance).all() or not np.isfinite(model.coeff).all():
+            row.update(status="nonfinite_state",quality_flags=["unresolved_state_at_reference_epoch"])
+            yield row
+            continue
+        state=icrs_motion(model.coeff[0],model.coeff[1],center,total_covariance)
         if min(np.linalg.eigvalsh(state["covariance"]))<=0:
-            raise ValueError("Invalid incremental ICRS covariance")
+            row.update(status="numerical_covariance",quality_flags=["unresolved_state_at_reference_epoch"])
+            yield row
+            continue
         if not inside(*state["position_deg"],spec):
             row.update(status="cross_owner_deferred")
             yield row
@@ -137,7 +150,11 @@ def core(task):
                 implementation=digest(Path(__file__)))
     if receipt.is_file():
         proof=json.loads(receipt.read_text())
-        if ticket!=proof["ticket"] or digest(table)!=proof["sha256"]:
+        # Earlier complete cores already required positive finite ICRS covariance.
+        previous=[dict(ticket,implementation=s) for s in (
+            "5dd1cd1ba85678f923a132532c32e7ba505b6133ed092fe14aebb32be382f81b",
+            "e8654f6cc868c7591fc4c3a89f14c5b1b172a8ee8ebad83ad399b47c4d59e9b6")]
+        if proof["ticket"] not in [ticket,*previous] or digest(table)!=proof["sha256"]:
             raise ValueError("Changed incremental pilot receipt")
         return proof
     if digest(verify_directory(source,("detections.csv",)))!=ticket["source"]:

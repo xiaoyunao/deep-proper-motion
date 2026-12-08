@@ -1,0 +1,106 @@
+"""Recover cross-catalogue alias evidence by exact physical member identities."""
+import argparse
+from concurrent.futures import ProcessPoolExecutor
+import json
+import os
+from pathlib import Path
+from time import monotonic
+
+import duckdb
+
+from .continuous_reference import verify_directory
+from .io import digest, save_json
+from .paper_readout_v25 import BASELINE, CLOSURE
+
+
+def core(task):
+    root,output,entry=task
+    label=entry["core"]
+    source=Path(entry["source"])
+    origin=root/"catalogue/index"/label
+    claim=origin/"claims.parquet"
+    claim_meta=origin/"private_index_receipt.json"
+    folder=output/"member_links"/label
+    folder.mkdir(parents=True,exist_ok=True)
+    target=folder/"private_links.parquet"
+    proof=folder/"receipt.json"
+    ticket=dict(closure=CLOSURE,source=entry["source_receipt_sha256"],
+                claim_metadata=digest(claim_meta),implementation=digest(Path(__file__)))
+    if proof.exists():
+        r=json.loads(proof.read_text())
+        if r["ticket"]!=ticket or r["digest"]!=digest(target):
+            raise ValueError("Changed signed member links")
+        return r
+    if digest(verify_directory(source,("external_labels.csv",)))!=ticket["source"]:
+        raise ValueError("Changed detection label source")
+    if digest(claim)!=json.loads(claim_meta.read_text())["files"][claim.name]:
+        raise ValueError("Changed final membership evidence")
+    # Every accepted physical claim is already unique in the frozen closure.
+    # Keep every alias for global ambiguity detection instead of voting a winner.
+    with duckdb.connect() as db:
+        db.execute("set threads=1")
+        db.execute("set memory_limit='2GB'")
+        lex=lambda p:str(p).replace("'","''")
+        attrs=lex(source/"external_labels.csv")
+        claims=lex(claim)
+        db.execute(f"""CREATE TEMP TABLE labels AS
+            SELECT detection_id,original_object_id alias
+            FROM read_csv_auto('{attrs}',all_varchar=true)
+            WHERE original_object_id IS NOT NULL""")
+        if db.execute("SELECT 1 FROM labels GROUP BY detection_id HAVING count(*)>1 LIMIT 1").fetchone():
+            raise ValueError("Duplicate detection label")
+        db.execute(f"""CREATE TEMP TABLE linked AS
+            SELECT c.src, split_part(c.detection_id,':',1) survey, l.alias, count(*) measurements
+            FROM read_parquet('{claims}') c JOIN labels l USING(detection_id)
+            GROUP BY ALL""")
+        draft=target.with_suffix(".tmp")
+        db.execute(f"COPY linked TO '{lex(draft)}' (FORMAT PARQUET,COMPRESSION ZSTD)")
+        incidences=db.execute("SELECT count(*), coalesce(sum(measurements),0) FROM linked").fetchone()
+        total=db.execute(f"SELECT count(*) FROM read_parquet('{claims}')").fetchone()[0]
+    draft.replace(target)
+    summary=dict(ticket=ticket,digest=digest(target),evidence_rows=incidences[0],
+                 linked_measurements=incidences[1],all_claimed_measurements=total)
+    save_json(proof,summary)
+    return summary
+
+
+def run(base, output, workers, start, stop, pilot):
+    root=base/"joint"
+    closed=root/"catalogue/v22_catalogue_ownership_summary.json"
+    if digest(closed)!=CLOSURE:raise ValueError("Wrong science closure")
+    receipt=json.loads(closed.read_text())
+    if any(receipt[k]!=0 for k in ("exterior_archived","shared_detection_claims",
+                                    "exact_identical_member_state_clones_collapsed","competing_source_quarantine")):
+        raise ValueError("This exact member-link route needs all origin claims in the closed sample")
+    reg=root/"registration/private_full_coordinate_plan.json"
+    signature=digest(reg)
+    if json.loads((root/"catalogue/private_closure_binding.json").read_text())["plan_sha256"]!=signature:
+        raise ValueError("Registry changed")
+    entries=json.loads(reg.read_text())["cores"]
+    if pilot:
+        import numpy as np
+        selection=[entries[j] for j in np.linspace(0,len(entries)-1,96,dtype=int)]
+        tag="pilot96"
+    else:
+        if not 0<=start<stop<=len(entries):raise ValueError("Invalid core interval")
+        selection=entries[start:stop]
+        tag=f"{start}-{stop}"
+    t=monotonic()
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        reports=list(pool.map(core,[(root,output,e) for e in selection],chunksize=2))
+    totals={k:sum(r[k] for r in reports) for k in ("evidence_rows","linked_measurements","all_claimed_measurements")}
+    save_json(output/"public"/f"v25_member_links_{tag}_summary.json",dict(baseline=BASELINE,closure_sha256=CLOSURE,
+        registration_sha256=signature,cores=len(reports),**totals,elapsed_seconds=monotonic()-t,
+        slurm_job=os.environ["SLURM_JOB_ID"],
+        scope="Physical member-to-input alias incidences. A split alias or combined track can have multiple links; full catalogue identity requires additional conflict checks and geometric ownership."))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("base",type=Path);p.add_argument("output",type=Path)
+    p.add_argument("--workers",type=int,default=6);p.add_argument("--start",type=int,default=0)
+    p.add_argument("--stop",type=int,default=0);p.add_argument("--pilot",action="store_true")
+    a=p.parse_args()
+    if not os.getenv("SLURM_JOB_ID") or not 1<=a.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
+        p.error("Use assigned Slurm CPUs")
+    run(a.base,a.output,a.workers,a.start,a.stop,a.pilot)

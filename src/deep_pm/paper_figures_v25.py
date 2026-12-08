@@ -46,13 +46,14 @@ def sky(ax, ra, dec, values, norm, cmap, size=2.6):
     ax.set_xticklabels([str((270-t)%360) for t in ticks],fontsize=7)
     ax.set_yticks(np.deg2rad(np.arange(-75,76,15)))
     ax.tick_params(axis="y", labelsize=7)
+    ax.tick_params(axis="x", pad=1)
     ax.grid(True,ls="--",lw=.35,color=".70",zorder=0)
     gal=SkyCoord(l=np.linspace(0,360,721)*u.deg,b=np.zeros(721)*u.deg,frame="galactic").icrs
     g_lon, g_lat = sky_lon(gal.ra.deg),gal.dec.rad
     for idx in np.split(np.arange(len(g_lon)),np.nonzero(abs(np.diff(g_lon))>np.pi)[0]+1):
         ax.plot(g_lon[idx],g_lat[idx],color="#8347a0",lw=.7,zorder=4)
     # Anchor the caption to a smooth, visible segment of the projected b=0 line.
-    i=np.argmin(abs(g_lon+.85)+.4*abs(g_lat-.38))
+    i=np.argmin(np.hypot(g_lon+.12,g_lat+.30))
     xy=ax.transData.transform(np.column_stack((g_lon[i:i+2],g_lat[i:i+2])))
     dx,dy=xy[1]-xy[0]
     angle=(np.degrees(np.arctan2(dy,dx))+90)%180-90
@@ -107,9 +108,9 @@ def mesh(ax, dist, x, y, norm):
     return ax.pcolormesh(x,y,np.ma.masked_equal(count,0),cmap="Spectral_r",norm=norm,rasterized=True)
 
 
-def trend(ax, dist, edges):
+def trend(ax, dist, edges, step=1):
     n, median, spread = np.asarray(dist["trend"],dtype=float).T
-    keep=np.isfinite(median)
+    keep=np.isfinite(median) & (np.arange(len(n))%step==0)
     centers=(np.asarray(edges[1:])+edges[:-1])*.5
     ax.errorbar(centers[keep],median[keep],yerr=spread[keep],
                 fmt="^",color="#c51625",ecolor="black",ms=2.7,lw=.65,zorder=3)
@@ -149,7 +150,8 @@ def s82_motion(summary, output):
         mesh(bottom,data[axis]["residual"],edges,edges,norm)
         top.plot(edges,edges,"k--",lw=.7)
         bottom.axhline(0,ls="--",lw=.7,color="black")
-        trend(bottom,data[axis]["residual"],edges)
+        trend(top,data[axis]["motion"],edges,4)
+        trend(bottom,data[axis]["residual"],edges,4)
         top.set_aspect("equal",adjustable="box")
         top.set_ylabel(rf"HLC ${AXES[i]}$ {UNIT}")
         bottom.set_ylabel(rf"$\Delta {AXES[i]}$ {UNIT}")

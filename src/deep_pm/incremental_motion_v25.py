@@ -168,22 +168,33 @@ def core(task):
     return proof
 
 
-def run(base, output, workers):
+def run(base, output, workers, stripe82=False):
     root=base/"joint"
     if digest(root/"catalogue/v22_catalogue_ownership_summary.json")!=CLOSURE:
         raise ValueError("Wrong science closure")
     registry=root/"registration/private_full_coordinate_plan.json"
     entries=json.loads(registry.read_text())["cores"]
-    pilot=[entries[i] for i in np.linspace(0,len(entries)-1,8,dtype=int)]
+    available=entries
+    if stripe82:
+        available=[e for e in entries if abs(np.mean(e["spec"]["dec"]))<=1.1 and
+                   abs((np.mean(e["spec"]["ra"])+180)%360-180)<=50]
+    if len(available)<8:
+        raise ValueError("Insufficient registered pilot cores")
+    pilot=[available[i] for i in np.linspace(0,len(available)-1,8,dtype=int)]
     start=monotonic()
+    cache=output/"stripe82-pilot" if stripe82 else output
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        rows=list(pool.map(core,[(root,output,entry,list(neighbors(entry,entries))) for entry in pilot]))
+        rows=list(pool.map(core,[(root,cache,entry,list(neighbors(entry,entries))) for entry in pilot]))
     totals={}
     for name in ("modes","exit_counts","finite_shapes"):
         tally=Counter()
         for row in rows:tally.update(row[name])
         totals[name]=dict(tally)
-    save_json(output/"public/v25_incremental_candidates_summary.json",dict(baseline=BASELINE,closure_sha256=CLOSURE,
+    if stripe82:
+        from .incremental_s82_v25 import validate
+        validate(root,cache,output,pilot)
+    name="v25_incremental_s82_summary.json" if stripe82 else "v25_incremental_candidates_summary.json"
+    save_json(output/"public"/name,dict(baseline=BASELINE,closure_sha256=CLOSURE,
         cores=len(rows),elapsed_seconds=monotonic()-start,**totals,
         qualified_detections=sum(r["qualified_detections"] for r in rows),
         qualified_without_component=sum(r["qualified_without_component"] for r in rows),
@@ -195,7 +206,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("base",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--workers",type=int,default=4)
+    p.add_argument("--stripe82",action="store_true")
     a=p.parse_args()
     if not os.getenv("SLURM_JOB_ID") or not 1<=a.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
         p.error("Use assigned Slurm CPUs")
-    run(a.base,a.output,a.workers)
+    run(a.base,a.output,a.workers,a.stripe82)

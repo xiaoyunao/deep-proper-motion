@@ -4,7 +4,8 @@ set -euo pipefail
 base="${PSCRATCH:?}/deep-proper-motion"
 work="$base/v2.5"
 source "$base/v2.4/runtime24.sh"
-export PYTHONPATH="$(cd "$(dirname "${BASH_SOURCE[0]}")/../src" && pwd):$PYTHONPATH"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export PYTHONPATH="$PWD/src:$PYTHONPATH"
 export TMPDIR="$work/tmp" MPLCONFIGDIR="$work/mpl"
 mkdir -p "$TMPDIR" "$MPLCONFIGDIR"
 module=$1

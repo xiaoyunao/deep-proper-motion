@@ -1,3 +1,7 @@
+# v2.5 全源母表、暗端完整性与测量零点
+
+依照 2026-12-08 交接推进一个科研阶段。基线为 54c9ce5。先做全形态别名/成员链接和 Xiao 同足迹数量、S82 暗端损失，随后估计固定参考图下的缺失有限解和独立星系零点，再决定正式模型和全域代价。所有步骤共享 9.443 CPU 节点小时新增上限。[交接文档](docs/next_stage_20261208.md) · [本阶段运行和目录字段](docs/running_v25.md)
+
 # v2.4 完整共同足迹与 Stripe 82
 
 v2.4 已完成。18,110 个注册来源块、全域唯一归属、Stripe 82 恒星、全域严格 QSO、限定 physical-r 对照、同步公共参考、扫描组敏感性和六组主图均已有最终回执。实际计费 38.557 / 48 CPU 节点小时。当前科研版本适用于普通暗源研究；群体绝对运动和空间零点随观测条件评价。[中文结论](reports/experiment_A_v2.4_full_footprint.md) · [紧凑总表](reports/v24_science_table.md) · [发布清单](results/summary/v24_final_public_release_summary.json) · [复现入口](docs/running_v24.md)

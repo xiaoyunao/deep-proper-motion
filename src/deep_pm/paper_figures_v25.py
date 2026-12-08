@@ -35,7 +35,7 @@ def sky_lon(ra):
     return -np.deg2rad((np.asarray(ra)-270.+180.)%360.-180.)
 
 
-def sky(ax, ra, dec, values, norm, cmap, size=2.6):
+def sky(ax, ra, dec, values, norm, cmap, size=.8):
     lon = sky_lon(ra)
     dec=np.asarray(dec)
     finite = np.isfinite(values)
@@ -95,7 +95,7 @@ def qso_maps(data, output):
                 ra,dec=hp.pix2ang(data["map_definition"]["healpix_nside"], [c["pixel"] for c in cells],lonlat=True)
                 values=np.array([c["improvement_percent"][kind] if gain
                                  else c["catalogues"]["ours"]["median"][int(kind=="north")] for c in cells])
-                plot=sky(ax[row,col],ra,dec,values,TwoSlopeNorm(0,-limit,limit),"RdBu" if gain else "jet",2.2)
+                plot=sky(ax[row,col],ra,dec,values,TwoSlopeNorm(0,-limit,limit),"RdBu" if gain else "jet",.9)
                 if row==0:ax[row,col].set_title(f"${lo}\\leq r<{lo+1}$",pad=7)
             label = (f"P68 improvement over {'Xiao' if kind=='xiao' else 'NSC DR2'} (%)" if gain
                      else rf"Median ${AXES[row]}$ {UNIT}")
@@ -142,7 +142,7 @@ def s82_motion(summary, output):
     edges=summary["bins"]["s82_pm"]
     data=summary["s82"]["axes"]
     norm=LogNorm(1,max(np.max(v[k]["count"]) for v in data.values() for k in ("motion","residual")))
-    fig,axs=plt.subplots(2,2,figsize=(7.2,5.2),sharex="col",sharey="row",
+    fig,axs=plt.subplots(2,2,figsize=(7.2,5.55),sharex="col",sharey="row",
                          gridspec_kw={"height_ratios":[3.8,1.45]},layout="constrained")
     for i,axis in enumerate("en"):
         top,bottom=axs[:,i]
@@ -152,7 +152,8 @@ def s82_motion(summary, output):
         bottom.axhline(0,ls="--",lw=.7,color="black")
         trend(top,data[axis]["motion"],edges,4)
         trend(bottom,data[axis]["residual"],edges,4)
-        top.set_aspect("equal",adjustable="box")
+        top.set_ylim(edges[0],edges[-1])
+        top.set_xlim(edges[0],edges[-1])
         top.set_ylabel(rf"HLC ${AXES[i]}$ {UNIT}")
         bottom.set_ylabel(rf"$\Delta {AXES[i]}$ {UNIT}")
         bottom.set_xlabel(rf"This work ${AXES[i]}$ {UNIT}")

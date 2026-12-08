@@ -54,7 +54,8 @@ def validate(root, cache, output, entries):
     candidates=pd.DataFrame(records,columns=["ra","dec","valid","inc_e","inc_n","mode"])
     i,j=pair(stars,candidates)
     matched=stars.iloc[i].reset_index(drop=True)
-    matched[["inc_e","inc_n","mode"]]=candidates.iloc[j][["inc_e","inc_n","mode"]].to_numpy()
+    matched[["inc_e", "inc_n"]] = candidates.iloc[j][["inc_e", "inc_n"]].to_numpy(dtype=float)
+    matched["mode"] = candidates.iloc[j]["mode"].to_numpy()
     shifted=candidates.copy()
     shifted["ra"]=(shifted.ra+7./3600)%360
     negative,_=pair(stars,shifted)

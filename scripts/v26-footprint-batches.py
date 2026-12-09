@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 import runpy
-import sys
+import subprocess
 
 # Parent jobs are supplied from verified allocation receipts. The entire
 # optional extension is kept distinct from the canonical v2.4 catalogue.
@@ -30,6 +30,18 @@ if __name__=="__main__":
     cpus,gib,workers,qos=(256,440,64,"regular") if a.whole_node else (32,64,26,"shared")
     prior=json.loads(signed.read_text()) if signed.exists() else {}
     submit=runpy.run_path(str(here/"scripts/v25-submit.py"))["submit"]
+    dependencies = a.after
+    if a.execute:
+        ledger = set((work/"private_allocations.txt").read_text().splitlines())
+        if any(not job.isdigit() or job not in ledger for job in a.after):
+            raise ValueError("Dependency is absent from this stage's allocation ledger")
+        accounting = subprocess.check_output(["sacct","-nPX","-j",",".join(a.after),
+                                               "-o","JobIDRaw,State,ExitCode"],text=True)
+        # Completed parents can age out of slurmctld while their final receipts
+        # and sacct states persist. Keep every other dependency in Slurm.
+        completed = {row[0] for line in accounting.splitlines()
+                     if len(row := line.split("|"))>=3 and row[1:3]==["COMPLETED","0:0"]}
+        dependencies = [job for job in a.after if job not in completed]
     for i in range(a.count):
         lo=len(entries)*i//a.count
         hi=len(entries)*(i+1)//a.count
@@ -49,7 +61,7 @@ if __name__=="__main__":
         from contextlib import redirect_stdout
         out=io.StringIO()
         with redirect_stdout(out):
-            submit(work,cpus,gib,150,"inc-"+str(i),args,False,a.after,budget=40.,reserve=2.,prefix="dpm26",qos=qos)
+            submit(work,cpus,gib,150,"inc-"+str(i),args,False,dependencies,budget=40.,reserve=2.,prefix="dpm26",qos=qos)
         job=out.getvalue().split()[0]
         if not job.isdigit():
             raise RuntimeError("Expected a Slurm allocation")

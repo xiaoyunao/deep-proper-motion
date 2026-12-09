@@ -24,7 +24,7 @@ from .io import digest, save_json
 from .paper_readout_v25 import BASELINE, CLOSURE
 from .pilot_production import make_tracks
 from .precision_v03 import calibration_groups
-from .selection_semantics import morphology_state
+from .selection_semantics import morphology_state, survey_shapes, time_exit
 from .standard_motion import icrs_motion
 
 GATE=1000.
@@ -54,7 +54,7 @@ def prior_claims(root, adjacent):
     return taken
 
 
-def component_candidates(frame, fitting, spec, graph_path):
+def component_candidates(frame, fitting, spec, graph_path, *, native_modes=False, cached_finite=None):
     center,solution,names,draws,signature=reference_context(str(graph_path))
     support,_=local_support(frame.ra_deg,frame.dec_deg,center,frame["group"].to_numpy(),names,draws)
     xy=project(frame.ra_deg,frame.dec_deg,center)
@@ -90,7 +90,16 @@ def component_candidates(frame, fitting, spec, graph_path):
         alternatives=set(j for hits in adjacent for j in hits)-set(ix)
         competing=any(exp[j] in exp[ix] or fitting[j] for j in alternatives)
         if competing:row.update(status="association_ambiguous",association_risk=True)
-        if competing or len(pre)<2 or np.ptp(time[pre])<=0 or np.all(survey[pre]=="SDSS"):
+        if native_modes:
+            shapes = survey_shapes(survey[pre],point[pre])
+            row.update(shapes)
+            row["morphology"] = shapes["nsc_class_star"]
+            exit_status = time_exit(survey[pre],exp[pre],time[pre],allow_sdss_only=True)
+            if exit_status and not competing:
+                row["status"] = exit_status
+        else:
+            exit_status = len(pre)<2 or np.ptp(time[pre])<=0 or np.all(survey[pre]=="SDSS")
+        if competing or exit_status:
             yield row
             continue
         # Any eligible detection claimed by v2.4 belongs to the frozen blind
@@ -99,6 +108,17 @@ def component_candidates(frame, fitting, spec, graph_path):
             row.update(status="v24_claim_conflict",association_risk=True)
             yield row
             continue
+        if cached_finite:
+            key = member_key(index[pre].tolist())
+            if key in cached_finite:
+                previous = cached_finite[key]
+                if previous["component"] != signature or previous["detection_ids"] != index[pre].tolist():
+                    raise ValueError("Changed graph or ordering of frozen fitted members")
+                flags = [k for k in previous["quality_flags"] if k != "extended_or_unknown_shape"]
+                if not row["morphology"]["valid_only_pass"]:
+                    flags.append("extended_or_unknown_shape")
+                yield dict(previous, **shapes, morphology=row["morphology"], quality_flags=flags)
+                continue
         row["time_baseline_yr"]=float(np.ptp(time[pre]))
         try:
             model=fit_vector_motion(fixed[pre],time[pre],sigma[pre],2015.5)
@@ -123,6 +143,8 @@ def component_candidates(frame, fitting, spec, graph_path):
             continue
         two_surveys=len(set(survey[pre]))==2
         mode=("joint_multi_epoch" if len(pre)>2 else "joint_two_epoch") if two_surveys else "nsc_only"
+        if native_modes and np.all(survey[pre]=="SDSS"):
+            mode = "sdss_only"
         residual=np.sqrt(np.einsum("ni,nij,nj->n",model.residual,np.linalg.inv(sigma[pre]),model.residual))
         flags=[]
         if len(pre)==2:flags.append("zero_residual_dof")

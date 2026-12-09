@@ -1,0 +1,64 @@
+{
+  "sample": "all",
+  "origins": 18110,
+  "boundary_supplement": true,
+  "baseline": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "states": {
+    "finite_candidate": 408733435,
+    "association_ambiguous": 1743891,
+    "cross_owner_deferred": 15120827,
+    "outside_registered_footprint": 4991374,
+    "numerical_covariance": 22938,
+    "no_reference": 13802297,
+    "one_supported_detection": 261783295,
+    "v24_claim_conflict": 85663996
+  },
+  "modes": [
+    {
+      "mode": "joint_multi_epoch",
+      "candidates": 142374987,
+      "closed": 141934748,
+      "long_joint": 90498404,
+      "old_positional_competition": 0,
+      "new_positional_competition": 440239,
+      "shared_detection": 0,
+      "inconsistent_same_members": 0
+    },
+    {
+      "mode": "joint_two_epoch",
+      "candidates": 9468690,
+      "closed": 9401850,
+      "long_joint": 0,
+      "old_positional_competition": 0,
+      "new_positional_competition": 66840,
+      "shared_detection": 0,
+      "inconsistent_same_members": 0
+    },
+    {
+      "mode": "nsc_only",
+      "candidates": 251369205,
+      "closed": 250103766,
+      "long_joint": 0,
+      "old_positional_competition": 29824,
+      "new_positional_competition": 1235654,
+      "shared_detection": 0,
+      "inconsistent_same_members": 0
+    },
+    {
+      "mode": "sdss_only",
+      "candidates": 5520553,
+      "closed": 5445364,
+      "long_joint": 0,
+      "old_positional_competition": 1072,
+      "new_positional_competition": 74118,
+      "shared_detection": 0,
+      "inconsistent_same_members": 0
+    }
+  ],
+  "implementation": "c3a00d9fe753a7e77e3d10396fb29d585dc981050ec9295d09ddef68df9b1e4f",
+  "catalogue_sha256": "bc33acd29ad9ca069b2a4fbe2a357788c3464fe5dbc0608f0fd940a78c28a49a",
+  "part_manifest": "c93afc100c79675d344ba2e9f02becf384a2a595e8333b23f072749b060c2e3d",
+  "raw_manifest": "d4195f3cce54693d92e5c88435ca1403bbb76adf50f130d8bcb4f792532f72ee",
+  "bound_partitions": 256,
+  "scope": "Complete physical-member and shared-detection comparisons. Exact spherical neighbours within 0.7 arcsec at J2015.5, including all adjacent cells. All inconsistent identical-member PM or reference claims are flagged and excluded from unique ground states."
+}

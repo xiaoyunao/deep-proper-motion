@@ -55,6 +55,30 @@ def grouped_qso(pair):
     return rows
 
 
+def hlc_transitions(stars):
+    rows=[]
+    for interval,part in stars.groupby("mag_bin", observed=True):
+        before=part.ours_e.notna() & part.ours_n.notna()
+        frozen=part["mode"].eq("frozen_m0")
+        added=part.long_joint.fillna(False) & ~frozen
+        expanded=frozen | added
+        newly=~before & expanded
+        lost=before & ~expanded
+        if int(expanded.sum()-before.sum())!=int(newly.sum()-lost.sum()):
+            raise ValueError("HLC opportunity transitions do not conserve stars")
+        record=dict(magnitude=str(interval),opportunity=len(part),before=int(before.sum()),
+                    expanded=int(expanded.sum()),retained_original=int((before & frozen).sum()),
+                    reassigned_to_added_long=int((before & added).sum()),
+                    new_m0_counterpart=int((~before & frozen).sum()),
+                    previously_missing_added_long=int((~before & added).sum()),
+                    lost_from_expanded=int(lost.sum()),
+                    lost_with_other_finite=int((lost & part["mode"].notna()).sum()),
+                    net_gain=int(expanded.sum()-before.sum()))
+        record["previously_missing_delta"]=stellar_stats(part.loc[~before & added],"inc")
+        rows.append(record)
+    return rows
+
+
 def run(base):
     work=base/"v2.6"
     closure=work/"closure/all-owners"
@@ -104,10 +128,13 @@ def run(base):
     hrows=[]
     for (interval,mode),part in h.groupby(["mag_bin","quality_mode"],observed=True):
         hrows.append(dict(magnitude=str(interval),mode=mode,**stellar_stats(part,"inc")))
+    retained_qso=int(current.q.isin(original.q).sum())
     save_json(work/"public/v26_ground_mode_validation_summary.json",dict(
         blind_qso=grouped_qso(current),spectral_parent=len(parent),m0_alone=len(original),
         combined_matches=len(current),combined_counts=current.quality_mode.value_counts().to_dict(),
-        fixed_hlc_opportunities=len(h),hlc=hrows,closure=binding["catalogue_sha256"],
+        fixed_hlc_opportunities=len(h),hlc=hrows,hlc_transitions=hlc_transitions(h),
+        spectral_changes=dict(retained=retained_qso,previously_missing=len(current)-retained_qso,
+                              lost=len(original)-retained_qso),closure=binding["catalogue_sha256"],
         private_qso_sha256=digest(pairs),private_hlc_sha256=hlc["private_pairs"],
         scope="Final J2015.5 ground solutions jointly compete for pre-frozen spectral and HLC identities. Mode-specific populations differ; strict three-catalogue summaries use identical spectra within each cell. HLC differences include external error and shared SDSS positions."))
 

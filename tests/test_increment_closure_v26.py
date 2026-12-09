@@ -101,3 +101,18 @@ def test_parallel_tracks_preserve_skips_order_and_values():
 
     tracks = list(range(1500))
     assert list(parallel_rows(evaluate, tracks, 3)) == list(evaluate(tracks))
+
+
+def test_fixed_star_transitions_separate_reassignment_and_new_recovery():
+    from deep_pm.mode_validation_v26 import hlc_transitions
+
+    stars = pd.DataFrame({
+        "mag_bin": ["22.5-23"]*5, "mode": ["frozen_m0","joint_multi_epoch","joint_multi_epoch","nsc_only",None],
+        "long_joint": [False,True,True,False,False], "ours_e": [1.,1.,None,1.,None],
+        "ours_n": [2.,2.,None,2.,None], "inc_e": 1., "inc_n": 2., "pm_e": 0., "pm_n": 0.,
+    })
+    row, = hlc_transitions(stars)
+    assert row["before"] == row["expanded"] == 3
+    assert row["reassigned_to_added_long"] == row["previously_missing_added_long"] == 1
+    assert row["lost_with_other_finite"] == row["lost_from_expanded"] == 1
+    assert row["previously_missing_delta"]["n"] == 1

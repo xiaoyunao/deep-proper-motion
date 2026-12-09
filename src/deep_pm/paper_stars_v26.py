@@ -9,7 +9,7 @@ from .paper_figures_v25 import AXES, STYLE, UNIT, read, save
 
 def plot(stripe, gps, output):
     sources = []
-    for path, pops in [(stripe, [("original","S82 HLC, M0"),("new_long","S82 HLC, recovered")]),
+    for path, pops in [(stripe, [("original","S82 HLC, M0"),("new_long","S82 HLC, added long-baseline")]),
                        (gps, [("blind_common","GPS1+, M0")])]:
         if path is None:
             continue

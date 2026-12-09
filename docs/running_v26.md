@@ -33,3 +33,9 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 在全域 `candidate_ledger` 查询原始退出原因时，`status=cross_owner_deferred` 指来源块的中间状态。应读取 `final_disposition` 和 `final_ground_key` 判断该候选是否已由另一核心接收。对照记录保留原始成员键、来源核心和归属修订，候选退出行数与最终唯一物理源数分别计账。
 
 全域 HLC 共同竞争完成后运行 `mode_validation_v26`。原推荐、增量长基线、其余联合双／多历元与两种单巡天模式分别统计。以旧 M0 单独参加匹配时重现 1,607,072 个正式光谱对象作为基准，再读取全体有限候选的竞争结果。每档和外部星表的三方比较均固定在该档的同一批光谱对象上。
+
+### 密集来源与回执读回
+
+当一个来源内的拟合成为节点的主要耗时时，可在独占的已登记来源上运行 `dense_increment_v26 WORKERS CORE`。它先生成完整的球面候选和邻源竞争集合，再将独立轨迹分给同一计算节点上的进程，按原始顺序写出成员、稳健权重、自行和协方差。以 `--compare` 对已有签名的来源复算，可逐字节核对 Parquet。一个 0.6 GiB 真实输入的四进程复算重现了串行 SHA。此比较使用 PScratch 上的临时输出。
+
+常规分片的 `footprint_increment_v26 SHARD 6 WORKERS --defer CORE ...` 可避开另行处理的密集来源。所有子任务完成后，在相同分片上用 `--verify-only` 流式核对输入与边界 SHA，并生成该完整分片的汇总。只有 `.part` 的来源仍待恢复。若原分片超时只剩一个来源，`dense_increment_v26 WORKERS CORE --readback-shard SHARD` 可完成它，并保留同分片其余已签名结果。利用正在计费的节点补算时，负责相同来源的备用作业须等待前一分配结束，避免两个进程写同一分区。

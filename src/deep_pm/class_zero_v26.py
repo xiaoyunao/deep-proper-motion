@@ -68,7 +68,8 @@ def run(work):
             row=dict(eligible=len(selected),matched_sources=int(good.n.sum()),cells=len(good),
                      independent_runs=int(good.run.nunique()),matched_galaxies=int(good.galaxies.sum()))
             if len(good):
-                row["target_minus_galaxy_median_p16_p50_p84"]=[weighted(good.te-good.ge,good.n),weighted(good.tn-good.gn,good.n)]
+                row["target_minus_galaxy_median_p16_p50_p84"]=[
+                    weighted(good[t]-good[g],good["n"]) for t,g in (("te","ge"),("tn","gn"))]
             stats[group+"/"+name]=row
     save_json(work/"public/v26_class_zero_summary.json",dict(samples=stats,
         galaxy_input=digest(galaxy),target_input=digest(target),held_total=gr["count"],

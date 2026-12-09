@@ -37,11 +37,18 @@ def read_release(path):
         # The official product itself encodes successful afterburner/redrock
         # identifications. Preserve available quality columns for later use.
         columns = sorted(required | (names & {"ZERR","SPECTYPE","IS_QSO_QN",
-                          "IS_QSO_MGII","COADD_FIBERSTATUS","TSNR2_QSO","Z_QN","TILEID","SPECTYPE_RR"}))
+                          "IS_QSO_MGII","COADD_FIBERSTATUS","TSNR2_QSO","Z_QN","TILEID","SPECTYPE_RR","QSO_MASKBITS","QSO_MASK"}))
+        # This release stores SPECTYPE as a variable-length FITS heap array.
+        # Astropy 5 loses the heap/bytes context on row slices. Retain its
+        # physical FITS row link; explicit numeric classifier bits are read here.
+        columns=[k for k in columns if "P" not in str(hdus["QSO_CAT"].columns[k].format) and "Q" not in str(hdus["QSO_CAT"].columns[k].format)]
+        if not required<=set(columns):
+            raise ValueError("Required science columns need a variable-length reader")
         tables = []
         for start in range(0,len(data),200000):
             records=data[start:start+200000]
             cells = {k:np.asarray(records[k]).astype(records[k].dtype.newbyteorder("=")) for k in columns}
+            cells["release_row"]=np.arange(start,start+len(records),dtype=np.int64)
             tables.append(pd.DataFrame(cells))
     return pd.concat(tables,ignore_index=True)
 

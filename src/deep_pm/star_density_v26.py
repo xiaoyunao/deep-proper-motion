@@ -1,0 +1,77 @@
+"""Publish binned PM comparisons and opportunity denominators from private stellar pairs."""
+import os
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .io import digest, save_json
+from .reference_visits_v26 import read
+
+EDGES = np.linspace(-40., 40., 81)
+MAG = [19., 20., 21., 22., 22.5, 23.]
+
+
+def joint(frame, magnitude, ours, external):
+    mag = frame[magnitude].to_numpy(float)
+    xy = frame[list(ours)].to_numpy(float)
+    ref = frame[list(external)].to_numpy(float)
+    good = np.isfinite(xy).all(axis=1) & np.isfinite(ref).all(axis=1) & np.isfinite(mag)
+    hist = []
+    selection = good & (mag >= 21.) & (mag < 23.)
+    for k in range(2):
+        counts = np.histogram2d(ref[selection,k], xy[selection,k], bins=(EDGES,EDGES))[0]
+        hist.append(counts.astype(int))
+    bins = []
+    for lo, hi in zip(MAG[:-1], MAG[1:]):
+        take = good & (mag >= lo) & (mag < hi)
+        if not take.any():
+            bins.append(dict(lo=lo, hi=hi, n=0))
+            continue
+        delta = xy[take] - ref[take]
+        med = np.median(delta, axis=0)
+        radii = np.linalg.norm(delta, axis=1)
+        bins.append(dict(lo=lo, hi=hi, n=int(take.sum()), median=med,
+                         nmad=1.4826*np.median(abs(delta-med),axis=0), p68=np.quantile(radii,.68),
+                         above20=int((radii>20.).sum())))
+    return dict(total=int(good.sum()), dark=int(selection.sum()),
+                in_plot=[int(h.sum()) for h in hist], counts=hist, bins=bins)
+
+
+def run(base, dataset):
+    work = base/"v2.6"
+    if dataset == "gps1":
+        receipt = work/"public/v26_gps1_verified_summary.json"
+        match = work/"private_gps1_verified/matches.parquet"
+        verify = read(receipt)
+        stars = pd.read_parquet(match)
+        if len(stars) != verify["unique_matches"] or stars.objID.duplicated().any() or stars.src.duplicated().any():
+            raise ValueError("GPS1+ identities disagree")
+        valid = stars.e_pmxRA.gt(0) & stars.e_pmxDE.gt(0)
+        output = {"blind_common": joint(stars[valid], "rmag", ("pm_e","pm_n"), ("pmxRA","pmxDE"))}
+    else:
+        receipt = work/"public/v26_stripe82_final_summary.json"
+        match = work/"closure/s82/private_hlc_increment.parquet"
+        if digest(match) != read(receipt)["private_pairs"]:
+            raise ValueError("HLC pairs changed")
+        stars = pd.read_parquet(match)
+        if stars.identity.duplicated().any():
+            raise ValueError("Nonunique HLC denominator")
+        ordinary = stars.ours_e.notna() & stars.ours_n.notna()
+        extra = (~ordinary) & stars.long_joint.fillna(False)
+        output = {"original":joint(stars[ordinary], "r", ("ours_e","ours_n"), ("pm_e","pm_n")),
+                  "new_long":joint(stars[extra], "r", ("inc_e","inc_n"), ("pm_e","pm_n"))}
+    save_json(work/f"public/v26_{dataset}_density_summary.json",
+              dict(receipt=digest(receipt), pair_sha256=digest(match), edges=EDGES,
+                   magnitude_range_for_density=[21.,23.], populations=output,
+                   unit="mas/yr; away from the plotted axes all valid pairs remain in the magnitude statistics"))
+
+
+if __name__ == "__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dataset", choices=["gps1","s82"])
+    args=parser.parse_args()
+    if not os.getenv("SLURM_JOB_ID"):
+        parser.error("Use Slurm")
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.dataset)

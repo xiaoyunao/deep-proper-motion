@@ -35,7 +35,7 @@ def run(base,sample):
     for entry in entries:
         p=source/(entry["core"]+".parquet")
         proof=read(p.with_suffix(".json"))
-        if digest(p)!=proof["sha256"] or proof["ticket"]["source"]!=entry["source_receipt_sha256"]:
+        if digest(p)!=proof["sha256"] or proof["ticket"]["input"]!=entry["source_receipt_sha256"]:
             raise ValueError("Changed candidate partition")
         files.append(str(p))
     model=digest(Path(__file__))

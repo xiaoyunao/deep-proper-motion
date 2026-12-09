@@ -1,0 +1,100 @@
+{
+  "samples": {
+    "DR3/bright": {
+      "eligible": 1556827,
+      "matched_sources": 25488,
+      "cells": 1311,
+      "independent_runs": 308,
+      "matched_galaxies": 35310,
+      "target_minus_galaxy_median_p16_p50_p84": [
+        [
+          -2.259386567234584,
+          -0.49023916555471553,
+          1.4382423402787425
+        ],
+        [
+          -1.6222176876852914,
+          0.11275457729556237,
+          2.0871710581953153
+        ]
+      ]
+    },
+    "DR3/21-22": {
+      "eligible": 55,
+      "matched_sources": 0,
+      "cells": 0,
+      "independent_runs": 0,
+      "matched_galaxies": 0
+    },
+    "DR3/22-23": {
+      "eligible": 1,
+      "matched_sources": 0,
+      "cells": 0,
+      "independent_runs": 0,
+      "matched_galaxies": 0
+    },
+    "HLC/21-22": {
+      "eligible": 110104,
+      "matched_sources": 90168,
+      "cells": 1615,
+      "independent_runs": 50,
+      "matched_galaxies": 153216,
+      "target_minus_galaxy_median_p16_p50_p84": [
+        [
+          -2.063591353110815,
+          -1.0363899672665127,
+          0.2697904778234585
+        ],
+        [
+          -0.40034964148125685,
+          0.6283209056145057,
+          1.6978743756482313
+        ]
+      ]
+    },
+    "HLC/22-23": {
+      "eligible": 17914,
+      "matched_sources": 0,
+      "cells": 0,
+      "independent_runs": 0,
+      "matched_galaxies": 0
+    },
+    "QSO/bright": {
+      "eligible": 11,
+      "matched_sources": 0,
+      "cells": 0,
+      "independent_runs": 0,
+      "matched_galaxies": 0
+    },
+    "QSO/21-22": {
+      "eligible": 22929,
+      "matched_sources": 11759,
+      "cells": 1980,
+      "independent_runs": 345,
+      "matched_galaxies": 336520,
+      "target_minus_galaxy_median_p16_p50_p84": [
+        [
+          -2.3039990006448545,
+          -0.09846445582473085,
+          1.8681821368854916
+        ],
+        [
+          -2.089341834781833,
+          -0.047554071039488055,
+          1.839248894874041
+        ]
+      ]
+    },
+    "QSO/22-23": {
+      "eligible": 7534,
+      "matched_sources": 0,
+      "cells": 0,
+      "independent_runs": 0,
+      "matched_galaxies": 0
+    }
+  },
+  "galaxy_input": "9ee08e461f1dcc9346a0659aee7fd54aa921a15b100bc6c07fb7daa60d9eab76",
+  "target_input": "325c527bdcd27489e5bc4caf31897091a61f6400894b1f1f2f990b0da83a5fd6",
+  "held_total": 12940040,
+  "definition": "M0 per-cell median target minus galaxy PM residual, source-count weighted across common cells. Native observed SDSS r/g-i in 0.5 mag bins, same dominant early run, NSIDE8, one/multi SDSS run and 5 yr span bins. At least 3 targets and 15 galaxies per cell. Percentiles measure spatial/condition spread, not independent-source confidence intervals. Stellar external residuals also contain error in their reference PM."
+}

@@ -19,7 +19,7 @@ def plot(source,output):
         for i,key in enumerate(["median","nmad"]):
             values=np.array([c[key] for c in cells])
             limit=max(.1,np.ceil(np.quantile(abs(values),.98)*2)/2)
-            norm=TwoSlopeNorm(0,-limit,limit) if i==0 else Normalize(0,limit)
+            norm=TwoSlopeNorm(0,-4,4) if i==0 else Normalize(0,limit)
             for j in range(2):
                 points=sky(axes[i,j],ra,dec,values[:,j],norm,"RdBu_r" if i==0 else "magma_r",2.0)
                 axes[i,j].set_title(rf"$ {AXES[j]} $",pad=5)

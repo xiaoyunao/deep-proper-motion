@@ -108,7 +108,13 @@ def one(task):
                     selected[k]=row
     ids={d for r in selected.values() for d in r["detection_ids"]}
     cols=["detection_id","ra_deg","dec_deg","exposure_id","survey","instrument","band","observation_time","sigma_east_mas","sigma_north_mas","color"]
-    data=pd.concat([c[c.detection_id.isin(ids)] for c in pd.read_csv(source/"detections.csv",usecols=cols,chunksize=130000)],ignore_index=True)
+    diagnostics=["magnitude","fwhm","morphology","nchild"]
+    data=pd.concat([c[c.detection_id.isin(ids)] for c in pd.read_csv(
+        source/"detections.csv",usecols=lambda c:c in cols or c in diagnostics,
+        chunksize=130000,low_memory=False)],ignore_index=True)
+    for c in diagnostics:
+        if c not in data:
+            data[c]=np.nan
     archive=os.environ.get("DPM_SDSS_SAS")
     ri,_=published_ri(source,data.loc[data.survey.eq("SDSS"),"detection_id"],archive)
     data["psf_ri"]=data.detection_id.map(ri)
@@ -137,6 +143,16 @@ def one(task):
         active=ix>=0
         ctrl[active]=m["null"][ix[active]]
         alt[active]+=m["color"][ix[active]]
+        early_mask=f.survey.eq("SDSS")
+        covariates=pd.DataFrame(index=f.index)
+        for output_col,input_col,mask,low,high in (
+            ("r_sdss","magnitude",early_mask,10,35), ("gi","color",early_mask,-1,4),
+            ("seeing","fwhm",~early_mask,.1,15), ("shape","morphology",~early_mask,0,1),
+            ("airmass","airmass_geometry",~early_mask,1,5), ("nchild","nchild",early_mask,0,100),
+        ):
+            values=pd.to_numeric(f[input_col],errors="coerce")
+            covariates[output_col]=values.where(mask & values.between(low,high))
+        per_source=covariates.groupby(f.reference).median()
         for k,indices in f.groupby("reference").indices.items():
             row=rows[k]
             obs=f.iloc[indices]
@@ -208,12 +224,13 @@ def one(task):
                     propagated[mi*2:mi*2+2]=np.sqrt(np.diag(total)).tolist()
                     if mi:
                         common_pm=pm_response.astype(np.float32).ravel()
+            diagnostics=[*row["position_deg"],span,*per_source.loc[k]]
             for sample,mag,e,n in targets[k]:
                 truth=np.array([e,n])
                 ew,ns=row["pm_error_masyr"]
                 output.append([sample,mag,run,int(row["information"]["sdss_physical_runs"]),bool(supported[indices].any()),
-                               *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns,photo_cov[0,0],photo_cov[0,1],photo_cov[1,1],*propagated,colour_complete,graph,common_pm])
-    pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn","colour_var_e","colour_cov_en","colour_var_n","null_se","null_sn","alt_se","alt_sn","target_colour_complete","graph","candidate_draws"]).to_parquet(dest,index=False)
+                               *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns,photo_cov[0,0],photo_cov[0,1],photo_cov[1,1],*propagated,colour_complete,graph,common_pm,*diagnostics])
+    pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn","colour_var_e","colour_cov_en","colour_var_n","null_se","null_sn","alt_se","alt_sn","target_colour_complete","graph","candidate_draws","ra","dec","span","r_sdss","gi","seeing","shape","airmass","nchild"]).to_parquet(dest,index=False)
     contribution=folder/(name+".band.parquet")
     pd.DataFrame(by_band,columns=["sample","mag","run","run_count","span","kind","visits","e","n"]).to_parquet(contribution,index=False)
     save_json(proof,dict(ticket=ticket,sha=digest(dest),band_sha=digest(contribution),rows=len(output),bright_schema=has_dr3))

@@ -11,7 +11,8 @@ EXTRA = 0.25  # reserved until the final summary is ready
 OPS = runpy.run_path(str(Path(__file__).with_name("dispatch-v24-intake.py")))
 
 
-def submit(work, cpus, gib, minutes, name, launcher_args, final, after):
+def submit(work, cpus, gib, minutes, name, launcher_args, final, after, *,
+           budget=BUDGET, reserve=EXTRA, prefix='dpm25', qos='shared'):
     work.mkdir(parents=True, exist_ok=True)
     (work / "logs").mkdir(exist_ok=True)
     ledger = work / "private_allocations.txt"
@@ -20,16 +21,16 @@ def submit(work, cpus, gib, minutes, name, launcher_args, final, after):
         usage = OPS["accounts"](work) if ledger.exists() and ledger.stat().st_size else {}
         committed = sum(value[2] for value in usage.values())
         bound = min(256, max(2*cpus, 2*gib))*minutes/15360
-        if committed + bound > BUDGET - (0 if final else EXTRA):
+        if committed + bound > budget - (0 if final else reserve):
             raise ValueError(f"Budget: {committed:.4f} committed plus {bound:.4f} CPU-node-hours")
         if OPS["scratch_fraction"]() >= .95:
             raise ValueError("PScratch quota check")
         if after and not all(job in usage for job in after):
-            raise ValueError("Dependency must already be in the v2.5 allocation ledger")
+            raise ValueError("Dependency must already be in this stage's allocation ledger")
         dependencies = ["--dependency=afterok:"+":".join(after),"--kill-on-invalid-dep=yes"] if after else []
-        argv = ["sbatch",*dependencies,"--parsable","-A",os.environ["DPM_ACCOUNT"],"-q","shared","-C","cpu",
+        argv = ["sbatch",*dependencies,"--parsable","-A",os.environ["DPM_ACCOUNT"],"-q",qos,"-C","cpu",
                 "-N1","-n1","-c",str(cpus),"--mem",f"{gib}G","-t",str(minutes),
-                "-J",f"dpm25-{name}","-o",str(work / "logs/%x-%j.log"),*launcher_args]
+                "-J",f"{prefix}-{name}","-o",str(work / "logs/%x-%j.log"),*launcher_args]
         job = OPS["command"](*argv).split(";")[0]
         if not job.isdigit():
             raise RuntimeError("No Slurm allocation identifier")

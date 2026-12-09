@@ -1,0 +1,25 @@
+"""Submit budget-bounded v2.6 allocations and reserve certification time."""
+import argparse
+import os
+from pathlib import Path
+import runpy
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--after", nargs="+", default=[])
+    p.add_argument("--final", action="store_true")
+    p.add_argument("name")
+    p.add_argument("cpus", type=int)
+    p.add_argument("gib", type=int)
+    p.add_argument("minutes", type=int)
+    p.add_argument("module")
+    p.add_argument("arguments", nargs=argparse.REMAINDER)
+    a = p.parse_args()
+    if min(a.cpus, a.gib, a.minutes) < 1 or max(a.cpus, a.gib) > 256:
+        p.error("Invalid resource request")
+    checkout = Path(__file__).resolve().parent.parent
+    work = Path(os.environ["PSCRATCH"]) / "deep-proper-motion/v2.6"
+    launcher = [str(checkout / "scripts/v26-worker.sh"), str(checkout), a.module, *a.arguments]
+    submit = runpy.run_path(str(checkout / "scripts/v25-submit.py"))["submit"]
+    submit(work, a.cpus, a.gib, a.minutes, a.name, launcher, a.final, a.after,
+           budget=40., reserve=2., prefix="dpm26")

@@ -46,8 +46,8 @@ def checked(directory,ticket):
 
 def draft(directory):
     directory.parent.mkdir(parents=True,exist_ok=True)
-    temp=directory.with_name(directory.name+"-partial-"+uuid4().hex)
-    temp.mkdir()
+    temp=directory.parent.parent/"unfinished"/directory.parent.name/(directory.name+"-"+uuid4().hex)
+    temp.mkdir(parents=True)
     return temp
 
 
@@ -59,8 +59,8 @@ def finish(temp,directory,ticket,**fields):
 
 
 def inputs_task(task):
-    work,label,entries,plan_sha=task
-    out=work/"wide-owners"/"input"/label
+    work,label,entries,plan_sha,*scope=task
+    out=work/(scope[0] if scope else "wide-owners")/"input"/label
     files=[]
     hashes=[]
     states=Counter()

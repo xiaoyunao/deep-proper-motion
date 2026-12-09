@@ -29,3 +29,16 @@ def test_moving_source_recovered_through_a_third_time_group():
     assert any(set(track)==set(range(4)) for track in tracks)
     tracks,_=generate(xy[:2],t[:2],cov[:2],survey[:2],np.array(["s","n1"]))
     assert tracks==[]
+
+
+def test_shared_target_colour_does_not_average_down_across_exposures():
+    from deep_pm.sdss_colour_cov_v26 import photometry_response
+    measurements=pd.DataFrame([[.3,.75,.016,.025,.009]], index=["SDSS:1"],
+                              columns=["ri","gi","var_ri","var_gi","cov_ri_gi"])
+    obs=pd.DataFrame({"survey":["SDSS","NSC","NSC"],"detection_id":["SDSS:1","a","b"]})
+    # Equal and opposite contributions of the same uncertain g-i must cancel.
+    influence=np.zeros((4,3,2))
+    influence[1,:,0]=[0.,1.,-1.]
+    delta=photometry_response(obs,np.ones((3,2)),np.ones(3),np.ones(3,bool),influence,
+                              np.random.default_rng(1),measurements)
+    np.testing.assert_array_equal(delta,np.zeros((48,4)))

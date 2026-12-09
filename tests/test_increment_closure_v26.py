@@ -7,6 +7,7 @@ import pandas as pd
 
 from deep_pm import increment_closure_v26 as closure
 from deep_pm.io import digest, save_json
+from deep_pm import mother_catalogue_v26 as mother
 
 
 def test_signed_inputs_and_persistent_unique_view(tmp_path, monkeypatch):
@@ -21,15 +22,20 @@ def test_signed_inputs_and_persistent_unique_view(tmp_path, monkeypatch):
     marker = catalogue / "v22_catalogue_ownership_summary.json"
     save_json(marker, {"frozen": True})
     monkeypatch.setattr(closure, "CLOSURE", digest(marker))
+    monkeypatch.setattr(mother, "CLOSURE", digest(marker))
     save_json(registry / "private_full_coordinate_plan.json",
               {"cores": [{"core": "core", "source_receipt_sha256": "original"}]})
     with duckdb.connect(str(catalogue / "catalogue.duckdb")) as db:
-        db.execute("create table accepted as select 8. as ra_deg,0. as dec_deg,? as pixel128",
+        covcols=",".join(f"{int(i==j)}.0 as cov_{i}{j}" for i in range(4) for j in range(i,4))
+        db.execute("create table accepted as select 8. as ra_deg,0. as dec_deg,? as pixel128,"
+                   "'old' as member_sha256,1 as src,'core' as owner,'core' as core,2015.5 as reference_epoch,"
+                   "1. as pm_e,1. as pm_n,3. as se_e,3. as se_n,'graph' as reference_model_sha256,"
+                   "3 as n_members,'r_existing' as kind,10. as joint_span,"+covcols,
                    [int(hp.ang2pix(128, 8., 0., lonlat=True))])
     states = [
         dict(member_key=str(i), ra=float(5+i), dec=0., mode="joint_multi_epoch", epoch=2015.5,
              pm_e=1., pm_n=2., se_e=3., se_n=2., span=10., flags=["test"], graph="graph",
-             nsc_shape="point", ids=ids, status="finite_candidate")
+             nsc_shape="point", ids=ids, covariance=[1.]*16, solution_provenance="ground_M0", status="finite_candidate")
         for i, ids in enumerate([["unique"], ["shared", "a"], ["shared", "b"], ["near-old"]])
     ]
     pd.DataFrame(states).to_parquet(part)
@@ -41,3 +47,6 @@ def test_signed_inputs_and_persistent_unique_view(tmp_path, monkeypatch):
         assert db.sql("select member_key from incremental_solutions").fetchall() == [("0",)]
         assert db.sql("select count(*) from new_states where competing_member").fetchone() == (2,)
         assert db.sql("select count(*) from new_states where old_near").fetchone() == (1,)
+    with mother.open_mother(tmp_path, "all") as db:
+        assert db.sql("select physical_id from ground order by physical_id").fetchall() == [("0",),("old",)]
+        assert db.sql("select len(covariance) from ground").fetchall() == [(16,), (16,)]

@@ -64,13 +64,13 @@ def flatten(row,comp):
         weights=row.get("robust_weight"))
 
 
-def one(task):
+def one(task, *, dispatch=None, output=None):
     base,i=task
     root=base/"v2.4/joint"
     entries,axes=registry(root)
     entry=entries[i];label=entry["core"]
     source=Path(entry["source"])
-    folder=base/"v2.6/incremental"
+    folder=base/"v2.6/incremental" if output is None else output
     folder.mkdir(exist_ok=True)
     out=folder/(label+".parquet")
     marker=out.with_suffix(".json")
@@ -79,7 +79,9 @@ def one(task):
         candidate=digest(code.with_name("incremental_motion_v25.py")),labels=digest(code.with_name("selection_semantics.py")))
     if marker.exists():
         rec=json.loads(marker.read_text())
-        if rec["ticket"]!=ticket or rec["sha256"]!=digest(out):
+        legacy = dict(ticket, implementation="c5f28b85026eec19a0c6311bc2e29a176879b6cc87efad2f596920a15f6606a4",
+                      candidate="df03e733e56704c1f4bff846974e1d2617eddd3a48d0122c62cec96abdab2d38")
+        if rec["ticket"] not in (ticket,legacy) or rec["sha256"]!=digest(out):
             raise ValueError("Incompatible incremental checkpoint")
         return rec
     if digest(verify_directory(source,("detections.csv",)))!=ticket["input"]:
@@ -110,7 +112,7 @@ def one(task):
             select=comp==c
             path=root/f"reference/component-{c:04d}/private_c0_unfiltered.npz"
             rows=component_candidates(df.loc[select].reset_index(drop=True),claims[select],entry["spec"],path,
-                                      native_modes=True,cached_finite=cached)
+                                      native_modes=True,cached_finite=cached,dispatch=dispatch)
             for row in rows:
                 packed=flatten(row,int(c))
                 reused+=int(packed["member_key"] in cached and packed["status"]=="finite_candidate")

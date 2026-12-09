@@ -89,3 +89,15 @@ def test_stripe_index_preserves_competitors_across_ra_zero():
             assert set(found.member_key) == expected
             if "west" in expected:
                 assert not found.set_index("member_key").loc["west", "valid"]
+
+
+def test_parallel_tracks_preserve_skips_order_and_values():
+    from deep_pm.dense_increment_v26 import parallel_rows
+
+    def evaluate(part):
+        for index in part:
+            if index % 7:
+                yield (index, index*index)
+
+    tracks = list(range(1500))
+    assert list(parallel_rows(evaluate, tracks, 3)) == list(evaluate(tracks))

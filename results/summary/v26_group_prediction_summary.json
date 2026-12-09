@@ -1,0 +1,149 @@
+{
+  "bucket": 0,
+  "eligible": 25519,
+  "sample": 4000,
+  "unresolved_training": {
+    "early_run": 17,
+    "late_utc_night": 20
+  },
+  "stats": {
+    "early_run/multiple/all": {
+      "n": 1718,
+      "median_mas": [
+        0.3048691373370543,
+        -4.902872426811646
+      ],
+      "radial_p68_mas": 156.65742959382297,
+      "axis_1sigma": [
+        0.7374854481955763,
+        0.7142025611175786
+      ],
+      "axis_2sigma": [
+        0.9627473806752037,
+        0.9569266589057043
+      ],
+      "ellipse68": 0.7462165308498254
+    },
+    "early_run/multiple/21-22": {
+      "n": 1076,
+      "median_mas": [
+        4.109062493912272,
+        -6.317291534630076
+      ],
+      "radial_p68_mas": 183.2405068212827,
+      "axis_1sigma": [
+        0.7063197026022305,
+        0.6821561338289963
+      ],
+      "axis_2sigma": [
+        0.9507434944237918,
+        0.949814126394052
+      ],
+      "ellipse68": 0.7072490706319703
+    },
+    "early_run/one/all": {
+      "n": 2265,
+      "median_mas": [
+        1.9994545688281395,
+        -6.926643401268193
+      ],
+      "radial_p68_mas": 389.0735272893284,
+      "axis_1sigma": [
+        0.869757174392936,
+        0.8640176600441501
+      ],
+      "axis_2sigma": [
+        0.9792494481236204,
+        0.9770419426048566
+      ],
+      "ellipse68": 0.8931567328918323
+    },
+    "early_run/one/21-22": {
+      "n": 1607,
+      "median_mas": [
+        0.4025625930867475,
+        -14.272062246443456
+      ],
+      "radial_p68_mas": 415.2911367710597,
+      "axis_1sigma": [
+        0.8780336029869322,
+        0.8718108276291225
+      ],
+      "axis_2sigma": [
+        0.984443061605476,
+        0.9782202862476664
+      ],
+      "ellipse68": 0.9016801493466086
+    },
+    "late_utc_night/multiple/all": {
+      "n": 1718,
+      "median_mas": [
+        -0.6872523025492312,
+        1.8434904827573675
+      ],
+      "radial_p68_mas": 81.45260532543153,
+      "axis_1sigma": [
+        0.9313154831199069,
+        0.9231664726426076
+      ],
+      "axis_2sigma": [
+        0.9924330616996507,
+        0.9941792782305006
+      ],
+      "ellipse68": 0.9528521536670547
+    },
+    "late_utc_night/multiple/21-22": {
+      "n": 1076,
+      "median_mas": [
+        -2.180405786580536,
+        4.016742499871814
+      ],
+      "radial_p68_mas": 92.33047246278022,
+      "axis_1sigma": [
+        0.9340148698884758,
+        0.9275092936802974
+      ],
+      "axis_2sigma": [
+        0.9944237918215614,
+        0.9981412639405205
+      ],
+      "ellipse68": 0.9618959107806692
+    },
+    "late_utc_night/one/all": {
+      "n": 2262,
+      "median_mas": [
+        -0.5525718781641863,
+        0.07220539976015684
+      ],
+      "radial_p68_mas": 87.96675165008556,
+      "axis_1sigma": [
+        0.9257294429708223,
+        0.9235190097259063
+      ],
+      "axis_2sigma": [
+        0.9893899204244032,
+        0.9902740937223696
+      ],
+      "ellipse68": 0.9482758620689655
+    },
+    "late_utc_night/one/21-22": {
+      "n": 1605,
+      "median_mas": [
+        1.2165224243412847,
+        1.4381202269836288
+      ],
+      "radial_p68_mas": 94.749026110755,
+      "axis_1sigma": [
+        0.9364485981308411,
+        0.9339563862928348
+      ],
+      "axis_2sigma": [
+        0.9919003115264797,
+        0.9919003115264797
+      ],
+      "ellipse68": 0.957632398753894
+    }
+  },
+  "source": "2c822e733e8368a8751865a9c00e78445456c7d9ed920b2b6dbfe9fc6c8af7b0",
+  "scope": "First 4000 held physical IDs by SHA256 in registered bucket zero. Earliest entire SDSS run or last entire NSC UTC night excluded; one chronologically central withheld position per source and split. At least three training visits spanning 0.6 yr. Known identities, calibration-independent held galaxies. Includes target W0 error, conditional training covariance and synchronized reference difference. Position error in mas."
+}

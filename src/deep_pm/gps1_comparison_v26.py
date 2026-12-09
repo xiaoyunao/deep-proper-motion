@@ -29,7 +29,7 @@ def fetch(folder, core, ra, dec):
     path=folder/(core+".parquet")
     receipt=path.with_suffix(".json")
     params={"-source":"I/351/gps1_p","-c":f"{ra:.10f} {dec:+.10f}","-c.rd":str(RADIUS+HALO),
-            "-out":COLS,"-out.max":"100000","-out.form":"VOTable"}
+            "-out.all":"1","-out.max":"100000"}
     if receipt.exists():
         proof=json.loads(receipt.read_text())
         if proof["query"]!=params or digest(path)!=proof["sha256"]:
@@ -44,6 +44,8 @@ def fetch(folder, core, ra, dec):
             for info in root.findall(".//{*}INFO"):
                 if info.attrib.get("name","").upper() in ("ERROR","QUERY_STATUS") and info.attrib.get("value","").upper()!="OK":
                     raise ValueError("VizieR error or truncated result")
+            if root.find(".//{*}TABLEDATA") is None:
+                raise ValueError("Schema-only VizieR response, no verified data payload")
             frame=parse_single_table(BytesIO(response.content),verify="warn").to_table(use_names_over_ids=True).to_pandas()
             if len(frame)>=100000 or not set(COLS.split(","))<=set(frame.columns):
                 raise ValueError("GPS1+ missing requested schema or reached row cap")
@@ -70,7 +72,7 @@ def run(base):
     if digest(data/"catalogue/v22_catalogue_ownership_summary.json")!=CLOSURE:
         raise ValueError("Frozen catalogue changed")
     entries=json.loads((data/"registration/private_full_coordinate_plan.json").read_text())["cores"]
-    folder=work/"private_gps1"
+    folder=work/"private_gps1_verified"
     folder.mkdir(exist_ok=True,parents=True)
     fields=[]
     for i in np.linspace(0,len(entries)-1,128,dtype=int):
@@ -130,7 +132,9 @@ def run(base):
                 sample=sample.loc[(sample.e_pmxRA>0)&(sample.e_pmxDE>0)]
                 bins[f"{lo}-{hi}/flag{flag}/{runs}"]=stats(sample.assign(
                     ours_pm_e=sample.pm_e-sample.pmxRA,ours_pm_n=sample.pm_n-sample.pmxDE))
-    save_json(work/"public/v26_gps1_summary.json",dict(requested_cones=len(fields),completed_cones=len(readouts),
+    if not den:
+        raise ValueError("No confirmed external sources across registered GPS1+ footprint")
+    save_json(work/"public/v26_gps1_verified_summary.json",dict(requested_cones=len(fields),completed_cones=len(readouts),
         radius_deg=RADIUS,unique_published_parent=len(set(den)),unique_matches=len(exact),competing_pairs=int(competing.sum()),
         shifted_matches=len(set(shifts)),cross_validated_pm_differences=bins,
         definition="GPS1+ PS1 r, positions at J2010. Ground PM propagated only for identity. 0.7 arcsec reciprocal match/0.3 arcsec margin. Includes shared SDSS by Flag. Counts describe queried cones.",

@@ -1,0 +1,78 @@
+{
+  "bins": [
+    {
+      "lo": 100,
+      "hi": 200,
+      "split": "dev",
+      "frozen": 12,
+      "measured": 12,
+      "eligible": 6,
+      "static": 0,
+      "motion": 5,
+      "seed_limit": 1,
+      "shifted_candidates": 56
+    },
+    {
+      "lo": 100,
+      "hi": 200,
+      "split": "test",
+      "frozen": 12,
+      "measured": 12,
+      "eligible": 9,
+      "static": 1,
+      "motion": 8,
+      "seed_limit": 1,
+      "shifted_candidates": 109
+    },
+    {
+      "lo": 200,
+      "hi": 500,
+      "split": "dev",
+      "frozen": 12,
+      "measured": 12,
+      "eligible": 4,
+      "static": 0,
+      "motion": 4,
+      "seed_limit": 0,
+      "shifted_candidates": 53
+    },
+    {
+      "lo": 200,
+      "hi": 500,
+      "split": "test",
+      "frozen": 12,
+      "measured": 12,
+      "eligible": 9,
+      "static": 0,
+      "motion": 9,
+      "seed_limit": 0,
+      "shifted_candidates": 105
+    },
+    {
+      "lo": 500,
+      "hi": 1000,
+      "split": "dev",
+      "frozen": 3,
+      "measured": 3,
+      "eligible": 2,
+      "static": 0,
+      "motion": 2,
+      "seed_limit": 0,
+      "shifted_candidates": 21
+    },
+    {
+      "lo": 500,
+      "hi": 1000,
+      "split": "test",
+      "frozen": 3,
+      "measured": 3,
+      "eligible": 1,
+      "static": 0,
+      "motion": 1,
+      "seed_limit": 0,
+      "shifted_candidates": 12
+    }
+  ],
+  "vmax": 2000.0,
+  "scope": "Targeted existing Gaia challenge cones. Ground-only generation, held early run, three separated epochs. Eligible requires available unique ground members in both surveys. No footprint prevalence inference."
+}

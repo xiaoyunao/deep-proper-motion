@@ -87,7 +87,7 @@ def run(base,shard,shards,workers,*,defer=(),verify_only=False):
     if defer:
         summary=stage/"logs"/("sparse-shard-"+os.environ["SLURM_JOB_ID"]+".json")
     save_json(summary,dict(
-        wall_seconds=monotonic()-started,worker_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+        wall_seconds=monotonic()-started,signed_readback_only=verify_only,worker_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
         worker_budget_gib=budget_gib,max_workers=workers,registry=digest(root/"registration/private_full_coordinate_plan.json"),shard=shard,
         shards=shards,origins=len(indices),states=dict(states),deferred_with_owner=with_owner,
         scope="Interleaved chunks of 32 registered origin cores, before catalogue-wide member and source deduplication."))

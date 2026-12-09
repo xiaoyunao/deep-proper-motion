@@ -1,0 +1,5484 @@
+{
+  "sample": {
+    "DR3/0-20": {
+      "n": 1561896,
+      "with_colour": 1544216,
+      "independent_early_runs": 675,
+      "target_colour_covariance": {
+        "n": 1561410,
+        "median_variance_mas2yr2": [
+          5.390521570490933e-05,
+          0.00033441723108360076
+        ]
+      },
+      "M0": {
+        "median": [
+          0.047843175953346195,
+          -0.7400737138435969
+        ],
+        "nmad": [
+          2.401766867584477,
+          2.5036667978221545
+        ],
+        "p68": 4.072010651463025,
+        "above20": 7631,
+        "old_conditional_coverage": [
+          0.7508809805518422,
+          0.7209942275285934
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 913,
+          "objects": 1561764,
+          "axis_abs_median_p90": [
+            2.3003819696714123,
+            2.377216453916967
+          ]
+        }
+      },
+      "null": {
+        "median": [
+          0.0510523999995785,
+          -0.7379996864747705
+        ],
+        "nmad": [
+          2.504370068028279,
+          2.6044446248738984
+        ],
+        "p68": 4.216304563126547,
+        "above20": 7802,
+        "old_conditional_coverage": [
+          0.7350182086387314,
+          0.7056327694033405
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 913,
+          "objects": 1561764,
+          "axis_abs_median_p90": [
+            2.1054898499029315,
+            2.174282185348738
+          ]
+        },
+        "propagated_error_n": 1561896,
+        "coverage_1sigma": [
+          0.7501709460809171,
+          0.72051404190804
+        ],
+        "coverage_2sigma": [
+          0.9449841730819466,
+          0.939888443276633
+        ]
+      },
+      "candidate": {
+        "median": [
+          0.0601282231134288,
+          -0.6674151676581255
+        ],
+        "nmad": [
+          2.4978561378489124,
+          2.4963948817413213
+        ],
+        "p68": 4.112722692288048,
+        "above20": 7694,
+        "old_conditional_coverage": [
+          0.7361924225428582,
+          0.7273902999943658
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 913,
+          "objects": 1561764,
+          "axis_abs_median_p90": [
+            2.13308358844679,
+            2.068728526113452
+          ]
+        },
+        "propagated_error_n": 1561691,
+        "coverage_1sigma": [
+          0.7515731345061218,
+          0.7420296332629182
+        ],
+        "coverage_2sigma": [
+          0.9450762026546865,
+          0.9461564419593889
+        ]
+      },
+      "early_run_sensitivity_95_abs_zero_gain": [
+        [
+          -0.019583859202507114,
+          0.04162495468552173
+        ],
+        [
+          0.012079923278036057,
+          0.09364840484790124
+        ]
+      ]
+    },
+    "QSO/21-22": {
+      "n": 26825,
+      "with_colour": 24630,
+      "independent_early_runs": 539,
+      "target_colour_covariance": {
+        "n": 26822,
+        "median_variance_mas2yr2": [
+          0.00048374128442777754,
+          0.0031444509907028115
+        ]
+      },
+      "M0": {
+        "median": [
+          -0.07344887264172717,
+          -0.6064940587004235
+        ],
+        "nmad": [
+          3.461808034652774,
+          3.3440817392599596
+        ],
+        "p68": 5.586289742771902,
+        "above20": 118,
+        "old_conditional_coverage": [
+          0.6991985088536813,
+          0.6967753960857409
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 385,
+          "objects": 20663,
+          "axis_abs_median_p90": [
+            2.5196367703505036,
+            2.8900638637129203
+          ]
+        }
+      },
+      "null": {
+        "median": [
+          -0.06404547791340749,
+          -0.6192154737132861
+        ],
+        "nmad": [
+          3.495361618743916,
+          3.4323998420665975
+        ],
+        "p68": 5.630291740980373,
+        "above20": 123,
+        "old_conditional_coverage": [
+          0.6912208760484623,
+          0.6887604846225536
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 385,
+          "objects": 20663,
+          "axis_abs_median_p90": [
+            2.314086157174731,
+            2.722184835178732
+          ]
+        },
+        "propagated_error_n": 26825,
+        "coverage_1sigma": [
+          0.7019571295433364,
+          0.6994594594594594
+        ],
+        "coverage_2sigma": [
+          0.9383783783783783,
+          0.9449021435228332
+        ]
+      },
+      "candidate": {
+        "median": [
+          -0.043335471781281346,
+          -0.17157443336551614
+        ],
+        "nmad": [
+          3.4684692899394056,
+          3.40289925873883
+        ],
+        "p68": 5.569348469185049,
+        "above20": 115,
+        "old_conditional_coverage": [
+          0.693457595526561,
+          0.7021062441752097
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 385,
+          "objects": 20663,
+          "axis_abs_median_p90": [
+            2.292606017680805,
+            2.276616579196063
+          ]
+        },
+        "propagated_error_n": 26822,
+        "coverage_1sigma": [
+          0.7042726120348968,
+          0.7129222280217732
+        ],
+        "coverage_2sigma": [
+          0.9395272537469241,
+          0.9498173141451047
+        ]
+      },
+      "early_run_sensitivity_95_abs_zero_gain": [
+        [
+          -0.025047461597815006,
+          0.41881631324557445
+        ],
+        [
+          0.04432776922890759,
+          0.4745900014269029
+        ]
+      ]
+    },
+    "QSO/22-23": {
+      "n": 5744,
+      "with_colour": 5103,
+      "independent_early_runs": 433,
+      "target_colour_covariance": {
+        "n": 5743,
+        "median_variance_mas2yr2": [
+          0.000600251781111204,
+          0.007839201966505543
+        ]
+      },
+      "M0": {
+        "median": [
+          -0.13315387000621398,
+          -0.29435845906416713
+        ],
+        "nmad": [
+          3.8567715074087645,
+          3.6863091826582837
+        ],
+        "p68": 6.147255562701129,
+        "above20": 45,
+        "old_conditional_coverage": [
+          0.6693941504178273,
+          0.6815807799442897
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 59,
+          "objects": 2338,
+          "axis_abs_median_p90": [
+            1.8798732649790961,
+            1.7229238736870072
+          ]
+        }
+      },
+      "null": {
+        "median": [
+          -0.09729648711540835,
+          -0.30904363022126774
+        ],
+        "nmad": [
+          3.8450605791252324,
+          3.670835786547881
+        ],
+        "p68": 6.07128639980136,
+        "above20": 44,
+        "old_conditional_coverage": [
+          0.6664345403899722,
+          0.674791086350975
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 59,
+          "objects": 2338,
+          "axis_abs_median_p90": [
+            1.8807769561218428,
+            1.7047901530558576
+          ]
+        },
+        "propagated_error_n": 5744,
+        "coverage_1sigma": [
+          0.6723537604456824,
+          0.6798398328690808
+        ],
+        "coverage_2sigma": [
+          0.9402855153203342,
+          0.9479456824512534
+        ]
+      },
+      "candidate": {
+        "median": [
+          -0.09907875106134234,
+          0.08871651254386594
+        ],
+        "nmad": [
+          3.8564949980648056,
+          3.6566135887428484
+        ],
+        "p68": 6.089229672523015,
+        "above20": 42,
+        "old_conditional_coverage": [
+          0.6669568245125348,
+          0.6801880222841226
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 59,
+          "objects": 2338,
+          "axis_abs_median_p90": [
+            1.8605713212334776,
+            1.699477441905709
+          ]
+        },
+        "propagated_error_n": 5744,
+        "coverage_1sigma": [
+          0.6735724233983287,
+          0.6881963788300836
+        ],
+        "coverage_2sigma": [
+          0.940633704735376,
+          0.9486420612813371
+        ]
+      },
+      "early_run_sensitivity_95_abs_zero_gain": [
+        [
+          -0.01389938700101692,
+          0.023380986773144888
+        ],
+        [
+          0.0412343593555009,
+          0.4049772487160856
+        ]
+      ]
+    },
+    "HLC/21-22": {
+      "n": 112134,
+      "with_colour": 104720,
+      "independent_early_runs": 100,
+      "target_colour_covariance": {
+        "n": 112129,
+        "median_variance_mas2yr2": [
+          5.824863440917607e-05,
+          0.0008391902012266451
+        ]
+      },
+      "M0": {
+        "median": [
+          -1.1415463649487543,
+          0.8770320466369115
+        ],
+        "nmad": [
+          8.239202896229802,
+          7.918049787539564
+        ],
+        "p68": 12.624979223301288,
+        "above20": 10193,
+        "old_conditional_coverage": [
+          0.15753473522749567,
+          0.1653200634954608
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 109,
+          "objects": 112134,
+          "axis_abs_median_p90": [
+            2.7824743515975143,
+            2.0292348314101636
+          ]
+        }
+      },
+      "null": {
+        "median": [
+          -1.0997370532534219,
+          0.7725301379823905
+        ],
+        "nmad": [
+          8.23597481903645,
+          7.92986329714108
+        ],
+        "p68": 12.594079646564921,
+        "above20": 10130,
+        "old_conditional_coverage": [
+          0.15803413772807534,
+          0.16517737706672375
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 109,
+          "objects": 112134,
+          "axis_abs_median_p90": [
+            2.6360404593848146,
+            1.8233742021034132
+          ]
+        },
+        "propagated_error_n": 112134,
+        "coverage_1sigma": [
+          0.16276954358178608,
+          0.16935987300907843
+        ],
+        "coverage_2sigma": [
+          0.31984054791588634,
+          0.33043501524961205
+        ]
+      },
+      "candidate": {
+        "median": [
+          -1.121475942707474,
+          0.7072525503570977
+        ],
+        "nmad": [
+          8.239583171127894,
+          7.926451928102824
+        ],
+        "p68": 12.595298992348875,
+        "above20": 10111,
+        "old_conditional_coverage": [
+          0.15810548094244387,
+          0.1662742789876398
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 109,
+          "objects": 112134,
+          "axis_abs_median_p90": [
+            2.6518684318035857,
+            1.8921675526875934
+          ]
+        },
+        "propagated_error_n": 112131,
+        "coverage_1sigma": [
+          0.16275606210592966,
+          0.1703097270157227
+        ],
+        "coverage_2sigma": [
+          0.31934968920280743,
+          0.3306668093569129
+        ]
+      },
+      "early_run_sensitivity_95_abs_zero_gain": [
+        [
+          -0.03791827079254944,
+          0.022382910722820316
+        ],
+        [
+          0.00018695224207436906,
+          0.09894327686340765
+        ]
+      ]
+    },
+    "HLC/22-23": {
+      "n": 16560,
+      "with_colour": 13035,
+      "independent_early_runs": 75,
+      "target_colour_covariance": {
+        "n": 16559,
+        "median_variance_mas2yr2": [
+          2.527899894381021e-05,
+          0.00014268565506361097
+        ]
+      },
+      "M0": {
+        "median": [
+          -1.0546660315470766,
+          1.2477469076558454
+        ],
+        "nmad": [
+          13.588204046671613,
+          13.07693220576235
+        ],
+        "p68": 20.765744919092366,
+        "above20": 5695,
+        "old_conditional_coverage": [
+          0.15241545893719807,
+          0.1589975845410628
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 98,
+          "objects": 16430,
+          "axis_abs_median_p90": [
+            3.7729486200431115,
+            3.8485827162963067
+          ]
+        }
+      },
+      "null": {
+        "median": [
+          -1.0349109670942518,
+          1.1707476898316993
+        ],
+        "nmad": [
+          13.581993890349368,
+          13.102276767620793
+        ],
+        "p68": 20.8065367643157,
+        "above20": 5689,
+        "old_conditional_coverage": [
+          0.15217391304347827,
+          0.15809178743961352
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 98,
+          "objects": 16430,
+          "axis_abs_median_p90": [
+            3.5257878482360434,
+            3.7913236185963286
+          ]
+        },
+        "propagated_error_n": 16560,
+        "coverage_1sigma": [
+          0.15356280193236715,
+          0.16032608695652173
+        ],
+        "coverage_2sigma": [
+          0.296256038647343,
+          0.30434782608695654
+        ]
+      },
+      "candidate": {
+        "median": [
+          -1.0631883301789422,
+          0.9659380502341155
+        ],
+        "nmad": [
+          13.604935482414469,
+          13.080908901306573
+        ],
+        "p68": 20.786036278987677,
+        "above20": 5688,
+        "old_conditional_coverage": [
+          0.15253623188405796,
+          0.15839371980676328
+        ],
+        "spatial_zero": {
+          "minimum_per_origin": 30,
+          "origins": 98,
+          "objects": 16430,
+          "axis_abs_median_p90": [
+            3.4842038684497614,
+            3.755134504914718
+          ]
+        },
+        "propagated_error_n": 16560,
+        "coverage_1sigma": [
+          0.153743961352657,
+          0.16068840579710145
+        ],
+        "coverage_2sigma": [
+          0.2969806763285024,
+          0.30495169082125606
+        ]
+      },
+      "early_run_sensitivity_95_abs_zero_gain": [
+        [
+          -0.06517102167254583,
+          0.13848675290664011
+        ],
+        [
+          0.007835565290969593,
+          0.2341880122931581
+        ]
+      ]
+    }
+  },
+  "cores": 984,
+  "linear_band_effects": [
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 135,
+      "visits": 240,
+      "median": [
+        -3.4991313801376462e-06,
+        0.001426170573515963
+      ],
+      "radial_p68": 0.07610393587119928
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 104,
+      "visits": 259,
+      "median": [
+        -0.004556290692227851,
+        -0.007812386509206003
+      ],
+      "radial_p68": 0.12941646319888486
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "APO/r",
+      "sources": 44804,
+      "visits": 95026,
+      "median": [
+        0.06558028999936943,
+        0.05854759275635821
+      ],
+      "radial_p68": 0.304050055714396
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 904,
+      "visits": 4478,
+      "median": [
+        -0.9230111255484734,
+        1.6842443013217512
+      ],
+      "radial_p68": 2.7798089216349826
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 4478,
+      "visits": 30607,
+      "median": [
+        -0.00013758342633192944,
+        1.855744871089964e-05
+      ],
+      "radial_p68": 0.007525896263814515
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/g",
+      "sources": 43749,
+      "visits": 194149,
+      "median": [
+        0.016500986820263363,
+        0.08957332663526954
+      ],
+      "radial_p68": 0.7850844047868177
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/i",
+      "sources": 7215,
+      "visits": 61198,
+      "median": [
+        0.00020246439606018098,
+        0.0007976145744816299
+      ],
+      "radial_p68": 0.013153754678690259
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/r",
+      "sources": 46270,
+      "visits": 180489,
+      "median": [
+        0.007819281106778575,
+        0.0486978667801147
+      ],
+      "radial_p68": 0.363069899179993
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/u",
+      "sources": 253,
+      "visits": 2014,
+      "median": [
+        0.00035427050158825764,
+        0.000136348731879007
+      ],
+      "radial_p68": 0.009037991616523345
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/z",
+      "sources": 45368,
+      "visits": 224328,
+      "median": [
+        -0.0007454967590997579,
+        -0.007139816785518983
+      ],
+      "radial_p68": 0.04984238924469012
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 16,
+      "visits": 16,
+      "median": [
+        0.011578510098622418,
+        0.001617928130642293
+      ],
+      "radial_p68": 0.029388705930471496
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 33573,
+      "visits": 80910,
+      "median": [
+        0.00022730696184661715,
+        -0.0008074937160458359
+      ],
+      "radial_p68": 0.06292185184330137
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 36835,
+      "visits": 98811,
+      "median": [
+        5.694059689348961e-05,
+        0.00646663427335821
+      ],
+      "radial_p68": 0.06494284465619733
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 249714,
+      "visits": 607100,
+      "median": [
+        0.00499672414744177,
+        0.04882331051549689
+      ],
+      "radial_p68": 0.19328125425955883
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 34164,
+      "visits": 232524,
+      "median": [
+        -0.015034084018203272,
+        0.020770060329570836
+      ],
+      "radial_p68": 0.3097611394393426
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 15001,
+      "visits": 69866,
+      "median": [
+        -0.0012245967629698866,
+        0.002162993493437522
+      ],
+      "radial_p68": 0.0106907779624749
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 210134,
+      "visits": 865168,
+      "median": [
+        0.0036292006449887893,
+        0.04239664208759656
+      ],
+      "radial_p68": 0.4839974854657606
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 84789,
+      "visits": 390207,
+      "median": [
+        -5.344807879763218e-06,
+        0.0009483196790971919
+      ],
+      "radial_p68": 0.012293240319627958
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 211746,
+      "visits": 1054918,
+      "median": [
+        6.678146187164062e-05,
+        0.031099607724689744
+      ],
+      "radial_p68": 0.22084375619625585
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 2766,
+      "visits": 45525,
+      "median": [
+        -4.046357462650503e-05,
+        -0.005473710788857009
+      ],
+      "radial_p68": 0.04180419194932258
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 191184,
+      "visits": 678106,
+      "median": [
+        -0.00028269520262653,
+        -0.0076513656934857266
+      ],
+      "radial_p68": 0.034773925215908226
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 32293,
+      "visits": 90426,
+      "median": [
+        -0.0009071759085877568,
+        0.010300098347885447
+      ],
+      "radial_p68": 0.07135999525751723
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 90770,
+      "visits": 231565,
+      "median": [
+        -4.632237236808169e-05,
+        -0.0003286871161932743
+      ],
+      "radial_p68": 0.052425578948625914
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 103245,
+      "visits": 285749,
+      "median": [
+        -0.0004375531631005862,
+        0.0009596095795130185
+      ],
+      "radial_p68": 0.058168551257764524
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 484467,
+      "visits": 3394327,
+      "median": [
+        0.011325555305468856,
+        0.0498864804783286
+      ],
+      "radial_p68": 0.17945339750900588
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 39819,
+      "visits": 178484,
+      "median": [
+        -0.0005157772481128764,
+        0.0013025344946577175
+      ],
+      "radial_p68": 0.18401221696108894
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 132260,
+      "visits": 1687943,
+      "median": [
+        4.460743712811433e-05,
+        0.002000677499729561
+      ],
+      "radial_p68": 0.004526908921892409
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 404535,
+      "visits": 3490674,
+      "median": [
+        0.0014906152470042506,
+        0.061645065436372326
+      ],
+      "radial_p68": 0.2910828740908549
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 251160,
+      "visits": 2735351,
+      "median": [
+        7.035129554997134e-05,
+        0.0017851551293185078
+      ],
+      "radial_p68": 0.007333611223099975
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 420041,
+      "visits": 4026681,
+      "median": [
+        0.0010042016020618307,
+        0.03482556082535743
+      ],
+      "radial_p68": 0.11765447750835184
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 42814,
+      "visits": 324825,
+      "median": [
+        9.680356993912686e-05,
+        -0.000452184089696609
+      ],
+      "radial_p68": 0.011974837622590757
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 414639,
+      "visits": 3342609,
+      "median": [
+        -6.683941782970759e-05,
+        -0.005540312589398877
+      ],
+      "radial_p68": 0.01803649415209597
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 111161,
+      "visits": 261632,
+      "median": [
+        -0.0016461203734939953,
+        0.0009825062074540298
+      ],
+      "radial_p68": 0.05585022128556804
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/g",
+      "sources": 10878,
+      "visits": 24663,
+      "median": [
+        -3.143825467685681e-05,
+        -0.00012372545620895376
+      ],
+      "radial_p68": 0.0166926590331395
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/r",
+      "sources": 10468,
+      "visits": 30198,
+      "median": [
+        -3.0461698010404324e-05,
+        -0.0005277239967204522
+      ],
+      "radial_p68": 0.018604256479182794
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 67683,
+      "visits": 1293227,
+      "median": [
+        0.012514484890408455,
+        0.0752511272007599
+      ],
+      "radial_p68": 0.2048354931065455
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 13704,
+      "visits": 43191,
+      "median": [
+        -3.904506845996097e-06,
+        -1.2647014397283834e-05
+      ],
+      "radial_p68": 0.03554834792983191
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 56873,
+      "visits": 2561606,
+      "median": [
+        -4.836145489443663e-05,
+        0.0012142717661318245
+      ],
+      "radial_p68": 0.004511711028317084
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 69784,
+      "visits": 3045005,
+      "median": [
+        0.0004509534167957123,
+        0.0039799488394769884
+      ],
+      "radial_p68": 0.19000445579069652
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 64626,
+      "visits": 3760869,
+      "median": [
+        4.5459329611814615e-05,
+        0.0005644310790107567
+      ],
+      "radial_p68": 0.009169181882479548
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 74121,
+      "visits": 3878213,
+      "median": [
+        4.14876342267707e-05,
+        0.007282090192850407
+      ],
+      "radial_p68": 0.07960619011932786
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/u",
+      "sources": 17336,
+      "visits": 111228,
+      "median": [
+        5.818462661599064e-06,
+        2.301153069532294e-05
+      ],
+      "radial_p68": 0.006748219871783903
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 73832,
+      "visits": 4004611,
+      "median": [
+        3.58532733460955e-05,
+        -0.0013340874461446567
+      ],
+      "radial_p68": 0.01416182506712905
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 10377,
+      "visits": 12685,
+      "median": [
+        -0.00037686128579457966,
+        -0.0009607371323680242
+      ],
+      "radial_p68": 0.013662489909004585
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 2370,
+      "visits": 4038,
+      "median": [
+        9.367714056161212e-06,
+        0.0010075745261640514
+      ],
+      "radial_p68": 0.07867608725272501
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 1394,
+      "visits": 3647,
+      "median": [
+        -0.0036127637640769776,
+        -0.0067725800257783155
+      ],
+      "radial_p68": 0.1121338448276928
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "APO/r",
+      "sources": 154168,
+      "visits": 154168,
+      "median": [
+        0.034995954923345104,
+        0.04862748980535449
+      ],
+      "radial_p68": 0.2779886721694363
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 18612,
+      "visits": 78368,
+      "median": [
+        -0.98239507439451,
+        1.7516773487893627
+      ],
+      "radial_p68": 2.7587482936755143
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 14783,
+      "visits": 94696,
+      "median": [
+        -0.0004426116335425996,
+        -0.00034588436584740746
+      ],
+      "radial_p68": 0.010147955199764667
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/g",
+      "sources": 125672,
+      "visits": 607703,
+      "median": [
+        0.0063062222001670845,
+        0.03532235480423597
+      ],
+      "radial_p68": 0.7773612894818032
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/i",
+      "sources": 25156,
+      "visits": 212157,
+      "median": [
+        8.327728536468027e-05,
+        0.0004342288166592693
+      ],
+      "radial_p68": 0.015864504709024115
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/r",
+      "sources": 144634,
+      "visits": 593658,
+      "median": [
+        0.002744720229286063,
+        0.04094634202019745
+      ],
+      "radial_p68": 0.42256711557164517
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/u",
+      "sources": 766,
+      "visits": 7881,
+      "median": [
+        -6.645293655864285e-05,
+        0.0003205379642520019
+      ],
+      "radial_p68": 0.008511752831065656
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/z",
+      "sources": 131806,
+      "visits": 688534,
+      "median": [
+        -0.0005166841862306094,
+        -0.0023718437736785993
+      ],
+      "radial_p68": 0.043691381579282124
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 344,
+      "visits": 370,
+      "median": [
+        0.008882042464229283,
+        0.005458952248360671
+      ],
+      "radial_p68": 0.08860895380432203
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 67597,
+      "visits": 163206,
+      "median": [
+        0.0003026336303513092,
+        -0.0006476990079861234
+      ],
+      "radial_p68": 0.062138084905483774
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 77187,
+      "visits": 209035,
+      "median": [
+        -7.097600889380776e-05,
+        0.003212726629223144
+      ],
+      "radial_p68": 0.05880109398825787
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 275389,
+      "visits": 275389,
+      "median": [
+        0.0004716082097773588,
+        0.018784690357216742
+      ],
+      "radial_p68": 0.19410101615221723
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 50017,
+      "visits": 626518,
+      "median": [
+        -0.029635373776903805,
+        0.0160453071695315
+      ],
+      "radial_p68": 0.6765036362236073
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 22875,
+      "visits": 99735,
+      "median": [
+        -0.0004555427556470681,
+        0.0016739830381859353
+      ],
+      "radial_p68": 0.01163417280323078
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 188466,
+      "visits": 697462,
+      "median": [
+        0.012741516623843907,
+        -0.007714422696884875
+      ],
+      "radial_p68": 0.5081704263483157
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 100705,
+      "visits": 379206,
+      "median": [
+        -4.2942584934108165e-05,
+        0.00023493531442676555
+      ],
+      "radial_p68": 0.012563419771717328
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 188555,
+      "visits": 746444,
+      "median": [
+        0.00015345819963954674,
+        0.012935149010523925
+      ],
+      "radial_p68": 0.22099068719847323
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 3251,
+      "visits": 130818,
+      "median": [
+        -0.0016196487312108666,
+        0.007114927806434304
+      ],
+      "radial_p68": 0.3506275910208784
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 148386,
+      "visits": 573441,
+      "median": [
+        -8.747302521280924e-05,
+        -0.0035813986466322065
+      ],
+      "radial_p68": 0.029758571133116987
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 65880,
+      "visits": 188348,
+      "median": [
+        -0.0005485486085131018,
+        0.006796278593930754
+      ],
+      "radial_p68": 0.06292193664053289
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 46490,
+      "visits": 117282,
+      "median": [
+        7.503717486304533e-05,
+        -0.0005616923763862606
+      ],
+      "radial_p68": 0.0631102105609177
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 53638,
+      "visits": 147049,
+      "median": [
+        -0.0004053386839189969,
+        0.002435051143934981
+      ],
+      "radial_p68": 0.07868308197567478
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 165530,
+      "visits": 165530,
+      "median": [
+        -0.00025771226843607567,
+        0.035815232060955146
+      ],
+      "radial_p68": 0.16565356728597086
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 18895,
+      "visits": 294966,
+      "median": [
+        -0.010287558140057712,
+        0.042886475563208674
+      ],
+      "radial_p68": 0.4172797656508249
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 4867,
+      "visits": 37681,
+      "median": [
+        -6.166359837762379e-05,
+        0.00012852596629225294
+      ],
+      "radial_p68": 0.0036827512109201556
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 104001,
+      "visits": 655038,
+      "median": [
+        -0.0003452927995253785,
+        0.05766843381206453
+      ],
+      "radial_p68": 0.3424298682705583
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 63043,
+      "visits": 300980,
+      "median": [
+        -0.00013566583510171508,
+        0.0022081018612746224
+      ],
+      "radial_p68": 0.015009376678878859
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 119988,
+      "visits": 583130,
+      "median": [
+        -0.0009178485336178834,
+        0.03213590817781922
+      ],
+      "radial_p68": 0.14507166097613214
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 8146,
+      "visits": 28707,
+      "median": [
+        -0.0010474352618926792,
+        0.003787668293357217
+      ],
+      "radial_p68": 0.02357141235701104
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 115820,
+      "visits": 573616,
+      "median": [
+        -0.0001822448784127807,
+        -0.0021962626254812202
+      ],
+      "radial_p68": 0.018055836856032893
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 50200,
+      "visits": 128637,
+      "median": [
+        -0.0005990635619667786,
+        0.0032709204768575136
+      ],
+      "radial_p68": 0.07222120094853365
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 2571,
+      "visits": 2571,
+      "median": [
+        -0.0005770208959105308,
+        0.03728100417370516
+      ],
+      "radial_p68": 0.11107333984619953
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 1761,
+      "visits": 5654,
+      "median": [
+        -0.048308665194229744,
+        0.054911396719700196
+      ],
+      "radial_p68": 0.3905041622867904
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 991,
+      "visits": 59601,
+      "median": [
+        -0.0005684399755769289,
+        -0.0006125731277962649
+      ],
+      "radial_p68": 0.0048744518271919375
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 1241,
+      "visits": 83512,
+      "median": [
+        0.0033670101750921874,
+        0.0350347247578131
+      ],
+      "radial_p68": 0.22157832774717004
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 960,
+      "visits": 104969,
+      "median": [
+        0.0004934702075483826,
+        0.0003545930968142587
+      ],
+      "radial_p68": 0.007551051355587271
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 1370,
+      "visits": 110693,
+      "median": [
+        0.0009334813141094031,
+        0.020094590091997717
+      ],
+      "radial_p68": 0.09605784625877846
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/u",
+      "sources": 421,
+      "visits": 2494,
+      "median": [
+        -0.0003220763684937769,
+        0.0008023497841568891
+      ],
+      "radial_p68": 0.009293372168766212
+    },
+    {
+      "sample": "DR3",
+      "magnitude": "bright",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 2673,
+      "visits": 105713,
+      "median": [
+        -0.001053584277400806,
+        -0.00281183726293316
+      ],
+      "radial_p68": 0.019537364679166384
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 81,
+      "visits": 316,
+      "median": [
+        -0.00880324267223514,
+        -0.18462596734173084
+      ],
+      "radial_p68": 0.3050871494798196
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 1,
+      "visits": 1,
+      "median": [
+        0.017535828451377244,
+        0.029220709140018786
+      ],
+      "radial_p68": 0.03407866080293809
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 50,
+      "visits": 182,
+      "median": [
+        1.0071670678818544e-06,
+        -0.0007492260064267545
+      ],
+      "radial_p68": 0.0022743152532813653
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 89,
+      "visits": 455,
+      "median": [
+        -0.023905604076953267,
+        -0.03823960955708777
+      ],
+      "radial_p68": 0.2169186899957644
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 90,
+      "visits": 499,
+      "median": [
+        -2.9787475626117258e-05,
+        -0.00024369642766711963
+      ],
+      "radial_p68": 0.016258709156565656
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 114,
+      "visits": 791,
+      "median": [
+        -0.03941745531142029,
+        -0.07864964920074288
+      ],
+      "radial_p68": 0.16418327742100838
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 1,
+      "visits": 15,
+      "median": [
+        -0.007732555118717201,
+        0.01705504063009867
+      ],
+      "radial_p68": 0.01872609995589888
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 114,
+      "visits": 576,
+      "median": [
+        0.0019457281951348001,
+        0.018599347834526526
+      ],
+      "radial_p68": 0.03926726439209073
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 2,
+      "visits": 2,
+      "median": [
+        -0.0016858675725097078,
+        -0.014417978236352401
+      ],
+      "radial_p68": 0.019862440392480245
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 1522,
+      "visits": 3157,
+      "median": [
+        0.0007378531017007317,
+        0.0032509902173085458
+      ],
+      "radial_p68": 0.006046254254318843
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 2032,
+      "visits": 5292,
+      "median": [
+        4.0385981439974226e-05,
+        0.0005624782755875345
+      ],
+      "radial_p68": 0.006883018318630718
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 55689,
+      "visits": 839027,
+      "median": [
+        -0.018460551879797886,
+        -0.10764832855101975
+      ],
+      "radial_p68": 0.2992699448380359
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 1759,
+      "visits": 4750,
+      "median": [
+        0.001105955109635921,
+        -0.0030807654434177175
+      ],
+      "radial_p68": 0.0149070125866233
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 47891,
+      "visits": 309543,
+      "median": [
+        1.0598970513923657e-05,
+        -0.0006620377985297913
+      ],
+      "radial_p68": 0.0016607077208381634
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 61406,
+      "visits": 611335,
+      "median": [
+        -0.0029075644621740383,
+        -0.08449818641768897
+      ],
+      "radial_p68": 0.17584833175786088
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 69790,
+      "visits": 736878,
+      "median": [
+        -8.289100636434386e-05,
+        -0.008525451834690653
+      ],
+      "radial_p68": 0.014756800638381718
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 74917,
+      "visits": 878564,
+      "median": [
+        -0.004751175885094718,
+        -0.09188763321392983
+      ],
+      "radial_p68": 0.1370345961019081
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 1945,
+      "visits": 14879,
+      "median": [
+        2.5315764271583002e-05,
+        -0.0046844559538686105
+      ],
+      "radial_p68": 0.00957469962572744
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 75716,
+      "visits": 680175,
+      "median": [
+        -0.00018767696474072807,
+        0.01415956645329754
+      ],
+      "radial_p68": 0.02262102366356481
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 14913,
+      "visits": 20367,
+      "median": [
+        0.005629573073112472,
+        0.007826553121130684
+      ],
+      "radial_p68": 0.02060091981958571
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/g",
+      "sources": 2376,
+      "visits": 4437,
+      "median": [
+        0.000499401019403023,
+        0.002592489923454795
+      ],
+      "radial_p68": 0.005463054103539497
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/r",
+      "sources": 4281,
+      "visits": 11612,
+      "median": [
+        3.867447979451429e-06,
+        0.0005078319544738344
+      ],
+      "radial_p68": 0.006444971720528842
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 20172,
+      "visits": 469119,
+      "median": [
+        0.007687649030613235,
+        0.03565586086476098
+      ],
+      "radial_p68": 0.281221527642171
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 1712,
+      "visits": 5963,
+      "median": [
+        -0.00034050973674990914,
+        -0.010102544534485614
+      ],
+      "radial_p68": 0.0422287319391264
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 20536,
+      "visits": 129496,
+      "median": [
+        0.00010044982039616361,
+        -0.0006792744095962142
+      ],
+      "radial_p68": 0.0020478384929214426
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 22448,
+      "visits": 416669,
+      "median": [
+        0.005937584709041212,
+        -0.04818590411619852
+      ],
+      "radial_p68": 0.1671643509068187
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 24904,
+      "visits": 519135,
+      "median": [
+        0.0012080388592752454,
+        -0.008864291923577402
+      ],
+      "radial_p68": 0.016655767619199194
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 26737,
+      "visits": 528405,
+      "median": [
+        0.009504957519730026,
+        -0.0696251924704404
+      ],
+      "radial_p68": 0.12695102510133255
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/u",
+      "sources": 2764,
+      "visits": 15918,
+      "median": [
+        0.000724655478353489,
+        -0.004749231651862624
+      ],
+      "radial_p68": 0.012763368803554952
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 26947,
+      "visits": 717907,
+      "median": [
+        -0.0008356243732798785,
+        0.012330956884256498
+      ],
+      "radial_p68": 0.022328696298725154
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 5292,
+      "visits": 6597,
+      "median": [
+        0.001709422812147939,
+        0.004886396730243335
+      ],
+      "radial_p68": 0.014761246753064398
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 1,
+      "visits": 1,
+      "median": [
+        0.015791840641133748,
+        0.04542302328413955
+      ],
+      "radial_p68": 0.04808984586278529
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "APO/r",
+      "sources": 4,
+      "visits": 4,
+      "median": [
+        -0.11919687923904798,
+        -0.21891768804601108
+      ],
+      "radial_p68": 0.37196181097003334
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 3,
+      "visits": 10,
+      "median": [
+        -5.713614401402032e-05,
+        0.00019636954116614456
+      ],
+      "radial_p68": 0.00325237330073291
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/g",
+      "sources": 4,
+      "visits": 24,
+      "median": [
+        -0.022667785547038355,
+        0.03854238738185922
+      ],
+      "radial_p68": 0.2973222950269179
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/i",
+      "sources": 4,
+      "visits": 29,
+      "median": [
+        -0.028667989798760396,
+        -0.0010695359239432513
+      ],
+      "radial_p68": 0.034302304659343204
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/r",
+      "sources": 4,
+      "visits": 38,
+      "median": [
+        0.0029705602878578228,
+        -0.07121740292705636
+      ],
+      "radial_p68": 0.324992828652762
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/z",
+      "sources": 5,
+      "visits": 39,
+      "median": [
+        -9.657070657231523e-06,
+        -0.00010190957745674064
+      ],
+      "radial_p68": 0.07937692102176634
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 1,
+      "visits": 1,
+      "median": [
+        0.04341398492489112,
+        0.04996786586430244
+      ],
+      "radial_p68": 0.06619336602780972
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 58,
+      "visits": 58,
+      "median": [
+        -0.00669617086581638,
+        -0.06648904322016183
+      ],
+      "radial_p68": 0.22745574755643477
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 1,
+      "visits": 3,
+      "median": [
+        0.12788619007049412,
+        0.21226076255786588
+      ],
+      "radial_p68": 0.2478094205884701
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 32,
+      "visits": 110,
+      "median": [
+        -3.80396607727393e-05,
+        -0.00046222375298903093
+      ],
+      "radial_p68": 0.0023847577536125395
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 55,
+      "visits": 402,
+      "median": [
+        0.006943695230007392,
+        -0.031511494714968974
+      ],
+      "radial_p68": 0.2889255804649374
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 62,
+      "visits": 470,
+      "median": [
+        0.00043563890437390337,
+        0.002685507961565942
+      ],
+      "radial_p68": 0.017360452302150685
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 67,
+      "visits": 671,
+      "median": [
+        -0.029158716784967217,
+        -0.015769612666508226
+      ],
+      "radial_p68": 0.2039917436915013
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 3,
+      "visits": 12,
+      "median": [
+        4.024866941232361e-05,
+        -0.00045471465329982987
+      ],
+      "radial_p68": 0.0026402667673100268
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 68,
+      "visits": 396,
+      "median": [
+        0.002050601176774877,
+        0.008628447159422105
+      ],
+      "radial_p68": 0.04010678709731576
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 4,
+      "visits": 5,
+      "median": [
+        0.0004806091430734176,
+        -0.009272910198406599
+      ],
+      "radial_p68": 0.020296610893473652
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 1,
+      "visits": 2,
+      "median": [
+        -0.0001580353619922459,
+        0.001521278956814684
+      ],
+      "radial_p68": 0.0015294655406668022
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 2,
+      "visits": 3,
+      "median": [
+        -1.198547091605981e-05,
+        -5.2718349783533944e-05
+      ],
+      "radial_p68": 0.0014874322955222875
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 52,
+      "visits": 52,
+      "median": [
+        -0.010155860847883755,
+        -0.03223259171441735
+      ],
+      "radial_p68": 0.21171074860324607
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 1,
+      "visits": 1,
+      "median": [
+        -0.0002090088441350751,
+        0.0001619084233878359
+      ],
+      "radial_p68": 0.0002643842553757974
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 50,
+      "visits": 428,
+      "median": [
+        0.0007879812083937082,
+        0.00037517844231232256
+      ],
+      "radial_p68": 0.002949535267218297
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 63,
+      "visits": 822,
+      "median": [
+        0.014439999208555071,
+        -0.06211120973165678
+      ],
+      "radial_p68": 0.2136471446433681
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 76,
+      "visits": 1295,
+      "median": [
+        0.0007237322739763966,
+        -0.0017050135913558222
+      ],
+      "radial_p68": 0.014594282505378546
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 81,
+      "visits": 1552,
+      "median": [
+        -0.00713845789706764,
+        -0.0376653532568027
+      ],
+      "radial_p68": 0.14180737198847418
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 3,
+      "visits": 33,
+      "median": [
+        -0.00022277711142973893,
+        -0.0004583592600600544
+      ],
+      "radial_p68": 0.002886771993493742
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 83,
+      "visits": 1048,
+      "median": [
+        -0.0037118915697456362,
+        0.0052568118605673
+      ],
+      "radial_p68": 0.028726772730426463
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 7,
+      "visits": 8,
+      "median": [
+        0.012863033748585967,
+        0.017894746223519165
+      ],
+      "radial_p68": 0.03993905846844459
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 9,
+      "visits": 41,
+      "median": [
+        -0.022871389743465018,
+        -0.3569087119136879
+      ],
+      "radial_p68": 0.4003427091527055
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 14,
+      "visits": 48,
+      "median": [
+        -0.00016582149766220368,
+        -0.00035170999181749984
+      ],
+      "radial_p68": 0.002947117312790606
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 6,
+      "visits": 10,
+      "median": [
+        -0.022296070844952255,
+        -0.08845028914462652
+      ],
+      "radial_p68": 0.15097597719723624
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 25,
+      "visits": 141,
+      "median": [
+        -0.0014449934004550785,
+        -0.010537333643567156
+      ],
+      "radial_p68": 0.02399068068395226
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 26,
+      "visits": 217,
+      "median": [
+        -0.06081420983552377,
+        -0.10028397770605874
+      ],
+      "radial_p68": 0.15436016822788995
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 26,
+      "visits": 150,
+      "median": [
+        0.005359106316255909,
+        0.04298454877892329
+      ],
+      "radial_p68": 0.06697145342247214
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 3,
+      "visits": 4,
+      "median": [
+        0.04597383306885875,
+        0.051967219325159526
+      ],
+      "radial_p68": 0.0758387889104113
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 1,
+      "visits": 2,
+      "median": [
+        0.004203599836820758,
+        0.01350651105106087
+      ],
+      "radial_p68": 0.014145532593739584
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 10,
+      "visits": 14,
+      "median": [
+        -0.00015896136889107364,
+        0.003336062252166443
+      ],
+      "radial_p68": 0.005647284436230993
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 4284,
+      "visits": 50452,
+      "median": [
+        -0.10848830291616288,
+        -0.4050709741803259
+      ],
+      "radial_p68": 0.4743528064883065
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 306,
+      "visits": 474,
+      "median": [
+        0.0009766243697094357,
+        -0.0026849756769912036
+      ],
+      "radial_p68": 0.008546707464032086
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 8210,
+      "visits": 56510,
+      "median": [
+        0.0002353598600267384,
+        -0.0011603735255232494
+      ],
+      "radial_p68": 0.0020737301217306665
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 5561,
+      "visits": 30630,
+      "median": [
+        -0.0006696309577109965,
+        -0.08185986683198514
+      ],
+      "radial_p68": 0.12128592058571021
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 10303,
+      "visits": 111469,
+      "median": [
+        -1.3417566273286234e-05,
+        -0.01824452355663241
+      ],
+      "radial_p68": 0.02238464717987698
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 10699,
+      "visits": 115155,
+      "median": [
+        -0.014314583896736299,
+        -0.10173986900548743
+      ],
+      "radial_p68": 0.13266017004863145
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 1,
+      "visits": 2,
+      "median": [
+        0.0009729206949378262,
+        0.0021062350459459924
+      ],
+      "radial_p68": 0.002320086366368593
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 11180,
+      "visits": 109855,
+      "median": [
+        -0.003043198255819155,
+        0.027564654709375594
+      ],
+      "radial_p68": 0.035618169475421284
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 2208,
+      "visits": 3006,
+      "median": [
+        0.015616075986965777,
+        0.01957195354526898
+      ],
+      "radial_p68": 0.03695899557208886
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/r",
+      "sources": 37,
+      "visits": 42,
+      "median": [
+        8.40651141665729e-05,
+        0.0024538493009708157
+      ],
+      "radial_p68": 0.0036896673919137053
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 750,
+      "visits": 15154,
+      "median": [
+        -0.08456212315399174,
+        -0.36454146317232106
+      ],
+      "radial_p68": 0.4363049673939008
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 108,
+      "visits": 332,
+      "median": [
+        0.0023268029778163984,
+        -0.020343516538611627
+      ],
+      "radial_p68": 0.2962080297342783
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 1479,
+      "visits": 8459,
+      "median": [
+        0.00036986448521819133,
+        -0.001322040543537795
+      ],
+      "radial_p68": 0.0022540823142902923
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 990,
+      "visits": 9666,
+      "median": [
+        0.018963017463153584,
+        -0.059845237572162285
+      ],
+      "radial_p68": 0.08362368172805938
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 1521,
+      "visits": 33886,
+      "median": [
+        0.007239120796068402,
+        -0.01912501536752857
+      ],
+      "radial_p68": 0.024113837361990652
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 1610,
+      "visits": 32413,
+      "median": [
+        0.03186378032673687,
+        -0.09442878489368894
+      ],
+      "radial_p68": 0.1154241119909693
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/u",
+      "sources": 2,
+      "visits": 3,
+      "median": [
+        -0.000488721731079566,
+        0.0009359766988096155
+      ],
+      "radial_p68": 0.0015328503709141073
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 1642,
+      "visits": 49546,
+      "median": [
+        -0.007077096850067447,
+        0.024898262282611154
+      ],
+      "radial_p68": 0.03253990731199849
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 280,
+      "visits": 364,
+      "median": [
+        0.00535919747552845,
+        0.01015301101250448
+      ],
+      "radial_p68": 0.018885303207666133
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 6,
+      "visits": 6,
+      "median": [
+        -0.03553054165943635,
+        -0.2805790720407368
+      ],
+      "radial_p68": 0.3395906240307911
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 6,
+      "visits": 18,
+      "median": [
+        0.0009138413376916735,
+        0.000558113971965303
+      ],
+      "radial_p68": 0.002793656447673682
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 3,
+      "visits": 10,
+      "median": [
+        -0.004511621445504259,
+        -0.08936577188247503
+      ],
+      "radial_p68": 0.1710169478594895
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 11,
+      "visits": 46,
+      "median": [
+        -0.002676182164100474,
+        0.0004336816726402161
+      ],
+      "radial_p68": 0.024031181265262103
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 12,
+      "visits": 74,
+      "median": [
+        -0.09901851618189764,
+        -0.029668470990287507
+      ],
+      "radial_p68": 0.24451765096493056
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 12,
+      "visits": 57,
+      "median": [
+        0.02777117865780017,
+        0.057659798531867895
+      ],
+      "radial_p68": 0.08275135458512783
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 8,
+      "visits": 8,
+      "median": [
+        -0.05688926103659219,
+        -0.1605333287375789
+      ],
+      "radial_p68": 0.18720432080161506
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 21,
+      "visits": 93,
+      "median": [
+        0.000659790334695232,
+        0.0007905572527208291
+      ],
+      "radial_p68": 0.0038015440164608756
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 12,
+      "visits": 26,
+      "median": [
+        -0.02354774083462182,
+        -0.09355483479685565
+      ],
+      "radial_p68": 0.15605414182919608
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 26,
+      "visits": 229,
+      "median": [
+        -0.0035913200685753705,
+        -0.008123589827463433
+      ],
+      "radial_p68": 0.029900299648697913
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 26,
+      "visits": 265,
+      "median": [
+        -0.05553664759137324,
+        -0.01932376541049354
+      ],
+      "radial_p68": 0.1402382957323347
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 28,
+      "visits": 222,
+      "median": [
+        -0.00017133259013970246,
+        0.0200617840576308
+      ],
+      "radial_p68": 0.04141716737472351
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 4,
+      "visits": 4,
+      "median": [
+        0.029713314881370065,
+        0.04108737307466834
+      ],
+      "radial_p68": 0.06543311785960486
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 1,
+      "visits": 2,
+      "median": [
+        -1.6104066611268056e-05,
+        6.714632124123195e-05
+      ],
+      "radial_p68": 6.905048455768342e-05
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 1,
+      "visits": 9,
+      "median": [
+        0.0002563813446957246,
+        -0.004984668417339386
+      ],
+      "radial_p68": 0.004991257419200971
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 1,
+      "visits": 1,
+      "median": [
+        0.0063512854451146395,
+        -0.01115571290347006
+      ],
+      "radial_p68": 0.012837007329980516
+    },
+    {
+      "sample": "HLC",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 1,
+      "visits": 9,
+      "median": [
+        0.004221075437009893,
+        0.00035427688937079635
+      ],
+      "radial_p68": 0.004235916661039321
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 1,
+      "visits": 2,
+      "median": [
+        0.027962373961155883,
+        0.05361774319031895
+      ],
+      "radial_p68": 0.06047112321072367
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "APO/r",
+      "sources": 550,
+      "visits": 1159,
+      "median": [
+        0.13310312262845564,
+        0.14456573694339053
+      ],
+      "radial_p68": 0.37551633007555696
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 67,
+      "visits": 315,
+      "median": [
+        -0.0006951638408057845,
+        0.001236324357891995
+      ],
+      "radial_p68": 0.004055450043986496
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/g",
+      "sources": 473,
+      "visits": 3735,
+      "median": [
+        0.08028346207268316,
+        0.5723081057813229
+      ],
+      "radial_p68": 1.024112490241502
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/i",
+      "sources": 168,
+      "visits": 2786,
+      "median": [
+        -0.0036024899217058266,
+        0.00876157043820959
+      ],
+      "radial_p68": 0.018402446187136694
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/r",
+      "sources": 445,
+      "visits": 3596,
+      "median": [
+        0.039260918143121847,
+        0.22200756671548
+      ],
+      "radial_p68": 0.37688778078476654
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/u",
+      "sources": 16,
+      "visits": 88,
+      "median": [
+        0.00012376578353310918,
+        -0.0004939741809156568
+      ],
+      "radial_p68": 0.006815651485299285
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/z",
+      "sources": 430,
+      "visits": 4869,
+      "median": [
+        -0.001981423588697854,
+        -0.017336761036565295
+      ],
+      "radial_p68": 0.030834815831687196
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 409,
+      "visits": 782,
+      "median": [
+        0.004541351163539365,
+        -0.0069894432282008884
+      ],
+      "radial_p68": 0.03860261321417257
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 283,
+      "visits": 579,
+      "median": [
+        -0.0009116424946240202,
+        0.012302678352999313
+      ],
+      "radial_p68": 0.03278624716658955
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 3269,
+      "visits": 7835,
+      "median": [
+        0.020329048153370242,
+        0.06331591592233521
+      ],
+      "radial_p68": 0.1764403244616585
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 73,
+      "visits": 1031,
+      "median": [
+        -0.027469344658528395,
+        0.032651792783802605
+      ],
+      "radial_p68": 0.5043000930516436
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 133,
+      "visits": 445,
+      "median": [
+        -0.0003103712579460311,
+        0.0009274820108757219
+      ],
+      "radial_p68": 0.0026156971782061384
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 2226,
+      "visits": 11787,
+      "median": [
+        0.02118179096181844,
+        0.5073802218950805
+      ],
+      "radial_p68": 0.7297063854936808
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 672,
+      "visits": 7868,
+      "median": [
+        -0.00191849241874431,
+        0.007607441005920972
+      ],
+      "radial_p68": 0.015464987076834694
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 2119,
+      "visits": 12270,
+      "median": [
+        0.008515628314581337,
+        0.21323064556207347
+      ],
+      "radial_p68": 0.3050062209192269
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 27,
+      "visits": 307,
+      "median": [
+        0.00016707139230529624,
+        -0.0062585943883515125
+      ],
+      "radial_p68": 0.01509164338108838
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 2042,
+      "visits": 14701,
+      "median": [
+        -0.001277961079410529,
+        -0.01812948596642159
+      ],
+      "radial_p68": 0.027708175503256712
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 312,
+      "visits": 1087,
+      "median": [
+        -0.03976880591912993,
+        0.05011143108275872
+      ],
+      "radial_p68": 0.1334918707708072
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 1214,
+      "visits": 2440,
+      "median": [
+        0.0032629946461186663,
+        -0.004243147550420259
+      ],
+      "radial_p68": 0.03549795776655283
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 930,
+      "visits": 1987,
+      "median": [
+        -0.005372427280642621,
+        0.016257656748642862
+      ],
+      "radial_p68": 0.046507050868977474
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 8446,
+      "visits": 68080,
+      "median": [
+        0.02155634450444937,
+        0.08858720514365974
+      ],
+      "radial_p68": 0.2008339369641813
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 439,
+      "visits": 2391,
+      "median": [
+        -0.004972597572309802,
+        0.12296961691265222
+      ],
+      "radial_p68": 0.33158100889747694
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 1292,
+      "visits": 4379,
+      "median": [
+        -0.00014129836183547956,
+        0.0006963730422330886
+      ],
+      "radial_p68": 0.0011371053838475284
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 5971,
+      "visits": 55827,
+      "median": [
+        -0.006445370075888374,
+        0.22879325226399552
+      ],
+      "radial_p68": 0.33095083067356657
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 3873,
+      "visits": 37478,
+      "median": [
+        -0.0016520576818530646,
+        0.008962124035394727
+      ],
+      "radial_p68": 0.011662560267121747
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 5645,
+      "visits": 50843,
+      "median": [
+        -0.005933677221673072,
+        0.10549727089915502
+      ],
+      "radial_p68": 0.14255025812816718
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 608,
+      "visits": 4858,
+      "median": [
+        8.88389692707637e-05,
+        -0.006885480871514723
+      ],
+      "radial_p68": 0.01690530868577965
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 5461,
+      "visits": 38463,
+      "median": [
+        0.0002843165077951416,
+        -0.009101495030550372
+      ],
+      "radial_p68": 0.01303506879102639
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 1320,
+      "visits": 3101,
+      "median": [
+        -0.008965354410844392,
+        0.015135064327692958
+      ],
+      "radial_p68": 0.09328219543871566
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/g",
+      "sources": 424,
+      "visits": 817,
+      "median": [
+        0.0010758674460056435,
+        0.0038633366676282367
+      ],
+      "radial_p68": 0.008107788535254705
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/r",
+      "sources": 284,
+      "visits": 674,
+      "median": [
+        -0.0001314804301956006,
+        -0.0028277305362590568
+      ],
+      "radial_p68": 0.005653896708560068
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 3377,
+      "visits": 70661,
+      "median": [
+        0.03629494422361033,
+        0.1630431116935696
+      ],
+      "radial_p68": 0.23933437984957448
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 191,
+      "visits": 609,
+      "median": [
+        -0.004659053054059943,
+        0.12871464644340688
+      ],
+      "radial_p68": 0.2535322187468772
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 1107,
+      "visits": 3835,
+      "median": [
+        -0.0002799546461366742,
+        0.0007665868196187894
+      ],
+      "radial_p68": 0.0012410258146327243
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 2764,
+      "visits": 53497,
+      "median": [
+        -0.03389486024633537,
+        0.1709360642409083
+      ],
+      "radial_p68": 0.23277981294325858
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 2323,
+      "visits": 44474,
+      "median": [
+        -0.002994964119827975,
+        0.009665129580862377
+      ],
+      "radial_p68": 0.012476853992166423
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 2584,
+      "visits": 47401,
+      "median": [
+        -0.022655014145857716,
+        0.09207760458395448
+      ],
+      "radial_p68": 0.11879586812237895
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/u",
+      "sources": 575,
+      "visits": 3751,
+      "median": [
+        0.0008338389566431115,
+        -0.004317766006050599
+      ],
+      "radial_p68": 0.01590093258749829
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 2502,
+      "visits": 62227,
+      "median": [
+        0.002031961730949841,
+        -0.009468458292535639
+      ],
+      "radial_p68": 0.01216107944302357
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 317,
+      "visits": 390,
+      "median": [
+        -0.002021265699971826,
+        -0.003925653554149214
+      ],
+      "radial_p68": 0.0068806843063102495
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 52,
+      "visits": 107,
+      "median": [
+        0.00930226138390595,
+        0.04646645038263722
+      ],
+      "radial_p68": 0.0650168622728273
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 21,
+      "visits": 68,
+      "median": [
+        7.753698343910057e-05,
+        -0.06346707760230226
+      ],
+      "radial_p68": 0.07532280539607998
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "APO/r",
+      "sources": 1747,
+      "visits": 1747,
+      "median": [
+        0.0884858500338502,
+        0.12143080630107311
+      ],
+      "radial_p68": 0.3757353041902529
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 1,
+      "visits": 3,
+      "median": [
+        -0.09753037089050512,
+        -0.19229898015969232
+      ],
+      "radial_p68": 0.2156178819497521
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 209,
+      "visits": 954,
+      "median": [
+        -0.000236518980924315,
+        -0.00024605857446313695
+      ],
+      "radial_p68": 0.004313571870716607
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/g",
+      "sources": 1543,
+      "visits": 15350,
+      "median": [
+        0.09573322052601302,
+        0.5663234642283119
+      ],
+      "radial_p68": 0.9695666311954422
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/i",
+      "sources": 551,
+      "visits": 10488,
+      "median": [
+        -0.002159563635368962,
+        0.004305967238512033
+      ],
+      "radial_p68": 0.019393151644335933
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/r",
+      "sources": 1447,
+      "visits": 13722,
+      "median": [
+        0.030510806416016084,
+        0.23717510404564396
+      ],
+      "radial_p68": 0.385602741345526
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/u",
+      "sources": 50,
+      "visits": 409,
+      "median": [
+        0.0013125700857942813,
+        3.176425104205407e-05
+      ],
+      "radial_p68": 0.003200597535927808
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/z",
+      "sources": 1399,
+      "visits": 19089,
+      "median": [
+        -0.0008602939188391047,
+        -0.010404151028583757
+      ],
+      "radial_p68": 0.02649095388810921
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 1,
+      "visits": 1,
+      "median": [
+        0.003812161586225044,
+        -0.008564597898056053
+      ],
+      "radial_p68": 0.00937469536117713
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 866,
+      "visits": 1652,
+      "median": [
+        0.008970745633098385,
+        -0.008798977336054673
+      ],
+      "radial_p68": 0.046333343815151876
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 685,
+      "visits": 1431,
+      "median": [
+        -0.003725047013577455,
+        0.015151602992584896
+      ],
+      "radial_p68": 0.04318400912208071
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 3333,
+      "visits": 3333,
+      "median": [
+        0.013862833325652298,
+        0.01925695243824459
+      ],
+      "radial_p68": 0.17955350576421186
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 85,
+      "visits": 1240,
+      "median": [
+        -0.06507135085130092,
+        -0.00497584177423515
+      ],
+      "radial_p68": 0.4223725615387072
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 151,
+      "visits": 501,
+      "median": [
+        0.0001189044962223022,
+        0.0007050877023746945
+      ],
+      "radial_p68": 0.0035773391751804753
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 1690,
+      "visits": 8923,
+      "median": [
+        0.003253510854465841,
+        0.4962802778340363
+      ],
+      "radial_p68": 0.7660695054787167
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 549,
+      "visits": 7185,
+      "median": [
+        -0.0013207858139800861,
+        0.007288466387700494
+      ],
+      "radial_p68": 0.017717401970916202
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 1576,
+      "visits": 9217,
+      "median": [
+        0.0002515456349898124,
+        0.2143646907278266
+      ],
+      "radial_p68": 0.32314562382667356
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 7,
+      "visits": 87,
+      "median": [
+        0.00021357415975443308,
+        8.648011192330469e-05
+      ],
+      "radial_p68": 0.01255324791884968
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 1525,
+      "visits": 13647,
+      "median": [
+        -0.0010774179401574508,
+        -0.015605257579962457
+      ],
+      "radial_p68": 0.02674830067896939
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 739,
+      "visits": 2309,
+      "median": [
+        -0.03789591212905141,
+        0.05177785039175894
+      ],
+      "radial_p68": 0.11777603490710886
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 543,
+      "visits": 1091,
+      "median": [
+        0.007831210162810597,
+        -0.016747866626822264
+      ],
+      "radial_p68": 0.048168120642014416
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 473,
+      "visits": 1014,
+      "median": [
+        -0.0181750390326453,
+        0.02691876239507817
+      ],
+      "radial_p68": 0.05962648863469717
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 2979,
+      "visits": 2979,
+      "median": [
+        -0.0015203626837574289,
+        0.033289098924909014
+      ],
+      "radial_p68": 0.17591626049531106
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 374,
+      "visits": 4168,
+      "median": [
+        -0.008287082602362496,
+        0.22775928591766648
+      ],
+      "radial_p68": 0.433721502519446
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 25,
+      "visits": 121,
+      "median": [
+        -0.00024502665208832493,
+        -1.0281200375191801e-05
+      ],
+      "radial_p68": 0.00242971051736997
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 1809,
+      "visits": 12419,
+      "median": [
+        0.0017644660446045155,
+        0.2595205754413786
+      ],
+      "radial_p68": 0.4329429414191669
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 1039,
+      "visits": 4455,
+      "median": [
+        -0.0032356515633931715,
+        0.007767979360285046
+      ],
+      "radial_p68": 0.013179849241916617
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 1698,
+      "visits": 7452,
+      "median": [
+        -0.0004896318730498147,
+        0.09495739770993109
+      ],
+      "radial_p68": 0.14834736910492496
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 52,
+      "visits": 185,
+      "median": [
+        -7.5724598461912035e-06,
+        0.000518616382105499
+      ],
+      "radial_p68": 0.01776126495258457
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 1644,
+      "visits": 8007,
+      "median": [
+        -0.0019098497507635723,
+        -0.003752726675291413
+      ],
+      "radial_p68": 0.014585950611189311
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 526,
+      "visits": 1528,
+      "median": [
+        -0.047125547435942085,
+        0.06331274259071663
+      ],
+      "radial_p68": 0.15854722862781478
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 28,
+      "visits": 28,
+      "median": [
+        -0.0013396666460070705,
+        0.09223250500178043
+      ],
+      "radial_p68": 0.16697203540953656
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 4,
+      "visits": 14,
+      "median": [
+        0.012437605665228354,
+        -0.008820910923392503
+      ],
+      "radial_p68": 0.029528484914969434
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 8,
+      "visits": 88,
+      "median": [
+        -0.0004941712192242287,
+        -0.0017527483592543016
+      ],
+      "radial_p68": 0.004113666006936595
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 19,
+      "visits": 470,
+      "median": [
+        -0.022361073894052716,
+        0.23011727830355244
+      ],
+      "radial_p68": 0.34574487476932037
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 12,
+      "visits": 456,
+      "median": [
+        0.002106022978786518,
+        0.0050423179188123345
+      ],
+      "radial_p68": 0.007454167465597325
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 17,
+      "visits": 552,
+      "median": [
+        -0.003982601488953562,
+        0.08217275533292606
+      ],
+      "radial_p68": 0.10675685456884888
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/u",
+      "sources": 3,
+      "visits": 18,
+      "median": [
+        -0.008334831012704545,
+        0.007151827165684855
+      ],
+      "radial_p68": 0.011614105509041574
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "21-22",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 17,
+      "visits": 501,
+      "median": [
+        0.003430154250716836,
+        -0.007197478872267618
+      ],
+      "radial_p68": 0.017851728749934837
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "APO/r",
+      "sources": 85,
+      "visits": 176,
+      "median": [
+        0.11163529941836084,
+        0.1286494231300651
+      ],
+      "radial_p68": 0.3329597838817412
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 7,
+      "visits": 21,
+      "median": [
+        -5.826110606332834e-07,
+        -1.0998728988503843e-05
+      ],
+      "radial_p68": 0.004294400476855627
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/g",
+      "sources": 74,
+      "visits": 579,
+      "median": [
+        0.09762220952913409,
+        0.4391669495287047
+      ],
+      "radial_p68": 0.8741695009805959
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/i",
+      "sources": 40,
+      "visits": 561,
+      "median": [
+        -0.0030393753482509294,
+        0.0098224934075116
+      ],
+      "radial_p68": 0.017402550107473286
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/r",
+      "sources": 71,
+      "visits": 628,
+      "median": [
+        0.019466786141964117,
+        0.15327840132906112
+      ],
+      "radial_p68": 0.23928398301860151
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/u",
+      "sources": 1,
+      "visits": 6,
+      "median": [
+        6.518429329018495e-05,
+        -0.0010280247904292743
+      ],
+      "radial_p68": 0.0010300892979877494
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/z",
+      "sources": 65,
+      "visits": 812,
+      "median": [
+        1.8731614569040753e-05,
+        -0.013323154438032093
+      ],
+      "radial_p68": 0.024067797297054636
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 11,
+      "visits": 14,
+      "median": [
+        0.0023815262998881444,
+        -5.105214385751314e-05
+      ],
+      "radial_p68": 0.042526415519088194
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 6,
+      "visits": 9,
+      "median": [
+        -0.010565307926408193,
+        0.01934778963559368
+      ],
+      "radial_p68": 0.04468377798309589
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 480,
+      "visits": 1170,
+      "median": [
+        0.013655389883836449,
+        0.0869478960591791
+      ],
+      "radial_p68": 0.21016927804673924
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 12,
+      "visits": 116,
+      "median": [
+        -0.006635417077605349,
+        0.0028937433311631974
+      ],
+      "radial_p68": 0.41218602549807515
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 10,
+      "visits": 15,
+      "median": [
+        -3.321070700895587e-05,
+        0.0005147684997538973
+      ],
+      "radial_p68": 0.0027722864539006216
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 381,
+      "visits": 2058,
+      "median": [
+        -0.0036013315114440374,
+        0.40347679689276617
+      ],
+      "radial_p68": 0.654263175136506
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 153,
+      "visits": 1735,
+      "median": [
+        -0.0033433812089180967,
+        0.009456715853428438
+      ],
+      "radial_p68": 0.016147758552228986
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 357,
+      "visits": 2159,
+      "median": [
+        0.0024790708984314706,
+        0.1658700373046153
+      ],
+      "radial_p68": 0.2508234496755864
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 6,
+      "visits": 40,
+      "median": [
+        -0.0003852013017997424,
+        -0.01442455752996252
+      ],
+      "radial_p68": 0.022104022041049668
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 334,
+      "visits": 2481,
+      "median": [
+        -0.0004722865249051285,
+        -0.012093177567353581
+      ],
+      "radial_p68": 0.02153359185526014
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 23,
+      "visits": 77,
+      "median": [
+        -0.04384923742239143,
+        0.06466508003516046
+      ],
+      "radial_p68": 0.15069596989029863
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 61,
+      "visits": 103,
+      "median": [
+        0.002728936238271923,
+        0.0026225012460311067
+      ],
+      "radial_p68": 0.014260184976247578
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 34,
+      "visits": 73,
+      "median": [
+        -0.0010783172399245558,
+        -0.0004624927129277366
+      ],
+      "radial_p68": 0.021482849575134317
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 2321,
+      "visits": 23432,
+      "median": [
+        0.03651809216523268,
+        0.1412884045993023
+      ],
+      "radial_p68": 0.22854158469056315
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 103,
+      "visits": 482,
+      "median": [
+        -0.02840371847496139,
+        0.20211421291618845
+      ],
+      "radial_p68": 0.42196070508440914
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 207,
+      "visits": 422,
+      "median": [
+        -0.00020459380251048616,
+        0.0007460756139575777
+      ],
+      "radial_p68": 0.0012221526705717418
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 1972,
+      "visits": 19628,
+      "median": [
+        -0.018939610352564216,
+        0.17065223483160047
+      ],
+      "radial_p68": 0.2497449067659419
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 1654,
+      "visits": 15960,
+      "median": [
+        -0.0020186533037487887,
+        0.0090029748539489
+      ],
+      "radial_p68": 0.01169975450670605
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 1890,
+      "visits": 20035,
+      "median": [
+        -0.013586022848301071,
+        0.09688792449748615
+      ],
+      "radial_p68": 0.12524146304143996
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 251,
+      "visits": 1710,
+      "median": [
+        0.00016909009795511607,
+        -0.007133772927620321
+      ],
+      "radial_p68": 0.01673509038560372
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 1816,
+      "visits": 13193,
+      "median": [
+        0.0010361917979753413,
+        -0.00754524555644349
+      ],
+      "radial_p68": 0.010798658545586972
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 174,
+      "visits": 288,
+      "median": [
+        -0.005061088007265677,
+        -0.00491902910202491
+      ],
+      "radial_p68": 0.01650663390628555
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/g",
+      "sources": 25,
+      "visits": 33,
+      "median": [
+        0.00032689239041363,
+        0.003451236851349942
+      ],
+      "radial_p68": 0.004815137710910928
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "90Prime/r",
+      "sources": 26,
+      "visits": 45,
+      "median": [
+        -0.0001286934657126504,
+        -0.004081697899229323
+      ],
+      "radial_p68": 0.006017683593304451
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 832,
+      "visits": 15270,
+      "median": [
+        0.031443836137565365,
+        0.15823682064669362
+      ],
+      "radial_p68": 0.2306209333378718
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 51,
+      "visits": 164,
+      "median": [
+        -0.2038865124956492,
+        0.22516724802141996
+      ],
+      "radial_p68": 0.3871715591168581
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 151,
+      "visits": 302,
+      "median": [
+        -0.0002618486429527732,
+        0.0006387488415340645
+      ],
+      "radial_p68": 0.0011436401668593733
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 708,
+      "visits": 12128,
+      "median": [
+        -0.037728319745206074,
+        0.15559296404593298
+      ],
+      "radial_p68": 0.22151260424314367
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 617,
+      "visits": 11669,
+      "median": [
+        -0.003357880227709347,
+        0.009271597044761723
+      ],
+      "radial_p68": 0.012269738721744443
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 667,
+      "visits": 12513,
+      "median": [
+        -0.025948371375573397,
+        0.09399859153524424
+      ],
+      "radial_p68": 0.12072348352104788
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/u",
+      "sources": 206,
+      "visits": 1129,
+      "median": [
+        0.0005704386707859496,
+        -0.004099301836785852
+      ],
+      "radial_p68": 0.013524420296025599
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 650,
+      "visits": 15430,
+      "median": [
+        0.0021249241830749,
+        -0.008302757509269388
+      ],
+      "radial_p68": 0.011553294328938868
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "multiple",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 38,
+      "visits": 40,
+      "median": [
+        -0.002136582856219777,
+        -0.0043355963812079425
+      ],
+      "radial_p68": 0.00769050550427552
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 4,
+      "visits": 6,
+      "median": [
+        0.006069297745561145,
+        0.011689625530138168
+      ],
+      "radial_p68": 0.016696911846327347
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 2,
+      "visits": 4,
+      "median": [
+        0.0021388173470052625,
+        -0.011562233713540525
+      ],
+      "radial_p68": 0.01992557439594468
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "APO/r",
+      "sources": 213,
+      "visits": 213,
+      "median": [
+        0.05129442608973855,
+        0.11791374773892681
+      ],
+      "radial_p68": 0.308362451411436
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 22,
+      "visits": 48,
+      "median": [
+        -0.0010208222416830098,
+        0.0017027941763690247
+      ],
+      "radial_p68": 0.004905312630917986
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/g",
+      "sources": 195,
+      "visits": 2691,
+      "median": [
+        0.011902708118185303,
+        0.20522217813550073
+      ],
+      "radial_p68": 0.5483286599376171
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/i",
+      "sources": 133,
+      "visits": 2991,
+      "median": [
+        -0.0029651255210072338,
+        0.005915730142846276
+      ],
+      "radial_p68": 0.016311386926179575
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/r",
+      "sources": 185,
+      "visits": 3154,
+      "median": [
+        0.011716003494524035,
+        0.08204698244202271
+      ],
+      "radial_p68": 0.2312978592710275
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/u",
+      "sources": 12,
+      "visits": 75,
+      "median": [
+        0.0004181385218269109,
+        -0.000620216942377976
+      ],
+      "radial_p68": 0.0010270739112022975
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "DECam/z",
+      "sources": 179,
+      "visits": 4519,
+      "median": [
+        -0.0006086892135203443,
+        -0.007206976127210825
+      ],
+      "radial_p68": 0.01972547220371037
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[0.0, 10.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 1,
+      "visits": 1,
+      "median": [
+        0.015716895175792396,
+        -0.018246356063462064
+      ],
+      "radial_p68": 0.024082157369336433
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 14,
+      "visits": 24,
+      "median": [
+        0.005577214429339851,
+        -0.010200198942961685
+      ],
+      "radial_p68": 0.055346117024493095
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 11,
+      "visits": 17,
+      "median": [
+        -0.017324222735147245,
+        0.02057433604230714
+      ],
+      "radial_p68": 0.054310268819919155
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "APO/r",
+      "sources": 436,
+      "visits": 436,
+      "median": [
+        0.003514995070975268,
+        0.03495260087711021
+      ],
+      "radial_p68": 0.17137917552680762
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 23,
+      "visits": 261,
+      "median": [
+        -0.0558347903007991,
+        -0.018084372166090743
+      ],
+      "radial_p68": 0.5325425384974007
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 11,
+      "visits": 14,
+      "median": [
+        -0.0007424206259961876,
+        0.001555558596300609
+      ],
+      "radial_p68": 0.003152677158814619
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/g",
+      "sources": 313,
+      "visits": 1828,
+      "median": [
+        0.0013909172101894919,
+        0.33445906246609697
+      ],
+      "radial_p68": 0.6323518376639454
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/i",
+      "sources": 156,
+      "visits": 1635,
+      "median": [
+        -0.001861591086424524,
+        0.00771075544227115
+      ],
+      "radial_p68": 0.018231852104854333
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/r",
+      "sources": 302,
+      "visits": 2101,
+      "median": [
+        -0.002157174814596088,
+        0.1293044171175658
+      ],
+      "radial_p68": 0.26918061146070116
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/u",
+      "sources": 8,
+      "visits": 59,
+      "median": [
+        0.0039413928241652995,
+        0.009430881630105008
+      ],
+      "radial_p68": 0.047174045422034114
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "DECam/z",
+      "sources": 292,
+      "visits": 2400,
+      "median": [
+        -0.0007998955011999151,
+        -0.0104176936462601
+      ],
+      "radial_p68": 0.017765727221891923
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[10.0, 15.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 39,
+      "visits": 138,
+      "median": [
+        -0.030339401824659593,
+        0.04307210331328372
+      ],
+      "radial_p68": 0.13246329611292965
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/g",
+      "sources": 14,
+      "visits": 21,
+      "median": [
+        0.008770800105052972,
+        -0.016969135524886724
+      ],
+      "radial_p68": 0.041511579684265554
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "90Prime/r",
+      "sources": 9,
+      "visits": 14,
+      "median": [
+        -0.011760647304969306,
+        0.012057483322008608
+      ],
+      "radial_p68": 0.042752660063328694
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "APO/r",
+      "sources": 435,
+      "visits": 435,
+      "median": [
+        0.0019673562376926676,
+        0.05991994995399201
+      ],
+      "radial_p68": 0.1637722146650771
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/VR",
+      "sources": 80,
+      "visits": 1090,
+      "median": [
+        -0.0073678178944705615,
+        0.2632388288684179
+      ],
+      "radial_p68": 0.4478081929696627
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/Y",
+      "sources": 13,
+      "visits": 53,
+      "median": [
+        -0.00017591908995816496,
+        0.0001266789685446403
+      ],
+      "radial_p68": 0.0023984629519110275
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/g",
+      "sources": 369,
+      "visits": 2415,
+      "median": [
+        0.003866144214725758,
+        0.1986003938191431
+      ],
+      "radial_p68": 0.35522485645138396
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/i",
+      "sources": 225,
+      "visits": 990,
+      "median": [
+        -0.0021139788545703076,
+        0.005797675465017832
+      ],
+      "radial_p68": 0.01181077415833684
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/r",
+      "sources": 356,
+      "visits": 1855,
+      "median": [
+        -0.00355038784687449,
+        0.06730650391742027
+      ],
+      "radial_p68": 0.11888722199761072
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/u",
+      "sources": 15,
+      "visits": 59,
+      "median": [
+        -8.618102568232974e-06,
+        1.2954754738901454e-05
+      ],
+      "radial_p68": 0.029613171820521502
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "DECam/z",
+      "sources": 346,
+      "visits": 1460,
+      "median": [
+        -0.0010507393012438677,
+        -0.003968850966964151
+      ],
+      "radial_p68": 0.014003729594545976
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[15.0, 20.0)",
+      "instrument_band": "Mosaic3/z",
+      "sources": 35,
+      "visits": 86,
+      "median": [
+        -0.03849808793285038,
+        0.038745264939819224
+      ],
+      "radial_p68": 0.15430677793329187
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "APO/r",
+      "sources": 8,
+      "visits": 8,
+      "median": [
+        -0.0008679971563475978,
+        0.11325257164459893
+      ],
+      "radial_p68": 0.144791524673169
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/VR",
+      "sources": 1,
+      "visits": 2,
+      "median": [
+        0.1593907304677356,
+        0.3591661394169482
+      ],
+      "radial_p68": 0.3929449333719841
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/Y",
+      "sources": 1,
+      "visits": 13,
+      "median": [
+        0.0013235946071772531,
+        0.003350738224486706
+      ],
+      "radial_p68": 0.0036026864050573465
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/g",
+      "sources": 9,
+      "visits": 35,
+      "median": [
+        0.028293144854151624,
+        0.10683223742269343
+      ],
+      "radial_p68": 0.3121176988921834
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/i",
+      "sources": 5,
+      "visits": 17,
+      "median": [
+        0.0027076775888699067,
+        0.005022695260516941
+      ],
+      "radial_p68": 0.014014872151441597
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/r",
+      "sources": 7,
+      "visits": 35,
+      "median": [
+        -0.0021995182953287833,
+        0.04531474972059023
+      ],
+      "radial_p68": 0.05895991085560933
+    },
+    {
+      "sample": "QSO",
+      "magnitude": "22-23",
+      "sdss_runs": "one",
+      "joint_years": "[20.0, inf)",
+      "instrument_band": "DECam/z",
+      "sources": 6,
+      "visits": 42,
+      "median": [
+        0.002081665310587208,
+        -0.007332344011707906
+      ],
+      "radial_p68": 0.009725320389108392
+    }
+  ],
+  "band_definition": "Only the colour-dependent displacement at frozen M0 weights. Group-offset changes are separate. Each band retains its actual source denominator.",
+  "scope": "Frozen weights and original graph response, conditional point-prediction comparison. C0, group and coefficient draws are synchronized. Measured r-i/g-i source perturbations are common across epochs. Propagated coverage is ground-only and conditional on measured training colours; HLC/DR3 include external uncertainties and shared-reference effects. Adoption requires a complete robust refit."
+}

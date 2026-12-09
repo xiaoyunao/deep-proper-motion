@@ -1,0 +1,314 @@
+{
+  "bins": {
+    "20": {
+      "parent": 329152,
+      "before": {
+        "n": 329152,
+        "k": 317573,
+        "rate": 0.9648217237021194,
+        "wilson95": [
+          0.9641869025366614,
+          0.9654456953350117
+        ]
+      },
+      "retained_original": 317547,
+      "expanded_long": {
+        "n": 329152,
+        "k": 326391,
+        "rate": 0.9916117781450515,
+        "wilson95": [
+          0.9912944197179415,
+          0.9919176617255167
+        ]
+      },
+      "any_new": 9527,
+      "mode_new": {
+        "joint_multi_epoch": 8855,
+        "nsc_only": 620,
+        "sdss_only": 47,
+        "joint_two_epoch": 5
+      },
+      "new_long_joint": 8844,
+      "shifted_any": 1961,
+      "shifted_previously_missing": 92,
+      "old_minus_hlc": {
+        "n": 317573,
+        "median": [
+          -1.0297503445470184,
+          0.7948759082126093
+        ],
+        "nmad": [
+          5.817969718951368,
+          5.563026693581466
+        ],
+        "radial_p68": 8.820939692492427,
+        "tail_gt20": {
+          "n": 317573,
+          "k": 3013,
+          "rate": 0.009487582382633284,
+          "wilson95": [
+            0.009156307083649172,
+            0.00983072431046011
+          ]
+        }
+      },
+      "new_minus_hlc": {
+        "n": 8844,
+        "median": [
+          -1.2337722124523713,
+          1.2504564621134415
+        ],
+        "nmad": [
+          5.997810935797778,
+          6.116102961676066
+        ],
+        "radial_p68": 9.58038841333018,
+        "tail_gt20": {
+          "n": 8844,
+          "k": 225,
+          "rate": 0.025440976933514246,
+          "wilson95": [
+            0.02235959679664891,
+            0.028934434740076377
+          ]
+        }
+      },
+      "exit_states_recovered": {}
+    },
+    "21": {
+      "parent": 286418,
+      "before": {
+        "n": 286418,
+        "k": 259545,
+        "rate": 0.9061755895230048,
+        "wilson95": [
+          0.9051022808122406,
+          0.9072380030674425
+        ]
+      },
+      "retained_original": 259520,
+      "expanded_long": {
+        "n": 286418,
+        "k": 284690,
+        "rate": 0.9939668596247443,
+        "wilson95": [
+          0.9936765595304942,
+          0.9942439096585913
+        ]
+      },
+      "any_new": 25542,
+      "mode_new": {
+        "joint_multi_epoch": 25177,
+        "nsc_only": 349,
+        "sdss_only": 15,
+        "joint_two_epoch": 1
+      },
+      "new_long_joint": 25170,
+      "shifted_any": 1681,
+      "shifted_previously_missing": 165,
+      "old_minus_hlc": {
+        "n": 259545,
+        "median": [
+          -1.0574348753008769,
+          0.9498341754305493
+        ],
+        "nmad": [
+          8.412455142167214,
+          8.043286148590079
+        ],
+        "radial_p68": 12.85518566724007,
+        "tail_gt20": {
+          "n": 259545,
+          "k": 25328,
+          "rate": 0.09758616039607775,
+          "wilson95": [
+            0.09645044408849024,
+            0.09873378857493409
+          ]
+        }
+      },
+      "new_minus_hlc": {
+        "n": 25170,
+        "median": [
+          -0.8615628094625083,
+          1.2928210564283242
+        ],
+        "nmad": [
+          8.231905027493077,
+          8.152408763842567
+        ],
+        "radial_p68": 12.843402916040274,
+        "tail_gt20": {
+          "n": 25170,
+          "k": 2573,
+          "rate": 0.1022248708780294,
+          "wilson95": [
+            0.09854280547034891,
+            0.10602833506236603
+          ]
+        }
+      },
+      "exit_states_recovered": {}
+    },
+    "22": {
+      "parent": 42441,
+      "before": {
+        "n": 42441,
+        "k": 32991,
+        "rate": 0.7773379515091539,
+        "wilson95": [
+          0.7733548819856975,
+          0.781270820241017
+        ]
+      },
+      "retained_original": 32992,
+      "expanded_long": {
+        "n": 42441,
+        "k": 41842,
+        "rate": 0.9858862892014797,
+        "wilson95": [
+          0.984719254490835,
+          0.9869653738994795
+        ]
+      },
+      "any_new": 8971,
+      "mode_new": {
+        "joint_multi_epoch": 8859,
+        "nsc_only": 105,
+        "sdss_only": 7
+      },
+      "new_long_joint": 8850,
+      "shifted_any": 256,
+      "shifted_previously_missing": 65,
+      "old_minus_hlc": {
+        "n": 32991,
+        "median": [
+          -1.0277455998344855,
+          1.2457906476348664
+        ],
+        "nmad": [
+          13.878142392001227,
+          13.374738800330105
+        ],
+        "radial_p68": 21.24165055034039,
+        "tail_gt20": {
+          "n": 32991,
+          "k": 11831,
+          "rate": 0.3586129550483465,
+          "wilson95": [
+            0.3534545354560035,
+            0.36380429690895627
+          ]
+        }
+      },
+      "new_minus_hlc": {
+        "n": 8850,
+        "median": [
+          -0.8386659145166364,
+          1.6915805526180705
+        ],
+        "nmad": [
+          14.521822391323823,
+          14.201959112108685
+        ],
+        "radial_p68": 22.905818532666753,
+        "tail_gt20": {
+          "n": 8850,
+          "k": 3525,
+          "rate": 0.3983050847457627,
+          "wilson95": [
+            0.38815197368459675,
+            0.4085464415319149
+          ]
+        }
+      },
+      "exit_states_recovered": {
+        "shape_on_diagnostic_members": 4714,
+        "joint_measurements_present_blind_exit_unresolved": 4072,
+        "insufficient_v24_time": 64
+      }
+    },
+    "22.5": {
+      "parent": 8204,
+      "before": {
+        "n": 8204,
+        "k": 3969,
+        "rate": 0.48378839590443684,
+        "wilson95": [
+          0.47298474791120776,
+          0.4946072187057718
+        ]
+      },
+      "retained_original": 3969,
+      "expanded_long": {
+        "n": 8204,
+        "k": 8031,
+        "rate": 0.9789127254997562,
+        "wilson95": [
+          0.9755722629643578,
+          0.9818049036663729
+        ]
+      },
+      "any_new": 4127,
+      "mode_new": {
+        "joint_multi_epoch": 4072,
+        "nsc_only": 55
+      },
+      "new_long_joint": 4062,
+      "shifted_any": 36,
+      "shifted_previously_missing": 18,
+      "old_minus_hlc": {
+        "n": 3969,
+        "median": [
+          -1.2381697117588288,
+          1.6489284924982535
+        ],
+        "nmad": [
+          13.651442932400618,
+          12.582210565046822
+        ],
+        "radial_p68": 20.762340537842572,
+        "tail_gt20": {
+          "n": 3969,
+          "k": 1359,
+          "rate": 0.3424036281179138,
+          "wilson95": [
+            0.3277999832050489,
+            0.3573120422893312
+          ]
+        }
+      },
+      "new_minus_hlc": {
+        "n": 4062,
+        "median": [
+          -1.1287584590029391,
+          1.689445023033445
+        ],
+        "nmad": [
+          13.589417165804305,
+          12.935427516817509
+        ],
+        "radial_p68": 21.46801490299727,
+        "tail_gt20": {
+          "n": 4062,
+          "k": 1469,
+          "rate": 0.36164451009355,
+          "wilson95": [
+            0.3470058550635584,
+            0.37654460518335475
+          ]
+        }
+      },
+      "exit_states_recovered": {
+        "joint_measurements_present_blind_exit_unresolved": 2703,
+        "shape_on_diagnostic_members": 1347,
+        "insufficient_v24_time": 12
+      }
+    }
+  },
+  "cores": 397,
+  "identity_scope": "all-owners",
+  "hlc": "9e78453c5820d7213004921f09902fcad164dcb6f9e1cb39e14cf25e4302b55d",
+  "private_pairs": "e71b863dce7632275599c8b2e2b76385de1d23d0f3fdc0d85e3292589223cfec",
+  "scope": "Fixed HLC denominator; original M0 and closed incremental sources jointly compete. Ground catalogues share SDSS epochs; difference widths include their covariance."
+}

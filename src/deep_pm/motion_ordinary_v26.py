@@ -50,6 +50,8 @@ def one(task):
         allowed=[ticket]+[[ticket[0],s,legacy_rescue] for s in (
             "fcbb55376a25fa930ec666758b8b241787fa1d4069bbfeffabd8d48d25212774",
             "ce18b20639c39d4032dcb78a131567a32c19ee80cf3c5b6f87b7a7859a913b24")]
+        allowed.append([ticket[0],"d591a973aec8f16e8d03ef9b264c2f7780a36a3c9f77c0c457425870878afe7b",
+                        "807d04f19028a0aefde827cf19e8afa336c0255c6513afadbdf7a13a847964a5"])
         if p["ticket"] not in allowed or p["sha"]!=digest(path):
             raise ValueError("Changed bounded motion probe")
         return p

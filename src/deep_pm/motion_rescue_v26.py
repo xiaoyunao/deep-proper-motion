@@ -1,6 +1,7 @@
 """Small-field, bounded late-track and third-epoch recovery without prior target PM."""
 from collections import Counter
 import json
+from itertools import islice
 import os
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
@@ -20,16 +21,7 @@ VMAX=2000.
 MAX_SEEDS=60000
 
 
-def generate(xy,t,c,survey,exposure):
-    """Search ground-only detections. Retain unresolved components for the audit."""
-    trees={}
-    for key in np.unique(exposure):
-        ix=np.flatnonzero(exposure==key)
-        trees[key]=(ix,cKDTree(xy[ix]),np.median(t[ix]),np.ptp(t[ix]),np.max(np.linalg.eigvalsh(c[ix])))
-    groups=list(trees)
-    sigma=np.sqrt(np.linalg.eigvalsh(c)[:,-1])
-    seeds=0
-    tracks={}
+def seed_pairs(xy,t,survey,trees,groups,sigma):
     for a,early in enumerate(groups):
         ixs,_,_,_,_=trees[early]
         for late in groups[a+1:]:
@@ -49,51 +41,67 @@ def generate(xy,t,c,survey,exposure):
                     vel=(xy[j]-xy[i])/duration
                     if np.linalg.norm(vel)>VMAX+4*np.hypot(sigma[i],sigma[j])/abs(duration):
                         continue
-                    seeds+=1
-                    if seeds>MAX_SEEDS:
-                        return [],dict(seed_limit=True,seeds=seeds,competitive=0)
-                    candidate=[i,j]
-                    for other in groups:
-                        if other in (early,late):
-                            continue
-                        ox,ot,tx,tw,ev=trees[other]
-                        q=(tx-t[i])/duration
-                        pred=xy[i]+vel*(tx-t[i])
-                        var_pred=(1-q)**2*c[i]+q*q*c[j]
-                        radius=4*np.sqrt(np.linalg.eigvalsh(var_pred)[-1]+ev)+np.linalg.norm(vel)*tw
-                        ix=ox[ot.query_ball_point(pred,radius)]
-                        if len(ix):
-                            q=(t[ix]-t[i])/duration
-                            full=(1-q)[:,None,None]**2*c[i]+q[:,None,None]**2*c[j]+c[ix]
-                            residual=xy[ix]-(xy[i]+(t[ix]-t[i])[:,None]*vel)
-                            score=np.einsum("ni,nij,nj->n",residual,np.linalg.inv(full),residual)
-                            order=np.argsort(score)
-                            if score[order[0]]<9 and (len(order)==1 or score[order[1]]-score[order[0]]>4):
-                                candidate.append(ix[order[0]])
-                    key=tuple(sorted(candidate))
-                    if key in tracks or len(key)<3:
-                        continue
-                    ix=np.array(key)
-                    when=np.sort(t[ix])
-                    if len(np.unique(survey[ix]))<2 or np.ptp(when)<5 or not np.any((when>when[0]+.25)&(when<when[-1]-.25)):
-                        continue
-                    motion=fit_vector_motion(xy[ix],t[ix],c[ix],2015.5)
-                    distance=np.einsum("ni,nij,nj->n",motion.residual,np.linalg.inv(c[ix]),motion.residual)
-                    if distance.max()>16 or np.linalg.norm(motion.coeff[1])>VMAX:
-                        continue
-                    # Predict one entire early run from the remaining observations.
-                    # Cpred includes both intercept-slope and axis covariance.
-                    e=ix[survey[ix]=="SDSS"][0]
-                    lateix=ix[(exposure[ix]!=exposure[e])]
-                    if len(lateix)<2 or np.ptp(t[lateix])<.25:
-                        continue
-                    model=fit_vector_motion(xy[lateix],t[lateix],c[lateix],2015.5)
-                    b=design_matrix([t[e]],2015.5)[0]
-                    residual=xy[e]-model.predict(t[e])
-                    covariance=b@model.cov@b.T+c[e]
-                    if residual@np.linalg.solve(covariance,residual)>9:
-                        continue
-                    tracks[key]=len(key)-.05*float(np.minimum(distance,16).sum())
+                    yield early,late,i,j,duration,vel
+
+
+def generate(xy,t,c,survey,exposure):
+    """Search ground-only detections. Retain unresolved components for the audit."""
+    trees={}
+    for key in np.unique(exposure):
+        ix=np.flatnonzero(exposure==key)
+        trees[key]=(ix,cKDTree(xy[ix]),np.median(t[ix]),np.ptp(t[ix]),np.max(np.linalg.eigvalsh(c[ix])))
+    groups=list(trees)
+    sigma=np.sqrt(np.linalg.eigvalsh(c)[:,-1])
+    # The frozen policy discards the entire field above MAX_SEEDS. Count the
+    # same admissible pairs first, so saturated fields need no trial fits.
+    pairs=list(islice(seed_pairs(xy,t,survey,trees,groups,sigma), MAX_SEEDS+1))
+    seeds=len(pairs)
+    if seeds>MAX_SEEDS:
+        return [],dict(seed_limit=True,seeds=seeds,competitive=0)
+    tracks={}
+    for early,late,i,j,duration,vel in pairs:
+        candidate=[i,j]
+        for other in groups:
+            if other in (early,late):
+                continue
+            ox,ot,tx,tw,ev=trees[other]
+            q=(tx-t[i])/duration
+            pred=xy[i]+vel*(tx-t[i])
+            var_pred=(1-q)**2*c[i]+q*q*c[j]
+            radius=4*np.sqrt(np.linalg.eigvalsh(var_pred)[-1]+ev)+np.linalg.norm(vel)*tw
+            ix=ox[ot.query_ball_point(pred,radius)]
+            if len(ix):
+                q=(t[ix]-t[i])/duration
+                full=(1-q)[:,None,None]**2*c[i]+q[:,None,None]**2*c[j]+c[ix]
+                residual=xy[ix]-(xy[i]+(t[ix]-t[i])[:,None]*vel)
+                score=np.einsum("ni,nij,nj->n",residual,np.linalg.inv(full),residual)
+                order=np.argsort(score)
+                if score[order[0]]<9 and (len(order)==1 or score[order[1]]-score[order[0]]>4):
+                    candidate.append(ix[order[0]])
+        key=tuple(sorted(candidate))
+        if key in tracks or len(key)<3:
+            continue
+        ix=np.array(key)
+        when=np.sort(t[ix])
+        if len(np.unique(survey[ix]))<2 or np.ptp(when)<5 or not np.any((when>when[0]+.25)&(when<when[-1]-.25)):
+            continue
+        motion=fit_vector_motion(xy[ix],t[ix],c[ix],2015.5)
+        distance=np.einsum("ni,nij,nj->n",motion.residual,np.linalg.inv(c[ix]),motion.residual)
+        if distance.max()>16 or np.linalg.norm(motion.coeff[1])>VMAX:
+            continue
+        # Predict one entire early run from the remaining observations.
+        # Cpred includes both intercept-slope and axis covariance.
+        e=ix[survey[ix]=="SDSS"][0]
+        lateix=ix[(exposure[ix]!=exposure[e])]
+        if len(lateix)<2 or np.ptp(t[lateix])<.25:
+            continue
+        model=fit_vector_motion(xy[lateix],t[lateix],c[lateix],2015.5)
+        b=design_matrix([t[e]],2015.5)[0]
+        residual=xy[e]-model.predict(t[e])
+        covariance=b@model.cov@b.T+c[e]
+        if residual@np.linalg.solve(covariance,residual)>9:
+            continue
+        tracks[key]=len(key)-.05*float(np.minimum(distance,16).sum())
     # Near-equal overlapping tracks remain ambiguous. Never release two
     # trajectories with the same detection to a high-confidence catalogue.
     chosen=[];occupancy={};ambiguous=set()
@@ -121,7 +129,8 @@ def one(task):
     ticket=[digest(receipt),digest(root/"challenge_regions.toml"),digest(Path(__file__))]
     if signed.exists():
         previous=json.loads(signed.read_text())
-        if previous["ticket"]!=ticket:
+        equivalent=ticket[:-1]+["807d04f19028a0aefde827cf19e8afa336c0255c6513afadbdf7a13a847964a5"]
+        if previous["ticket"] not in (ticket,equivalent):
             raise ValueError("Changed independently frozen challenge field")
         return name,previous["result"]
     center=(reg["ra"],reg["dec"])

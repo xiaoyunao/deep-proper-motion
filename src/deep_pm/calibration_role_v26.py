@@ -10,8 +10,8 @@ from .mother_catalogue_v26 import open_mother
 from .reference_visits_v26 import read
 
 
-def attach_roles(db, base, core=None):
-    """Expose ground_calibration_role for all ground sources, or one source core."""
+def attach_reference_graph(db, base):
+    """Bind the actual training identities of every solved C0 component."""
     root=Path(base)/"v2.4/joint"
     graph=root/"graph/v22_global_graph_summary.json"
     binding=digest(graph)
@@ -32,6 +32,13 @@ def attach_roles(db, base, core=None):
         raise ValueError("Missing solved reference component")
     db.execute(f"ATTACH {literal(graph.with_name('reference.duckdb'))} AS calibration (READ_ONLY)")
     db.execute("CREATE TEMP VIEW fit_training AS SELECT DISTINCT reference FROM read_parquet(["+",".join(train)+"])")
+    return dict(graph=binding,components=components)
+
+
+def attach_roles(db, base, core=None):
+    """Expose ground_calibration_role for the requested catalogue origins."""
+    binding=attach_reference_graph(db,base)
+    root=Path(base)/"v2.4/joint"
     source="m0.claims"
     frozen=""
     extra=""
@@ -65,7 +72,7 @@ def attach_roles(db, base, core=None):
                 WHEN has_training AND has_holdout THEN 'conflicting_roles'
                 WHEN has_training THEN 'C0_training_galaxy' WHEN has_holdout THEN 'held_galaxy'
                 ELSE 'training_split_unused_in_solution' END AS calibration_role FROM grouped""")
-    return dict(graph=binding,components=components)
+    return binding
 
 
 def run(base):

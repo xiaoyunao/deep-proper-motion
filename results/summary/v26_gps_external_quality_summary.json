@@ -1,0 +1,57 @@
+{
+  "common": {
+    "21-22": {
+      "cells": 1128,
+      "origins": 103,
+      "balanced_mass": 15054,
+      "classes": {
+        "long_increment": {
+          "n": 34554,
+          "radial_p68": 30.188064839309646,
+          "above20_fraction": 0.46512857233612676,
+          "external_err_median": [
+            22.186,
+            19.291
+          ]
+        },
+        "original": {
+          "n": 34145,
+          "radial_p68": 28.276635140757783,
+          "above20_fraction": 0.44670488377813616,
+          "external_err_median": [
+            8.959,
+            8.425
+          ]
+        }
+      }
+    },
+    "22-22.5": {
+      "cells": 113,
+      "origins": 43,
+      "balanced_mass": 1288,
+      "classes": {
+        "long_increment": {
+          "n": 2101,
+          "radial_p68": 33.628965944158004,
+          "above20_fraction": 0.5225125816021973,
+          "external_err_median": [
+            22.676,
+            19.852
+          ]
+        },
+        "original": {
+          "n": 2314,
+          "radial_p68": 31.732777960115307,
+          "above20_fraction": 0.5204379984277487,
+          "external_err_median": [
+            12.167,
+            11.6165
+          ]
+        }
+      }
+    }
+  },
+  "registered": 126,
+  "input": "14f5959b1d79585214f222f8c2f335d23eb5305b2dc08a6e197db433ffc5f48b",
+  "scope": "Different stars, reweighted within identical cone, GPS1+ input Flag, quarter-r magnitude and max published GPS1+ PM uncertainty at 5/10/20/40 mas/yr. Require five original and five new long-baseline stars per cell. Each class receives the smaller class count as total weight per cell. PM residual is ground minus GPS1+."
+}

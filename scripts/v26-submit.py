@@ -16,7 +16,7 @@ if __name__ == "__main__":
     p.add_argument("module")
     p.add_argument("arguments", nargs=argparse.REMAINDER)
     a = p.parse_args()
-    if min(a.cpus, a.gib, a.minutes) < 1 or max(a.cpus, a.gib) > 256:
+    if min(a.cpus, a.gib, a.minutes) < 1 or a.cpus > 256:
         p.error("Invalid resource request")
     if a.qos in ("regular", "debug") and a.cpus < 128:
         p.error("Reserve the full CPU node in the billing ledger")

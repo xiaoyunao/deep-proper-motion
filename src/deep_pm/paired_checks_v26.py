@@ -8,7 +8,7 @@ import sys
 from .io import digest, save_json
 
 
-def run(base, legacy):
+def run(base, legacy, resume=False):
     work = base / "v2.6"
     # Each child gets its own CPU allowance. Total workers stay within one
     # node; large DuckDB scans and the high-density S82 fits use separate files.
@@ -20,6 +20,11 @@ def run(base, legacy):
         ("ordinary", 8, "motion_ordinary_v26", [], "motion_ordinary"),
         ("boundaries", 4, "boundary_increment_v26", ["ordinary", "0", "8", "4"], "boundary_ordinary_0_8"),
     ]
+    if resume:
+        tasks = [
+            ("s82", 22, "incremental_catalogue_v26", ["s82", "0", "397", "22"], "increment_s82_0_397"),
+            ("challenge", 8, "motion_rescue_v26", [], "motion_challenge"),
+        ]
     if sum(t[1] for t in tasks) > int(os.environ["SLURM_CPUS_PER_TASK"]):
         raise ValueError("Insufficient cores for co-scheduled tasks")
 
@@ -47,4 +52,4 @@ def run(base, legacy):
 if __name__ == "__main__":
     if not os.getenv("SLURM_JOB_ID") or len(sys.argv) != 2:
         raise SystemExit("Supply the frozen legacy FITS inside a Slurm CPU allocation")
-    run(Path(os.environ["PSCRATCH"]) / "deep-proper-motion", Path(sys.argv[1]))
+    run(Path(os.environ["PSCRATCH"]) / "deep-proper-motion", Path(sys.argv[1]), resume=sys.argv[1] == "--resume")

@@ -1,0 +1,54 @@
+{
+  "sample": "ordinary",
+  "origins": 8,
+  "baseline": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "states": {
+    "one_supported_detection": 81300,
+    "v24_claim_conflict": 28230,
+    "finite_candidate": 126442,
+    "association_ambiguous": 322,
+    "cross_owner_deferred": 1748,
+    "numerical_covariance": 10
+  },
+  "modes": [
+    {
+      "mode": "joint_two_epoch",
+      "candidates": 3499,
+      "closed": 3477.0,
+      "long_joint": 0.0,
+      "old_positional_competition": 0.0,
+      "new_positional_competition": 22.0,
+      "shared_detection": 0.0
+    },
+    {
+      "mode": "joint_multi_epoch",
+      "candidates": 59200,
+      "closed": 59087.0,
+      "long_joint": 33183.0,
+      "old_positional_competition": 0.0,
+      "new_positional_competition": 113.0,
+      "shared_detection": 0.0
+    },
+    {
+      "mode": "sdss_only",
+      "candidates": 8162,
+      "closed": 8128.0,
+      "long_joint": 0.0,
+      "old_positional_competition": 0.0,
+      "new_positional_competition": 34.0,
+      "shared_detection": 0.0
+    },
+    {
+      "mode": "nsc_only",
+      "candidates": 55581,
+      "closed": 55415.0,
+      "long_joint": 0.0,
+      "old_positional_competition": 3.0,
+      "new_positional_competition": 163.0,
+      "shared_detection": 0.0
+    }
+  ],
+  "scope": "Same-member copies collapsed. All competing new claims, 0.7 arcsec J2015.5 ground neighbours or uncertain boundary states have explicit status. Long-joint quality is shape-neutral; scientifically validated recovery needs independent positions.",
+  "implementation": "e435c964cd94a459ad55b3d2023c842ef0000c19b78c75fb3dcfd182725450ae",
+  "catalogue_sha256": "74b77a5edaebc498fc3798a1e55287501ba74b9afc1978718b8e489eaf5aa320"
+}

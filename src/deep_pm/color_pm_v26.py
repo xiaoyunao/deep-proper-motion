@@ -58,7 +58,7 @@ def one(task):
     ticket=[entry["source_receipt_sha256"],signature,digest(base/"v2.6/public/v26_colour_geometry_summary.json"),digest(Path(__file__))]
     if proof.exists():
         r=read(proof)
-        if r["ticket"]!=ticket or digest(dest)!=r["sha"]:
+        if r["ticket"]!=ticket or digest(dest)!=r["sha"] or digest(folder/(name+".band.parquet"))!=r["band_sha"]:
             raise ValueError("Incompatible transfer sample")
         return
     if digest(path)!=signature:
@@ -119,6 +119,7 @@ def one(task):
     phot_errors=measured_colours(data.loc[data.survey.eq("SDSS"),"detection_id"],archive) if archive else None
     data=data.set_index("detection_id",verify_integrity=True)
     output=[]
+    by_band=[]
     for graph,m in model.items():
         rows={k:r for k,r in selected.items() if r["reference_model_sha256"]==graph}
         if not rows:
@@ -153,11 +154,21 @@ def one(task):
                 positions.append(state_out["pm_icrs_masyr"])
                 jacobians.append(state_out["state_jacobian"][[1,3]])
             early=obs.survey.eq("SDSS").to_numpy()[order]
-            strength=np.linalg.norm(h[:,early,:],axis=(0,2))
+            j_pm=icrs_motion(state[[0,2]],state[[1,3]],m["center"])["state_jacobian"][[1,3]]
+            h_pm=np.einsum("ab,bni->ani",j_pm,h)
+            strength=np.linalg.norm(h_pm[:,early,:],axis=(0,2))
             run=obs.exposure_id.to_numpy()[order][early][np.argmax(strength)]
             ordered=indices[order]
             mcol=col[ordered]
             usable=supported[ordered]
+            spans=years(obs.observation_time)
+            span=float(np.ptp(spans))
+            for band_index in np.unique(mcol[usable]):
+                take=usable & (mcol==band_index)
+                motion=-np.einsum("pni,ni->p",h_pm[:,take],delta[ordered][take])
+                for label,bmag,_,_ in targets[k]:
+                    by_band.append((label,bmag,run,int(row["information"]["sdss_physical_runs"]),span,
+                                    str(m["kinds"][band_index]),int(take.sum()),*motion))
             directions=zen[ordered].copy()
             directions[~usable]=0.
             dc=np.zeros((48,len(order)))
@@ -207,7 +218,9 @@ def one(task):
                 output.append([sample,mag,run,int(row["information"]["sdss_physical_runs"]),bool(supported[indices].any()),
                                *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns,photo_cov[0,0],photo_cov[0,1],photo_cov[1,1],*propagated,colour_complete,graph,common_pm])
     pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn","colour_var_e","colour_cov_en","colour_var_n","null_se","null_sn","alt_se","alt_sn","target_colour_complete","graph","candidate_draws"]).to_parquet(dest,index=False)
-    save_json(proof,dict(ticket=ticket,sha=digest(dest),rows=len(output),bright_schema=has_dr3))
+    contribution=folder/(name+".band.parquet")
+    pd.DataFrame(by_band,columns=["sample","mag","run","run_count","span","kind","visits","e","n"]).to_parquet(contribution,index=False)
+    save_json(proof,dict(ticket=ticket,sha=digest(dest),band_sha=digest(contribution),rows=len(output),bright_schema=has_dr3))
 
 
 def run(base):
@@ -247,6 +260,11 @@ def run(base):
                 median=np.median(xy,axis=0);rad=np.linalg.norm(xy,axis=1)
                 rec[kind]=dict(median=median,nmad=1.4826*np.median(abs(xy-median),axis=0),p68=np.quantile(rad,.68),
                     above20=int((rad>20).sum()),old_conditional_coverage=(abs(xy)<=g[["se","sn"]].to_numpy()).mean(axis=0))
+                cells=g.groupby("core")[["e"+state,"n"+state]].median()
+                support=g.groupby("core").size()
+                mask=support>=30
+                rec[kind]["spatial_zero"]=dict(minimum_per_origin=30,origins=int(mask.sum()),
+                    objects=int(support[mask].sum()),axis_abs_median_p90=cells.loc[mask].abs().quantile(.9).tolist() if mask.any() else None)
             for method,pair,err in [("null",["ec","nc"],["null_se","null_sn"]),("candidate",["e1","n1"],["alt_se","alt_sn"])]:
                 certified=g.dropna(subset=err)
                 if method=="candidate":
@@ -265,7 +283,19 @@ def run(base):
                 improvements.append(abs(np.median(g[["ec","nc"]].to_numpy()[idx],axis=0))-abs(np.median(g[["e1","n1"]].to_numpy()[idx],axis=0)))
             rec["early_run_sensitivity_95_abs_zero_gain"]=np.quantile(improvements,[.025,.975],axis=0)
             summary[key]=rec
+    bands=pd.concat([pd.read_parquet(folder/(e["core"]+".band.parquet")) for e in selected],ignore_index=True)
+    bins=["bright","21-22","22-23"]
+    bands["mag_bin"]=pd.cut(bands.mag,[0,21,22,23],labels=bins,right=False)
+    bands["runs"]=np.where(bands.run_count==1,"one","multiple")
+    bands["span_bin"]=pd.cut(bands.span,[0,10,15,20,np.inf],right=False)
+    effects=[]
+    for keys,g in bands.groupby(["sample","mag_bin","runs","span_bin","kind"],observed=True):
+        xy=g[["e","n"]].to_numpy()
+        effects.append(dict(sample=str(keys[0]),magnitude=str(keys[1]),sdss_runs=str(keys[2]),
+            joint_years=str(keys[3]),instrument_band=str(keys[4]),sources=len(g),visits=int(g.visits.sum()),
+            median=np.median(xy,axis=0),radial_p68=np.quantile(np.linalg.norm(xy,axis=1),.68)))
     save_json(work/"public/v26_color_pm_summary.json",dict(sample=summary,cores=len(selected),
+        linear_band_effects=effects,band_definition="Only the colour-dependent displacement at frozen M0 weights. Group-offset changes are separate. Each band retains its actual source denominator.",
         scope="Frozen weights and original graph response, conditional point-prediction comparison. C0, group and coefficient draws are synchronized. Measured r-i/g-i source perturbations are common across epochs. Propagated coverage is ground-only and conditional on measured training colours; HLC/DR3 include external uncertainties and shared-reference effects. Adoption requires a complete robust refit."))
 
 

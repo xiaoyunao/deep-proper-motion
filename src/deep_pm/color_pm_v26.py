@@ -1,5 +1,6 @@
 """Fixed-member transfer of colour displacements to measured proper motions."""
 from collections import defaultdict
+from hashlib import sha256
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 import os
@@ -18,6 +19,7 @@ from .io import digest, save_json
 from .paper_readout_v25 import verified
 from .reference_visits_v26 import read
 from .standard_motion import icrs_motion
+from .sdss_colour_cov_v26 import measured_colours, photometry_response
 from .stream_json import array_items
 
 
@@ -111,6 +113,8 @@ def one(task):
     ph["key"]="SDSS:"+ph.objid
     phot=ph[["key","ri"]].drop_duplicates().set_index("key",verify_integrity=True)
     data["psf_ri"]=data.detection_id.map(phot.ri)
+    archive=os.environ.get("DPM_SDSS_SAS")
+    phot_errors=measured_colours(data.loc[data.survey.eq("SDSS"),"detection_id"],archive) if archive else None
     data=data.set_index("detection_id",verify_integrity=True)
     output=[]
     for graph,m in model.items():
@@ -146,12 +150,21 @@ def one(task):
             early=obs.survey.eq("SDSS").to_numpy()[order]
             strength=np.linalg.norm(h[:,early,:],axis=(0,2))
             run=obs.exposure_id.to_numpy()[order][early][np.argmax(strength)]
+            photo_cov=np.full((2,2),np.nan)
+            if phot_errors is not None:
+                rng=np.random.default_rng(int.from_bytes(sha256(f"v26-phot:{name}:{k}".encode()).digest()[:8],"big"))
+                ordered=indices[order]
+                slope=np.where(col[ordered]>=0,m["beta"][col[ordered]],0.)
+                samples=photometry_response(obs.iloc[order],zen[ordered],slope,supported[ordered],h,rng,phot_errors)
+                if samples is not None:
+                    state_j=icrs_motion(new[[0,2]],new[[1,3]],m["center"])["state_jacobian"][[1,3]]
+                    photo_cov=np.cov(samples@state_j.T,rowvar=False)
             for sample,mag,e,n in targets[k]:
                 truth=np.array([e,n])
                 ew,ns=row["pm_error_masyr"]
                 output.append([sample,mag,run,int(row["information"]["sdss_physical_runs"]),bool(supported[indices].any()),
-                               *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns])
-    pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn"]).to_parquet(dest,index=False)
+                               *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns,photo_cov[0,0],photo_cov[0,1],photo_cov[1,1]])
+    pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn","colour_var_e","colour_cov_en","colour_var_n"]).to_parquet(dest,index=False)
     save_json(proof,dict(ticket=ticket,sha=digest(dest),rows=len(output),bright_schema=has_dr3))
 
 
@@ -184,6 +197,9 @@ def run(base):
                 continue
             key=f"{label}/{lo}-{hi}"
             rec=dict(n=len(g),with_colour=int(g.supported.sum()),independent_early_runs=g.run.nunique())
+            finite=g.dropna(subset=["colour_var_e","colour_var_n"])
+            rec["target_colour_covariance"]=dict(n=len(finite),median_variance_mas2yr2=(
+                finite[["colour_var_e","colour_var_n"]].median().tolist() if len(finite) else None))
             for state,kind in [("0","M0"),("c","null"),("1","candidate")]:
                 xy=g[["e"+state,"n"+state]].to_numpy()
                 median=np.median(xy,axis=0);rad=np.linalg.norm(xy,axis=1)
@@ -205,4 +221,12 @@ def run(base):
 if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use Slurm")
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sdss-sas",type=Path)
+    args=p.parse_args()
+    if args.sdss_sas is not None:
+        if not (args.sdss_sas/"photoObj").is_dir():
+            raise ValueError("Missing published SDSS fields")
+        os.environ["DPM_SDSS_SAS"]=str(args.sdss_sas)
     run(Path(os.environ["PSCRATCH"])/"deep-proper-motion")

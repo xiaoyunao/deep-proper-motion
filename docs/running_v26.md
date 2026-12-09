@@ -1,0 +1,24 @@
+# v2.6 分片、回执与复核
+
+公开基线依次为 v2.4 科学目录（54c9ce5）、v2.5 审阅输入（1171b96）与交接文件（591887d）。私有输入从个人 PScratch 中的 v2.4/joint、v2.5 和已签名的物理观测档案读取。v2.6 的计算、临时文件与数据回执写入独立的 v2.6 目录。
+
+## 在 Slurm 中运行
+
+在个人 PScratch 部署本分支的固定提交，保留树内 scripts/v26-worker.sh、scripts/v26-submit.py、scripts/v25-submit.py、scripts/dispatch-v24-intake.py、src 和使用的配置。DPM_ACCOUNT 取已核实的项目账号。每个请求独占预算锁，同时读取所有已登记父作业的 sacct。40 个新增计费 CPU 节点小时包含失败分配，常规生产预留 2 小时用于闭合、认证与出表。共享节点按实际 AllocTRES 归账，整节点按最多 256 个硬件线程记账。排队的预留与已经消耗的核时分列。
+
+每项作业的参数依次为名称、CPU 数、GiB、分钟、deep_pm 子模块和子模块参数。例如在已签名的真实普通八核心增量完成后，从部署目录运行以下命令进行物理身份闭合。
+
+```bash
+python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70 increment_closure_v26 ordinary
+```
+
+| 科学输出 | 可恢复的阶段及检查 |
+|---|---|
+| 全域留出星系 | reference_intake_v26 分区，reference_visits_v26 回接真实历元，held_sky_v26 regroup 按物理身份合并。512 个桶分别计算自由自行及共同参考响应，galaxy_map_v26 按实际支持面积汇总。reference_check_v26 是有界数值测试。 |
+| 光谱与外部恒星 | spectroscopic_update_v26 处理正式 Matterhorn 成品。matterhorn_strict_v26 在同一对象上映射旧目录。GPS1+ 的 VOTable 可以先用 xfer 传至个人 PScratch；gps1_comparison_v26 在计算节点验证 TABLEDATA、列和截断，匹配从 J2015.5 传播到 J2010 的源。star_density_v26 才产生公开二维计数。 |
+| 颜色与误差 | color_trial_v26 仅从训练星系与训练观测组估计模型。在独立组读取检验星系的天顶方向残差。color_pm_v26 使用原始成员与保存的权重比较同源 QSO、亮星和 HLC。提供 --sdss-sas 可读取实际 SDSS 颜色误差及共享 i 波段误差。系数/组误差尚未传播的结果只可作为条件比较。 |
+| 暗源增量 | incremental_catalogue_v26 按签名恢复。increment_closure_v26 关闭共用检测及相邻源竞争。boundary_increment_v26 根据已有物理成员恢复 J2015.5 归属，使用 --include-boundaries 生成独立归属版本。stripe_increment_v26 评价固定 HLC 分母。mother_catalogue_v26.open_mother 提供完整 4×4 协方差的只读联合查询。 |
+| 高自行 | motion_rescue_v26 与 motion_ordinary_v26 使用地面检测产生候选，再读取 DR3 检验身份。分别报告挑战样本和普通区机会。对已经使用过某一历元的候选，删除该历元后重估的残差属于条件检查。 |
+| 论文图 | 只同步经核验的去标识汇总。paper_qso_v26、paper_galaxies_v26、paper_dcr_v26 与 paper_stars_v26 使用真实支持条件制图。保留原始输入版本、单位、图示分母和共同对象定义。 |
+
+仅对缺失或明确失败的分片重新提交。已经完成的私有输出通过 JSON 回执和 SHA256 验证。尚未通过同源检验的候选、跨归属待定状态、无法取得正式外部表的项目和稀疏天区在科学表中分别记账。

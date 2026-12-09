@@ -100,7 +100,7 @@ def run(base):
         frame=db.read_parquet([str(p) for p in files])
         frame.create_view("held")
         # Sort once; adjacent arrow batches may split a HEALPix cell.
-        stream=db.sql("select cell,e,n,dominant_run,component,common_draw from held order by cell").arrow(64000)
+        stream=db.execute("select cell,e,n,dominant_run,component,common_draw from held order by cell").fetch_record_batch(64000)
         carry=pd.DataFrame()
         for block in stream:
             batch=pd.concat([carry,block.to_pandas()],ignore_index=True)

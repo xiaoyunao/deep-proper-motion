@@ -70,7 +70,7 @@ def run(base,sample):
         db.execute("CREATE TABLE cells(member_key VARCHAR, pixel INTEGER)")
         # Using two connections avoids invalidating the active arrow cursor.
         con=db.cursor()
-        reader=con.sql("select member_key,ra,dec from finite").arrow(150000)
+        reader=con.execute("select member_key,ra,dec from finite").fetch_record_batch(150000)
         for batch in reader:
             d=batch.to_pandas()
             chunk=pd.DataFrame({"member_key":d.member_key,"pixel":hp.ang2pix(16,d.ra.to_numpy(),d.dec.to_numpy(),lonlat=True,nest=True)})
@@ -83,17 +83,21 @@ def run(base,sample):
         # Native M0 pixels are RING NSIDE128; map exact children of each nested
         # NSIDE16 neighbour to the corresponding NSIDE128 RING indices.
         threshold=2*np.sin(np.deg2rad(.7/3600)/2)
-        for (cell,) in db.sql("select distinct pixel from cells order by pixel").fetchall():
+        central=[r[0] for r in db.sql("select distinct pixel from cells order by pixel").fetchall()]
+        needed=set(central)
+        for cell in central:
+            needed.update(int(p) for p in hp.get_all_neighbours(16,cell,nest=True) if p>=0)
+        parents=np.array(sorted(needed),dtype=int)
+        child=(parents[:,None]*64+np.arange(64)).ravel()
+        mapping=pd.DataFrame({"pixel":np.repeat(parents,64),"pixel128":hp.nest2ring(128,child)})
+        db.register("mapping",mapping)
+        db.execute("create temp table baseline as select ra_deg,dec_deg,pixel from frozen.accepted join mapping using(pixel128) order by pixel")
+        for cell in central:
             around=hp.get_all_neighbours(16,cell,nest=True)
             pix=np.r_[cell,around[around>=0]]
-            tile=pd.DataFrame({"pixel":pix})
-            db.register("tile",tile)
-            new=db.sql("select * from sorted_sources semi join tile using(pixel)").fetchdf()
-            db.unregister("tile")
-            children=hp.nest2ring(128,(pix[:,None]*64+np.arange(64)).ravel())
-            # Literal pixel predicates permit zone-map pruning in frozen catalogue.
-            ranges=",".join(map(str,children.tolist()))
-            old=db.sql(f"select ra_deg,dec_deg from frozen.accepted where pixel128 in ({ranges})").fetchdf()
+            ranges=",".join(map(str,pix.tolist()))
+            new=db.sql(f"select * from sorted_sources where pixel in ({ranges})").fetchdf()
+            old=db.sql(f"select ra_deg,dec_deg from baseline where pixel in ({ranges})").fetchdf()
             inside=new.pixel.eq(cell)
             xyz=coordinates(new.ra,new.dec)
             old_near=np.zeros(inside.sum(),bool)

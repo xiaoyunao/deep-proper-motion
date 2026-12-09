@@ -15,12 +15,12 @@ import requests
 
 from .exposure_catalogues import coordinates
 from .io import digest, save_json
+from .gps1_transfer_v26 import MIRRORS, query
 from .paper_readout_v25 import CLOSURE
 from .stripe82_comparison_v24 import pair
 from .spectroscopic_update_v26 import stats
 
 COLS="objID,RA_ICRS,DE_ICRS,rmag,pmxRA,pmxDE,e_pmxRA,e_pmxDE,pmRA,pmDE,e_pmRA,e_pmDE,pmMRA,pmMDE,Flag,Nobs"
-MIRRORS=("https://vizier.cfa.harvard.edu","https://vizier.cds.unistra.fr")
 RADIUS=.35
 HALO=.025
 
@@ -28,30 +28,41 @@ HALO=.025
 def fetch(folder, core, ra, dec):
     path=folder/(core+".parquet")
     receipt=path.with_suffix(".json")
-    params={"-source":"I/351/gps1_p","-c":f"{ra:.10f} {dec:+.10f}","-c.rd":str(RADIUS+HALO),
-            "-out.all":"1","-out.max":"100000"}
+    params=query(ra,dec,RADIUS+HALO)
     if receipt.exists():
         proof=json.loads(receipt.read_text())
         if proof["query"]!=params or digest(path)!=proof["sha256"]:
             raise ValueError("Changed GPS1+ cone or bytes")
         return pd.read_parquet(path)
     reasons=[]
-    for url in MIRRORS:
+    raw=folder.parent/"private_gps1_votables"/(core+".xml")
+    transferred=raw.with_suffix(".json")
+    choices=(["cache"] if transferred.exists() else [])+list(MIRRORS)
+    for url in choices:
         try:
-            response=requests.get(url+"/viz-bin/votable",params=params,timeout=(8,45))
-            response.raise_for_status()
-            root=ET.fromstring(response.content)
+            if url=="cache":
+                proof=json.loads(transferred.read_text())
+                if proof["query"]!=params or digest(raw)!=proof["sha256"]:
+                    raise ValueError("Invalid VOTable transfer receipt")
+                payload=raw.read_bytes()
+                endpoint=proof["endpoint"]
+            else:
+                response=requests.get(url+"/viz-bin/votable",params=params,timeout=(8,45))
+                response.raise_for_status()
+                payload=response.content
+                endpoint=url
+            root=ET.fromstring(payload)
             for info in root.findall(".//{*}INFO"):
                 if info.attrib.get("name","").upper() in ("ERROR","QUERY_STATUS") and info.attrib.get("value","").upper()!="OK":
                     raise ValueError("VizieR error or truncated result")
             if root.find(".//{*}TABLEDATA") is None:
                 raise ValueError("Schema-only VizieR response, no verified data payload")
-            frame=parse_single_table(BytesIO(response.content),verify="warn").to_table(use_names_over_ids=True).to_pandas()
+            frame=parse_single_table(BytesIO(payload),verify="warn").to_table(use_names_over_ids=True).to_pandas()
             if len(frame)>=100000 or not set(COLS.split(","))<=set(frame.columns):
                 raise ValueError("GPS1+ missing requested schema or reached row cap")
             frame=frame[COLS.split(",")]
             frame.to_parquet(path,index=False)
-            save_json(receipt,dict(query=params,endpoint=url,sha256=digest(path),n=len(frame)))
+            save_json(receipt,dict(query=params,endpoint=endpoint,sha256=digest(path),n=len(frame)))
             return frame
         except (requests.RequestException, ValueError, ET.ParseError) as err:
             reasons.append(str(err).splitlines()[0][:180])

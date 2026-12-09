@@ -1,0 +1,21 @@
+{
+  "wall_seconds": 4021.5915989729983,
+  "worker_peak_rss_kib": 21526828,
+  "worker_budget_gib": 330.0,
+  "max_workers": 64,
+  "registry": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+  "shard": 2,
+  "shards": 6,
+  "origins": 3008,
+  "states": {
+    "finite_candidate": 65590978,
+    "v24_claim_conflict": 13941673,
+    "association_ambiguous": 274158,
+    "cross_owner_deferred": 2215764,
+    "one_supported_detection": 41425800,
+    "no_reference": 3092233,
+    "numerical_covariance": 2951
+  },
+  "deferred_with_owner": 1506306,
+  "scope": "Interleaved chunks of 32 registered origin cores, before catalogue-wide member and source deduplication."
+}

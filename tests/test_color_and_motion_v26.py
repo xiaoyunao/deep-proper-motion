@@ -86,3 +86,11 @@ def test_sparse_signed_manifest_does_not_require_optional_photometry(tmp_path):
     import pytest
     with pytest.raises(ValueError, match="Changed registered input"):
         published_ri(source, ["SDSS:1"], None)
+
+
+def test_registered_track_tuple_indexes_detections_along_one_axis():
+    from deep_pm.motion_ordinary_v26 import truth_recovered
+    survey=np.array(["SDSS","NSC","NSC","NSC"])
+    labels=np.array([1,1,2,1])
+    assert truth_recovered([(0,1,3)],survey,labels,1,3)
+    assert not truth_recovered([(0,2,3),(1,3)],survey,labels,1,3)

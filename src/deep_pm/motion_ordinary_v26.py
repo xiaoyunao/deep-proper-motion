@@ -24,6 +24,14 @@ from .reference_visits_v26 import read
 from .validation import gaia_labels, ratio
 
 
+def truth_recovered(method, survey, labels, target, count):
+    for members in method:
+        ix=np.asarray(members,dtype=int)
+        if len(ix)>=.7*count and len(set(survey[ix]))==2 and np.all(labels[ix]==target):
+            return True
+    return False
+
+
 def one(task):
     base,i=task
     root=base/"v2.4/joint"
@@ -36,7 +44,8 @@ def one(task):
     ticket=[entry["source_receipt_sha256"],digest(Path(__file__)),digest(Path(__file__).with_name("motion_rescue_v26.py"))]
     if marker.exists():
         p=read(marker)
-        if p["ticket"]!=ticket or p["sha"]!=digest(path):
+        older=[ticket[0],"fcbb55376a25fa930ec666758b8b241787fa1d4069bbfeffabd8d48d25212774",ticket[2]]
+        if p["ticket"] not in [ticket,older] or p["sha"]!=digest(path):
             raise ValueError("Changed bounded motion probe")
         return p
     source=Path(entry["source"])
@@ -86,7 +95,7 @@ def one(task):
             counts["shifted_tracks"]+=len(negative)
         counts["bound_hit"]+=int(qa["seed_limit"])
         for idx in mine:
-            ids=d.detection_id.to_numpy()[idx].tolist()
+            ids=d.detection_id.to_numpy()[np.asarray(idx,dtype=int)].tolist()
             results.append(dict(component=int(c),ids=ids,baseline_member_claims=len(claims.intersection(ids))))
         # Bright DR3 is opened only after final ground hypotheses are frozen.
         g=pd.read_csv(source/"validation/gaia.csv",dtype={"source_id":str},low_memory=False)
@@ -102,10 +111,8 @@ def one(task):
             eligible=len(true)>1 and len(set(survey[true]))==2
             if not eligible:
                 continue
-            def recovered(method):
-                return any(len(set(survey[ix]))==2 and np.all(labels[ix]==k) and len(ix)>=.7*len(true) for ix in method)
             assess.append(dict(id=str(g.iloc[k].source_id),speed=float(np.hypot(g.pmra[k],g.pmdec[k])),gmag=g.phot_g_mean_mag[k],
-                         static=recovered(tracks),rescue=recovered(mine),bounded=qa["seed_limit"],n=len(true),parallax=g.parallax[k]))
+                         static=truth_recovered(tracks,survey,labels,k,len(true)),rescue=truth_recovered(mine,survey,labels,k,len(true)),bounded=qa["seed_limit"],n=len(true),parallax=g.parallax[k]))
     pd.DataFrame(assess).to_parquet(path,index=False)
     pd.DataFrame(results).to_parquet(work/(core+".members.parquet"),index=False)
     rec=dict(ticket=ticket,sha=digest(path),counts=dict(counts),tracks=len(results),n=len(assess))

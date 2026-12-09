@@ -43,6 +43,7 @@ def run(base, archive):
     by=pairs.groupby("core")
     entry=next(x for x in e if x["core"] in by.groups)
     fixed={int(r.slot):[("QSO",r.reference_r,0.,0.)] for r in by.get_group(entry["core"]).itertuples()}
+    spectral_parent=len(fixed)
     one((private,entry,fixed))
     path=folder/"pm"/(entry["core"]+".parquet")
     df=pd.read_parquet(path)
@@ -54,7 +55,7 @@ def run(base, archive):
         stats[sample]=dict(rows=len(rows),supported=int(rows.supported.sum()),
                            complete_error=int(complete.sum()))
     save_json(stage/"public/v26_paired_draw_numerics_summary.json",dict(
-        sample=stats,eligible_spectral=len(fixed),pilot_solution=inputs[0]["solution"],
+        sample=stats,eligible_spectral=spectral_parent,pilot_solution=inputs[0]["solution"],
         scope="First eligible registered origin in the 240-origin numerical pilot. Statistical model selection uses the independent wide experiment."))
 
 

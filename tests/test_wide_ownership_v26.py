@@ -52,3 +52,29 @@ def test_bounded_ownership_crosses_member_prefix_and_sky_boundaries(tmp_path,mon
     assert set(state.index[state.unique_identity])=={keys[5]}
     assert state.loc[keys[5],"copies"]==2
     assert set(state.index[state.state_conflict])=={keys[6]}
+
+
+def test_signed_inputs_conserve_boundary_rows_and_original_filename(tmp_path,monkeypatch):
+    from deep_pm.io import digest,save_json
+    from deep_pm.wide_ownership_input_v26 import inputs_task
+    monkeypatch.setenv("TMPDIR",str(tmp_path/"spill"))
+    core="origin"
+    pf=tmp_path/"incremental"/(core+".parquet")
+    bf=tmp_path/"boundary"/pf.name
+    for d in (pf.parent,bf.parent):
+        d.mkdir()
+    pq.write_table(pa.table(dict(member_key=["ab00","ab01","ab02"],status=["finite_candidate",
+                   "cross_owner_deferred","cross_owner_deferred"])),pf)
+    pq.write_table(pa.table(dict(member_key=["ab01","ab02"],status=["finite_candidate","outside_registered_footprint"],
+                   initial_member_key=["old1","old2"],owner=["origin",None])),bf)
+    save_json(pf.with_suffix(".json"),dict(sha256=digest(pf),ticket=dict(input="raw"),
+                                           counts=dict(finite_candidate=1,cross_owner_deferred=2)))
+    save_json(bf.with_suffix(".json"),dict(sha256=digest(bf),ticket=dict(candidates=digest(pf)),deferred=2,with_owner=1))
+    task=(tmp_path,"000",[dict(core=core,source_receipt_sha256="raw")],"plan")
+    record=inputs_task(task)
+    assert record["states"]==dict(finite_candidate=2,cross_owner_deferred=2,outside_registered_footprint=1)
+    assert inputs_task(task)==record
+    with duckdb.connect() as db:
+        files=list((tmp_path/"wide-owners/input/000/data/mb=ab").glob("*.parquet"))
+        actual=dict(db.sql("SELECT member_key,filename FROM "+ownership.parquet(files)).fetchall())
+    assert actual=={"ab00":str(pf),"ab01":str(bf)}

@@ -91,7 +91,7 @@ def inputs_task(task):
         cols={r[0] for r in db.sql("DESCRIBE raw").fetchall()}
         extras="".join(f",NULL::VARCHAR AS {c}" for c in ("owner","initial_member_key") if c not in cols)
         states_actual=Counter(dict(db.sql("SELECT status,count(*) FROM raw GROUP BY status").fetchall()))
-        if states_actual!=states:
+        if +states_actual!=+states:
             raise ValueError("Signed row counts disagree with observed input rows")
         db.execute(f"""COPY (SELECT *{extras},substring(member_key,1,2) AS mb FROM raw
                        WHERE status='finite_candidate') TO {literal(temp/'data')}

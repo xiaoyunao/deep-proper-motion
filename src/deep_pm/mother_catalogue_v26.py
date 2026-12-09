@@ -10,7 +10,7 @@ from .reference_visits_v26 import read
 def open_mother(base, scope="all-owners"):
     """Return a read-only science session. Original covariance order is preserved.
 
-    Ground sources use a hash of their exact ordered-independent member set.
+    Ground sources use a order-independent hash of their physical member set.
     External archives remain separate identity ledgers until member or epoch
     evidence resolves the physical join. The returned DuckDB connection owns
     only temporary views; its caller should close it.
@@ -36,14 +36,16 @@ def open_mother(base, scope="all-owners"):
             SELECT member_sha256 AS physical_id,'frozen_ground_M0' AS solution_provenance,
                    src AS original_src,owner,core AS source_core,reference_epoch AS epoch,
                    ra_deg AS ra,dec_deg AS dec,pm_e,pm_n,se_e,se_n,[{old_cov}] AS covariance,
-                   reference_model_sha256 AS graph,kind AS mode,joint_span AS span,
+                   reference_model_sha256 AS graph,
+                   CASE WHEN n_members>2 THEN 'joint_multi_epoch' ELSE 'joint_two_epoch' END AS mode,
+                   kind AS anchor_class,joint_span AS span,
                    true AS original_recommended,NULL::BOOLEAN AS incremental_long_joint
             FROM m0.accepted
             UNION ALL
             SELECT member_key,solution_provenance,NULL::BIGINT,
                    {("coalesce(owner,regexp_extract(filename,'([^/]+)[.]parquet$',1))" if proof.get("boundary_supplement") else "regexp_extract(filename,'([^/]+)[.]parquet$',1)")},
                    regexp_extract(filename,'([^/]+)[.]parquet$',1),epoch,ra,dec,pm_e,pm_n,
-                   se_e,se_n,covariance,graph,mode,span,false,long_joint
+                   se_e,se_n,covariance,graph,mode,NULL::VARCHAR,span,false,long_joint
             FROM extension.incremental_solutions""")
         db.execute("CREATE TEMP VIEW increment_diagnostics AS SELECT * FROM extension.new_states")
         return db

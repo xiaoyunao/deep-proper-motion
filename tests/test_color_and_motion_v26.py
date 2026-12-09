@@ -64,3 +64,25 @@ def test_floating_colour_gauge_and_synchronized_reference_draws():
     total=shifts.transpose(1,0,2)+draws[1]
     np.testing.assert_allclose(total-total[:,[0],:],0.,atol=.001)
     np.testing.assert_allclose(draws[2],0.,atol=.001)
+
+
+def test_sparse_signed_manifest_does_not_require_optional_photometry(tmp_path):
+    import json
+    import pandas as pd
+    from deep_pm.io import digest
+    from deep_pm.reference_visits_v26 import published_ri
+    source = tmp_path
+    manifest = source / "run_manifest.json"
+    manifest.write_text(json.dumps({"stages":{"input":[{"state":"completed","outputs":{}}]}}))
+    out, origin = published_ri(source, pd.Series(["SDSS:1"]), None)
+    assert out.empty and origin == "colour_unavailable"
+    phot = source / "sdss.csv"
+    phot.write_text("objid,psfmag_r,psfmag_i\n1,20.1,19.8\n")
+    manifest.write_text(json.dumps({"stages":{"input":[{"state":"completed","outputs":{"sdss.csv":digest(phot)}}]}}))
+    out, origin = published_ri(source, ["SDSS:1"], None)
+    assert abs(out["SDSS:1"]-.3)<1e-10
+    assert origin == "signed_sdss_photometry"
+    phot.write_text("objid,psfmag_r,psfmag_i\n1,20.1,19.1\n")
+    import pytest
+    with pytest.raises(ValueError, match="Changed registered input"):
+        published_ri(source, ["SDSS:1"], None)

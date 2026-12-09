@@ -26,6 +26,38 @@ def checks(directory):
     return read(path)
 
 
+VALIDATED_INITIAL_READER = "100e8fe09684f6bb621e71615148f875cc0fb814fc2536fbad128ba41125b360"
+
+
+def optional_input(source, name):
+    manifest=read(source/"run_manifest.json")
+    recorded={k:v for stages in manifest["stages"].values() if stages[-1]["state"]=="completed"
+              for k,v in stages[-1]["outputs"].items()}
+    if name not in recorded:
+        return False
+    if not (source/name).is_file() or digest(source/name)!=recorded[name]:
+        raise ValueError("Changed registered input: "+name)
+    return True
+
+
+def published_ri(source, ids, archive):
+    if optional_input(source,"sdss.csv"):
+        phot=pd.read_csv(source/"sdss.csv",usecols=lambda s:s.lower() in ("objid","psfmag_r","psfmag_i"),dtype=str)
+        phot.columns=phot.columns.str.lower()
+        if {"objid","psfmag_r","psfmag_i"} <= set(phot):
+            phot["id"]="SDSS:"+phot.objid
+            phot=phot.loc[phot.id.isin(ids)].copy()
+            red=pd.to_numeric(phot.psfmag_r, errors="coerce")
+            ir=pd.to_numeric(phot.psfmag_i, errors="coerce")
+            phot["ri"]=(red-ir).where(red.between(10,35)&ir.between(10,35))
+            distinct=phot[["id","ri"]].drop_duplicates().set_index("id",verify_integrity=True)
+            return distinct.ri,"signed_sdss_photometry"
+    if archive:
+        from .sdss_colour_cov_v26 import measured_colours
+        return measured_colours(ids,archive).ri,"published_photoObj_rerun301"
+    return pd.Series(dtype=float),"colour_unavailable"
+
+
 def one(task):
     work, entry = task
     intake = work/"reference-intake"
@@ -40,7 +72,10 @@ def one(task):
     ticket = dict(source=entry["source_receipt_sha256"], reference=signatures, code=digest(Path(__file__)))
     if receipt.is_file():
         previous = read(receipt)
-        if previous["ticket"]!=ticket or (previous["rows"] and digest(path)!=previous["sha256"]):
+        expected = dict(ticket)
+        if previous["ticket"].get("code")==VALIDATED_INITIAL_READER:
+            expected["code"]=VALIDATED_INITIAL_READER
+        if previous["ticket"]!=expected or (previous["rows"] and digest(path)!=previous["sha256"]):
             raise RuntimeError("Changed completed visit partition")
         return previous["rows"]
     if not files:
@@ -50,7 +85,7 @@ def one(task):
         raise ValueError("Changed global physical detections")
     ref=pd.concat([pd.read_parquet(p) for p in files],ignore_index=True)
     source=Path(entry["source"])
-    if digest(verify_directory(source,("detections.csv","sdss.csv")))!=ticket["source"]:
+    if digest(verify_directory(source,("detections.csv",)))!=ticket["source"]:
         raise ValueError("Incompatible observing metadata")
     wanted=set(ref.detection_id)
     cols=["detection_id","exposure_id","survey","instrument","detector_id","band","observation_time",
@@ -68,23 +103,14 @@ def one(task):
     # independently of the normalized PSF g-i; treat invalid PSF flux as missing.
     early=hits.survey.eq("SDSS")
     hits["psf_ri"]=np.nan
+    origin="no_sdss"
     if early.any():
-        phot=pd.read_csv(source/"sdss.csv",usecols=lambda s:s.lower() in ("objid","psfmag_r","psfmag_i"),
-                         dtype=str)
-        phot.columns=phot.columns.str.lower()
-        phot["id"]="SDSS:"+phot.objid
-        phot=phot.loc[phot.id.isin(wanted)]
-        red=phot.psfmag_r.astype(float)
-        ir=phot.psfmag_i.astype(float)
-        phot["ri"]=(red-ir).where(red.between(10,35)&ir.between(10,35))
-        distinct=phot[["id","ri"]].drop_duplicates()
-        if distinct.id.duplicated().any():
-            raise ValueError("Conflicting photometry for one physical measurement")
-        hits.loc[early,"psf_ri"]=hits.loc[early,"detection_id"].map(distinct.set_index("id").ri)
+        ri,origin=published_ri(source,hits.loc[early,"detection_id"],os.environ.get("DPM_SDSS_SAS"))
+        hits.loc[early,"psf_ri"]=hits.loc[early,"detection_id"].map(ri)
     temp=path.with_suffix(".part")
     hits.to_parquet(temp,index=False,compression="zstd")
     temp.replace(path)
-    save_json(receipt,dict(rows=len(hits),ticket=ticket,sha256=digest(path)))
+    save_json(receipt,dict(rows=len(hits),ticket=ticket,sha256=digest(path),ri_origin=origin,sdss_ri_count=int(hits.psf_ri.notna().sum())))
     return len(hits)
 
 
@@ -93,7 +119,12 @@ def main():
     p.add_argument("start",type=int)
     p.add_argument("stop",type=int)
     p.add_argument("workers",type=int)
+    p.add_argument("--sdss-sas",type=Path)
     a=p.parse_args()
+    if a.sdss_sas:
+        if not (a.sdss_sas/"photoObj").is_dir():
+            raise ValueError("Missing SDSS photoObj archive")
+        os.environ["DPM_SDSS_SAS"]=str(a.sdss_sas)
     if not os.getenv("SLURM_JOB_ID") or not 1<=a.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
         p.error("Use allocated Slurm CPUs")
     base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"

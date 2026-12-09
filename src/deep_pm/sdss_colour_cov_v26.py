@@ -22,10 +22,18 @@ def field_colours(path):
 
 def measured_colours(ids, archive):
     groups={}
-    for name in set(ids):
+    for name in sorted(set(ids)):
         parts=str(name).split(":")
         if len(parts)==5 and parts[0]=="SDSS" and all(v.isdigit() for v in parts[1:]):
             run,camcol,field,row=map(int,parts[1:])
+        elif len(parts)==2 and parts[0]=="SDSS" and parts[1].isdigit():
+            objid=int(parts[1])
+            if ((objid>>48)&2047)!=301:
+                continue
+            run,camcol,field,row=(objid>>32)&65535,(objid>>29)&7,(objid>>16)&4095,objid&65535
+        else:
+            continue
+        if run and 1<=camcol<=6:
             groups.setdefault((run,camcol,field),[]).append((name,row))
     data=[]
     for (run,camcol,field),targets in groups.items():

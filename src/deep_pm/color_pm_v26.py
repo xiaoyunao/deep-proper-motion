@@ -17,7 +17,7 @@ from .exposure_catalogues import coordinates
 from .full_coordinate_sources import saved_reference_response
 from .io import digest, save_json
 from .paper_readout_v25 import verified
-from .reference_visits_v26 import read
+from .reference_visits_v26 import optional_input, published_ri, read
 from .standard_motion import icrs_motion
 from .sdss_colour_cov_v26 import measured_colours, source_colour_draws
 from .held_sky_v26 import calibration
@@ -63,7 +63,7 @@ def one(task):
         return
     if digest(path)!=signature:
         raise ValueError("Wrong frozen source states")
-    if digest(verify_directory(source,("detections.csv","sdss.csv","validation/gaia.csv")))!=ticket[0]:
+    if digest(verify_directory(source,("detections.csv",)))!=ticket[0]:
         raise ValueError("Wrong ground/DR3 inputs")
     model=models(base)
     selected={}
@@ -78,7 +78,8 @@ def one(task):
         if row["magnitude"] is not None and 15<row["magnitude"]<19.5:
             bright.append([*row["position_deg"],*row["pm_icrs_masyr"]])
             bright_slots.append(i)
-    gaia=pd.read_csv(source/"validation/gaia.csv",low_memory=False)
+    gaia=(pd.read_csv(source/"validation/gaia.csv",low_memory=False)
+          if optional_input(source,"validation/gaia.csv") else pd.DataFrame())
     necessary=["ra","dec","pmra","pmdec","ref_epoch","ruwe","pmra_error","pmdec_error","phot_g_mean_mag"]
     has_dr3=all(c in gaia for c in necessary)
     if has_dr3 and bright:
@@ -108,14 +109,9 @@ def one(task):
     ids={d for r in selected.values() for d in r["detection_ids"]}
     cols=["detection_id","ra_deg","dec_deg","exposure_id","survey","instrument","band","observation_time","sigma_east_mas","sigma_north_mas","color"]
     data=pd.concat([c[c.detection_id.isin(ids)] for c in pd.read_csv(source/"detections.csv",usecols=cols,chunksize=130000)],ignore_index=True)
-    ph=pd.read_csv(source/"sdss.csv",usecols=lambda k:k.lower() in ("objid","psfmag_r","psfmag_i"),dtype=str)
-    ph.columns=ph.columns.str.lower()
-    red=pd.to_numeric(ph.psfmag_r,errors="coerce");ir=pd.to_numeric(ph.psfmag_i,errors="coerce")
-    ph["ri"]=(red-ir).where(red.between(10,35)&ir.between(10,35))
-    ph["key"]="SDSS:"+ph.objid
-    phot=ph[["key","ri"]].drop_duplicates().set_index("key",verify_integrity=True)
-    data["psf_ri"]=data.detection_id.map(phot.ri)
     archive=os.environ.get("DPM_SDSS_SAS")
+    ri,_=published_ri(source,data.loc[data.survey.eq("SDSS"),"detection_id"],archive)
+    data["psf_ri"]=data.detection_id.map(ri)
     phot_errors=measured_colours(data.loc[data.survey.eq("SDSS"),"detection_id"],archive) if archive else None
     data=data.set_index("detection_id",verify_integrity=True)
     output=[]

@@ -1,0 +1,55 @@
+{
+  "sample": "s82",
+  "origins": 397,
+  "baseline": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+  "states": {
+    "finite_candidate": 15403551,
+    "no_reference": 171715,
+    "v24_claim_conflict": 3150689,
+    "association_ambiguous": 138941,
+    "cross_owner_deferred": 646129,
+    "numerical_covariance": 4387,
+    "one_supported_detection": 15706418
+  },
+  "modes": [
+    {
+      "mode": "nsc_only",
+      "candidates": 9232012,
+      "closed": 9141681.0,
+      "long_joint": 0.0,
+      "old_positional_competition": 866.0,
+      "new_positional_competition": 89467.0,
+      "shared_detection": 0.0
+    },
+    {
+      "mode": "joint_two_epoch",
+      "candidates": 77006,
+      "closed": 67681.0,
+      "long_joint": 0.0,
+      "old_positional_competition": 0.0,
+      "new_positional_competition": 9325.0,
+      "shared_detection": 0.0
+    },
+    {
+      "mode": "joint_multi_epoch",
+      "candidates": 6026592,
+      "closed": 5927943.0,
+      "long_joint": 4687478.0,
+      "old_positional_competition": 0.0,
+      "new_positional_competition": 98649.0,
+      "shared_detection": 0.0
+    },
+    {
+      "mode": "sdss_only",
+      "candidates": 67941,
+      "closed": 58212.0,
+      "long_joint": 0.0,
+      "old_positional_competition": 46.0,
+      "new_positional_competition": 9683.0,
+      "shared_detection": 0.0
+    }
+  ],
+  "scope": "Same-member copies collapsed. All competing new claims, 0.7 arcsec J2015.5 ground neighbours or uncertain boundary states have explicit status. Long-joint quality is shape-neutral; scientifically validated recovery needs independent positions.",
+  "implementation": "e435c964cd94a459ad55b3d2023c842ef0000c19b78c75fb3dcfd182725450ae",
+  "catalogue_sha256": "1947311abd9e985fd54bc0d86c67fdd454308ffa70c2c3e7f9ca5b5400772bc2"
+}

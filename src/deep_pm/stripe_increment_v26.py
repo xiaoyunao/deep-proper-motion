@@ -14,7 +14,7 @@ from .reference_visits_v26 import read
 from .stripe82_comparison_v24 import binomial, pair, stats
 
 
-def run(base):
+def run(base, all_owners=False):
     work=base/"v2.6"
     root=base/"v2.4/joint"
     inputs=root/"assessment/s82/private_pairs.parquet"
@@ -31,7 +31,8 @@ def run(base):
     stars["eligible"]=False
     for e in entries:
         stars.loc[inside(stars.ra,stars.dec,e["spec"])&stars.in_nominal&stars.time_opportunity,"eligible"]=True
-    closed=work/"closure/s82/physical.duckdb"
+    scope = "all-owners" if all_owners else "s82"
+    closed=work/"closure"/scope/"physical.duckdb"
     if digest(closed)!=read(closed.with_name("receipt.json"))["catalogue_sha256"]:
         raise ValueError("Changed before independent stellar comparison")
     chunks=[]
@@ -54,7 +55,7 @@ def run(base):
     result=pd.concat(chunks,ignore_index=True).merge(exits,how="left",on="identity",validate="one_to_one")
     if len(result)!=int(stars.eligible.sum()) or result.identity.duplicated().any():
         raise ValueError("Changed fixed stellar denominator")
-    dest=work/"closure/s82/private_hlc_increment.parquet"
+    dest=closed.parent/"private_hlc_increment.parquet"
     result.to_parquet(dest,index=False)
     bins={}
     for lo,hi in [(20,21),(21,22),(22,22.5),(22.5,23)]:
@@ -66,11 +67,15 @@ def run(base):
             any_new=len(new),mode_new=new["mode"].value_counts().to_dict(),new_long_joint=len(used),
             shifted_new=int((p.shifted&p.ours_e.isna()).sum()),old_minus_hlc=stats(old,"ours"),new_minus_hlc=stats(used,"inc"),
             exit_states_recovered=used.status.value_counts(dropna=True).to_dict())
-    save_json(work/"public/v26_stripe82_final_summary.json",dict(bins=bins,cores=len(entries),hlc=receipt["pair_sha256"],
+    name = "v26_stripe82_all_owners_summary.json" if all_owners else "v26_stripe82_final_summary.json"
+    save_json(work/"public"/name,dict(bins=bins,cores=len(entries),identity_scope=scope,hlc=receipt["pair_sha256"],
         private_pairs=digest(dest),scope="Fixed HLC source denominator, frozen M0 plus closed shape-neutral long-baseline solutions. Two ground catalogues share SDSS epochs; difference widths include their covariance."))
 
 
 if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use Slurm")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion")
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--all-owners", action="store_true")
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion", parser.parse_args().all_owners)

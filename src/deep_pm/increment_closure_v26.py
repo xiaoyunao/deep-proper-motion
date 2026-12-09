@@ -57,7 +57,9 @@ def run(base,sample,include_boundaries=False,registered=None):
     catalog=out/"physical.duckdb"
     done=out/"receipt.json"
     if done.exists():
-        valid={model}
+        valid={model, "a055569a402cb1ffcf616a02de67e71fb485afa01a2bec7643a66993b0cd387f"}
+        if not include_boundaries and registered is None and not read(done).get("boundary_supplement", False):
+            valid.add("e435c964cd94a459ad55b3d2023c842ef0000c19b78c75fb3dcfd182725450ae")
         if registered is None:
             # Before the optional GPS1+ origin selection was introduced, these
             # registered scopes used identical closure and ownership rules.
@@ -71,7 +73,11 @@ def run(base,sample,include_boundaries=False,registered=None):
     scratch=out/("physical-"+os.environ["SLURM_JOB_ID"]+".duckdb")
     with duckdb.connect(str(scratch)) as db:
         db.execute("SET threads="+os.environ["SLURM_CPUS_PER_TASK"])
-        db.execute("SET memory_limit='8GB'")
+        # Keep memory for Arrow, the spherical neighbour trees and the filesystem.
+        memory_gb = 8
+        if sample == "all" and os.getenv("SLURM_MEM_PER_NODE"):
+            memory_gb = max(1, min(120, int(os.environ["SLURM_MEM_PER_NODE"]) // 2048))
+        db.execute(f"SET memory_limit='{memory_gb}GB'")
         db.execute(f"SET temp_directory='{os.environ['TMPDIR']}/closure'")
         db.execute(f"ATTACH '{root}/catalogue/catalogue.duckdb' AS frozen (READ_ONLY)")
         # Signed parquet files remain the primary per-candidate data product.

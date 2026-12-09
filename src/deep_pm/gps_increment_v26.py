@@ -19,7 +19,39 @@ from .spectroscopic_update_v26 import stats
 from .stripe82_comparison_v24 import binomial, pair
 
 
-def run(base, workers):
+def compare_external_errors(sample):
+    """Reweight original and new objects to their common external conditions."""
+    eligible=sample[sample.kind.isin(["original","long_increment"])].dropna(
+        subset=["Flag","rmag","e_pmxRA","e_pmxDE","ours_pm_e","ours_pm_n"]).copy()
+    eligible=eligible[eligible.e_pmxRA.gt(0)&eligible.e_pmxDE.gt(0)]
+    eligible["quarter_mag"]=np.floor(4*eligible.rmag).astype(int)
+    eligible["external_error_bin"]=pd.cut(eligible[["e_pmxRA","e_pmxDE"]].max(axis=1),
+                                         [0,5,10,20,40,np.inf],right=False)
+    result={}
+    for lo,hi in [(21,22),(22,22.5)]:
+        here=eligible[eligible.rmag.between(lo,hi,inclusive="left")].copy()
+        keys=["core","Flag","quarter_mag","external_error_bin"]
+        totals=here.groupby(keys+["kind"],observed=True).size().unstack(fill_value=0)
+        totals=totals.reindex(columns=["original","long_increment"],fill_value=0)
+        mass=totals.min(axis=1)
+        counts=totals[mass>=5]
+        levels=counts.stack().rename("class_n").reset_index()
+        levels=levels.merge(mass[mass>=5].rename("balanced_n").reset_index(),on=keys)
+        joined=here.merge(levels,on=keys+["kind"],validate="many_to_one")
+        row=dict(cells=len(counts),origins=joined.core.nunique(),balanced_mass=int(counts.min(axis=1).sum()),classes={})
+        for kind,g in joined.groupby("kind",observed=True):
+            weights=(g.balanced_n/g.class_n).to_numpy()
+            radii=np.hypot(g.ours_pm_e,g.ours_pm_n).to_numpy()
+            order=np.argsort(radii)
+            midpoint=(np.cumsum(weights[order])-.5*weights[order])/weights.sum()
+            row["classes"][kind]=dict(n=len(g),radial_p68=np.interp(.68,midpoint,radii[order]),
+                above20_fraction=np.average(radii>20,weights=weights),
+                external_err_median=g[["e_pmxRA","e_pmxDE"]].median().tolist())
+        result[f"{lo}-{hi}"]=row
+    return result
+
+
+def run(base, workers, external_error_readout=False):
     root=base/"v2.4/joint"
     work=base/"v2.6"
     folder=work/"private_gps1_verified"
@@ -30,12 +62,16 @@ def run(base, workers):
     names={entries[i]["core"] for i in indices}
     if not indices:
         raise ValueError("No registered ordinary sightlines")
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        for _ in pool.map(one,[(base,i) for i in indices]):
-            pass
-    # All regions are selected before opening the external source tables.
-    close(base,"gps-ordinary",registered=names)
     closed=work/"closure/gps-ordinary/physical.duckdb"
+    if external_error_readout:
+        previous=read(work/"public/v26_gps_ordinary_recovery_summary.json")
+        if digest(closed)!=previous["ground_input"] or sorted(names)!=read(closed.with_name("receipt.json"))["registered"]:
+            raise ValueError("Changed ground states or GPS1+ registration")
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            for _ in pool.map(one,[(base,i) for i in indices]):
+                pass
+        close(base,"gps-ordinary",registered=names)
     mask,_=support_mask(root)
     rows=[]
     completed=0
@@ -102,6 +138,13 @@ def run(base, workers):
     sample.loc[duplicate,"kind"]="competing"
     sample["crowding"]=pd.cut(sample.cone_density,[0,5000,15000,np.inf],right=False)
     sample["seeing_bin"]=pd.cut(sample.seeing,[0,1.2,1.6,2,np.inf],right=False)
+    if external_error_readout:
+        if len(sample)!=previous["unique_opportunities"]:
+            raise ValueError("Changed GPS1+ opportunity denominator")
+        save_json(work/"public/v26_gps_external_quality_summary.json",dict(
+            common=compare_external_errors(sample),registered=len(indices),
+            input=previous["ground_input"],scope="Different stars, reweighted within identical cone, GPS1+ input Flag, quarter-r magnitude and max published GPS1+ PM uncertainty at 5/10/20/40 mas/yr. Require five original and five new long-baseline stars per cell. Each class receives the smaller class count as total weight per cell. PM residual is ground minus GPS1+."))
+        return
     bins={}
     for lo,hi in [(20,21),(21,22),(22,22.5)]:
         targets=sample[sample.rmag.between(lo,hi,inclusive="left")]
@@ -128,7 +171,8 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workers",type=int)
+    parser.add_argument("--external-error-readout",action="store_true")
     args=parser.parse_args()
     if not os.getenv("SLURM_JOB_ID") or not 1<=args.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
         parser.error("Use allocated NERSC CPUs")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.workers)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.workers,args.external_error_readout)

@@ -14,7 +14,9 @@ def attach_published_roles(db, base):
     directory=Path(base)/"v2.6/identity/all-owners"
     path=directory/"calibration_roles.parquet"
     receipt=read(directory/"calibration_roles.json")
-    if receipt["file_sha256"]!=digest(path) or receipt["identity_receipt"]!=digest(directory/"receipt.json"):
+    source=(directory/"claims/partition.json" if "member_receipt" in receipt else directory/"receipt.json")
+    expected=receipt.get("member_receipt",receipt.get("identity_receipt"))
+    if receipt["file_sha256"]!=digest(path) or expected!=digest(source):
         raise ValueError("Changed calibration-role publication")
     db.execute(f"""CREATE TEMP VIEW ground_with_role AS SELECT g.*,coalesce(r.calibration_role,
         'no_reference_member_evidence') AS calibration_role,coalesce(r.reference_count,0) AS reference_count,
@@ -27,9 +29,10 @@ def run(base):
     work=base/"v2.6"
     out=work/"identity/all-owners"
     owner=read(work/"closure/all-owners/receipt.json")
-    source=digest(out/"receipt.json")
-    if read(out/"receipt.json")["ground"]!=owner["catalogue_sha256"]:
-        raise ValueError("Native links and source identities differ")
+    claims=out/"claims/partition.json"
+    source=digest(claims)
+    if read(claims)["catalogue"]!=owner["catalogue_sha256"]:
+        raise ValueError("Closed ground members differ from the ownership receipt")
     dest=out/"calibration_roles.parquet"
     public=work/"public/v26_ground_calibration_roles_summary.json"
     with duckdb.connect() as db:
@@ -37,7 +40,7 @@ def run(base):
         db.execute("SET memory_limit='84GB'")
         db.execute("SET temp_directory=?", [os.environ["TMPDIR"]])
         binding=attach_reference_graph(db,base)
-        ticket=dict(**binding,identity_receipt=source,ownership_sha256=owner["catalogue_sha256"])
+        ticket=dict(**binding,member_receipt=source,ownership_sha256=owner["catalogue_sha256"])
         receipt=out/"calibration_roles.json"
         if receipt.is_file():
             result=read(receipt)
@@ -46,8 +49,6 @@ def run(base):
             save_json(public,result)
             return
         db.execute(f"ATTACH {literal(root/'catalogue/catalogue.duckdb')} AS frozen (READ_ONLY)")
-        if read(out/"claims/partition.json")["catalogue"]!=owner["catalogue_sha256"]:
-            raise ValueError("Closed member registry differs")
         part=out/"claims/core=*/*.parquet"
         tmp=dest.with_suffix(".part")
         # All unmatched ground sources are supplied by the portable left join at

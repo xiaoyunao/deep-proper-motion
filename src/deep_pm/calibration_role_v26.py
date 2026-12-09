@@ -2,6 +2,8 @@
 from pathlib import Path
 import os
 
+import numpy as np
+
 from .alias_closure_v25 import literal
 from .io import digest, save_json
 from .mother_catalogue_v26 import open_mother
@@ -34,15 +36,20 @@ def attach_roles(db, base, core=None):
     frozen=""
     extra=""
     if core is not None:
-        cores=read(root/"registration/private_full_coordinate_plan.json")["cores"]
-        if core not in {e["core"] for e in cores}:
-            raise ValueError("Unknown registered origin")
-        claims=root/"catalogue/index"/core/"claims.parquet"
-        if digest(claims)!=read(claims.with_name("private_index_receipt.json"))["files"]["claims.parquet"]:
-            raise ValueError("Changed M0 source members")
-        source=f"read_parquet({literal(claims)})"
-        frozen=f"WHERE s.core={literal(core)}"
-        extra=f"WHERE regexp_extract(filename,'([^/]+)[.]parquet$',1)={literal(core)}"
+        registry=read(root/"registration/private_full_coordinate_plan.json")["cores"]
+        cores=[core] if isinstance(core,str) else list(core)
+        if not cores or len(set(cores))!=len(cores) or set(cores)-{e["core"] for e in registry}:
+            raise ValueError("Invalid registered origins")
+        parts=[]
+        for name in cores:
+            claims=root/"catalogue/index"/name/"claims.parquet"
+            if digest(claims)!=read(claims.with_name("private_index_receipt.json"))["files"]["claims.parquet"]:
+                raise ValueError("Changed M0 source members")
+            parts.append(literal(claims))
+        source="read_parquet(["+",".join(parts)+"])"
+        values="("+",".join(map(literal,cores))+")"
+        frozen=f"WHERE s.core IN {values}"
+        extra=f"WHERE regexp_extract(filename,'([^/]+)[.]parquet$',1) IN {values}"
     db.execute(f"""CREATE TEMP VIEW role_members AS
                SELECT s.member_sha256 AS physical_id,c.detection_id FROM m0.accepted s JOIN {source} c USING(src) {frozen}
                UNION ALL SELECT member_key,unnest(ids) FROM incremental_solutions {extra}""")
@@ -67,17 +74,15 @@ def run(base):
         db.execute("SET threads=6")
         db.execute("SET memory_limit='20GB'")
         db.execute("SET temp_directory=?", [os.environ["TMPDIR"]])
-        core=db.sql("""SELECT min(regexp_extract(filename,'([^/]+)[.]parquet$',1))
-                       FROM new_states WHERE unique_identity""").fetchone()[0]
-        if core is None:
-            raise ValueError("No finite increment in the signed ordinary cohort")
-        binding=attach_roles(db,base,core)
+        entries=read(base/"v2.4/joint/registration/private_full_coordinate_plan.json")["cores"]
+        cores=[entries[i]["core"] for i in np.linspace(0,len(entries)-1,8,dtype=int)]
+        binding=attach_roles(db,base,cores)
         rows=dict(db.sql("SELECT calibration_role,count(*) FROM ground_calibration_role GROUP BY 1").fetchall())
-        total=db.execute("SELECT count(*) FROM ground WHERE source_core=?",[core]).fetchone()[0]
+        total=db.execute("SELECT count(*) FROM ground WHERE source_core IN (SELECT unnest(?))",[cores]).fetchone()[0]
         if not total or sum(rows.values())!=total or rows.get("conflicting_roles",0):
             raise ValueError("Reference-role readback failed the source or split denominator")
-    save_json(work/"public/v26_calibration_role_readback_summary.json",dict(
-        **binding,readback_sources=total,roles=rows,scope="One fixed source origin in the ordinary owner pilot. "
+    save_json(work/"public/v26_calibration_role_ordinary_summary.json",dict(
+        **binding,readback_sources=total,roles=rows,scope="All eight preregistered ordinary ownership pilot origins. "
         "Training identities are read from every solved C0 component. Role links use exact physical detection IDs; unmatched states mean no direct member evidence."))
 
 

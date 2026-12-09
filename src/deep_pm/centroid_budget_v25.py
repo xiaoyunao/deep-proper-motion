@@ -23,14 +23,17 @@ from .stream_json import array_items
 
 
 def one(task):
-    root, entry = task
+    root, entry, *options = task
+    accepted = options[0] if options else None
     label=entry["core"]
     folder=root/"sources"/label
     path=folder/"private_standard_motion.json.gz"
     if digest(path)!=json.loads((folder/"v22_source_core_summary.json").read_text())["private_output_sha256"][path.name]:
         raise ValueError("Changed frozen PM state")
     rows=[]
-    for row in array_items(path):
+    for slot,row in enumerate(array_items(path)):
+        if accepted is not None and slot not in accepted:
+            continue
         r=row["magnitude"]
         if r is None or not 21<=r<23:
             continue
@@ -38,8 +41,10 @@ def one(task):
         rows.append((key,row))
     # Predeclared upper bound per magnitude/run stratum within each core.
     samples={}
+    populations={}
     for key,row in sorted(rows,key=lambda pair:pair[0]):
         name=(int(row["magnitude"]),row["information"]["sdss_physical_runs"]==1)
+        populations[name]=populations.get(name,0)+1
         chosen=samples.setdefault(name,[])
         if len(chosen)<24:
             chosen.append(row)
@@ -50,6 +55,8 @@ def one(task):
     if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
         raise ValueError("Changed source measurements")
     fields=["detection_id","survey","observation_time","ra_deg","dec_deg","sigma_east_mas","sigma_north_mas","fwhm","exposure_id"]
+    if accepted is not None:
+        fields.extend(["instrument","band"])
     measurements=pd.read_csv(source/"detections.csv",usecols=fields,low_memory=False)
     selected=measurements.loc[measurements.detection_id.isin(wanted)].set_index("detection_id",drop=False,verify_integrity=True)
     if len(selected)!=len(wanted):raise ValueError("Missing physical observations")
@@ -79,6 +86,18 @@ def one(task):
                 chord=tree.query(coordinates([early.ra_deg],[early.dec_deg]),k=2)[0][0,1]
                 prox=np.rad2deg(2*np.arcsin(chord/2))*3600
             fwhm=obs.loc[obs.survey.eq("NSC"),"fwhm"].dropna()
+            if accepted is not None:
+                axis=np.stack([np.diag(m)/np.diag(total) for m in (split["SDSS"],split["NSC"],ref)],axis=1)
+                floor=projected_covariance(obs.ra_deg,obs.dec_deg,center,native_covariance(np.full_like(sig,50.)))
+                floors,_=components(h,floor,row["robust_weight"],obs.survey.to_numpy(),row["state_jacobian"])
+                late=obs[obs.survey.eq("NSC")]
+                out.append(dict(r=row["magnitude"],single=single,span=np.ptp(years(obs.observation_time)),
+                    instrument="+".join(sorted(set(late.instrument.dropna().astype(str)))),
+                    bands="+".join(sorted(set(late.band.dropna().astype(str)))),nights=int(np.unique(np.floor(late.observation_time)).size),
+                    seeing=np.median(fwhm) if len(fwhm) else np.nan,neighbor=prox,stratum_n=populations[(mag,single)],
+                    sampled=len(group),east=axis[0].tolist(),north=axis[1].tolist(),trace=fraction,
+                    floor_trace=[np.trace(floors[s])/np.trace(total) for s in ("SDSS","NSC")]))
+                continue
             out.append([mag,int(single),*fraction,np.median(fwhm) if len(fwhm) else np.nan,prox])
     return out
 

@@ -84,7 +84,9 @@ def inputs_task(task):
     if existing:
         return existing
     temp=draft(out)
-    with database(Path(os.environ["TMPDIR"])/("intake-"+label)) as db:
+    # Wide, variable-length member and covariance columns have expensive
+    # per-thread partition buffers. Bound the row group and use one writer.
+    with database(Path(os.environ["TMPDIR"])/("intake-"+label),threads=1,gib=32) as db:
         db.read_parquet(files,filename=True,union_by_name=True).create_view("raw")
         # Some ranges have empty boundary products. Fix their supplemental schema
         # before writing so every group has identical physical columns.
@@ -95,7 +97,7 @@ def inputs_task(task):
             raise ValueError("Signed row counts disagree with observed input rows")
         db.execute(f"""COPY (SELECT *{extras},substring(member_key,1,2) AS mb FROM raw
                        WHERE status='finite_candidate') TO {literal(temp/'data')}
-                    (FORMAT PARQUET,PARTITION_BY(mb),COMPRESSION ZSTD,ROW_GROUP_SIZE 32768)""")
+                    (FORMAT PARQUET,PARTITION_BY(mb),COMPRESSION ZSTD,ROW_GROUP_SIZE 4096)""")
     return finish(temp,out,ticket,origins=len(entries),states=dict(states_actual))
 
 
@@ -111,7 +113,7 @@ def run(base):
     if len(entries)!=18110 or any(p["registry"]!=plan_sha or p["shard"]!=i for i,p in enumerate(proofs)):
         raise ValueError("Changed signed footprint")
     tasks=[(work,f"{i//512:03d}",entries[i:i+512],plan_sha) for i in range(0,len(entries),512)]
-    with ProcessPoolExecutor(max_workers=min(6,int(os.environ["SLURM_CPUS_PER_TASK"]))) as pool:
+    with ProcessPoolExecutor(max_workers=min(4,int(os.environ["SLURM_CPUS_PER_TASK"]))) as pool:
         records=list(pool.map(inputs_task,tasks))
     totals=Counter()
     for r in records:

@@ -311,10 +311,14 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--workers",type=int,default=10)
     p.add_argument("--pilot-first",action="store_true")
+    p.add_argument("--resume-intake",action="store_true",help="Complete and verify signed origin partitions in this allocation")
     args=p.parse_args()
     if not os.getenv("SLURM_JOB_ID") or not 1<=args.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
         p.error("Use a Slurm CPU allocation")
     base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
+    if args.resume_intake:
+        from .wide_ownership_input_v26 import run as stage_inputs
+        stage_inputs(base)
     if args.pilot_first:
         validate_ordinary(base,min(args.workers,6))
     run(base,workers=args.workers)

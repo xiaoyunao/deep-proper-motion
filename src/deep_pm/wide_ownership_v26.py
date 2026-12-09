@@ -260,6 +260,31 @@ def publish(work,root,scope,entries,raw,final_key,parts,pre,modes):
     save_json(work/("public/v26_closed_"+scope+"_summary.json"),summary)
 
 
+def compare_catalogues(old,new):
+    # DuckDB 1.1 resolves nested persistent views in the current catalogue.
+    # Read each product through its native connection before comparing every row.
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory(dir=os.environ["TMPDIR"]) as scratch, duckdb.connect() as comparison:
+        counts={}
+        for table in ("new_states","incremental_solutions"):
+            fields=None
+            files=[]
+            for label,path in (("original",old),("bounded",new)):
+                dest=Path(scratch)/(label+"-"+table+".parquet")
+                with duckdb.connect(str(path),read_only=True) as source:
+                    if fields is None:
+                        cols=[r[0] for r in source.sql("DESCRIBE "+table).fetchall()]
+                        fields=",".join('"'+c+'"' for c in cols)
+                    copy(source,f"SELECT {fields} FROM {table}",dest)
+                files.append(parquet([dest]))
+            for a,b in (files,files[::-1]):
+                difference=comparison.sql(f"SELECT count(*) FROM (SELECT * FROM {a} EXCEPT ALL SELECT * FROM {b})").fetchone()[0]
+                if difference:
+                    raise ValueError(f"Changed {difference} ordinary scientific rows in {table}")
+            counts[table]=comparison.sql("SELECT count(*) FROM "+files[1]).fetchone()[0]
+    return counts
+
+
 def validate_ordinary(base,workers):
     work=base/"v2.6"
     plan=base/"v2.4/joint/registration/private_full_coordinate_plan.json"
@@ -275,16 +300,7 @@ def validate_ordinary(base,workers):
     prev=read(old/"receipt.json")
     if digest(old/"physical.duckdb")!=prev["catalogue_sha256"]:
         raise ValueError("Changed original eight-origin pilot")
-    with duckdb.connect() as db:
-        db.execute(f"ATTACH {literal(old/'physical.duckdb')} AS prev (READ_ONLY)")
-        db.execute(f"ATTACH {literal(new/'physical.duckdb')} AS wide (READ_ONLY)")
-        for table in ("new_states","incremental_solutions"):
-            cols=[r[0] for r in db.sql(f"DESCRIBE prev.{table}").fetchall()]
-            fields=",".join('"'+c+'"' for c in cols)
-            for a,b in (("prev","wide"),("wide","prev")):
-                if db.sql(f"SELECT count(*) FROM (SELECT {fields} FROM {a}.{table} EXCEPT ALL SELECT {fields} FROM {b}.{table})").fetchone()[0]:
-                    raise ValueError("Changed ordinary scientific rows in "+table)
-        counts={t:db.sql(f"SELECT count(*) FROM wide.{t}").fetchone()[0] for t in ("new_states","incremental_solutions")}
+    counts=compare_catalogues(old/"physical.duckdb",new/"physical.duckdb")
     save_json(work/"public/v26_bounded_owner_parity_summary.json",dict(
             origins=len(entries),counts=counts,original=prev["catalogue_sha256"],
             wide=read(new/"receipt.json")["catalogue_sha256"],

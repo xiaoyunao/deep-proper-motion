@@ -78,3 +78,19 @@ def test_signed_inputs_conserve_boundary_rows_and_original_filename(tmp_path,mon
         files=list((tmp_path/"wide-owners/input/000/data/mb=ab").glob("*.parquet"))
         actual=dict(db.sql("SELECT member_key,filename FROM "+ownership.parquet(files)).fetchall())
     assert actual=={"ab00":str(pf),"ab01":str(bf)}
+
+
+def test_catalogue_parity_reads_each_nested_view_in_native_namespace(tmp_path,monkeypatch):
+    import pytest
+    monkeypatch.setenv("TMPDIR",str(tmp_path))
+    paths=[tmp_path/(s+".duckdb") for s in ("old","new")]
+    for path in paths:
+        with duckdb.connect(str(path)) as db:
+            db.execute("CREATE TABLE measurements AS SELECT 1 AS pm")
+            db.execute("CREATE VIEW new_states AS SELECT * FROM measurements")
+            db.execute("CREATE VIEW incremental_solutions AS SELECT * FROM new_states")
+    assert ownership.compare_catalogues(*paths)==dict(new_states=1,incremental_solutions=1)
+    with duckdb.connect(str(paths[1])) as db:
+        db.execute("UPDATE measurements SET pm=2")
+    with pytest.raises(ValueError,match="Changed 1"):
+        ownership.compare_catalogues(*paths)

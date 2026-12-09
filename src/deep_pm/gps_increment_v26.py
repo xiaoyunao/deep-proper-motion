@@ -141,6 +141,8 @@ def run(base, workers, external_error_readout=False):
     if external_error_readout:
         if len(sample)!=previous["unique_opportunities"]:
             raise ValueError("Changed GPS1+ opportunity denominator")
+        from .gps_scan_v26 import run as scan_opportunity
+        scan_opportunity(base,sample)
         save_json(work/"public/v26_gps_external_quality_summary.json",dict(
             common=compare_external_errors(sample),registered=len(indices),
             input=previous["ground_input"],scope="Different stars, reweighted within identical cone, GPS1+ input Flag, quarter-r magnitude and max published GPS1+ PM uncertainty at 5/10/20/40 mas/yr. Require five original and five new long-baseline stars per cell. Each class receives the smaller class count as total weight per cell. PM residual is ground minus GPS1+."))

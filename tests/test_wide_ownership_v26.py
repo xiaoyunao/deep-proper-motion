@@ -94,3 +94,11 @@ def test_catalogue_parity_reads_each_nested_view_in_native_namespace(tmp_path,mo
         db.execute("UPDATE measurements SET pm=2")
     with pytest.raises(ValueError,match="Changed 1"):
         ownership.compare_catalogues(*paths)
+
+
+def test_density_uses_same_subcell_as_the_area_at_healpix_seams():
+    from deep_pm.mother_density_v26 import area_pixels,NSIDE
+    ra=np.array([359.9999,0.0001,20.023])
+    dec=np.array([0.0001,0.0249,-89.994])
+    centres=hp.ang2pix(NSIDE,[359.9875,0.0125,20.0125],[0.0125,0.0125,-89.9875],lonlat=True)
+    np.testing.assert_array_equal(area_pixels(ra,dec),centres)

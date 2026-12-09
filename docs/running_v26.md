@@ -17,6 +17,7 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 | 全域留出星系 | reference_intake_v26 分区，reference_visits_v26 回接真实历元，held_sky_v26 regroup 按物理身份合并。512 个桶分别计算自由自行及共同参考响应，galaxy_map_v26 按实际支持面积汇总。reference_check_v26 是有界数值测试。 |
 | 光谱与外部恒星 | spectroscopic_update_v26 处理正式 Matterhorn 成品。matterhorn_strict_v26 在同一对象上映射旧目录。GPS1+ 的 VOTable 可以先用 xfer 传至个人 PScratch；gps1_comparison_v26 在计算节点验证 TABLEDATA、列和截断，匹配从 J2015.5 传播到 J2010 的源。star_density_v26 才产生公开二维计数。 |
 | 颜色与误差 | color_trial_v26 仅从训练星系与训练观测组估计模型。在独立组读取检验星系的天顶方向残差。color_pm_v26 使用原始成员与保存的权重比较同源 QSO、亮星和 HLC。提供 --sdss-sas 可读取实际 SDSS 颜色误差及共享 i 波段误差。系数/组误差尚未传播的结果只可作为条件比较。 |
+| 整组位置预测 | group_prediction_v26 从首个固定物理身份桶按 SHA 抽取最多 4,000 个留出星系。整次早期 SDSS run 或整晚晚期 NSC 从位置和斜率拟合中移出，共同参考的同一抽样同时传播到训练与检验位置。 |
 | 暗源增量 | incremental_catalogue_v26 按签名恢复。increment_closure_v26 关闭共用检测及相邻源竞争。boundary_increment_v26 根据已有物理成员恢复 J2015.5 归属，使用 --include-boundaries 生成独立归属版本。stripe_increment_v26 评价固定 HLC 分母。mother_catalogue_v26.open_mother 提供完整 4×4 协方差的只读联合查询。increment_aliases_v26 仅从已闭合的检测成员恢复 NSC 归档別名及真实 SDSS run/camcol/field/行号，与旧母表一对一交叉核实；同一外部别名的多个地基候选分别保留。 |
 | 高自行 | motion_rescue_v26 与 motion_ordinary_v26 使用地面检测产生候选，再读取 DR3 检验身份。分别报告挑战样本和普通区机会。对已经使用过某一历元的候选，删除该历元后重估的残差属于条件检查。 |
 | 论文图 | 只同步经核验的去标识汇总。paper_qso_v26、paper_galaxies_v26、paper_dcr_v26 与 paper_stars_v26 使用真实支持条件制图。variance_density_v26 及 paper_variance_v26 显示按真实时基和单／多 run 分组的条件方差分布。mother_density_v26 及 paper_mother_v26 只在全域所有者闭合后绘制全源密度，先复现基线掩膜内的 85,209,477 个唯一源。保留原始输入版本、单位、图示分母和共同对象定义。 |

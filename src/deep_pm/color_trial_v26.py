@@ -92,6 +92,9 @@ def core_model(base,comp,frame):
     ref=f.loc[f.is_holdout & f.fold.ne(0)].index.to_numpy()
     test=f.loc[f.is_holdout & f.fold.eq(0) & supported].index.to_numpy()
     diagnostics=[]
+    density={}
+    x_edges=np.linspace(-2.5,2.5,51)
+    y_edges=np.linspace(-240.,240.,81)
     for tag,offsets in [("null",null),("physical",alternative)]:
         covinv=np.linalg.inv(c[ref])
         ww=pd.DataFrame(covinv.reshape(-1,4)).groupby(f.reference.to_numpy()[ref]).sum()
@@ -109,6 +112,19 @@ def core_model(base,comp,frame):
                 continue
             z=np.linalg.solve(j[ix],feat[ix,:,None])[:,:,0]
             rel=coords[positions]
+            zenith=np.linalg.solve(j[ix],v[ix,:,None])[:,:,0]
+            length=np.linalg.norm(zenith,axis=1)
+            away=length>1e-8
+            signed_x=(f.refcolor.to_numpy()[ix][away]-centers[k])*length[away]
+            toward=np.einsum("ni,ni->n",rel[away],zenith[away])/length[away]
+            hist=np.histogram2d(signed_x,toward,bins=[x_edges,y_edges])[0].astype(int)
+            # Calculate trends on the full ordinate range; display limits only clip the histogram.
+            trend=[]
+            for left,right in zip(x_edges[:-1],x_edges[1:]):
+                values=toward[(signed_x>=left)&(signed_x<right)]
+                trend.append([len(values),float(np.median(values)) if len(values)>=20 else None])
+            density[k+"/"+tag]=dict(count=int(away.sum()),in_plot=int(hist.sum()),
+                                     histogram=hist.tolist(),bin_medians=trend)
             for condition,ind in f.iloc[ix].groupby("condition").indices.items():
                 diagnostics.append(dict(model=tag,kind=k,condition=condition,n=len(ind),
                     cross=float((rel[ind]*z[ind]).sum()),info=float((z[ind]**2).sum()),
@@ -124,7 +140,8 @@ def core_model(base,comp,frame):
                        directional_slope=sum(r["cross"] for r in records)/info if info else None)
         result[k]=dict(beta=float(b),domain=domain[k],pivot=centers[k],**cc)
     return dict(component=int(comp),status="fit",solution=digest(co),trained_references=f.loc[rows,"reference"].nunique(),
-        trained_observations=int(rows.sum()),graph=sha,conditions=result)
+        trained_observations=int(rows.sum()),graph=sha,conditions=result,
+        direction_density=density,x_edges=x_edges.tolist(),y_edges=y_edges.tolist())
 
 
 def run(base):

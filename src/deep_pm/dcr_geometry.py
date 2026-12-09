@@ -16,9 +16,9 @@ from .io import digest
 BLANCO=(-70-48/60-23.49/3600,-30-10/60-10.78/3600,2241.4)
 
 
-def zenith_vectors(mjd_utc):
+def zenith_vectors(mjd_utc, site=BLANCO):
     iers.conf.auto_download=False
-    location=EarthLocation.from_geodetic(BLANCO[0]*u.deg,BLANCO[1]*u.deg,BLANCO[2]*u.m)
+    location=EarthLocation.from_geodetic(site[0]*u.deg,site[1]*u.deg,site[2]*u.m)
     stamp=Time(np.asarray(mjd_utc),format='mjd',scale='utc')
     sky=SkyCoord(az=np.zeros(len(stamp))*u.deg,alt=np.full(len(stamp),90)*u.deg,frame=AltAz(obstime=stamp,location=location,pressure=0*u.hPa)).icrs
     return sky.cartesian.xyz.value.T

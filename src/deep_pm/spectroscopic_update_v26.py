@@ -28,7 +28,7 @@ def stats(data):
 
 
 def read_release(path):
-    with fits.open(path, memmap=True) as hdus:
+    with fits.open(path, memmap=True, character_as_bytes=True) as hdus:
         data = hdus["QSO_CAT"].data
         names = set(data.names)
         required = {"TARGETID","TARGET_RA","TARGET_DEC","Z","ZWARN","FLUX_R"}
@@ -110,7 +110,7 @@ def run(base, path):
     added=merged.loc[merged.ours_pm_e.notna()].copy()
     # Flag historical matches if the expanded sky catalogue creates a competitor.
     # Re-run the same source lookup for every object rather than blindly appending.
-    retained=old.reset_index(names="q").merge(matched[["q","pm_e","pm_n"]],how="inner",on="q")
+    retained=old.rename_axis("q").reset_index().merge(matched[["q","pm_e","pm_n"]],how="inner",on="q")
     retained["ours_pm_e"]=retained.pm_e
     retained["ours_pm_n"]=retained.pm_n
     all_matched=pd.concat([retained,added],ignore_index=True)

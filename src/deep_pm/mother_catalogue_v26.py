@@ -24,13 +24,12 @@ def open_mother(base, scope="all-owners"):
     current=extension/"physical.duckdb"
     if digest(current)!=proof["catalogue_sha256"]:
         raise ValueError("Changed incremental physical states")
-    db=duckdb.connect()
+    db=duckdb.connect(str(current), read_only=True)
     def attach(name,path):
         quoted=str(path).replace("'","''")
         db.execute(f"ATTACH '{quoted}' AS {name} (READ_ONLY)")
     try:
         attach("m0",frozen/"catalogue.duckdb")
-        attach("extension",current)
         old_cov=",".join("cov_"+str(min(i,j))+str(max(i,j)) for i in range(4) for j in range(4))
         db.execute(f"""CREATE TEMP VIEW ground AS
             SELECT member_sha256 AS physical_id,'frozen_ground_M0' AS solution_provenance,
@@ -46,8 +45,8 @@ def open_mother(base, scope="all-owners"):
                    {("coalesce(owner,regexp_extract(filename,'([^/]+)[.]parquet$',1))" if proof.get("boundary_supplement") else "regexp_extract(filename,'([^/]+)[.]parquet$',1)")},
                    regexp_extract(filename,'([^/]+)[.]parquet$',1),epoch,ra,dec,pm_e,pm_n,
                    se_e,se_n,covariance,graph,mode,NULL::VARCHAR,span,false,long_joint
-            FROM extension.incremental_solutions""")
-        db.execute("CREATE TEMP VIEW increment_diagnostics AS SELECT * FROM extension.new_states")
+            FROM incremental_solutions""")
+        db.execute("CREATE TEMP VIEW increment_diagnostics AS SELECT * FROM new_states")
         return db
     except Exception:
         db.close()

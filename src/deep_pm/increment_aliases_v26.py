@@ -69,12 +69,11 @@ def run(base, scope, workers):
     mark=parts/"partition.json"
     if not mark.exists():
         temp=output/("claims-"+os.environ["SLURM_JOB_ID"])
-        with duckdb.connect() as db:
+        with duckdb.connect(str(closed/"physical.duckdb"),read_only=True) as db:
             db.execute("SET threads=4")
             db.execute("SET memory_limit='8GB'")
-            db.execute(f"ATTACH {literal(closed/'physical.duckdb')} AS ext (READ_ONLY)")
             db.execute(f"""COPY (SELECT regexp_extract(filename,'([^/]+)[.]parquet$',1) AS core,
-                member_key,unnest(ids) AS id FROM ext.incremental_solutions) TO {literal(temp)}
+                member_key,unnest(ids) AS id FROM incremental_solutions) TO {literal(temp)}
                 (FORMAT PARQUET, PARTITION_BY(core), COMPRESSION ZSTD)""")
         save_json(temp/"partition.json",dict(catalogue=proof["catalogue_sha256"]))
         temp.rename(parts)
@@ -112,9 +111,18 @@ def run(base, scope, workers):
             ("xiao",f"""SELECT DISTINCT m.member_key,p.index_xiao AS native FROM
                       (SELECT member_key,{member_key('alias')} AS photo FROM read_parquet({literal(linked)})
                        WHERE survey='SDSS') m JOIN (SELECT index_xiao,{xiao_key('alias')} AS photo FROM x.xiao) p USING(photo)""")]:
-            prior="n.input_identity_ledger" if survey=="nsc" else "x.input_identity_ledger"
-            key="id" if survey=="nsc" else "index_xiao"
             db.execute("CREATE OR REPLACE TEMP TABLE candidate AS "+sql)
+            baseline, competing, key=(("n.exact_links","n.nsc_links","alias") if survey=="nsc" else
+                                     ("x.accepted_links","x.candidate","index_xiao"))
+            db.execute(f"""CREATE OR REPLACE TEMP VIEW prior AS
+                       SELECT c.native,e.src AS v24_source,
+                       CASE WHEN e.src IS NOT NULL THEN 'v24_exact'
+                            WHEN b.native IS NOT NULL THEN 'competing_member_evidence'
+                            ELSE 'no_previous_exact_member' END AS inventory_state
+                       FROM (SELECT DISTINCT native FROM candidate) c
+                       LEFT JOIN {baseline} e ON e.{key}=c.native
+                       LEFT JOIN (SELECT DISTINCT {key} AS native FROM {competing}
+                           SEMI JOIN (SELECT DISTINCT native FROM candidate) t ON {key}=t.native) b USING(native)""")
             # A many-alias split can represent one physical source. Retain all links
             # but give an exact one-to-one flag only when both directions and the
             # original M0 member ledger are unambiguous.
@@ -122,7 +130,7 @@ def run(base, scope, workers):
                     SELECT c.*,p.inventory_state AS old_state,p.v24_source,
                     count(*) over(partition by native) AS ground_per_native,
                     count(*) over(partition by member_key) AS native_per_ground
-                    FROM candidate c JOIN {prior} p ON c.native=p.{key}""")
+                    FROM candidate c JOIN prior p USING(native)""")
             db.execute(f"""CREATE VIEW {survey}_exact AS SELECT * FROM {survey}_evidence
                     WHERE ground_per_native=1 AND native_per_ground=1 AND v24_source IS NULL
                       AND old_state NOT LIKE 'competing%'""")

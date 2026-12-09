@@ -64,3 +64,28 @@ def test_resolved_boundary_row_keeps_its_original_reason():
         mother.attach_candidate_ledger(db,True)
         assert db.sql("select status,final_disposition,final_ground_key from candidate_ledger").fetchall() == [
             ("cross_owner_deferred","unique_ground","final")]
+
+
+def test_stripe_index_preserves_competitors_across_ra_zero():
+    from deep_pm.stripe_increment_v26 import index_stripe, stripe_candidates
+
+    states = pd.DataFrame({
+        "member_key": ["west", "east", "wrong_dec", "far", "border", "other"],
+        "ra": [359.999, .001, 0., 180., 1.001, 358.9],
+        "dec": [0., 0., 1., 0., 0., 0.],
+        "unique_identity": [False, True, True, True, False, True],
+        "long_joint": False, "mode": "nsc_only", "pm_e": 1., "pm_n": 2.,
+    })
+    stars = pd.DataFrame({"dec": [-.2, .2]})
+    with duckdb.connect() as db:
+        db.register("new_states", states)
+        db.execute("ATTACH ':memory:' AS m0")
+        db.execute("""CREATE TABLE m0.accepted AS SELECT 'original' AS member_sha256,
+                      359.995 AS ra_deg, 0. AS dec_deg, 1. AS pm_e, 2. AS pm_n""")
+        index_stripe(db, stars)
+        for sector, expected in ((0, {"original","west","east","border"}),
+                                 (359, {"original","west","east"}), (180, {"far"})):
+            found = stripe_candidates(db, sector, stars)
+            assert set(found.member_key) == expected
+            if "west" in expected:
+                assert not found.set_index("member_key").loc["west", "valid"]

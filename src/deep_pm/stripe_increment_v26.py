@@ -14,6 +14,32 @@ from .reference_visits_v26 import read
 from .stripe82_comparison_v24 import binomial, pair, stats
 
 
+def index_stripe(db, stars):
+    """Read each full-footprint catalogue once, including the HLC edge margin."""
+    lo = float(stars.dec.min()) - .01
+    hi = float(stars.dec.max()) + .01
+    db.execute("""CREATE TEMP TABLE stripe AS
+        SELECT *,floor(ra)::INTEGER % 360 AS sector FROM (
+            SELECT member_key,ra,dec,unique_identity AS valid,long_joint,mode,
+                   pm_e AS inc_e,pm_n AS inc_n
+            FROM new_states WHERE dec BETWEEN ? AND ?
+            UNION ALL
+            SELECT member_sha256,ra_deg,dec_deg,true,false,'frozen_m0',pm_e,pm_n
+            FROM m0.accepted WHERE dec_deg BETWEEN ? AND ?
+        ) ORDER BY sector""", [lo,hi,lo,hi])
+
+
+def stripe_candidates(db, sector, local):
+    # Preserve the original circular RA window and exact sector-specific
+    # declination limits. The sorted integer sectors only prune input pages.
+    sector = int(sector)
+    return db.execute("""SELECT * EXCLUDE(sector) FROM stripe
+        WHERE sector IN (?,?,?) AND abs(((ra-?+540)%360)-180)<.51
+        AND dec BETWEEN ? AND ?""",
+        [(sector-1)%360,sector,(sector+1)%360,sector+.5,
+         local.dec.min()-.01,local.dec.max()+.01]).fetchdf()
+
+
 def run(base, all_owners=False):
     work=base/"v2.6"
     root=base/"v2.4/joint"
@@ -38,24 +64,21 @@ def run(base, all_owners=False):
     chunks=[]
     with duckdb.connect(str(closed),read_only=True) as db:
         if all_owners:
+            db.execute("SET threads="+os.environ["SLURM_CPUS_PER_TASK"])
+            db.execute("SET memory_limit='12GB'")
+            db.execute("SET temp_directory=?", [os.environ["TMPDIR"]])
             db.execute(f"ATTACH '{root}/catalogue/catalogue.duckdb' AS m0 (READ_ONLY)")
+            index_stripe(db, stars)
         for sector in sorted(set(np.floor(stars.loc[stars.eligible,"ra"]).astype(int))):
             mid=sector+.5
             local=stars.loc[abs((stars.ra-mid+180)%360-180)<.51].copy().reset_index(drop=True)
-            out=db.execute("""select member_key,ra,dec,unique_identity as valid,long_joint,mode,pm_e as inc_e,pm_n as inc_n
-                   from new_states where abs(((ra-?+540)%360)-180)<.51""",[mid]).fetchdf()
             keep=local.eligible&(np.floor(local.ra).astype(int)==sector)
             if all_owners:
-                # HLC coordinates and ground states refer to J2015.5. Include
-                # neighbours from both products before testing motion quality.
-                old=db.execute("""select member_sha256 as member_key,ra_deg as ra,dec_deg as dec,
-                        true as valid,false as long_joint,'frozen_m0' as mode,
-                        pm_e as inc_e,pm_n as inc_n from m0.accepted
-                        where abs(((ra_deg-?+540)%360)-180)<.51 and
-                        dec_deg between ? and ?""",
-                        [mid,local.dec.min()-.01,local.dec.max()+.01]).fetchdf()
-                out=out[out.dec.between(local.dec.min()-.01,local.dec.max()+.01)]
-                out=pd.concat([old,out],ignore_index=True)
+                out=stripe_candidates(db,sector,local)
+            else:
+                out=db.execute("""select member_key,ra,dec,unique_identity as valid,long_joint,mode,
+                        pm_e as inc_e,pm_n as inc_n from new_states
+                        where abs(((ra-?+540)%360)-180)<.51""",[mid]).fetchdf()
             found,idx=pair(local,out)
             local.loc[found,["inc_e","inc_n"]]=out.iloc[idx][["inc_e","inc_n"]].to_numpy()
             local["long_joint"]=False
@@ -100,4 +123,12 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all-owners", action="store_true")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion", parser.parse_args().all_owners)
+    parser.add_argument("--paper-bins", action="store_true",
+                        help="Also export signed S82 PM-density and magnitude statistics")
+    args = parser.parse_args()
+    base = Path(os.environ["PSCRATCH"])/"deep-proper-motion"
+    run(base, args.all_owners)
+    if args.paper_bins:
+        from . import star_density_v26, stellar_magnitude_v26
+        star_density_v26.run(base, "s82", args.all_owners)
+        stellar_magnitude_v26.run(base, args.all_owners)

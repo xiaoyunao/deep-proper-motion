@@ -52,7 +52,9 @@ def joint(frame, magnitude, ours, external):
                 in_plot=[int(h.sum()) for h in hist], counts=hist, residual_counts=residual_hist, trends=trends, bins=bins)
 
 
-def run(base, dataset):
+def run(base, dataset, all_owners=False):
+    if all_owners and dataset != "s82":
+        raise ValueError("Global competitive ground matches are available for the S82 comparison")
     work = base/"v2.6"
     if dataset == "gps1":
         receipt = work/"public/v26_gps1_verified_summary.json"
@@ -64,18 +66,22 @@ def run(base, dataset):
         valid = stars.e_pmxRA.gt(0) & stars.e_pmxDE.gt(0)
         output = {"blind_common": joint(stars[valid], "rmag", ("pm_e","pm_n"), ("pmxRA","pmxDE"))}
     else:
-        receipt = work/"public/v26_stripe82_final_summary.json"
-        match = work/"closure/s82/private_hlc_increment.parquet"
+        tag = "all_owners" if all_owners else "final"
+        scope = "all-owners" if all_owners else "s82"
+        receipt = work/"public"/f"v26_stripe82_{tag}_summary.json"
+        match = work/"closure"/scope/"private_hlc_increment.parquet"
         if digest(match) != read(receipt)["private_pairs"]:
             raise ValueError("HLC pairs changed")
         stars = pd.read_parquet(match)
         if stars.identity.duplicated().any():
             raise ValueError("Nonunique HLC denominator")
         ordinary = stars.ours_e.notna() & stars.ours_n.notna()
-        extra = (~ordinary) & stars.long_joint.fillna(False)
+        extra = stars.long_joint.fillna(False)
+        extra &= stars["mode"].ne("frozen_m0") if all_owners else ~ordinary
         output = {"original":joint(stars[ordinary], "r", ("ours_e","ours_n"), ("pm_e","pm_n")),
                   "new_long":joint(stars[extra], "r", ("inc_e","inc_n"), ("pm_e","pm_n"))}
-    save_json(work/f"public/v26_{dataset}_paper_density_summary.json",
+    label = dataset + "_all_owners" if all_owners else dataset
+    save_json(work/f"public/v26_{label}_paper_density_summary.json",
               dict(receipt=digest(receipt), pair_sha256=digest(match), edges=EDGES,
                    magnitude_range_for_density=[21.,23.], axes="This work on x; external PM or this work minus external on y", populations=output,
                    unit="mas/yr; away from the plotted axes all valid pairs remain in the magnitude statistics"))
@@ -85,7 +91,8 @@ if __name__ == "__main__":
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", choices=["gps1","s82"])
+    parser.add_argument("--all-owners", action="store_true")
     args=parser.parse_args()
     if not os.getenv("SLURM_JOB_ID"):
         parser.error("Use Slurm")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.dataset)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.dataset, args.all_owners)

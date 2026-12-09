@@ -8,7 +8,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--after", nargs="+", default=[])
     p.add_argument("--final", action="store_true")
-    p.add_argument("--qos", choices=("shared", "regular"), default="shared")
+    p.add_argument("--qos", choices=("shared", "regular", "debug"), default="shared")
     p.add_argument("name")
     p.add_argument("cpus", type=int)
     p.add_argument("gib", type=int)
@@ -18,8 +18,10 @@ if __name__ == "__main__":
     a = p.parse_args()
     if min(a.cpus, a.gib, a.minutes) < 1 or max(a.cpus, a.gib) > 256:
         p.error("Invalid resource request")
-    if a.qos == "regular" and a.cpus < 128:
+    if a.qos in ("regular", "debug") and a.cpus < 128:
         p.error("Reserve the full CPU node in the billing ledger")
+    if a.qos == "debug" and a.minutes > 30:
+        p.error("Debug allocations are limited to 30 minutes")
     checkout = Path(__file__).resolve().parent.parent
     work = Path(os.environ["PSCRATCH"]) / "deep-proper-motion/v2.6"
     launcher = [str(checkout / "scripts/v26-worker.sh"), str(checkout), a.module, *a.arguments]

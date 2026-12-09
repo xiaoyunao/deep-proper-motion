@@ -24,7 +24,7 @@ def process(task):
         return index, {}, 0, f"{type(exc).__name__}: {exc}"
 
 
-def memory_bounded_results(pool, base, entries, indices, workers, budget_gib):
+def memory_bounded_results(pool, base, entries, indices, workers, budget_gib, *, verify_only=False):
     # Stripe 82 produced >15 GiB RSS for individual children. The registered
     # footprint contains CSVs up to 25.2 GiB, with a median below 0.1 GiB.
     # Keep contiguous inputs for cache locality, but limit outstanding memory
@@ -36,7 +36,7 @@ def memory_bounded_results(pool, base, entries, indices, workers, budget_gib):
     while pending or index is not None:
         while index is not None and len(pending)<workers:
             source=Path(entries[index]["source"])/"detections.csv"
-            cost=4.+10.*source.stat().st_size/(1<<30)
+            cost=1. if verify_only else 4.+10.*source.stat().st_size/(1<<30)
             if cost>budget_gib:
                 yield index,{},0,f"Input needs a dedicated memory allocation ({cost:.1f} GiB estimated)"
                 index=next(ordered,None)
@@ -74,7 +74,8 @@ def run(base,shard,shards,workers,*,defer=(),verify_only=False):
     # Leave 25% for shared reference data, worker reuse and filesystem buffers.
     budget_gib=.75*int(os.environ["SLURM_MEM_PER_NODE"])/1024
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for index,counts,owned,error in memory_bounded_results(pool,base,entries,indices,workers,budget_gib):
+        for index,counts,owned,error in memory_bounded_results(
+                pool,base,entries,indices,workers,budget_gib,verify_only=verify_only):
             if error:
                 errors[entries[index]["core"]]=error
             states.update(counts)

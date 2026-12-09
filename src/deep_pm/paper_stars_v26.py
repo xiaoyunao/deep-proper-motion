@@ -23,7 +23,7 @@ def plot(stripe, gps, output):
     output.mkdir(parents=True, exist_ok=True)
     with plt.rc_context(STYLE):
         n=len(sources)
-        fig,grid=plt.subplots(2*n,2,squeeze=False,figsize=(6.8,3.6*n+.5),
+        fig,grid=plt.subplots(2*n,2,squeeze=False,figsize=(6.8,4.4*n+.5),
                               gridspec_kw={"height_ratios":[2.4,1]*n},layout="constrained")
         peak=max(np.max(p[field]) for _,p,_ in sources for field in ("counts","residual_counts"))
         norm=LogNorm(1,max(2,peak))

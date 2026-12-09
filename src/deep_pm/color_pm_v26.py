@@ -1,0 +1,208 @@
+"""Fixed-member transfer of colour displacements to measured proper motions."""
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+import os
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.spatial import cKDTree
+
+from .astrometry import years
+from .color_trial_v26 import design, registration
+from .continuous_reference import reference_frame, verify_directory
+from .exposure_catalogues import coordinates
+from .full_coordinate_sources import saved_reference_response
+from .io import digest, save_json
+from .paper_readout_v25 import verified
+from .reference_visits_v26 import read
+from .standard_motion import icrs_motion
+from .stream_json import array_items
+
+
+@lru_cache(maxsize=4)
+def models(base):
+    work=base/"v2.6"
+    proof=read(work/"public/v26_colour_geometry_summary.json")
+    out={}
+    for row in proof["groups"]:
+        if row["status"]!="fit":
+            continue
+        component=row["component"]
+        path=work/f"private_colour/component-{component}.npz"
+        if digest(path)!=row["solution"]:
+            raise ValueError("Changed physical colour fit")
+        with np.load(path) as d:
+            values={k:d[k] for k in d.files}
+        values["center"]=reference_frame(base/f"v2.4/joint/reference/component-{component:04d}/private_c0_unfiltered.npz")
+        values["index"]=pd.Index(values["groups"])
+        out[row["graph"]]=values
+    return out
+
+
+def one(task):
+    base,entry,targets=task
+    root=base/"v2.4/joint"
+    name=entry["core"]
+    path=root/"sources"/name/"private_standard_motion.json.gz"
+    source=Path(entry["source"])
+    folder=base/"v2.6/private_colour/pm"
+    dest=folder/(name+".parquet")
+    proof=dest.with_suffix(".json")
+    signature=read(path.parent/"v22_source_core_summary.json")["private_output_sha256"][path.name]
+    ticket=[entry["source_receipt_sha256"],signature,digest(base/"v2.6/public/v26_colour_geometry_summary.json"),digest(Path(__file__))]
+    if proof.exists():
+        r=read(proof)
+        if r["ticket"]!=ticket or digest(dest)!=r["sha"]:
+            raise ValueError("Incompatible transfer sample")
+        return
+    if digest(path)!=signature:
+        raise ValueError("Wrong frozen source states")
+    if digest(verify_directory(source,("detections.csv","sdss.csv","validation/gaia.csv")))!=ticket[0]:
+        raise ValueError("Wrong ground/DR3 inputs")
+    model=models(base)
+    selected={}
+    bright=[]
+    bright_slots=[]
+    for i,row in enumerate(array_items(path)):
+        if row["reference_model_sha256"] not in model:
+            continue
+        if i in targets:
+            selected[i]=row
+        # Select ground sources by observable photometry before looking at DR3.
+        if row["magnitude"] is not None and 15<row["magnitude"]<19.5:
+            bright.append([*row["position_deg"],*row["pm_icrs_masyr"]])
+            bright_slots.append(i)
+    gaia=pd.read_csv(source/"validation/gaia.csv",low_memory=False)
+    necessary=["ra","dec","pmra","pmdec","ref_epoch","ruwe","pmra_error","pmdec_error","phot_g_mean_mag"]
+    has_dr3=all(c in gaia for c in necessary)
+    if has_dr3 and bright:
+        g=gaia.dropna(subset=necessary)
+        g=g.loc[g.ruwe.lt(1.4)&g.phot_g_mean_mag.lt(20)&g.pmra_error.lt(.5)&g.pmdec_error.lt(.5)].reset_index(drop=True)
+        if len(g):
+            # Half a year from DR3 to the ground epoch; use local tangent velocity.
+            ra=np.deg2rad(g.ra.to_numpy()); u=coordinates(g.ra,g.dec)
+            east=np.stack([-np.sin(ra),np.cos(ra),np.zeros(len(g))],axis=1)
+            north=np.cross(u,east)
+            xyz=u+np.deg2rad((2015.5-g.ref_epoch.to_numpy())/3600000.)[:,None]*(g.pmra.to_numpy()[:,None]*east+g.pmdec.to_numpy()[:,None]*north)
+            xyz/=np.linalg.norm(xyz,axis=1)[:,None]
+            b=np.asarray(bright); bsky=coordinates(b[:,0],b[:,1])
+            distance,near=cKDTree(xyz).query(bsky,k=2)
+            inv,reverse=cKDTree(bsky).query(xyz,k=2)
+            rad=180*3600/np.pi
+            first=near[:,0]
+            ok=(distance[:,0]*rad<.5)&((distance[:,1]-distance[:,0])*rad>.3)&(reverse[first,0]==np.arange(len(first)))&((inv[first,1]-inv[first,0])*rad>.3)
+            take={}
+            for j in np.flatnonzero(ok):
+                k=bright_slots[j]; other=g.iloc[first[j]]
+                take[k]=("DR3",float(other.phot_g_mean_mag),float(other.pmra),float(other.pmdec))
+            for k,row in enumerate(array_items(path)):
+                if k in take:
+                    targets.setdefault(k,[]).append(take[k])
+                    selected[k]=row
+    ids={d for r in selected.values() for d in r["detection_ids"]}
+    cols=["detection_id","ra_deg","dec_deg","exposure_id","survey","instrument","band","observation_time","sigma_east_mas","sigma_north_mas","color"]
+    data=pd.concat([c[c.detection_id.isin(ids)] for c in pd.read_csv(source/"detections.csv",usecols=cols,chunksize=130000)],ignore_index=True)
+    ph=pd.read_csv(source/"sdss.csv",usecols=lambda k:k.lower() in ("objid","psfmag_r","psfmag_i"),dtype=str)
+    ph.columns=ph.columns.str.lower()
+    red=pd.to_numeric(ph.psfmag_r,errors="coerce");ir=pd.to_numeric(ph.psfmag_i,errors="coerce")
+    ph["ri"]=(red-ir).where(red.between(10,35)&ir.between(10,35))
+    ph["key"]="SDSS:"+ph.objid
+    phot=ph[["key","ri"]].drop_duplicates().set_index("key",verify_integrity=True)
+    data["psf_ri"]=data.detection_id.map(phot.ri)
+    data=data.set_index("detection_id",verify_integrity=True)
+    output=[]
+    for graph,m in model.items():
+        rows={k:r for k,r in selected.items() if r["reference_model_sha256"]==graph}
+        if not rows:
+            continue
+        pieces=[]
+        for k,r in rows.items():
+            part=data.loc[r["detection_ids"]].copy()
+            part["reference"]=k
+            part["group"]=r["physical_groups"]
+            pieces.append(part)
+        f,zen=design(pd.concat(pieces).reset_index(),m["center"])
+        ix=m["index"].get_indexer(f["group"])
+        col=pd.Index(m["kinds"]).get_indexer(f.kind)
+        supported=(col>=0)&np.isfinite(zen).all(axis=1)&np.isfinite(f.refcolor)
+        supported &= (f.refcolor.to_numpy()>=m["domain"][col,0])&(f.refcolor.to_numpy()<=m["domain"][col,1])
+        delta=np.zeros_like(zen)
+        delta[supported]=zen[supported]*(m["beta"][col[supported]]*(f.refcolor.to_numpy()[supported]-m["pivot"][col[supported]]))[:,None]
+        ctrl=np.zeros_like(zen);alt=delta.copy()
+        active=ix>=0
+        ctrl[active]=m["null"][ix[active]]
+        alt[active]+=m["color"][ix[active]]
+        for k,indices in f.groupby("reference").indices.items():
+            row=rows[k]
+            obs=f.iloc[indices]
+            h,order=saved_reference_response(row,obs,years(obs.observation_time),np.hypot(obs[["sigma_east_mas","sigma_north_mas"]].to_numpy(),50.))
+            state=np.asarray(row["tangent_state"])
+            positions=[]
+            for correction in (ctrl,alt):
+                new=state-np.einsum("pni,ni->p",h,correction[indices][order])
+                positions.append(icrs_motion(new[[0,2]],new[[1,3]],m["center"])["pm_icrs_masyr"])
+            early=obs.survey.eq("SDSS").to_numpy()[order]
+            strength=np.linalg.norm(h[:,early,:],axis=(0,2))
+            run=obs.exposure_id.to_numpy()[order][early][np.argmax(strength)]
+            for sample,mag,e,n in targets[k]:
+                truth=np.array([e,n])
+                ew,ns=row["pm_error_masyr"]
+                output.append([sample,mag,run,int(row["information"]["sdss_physical_runs"]),bool(supported[indices].any()),
+                               *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns])
+    pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn"]).to_parquet(dest,index=False)
+    save_json(proof,dict(ticket=ticket,sha=digest(dest),rows=len(output),bright_schema=has_dr3))
+
+
+def run(base):
+    root=base/"v2.4/joint"
+    selected=registration(read(root/"registration/private_full_coordinate_plan.json")["cores"])
+    work=base/"v2.6"
+    folder=work/"private_colour/pm"
+    folder.mkdir(exist_ok=True,parents=True)
+    targets=defaultdict(dict)
+    for label,sub,name,receipt,field,cols in [
+        ("QSO","qso","private_final_spectral_pairing","v24_spectral_pairing_summary","private_pair_sha256",["reference_r","core","slot"]),
+        ("HLC","s82","private_pairs","v24_stripe82_comparison_summary","pair_sha256",["r","origin_core","origin_slot","pm_e","pm_n"])]:
+        d=root/"assessment"/sub
+        path=d/(name+".parquet")
+        verified(path,d/(receipt+".json"),field)
+        frame=pd.read_parquet(path,columns=cols).dropna()
+        frame=frame.loc[frame[cols[1]].isin([e["core"] for e in selected])&frame[cols[0]].between(21,23,inclusive="left")]
+        for mag,core,slot,*truth in frame.itertuples(index=False,name=None):
+            targets[core].setdefault(int(slot),[]).append((label,mag,*(truth or [0,0])))
+    with ProcessPoolExecutor(max_workers=min(10,int(os.environ["SLURM_CPUS_PER_TASK"]))) as pool:
+        for _ in pool.map(one,[(base,e,targets[e["core"]]) for e in selected]):
+            pass
+    data=pd.concat([pd.read_parquet(folder/(e["core"]+".parquet")).assign(core=e["core"]) for e in selected],ignore_index=True)
+    summary={}
+    for label,limits in [("DR3",[(0,20)]),("QSO",[(21,22),(22,23)]),("HLC",[(21,22),(22,23)])]:
+        for lo,hi in limits:
+            g=data[data["sample"].eq(label)&data.mag.between(lo,hi,inclusive="left")]
+            if not len(g):
+                continue
+            key=f"{label}/{lo}-{hi}"
+            rec=dict(n=len(g),with_colour=int(g.supported.sum()),independent_early_runs=g.run.nunique())
+            for state,kind in [("0","M0"),("c","null"),("1","candidate")]:
+                xy=g[["e"+state,"n"+state]].to_numpy()
+                median=np.median(xy,axis=0);rad=np.linalg.norm(xy,axis=1)
+                rec[kind]=dict(median=median,nmad=1.4826*np.median(abs(xy-median),axis=0),p68=np.quantile(rad,.68),
+                    above20=int((rad>20).sum()),old_conditional_coverage=(abs(xy)<=g[["se","sn"]].to_numpy()).mean(axis=0))
+            rng=np.random.default_rng(261209)
+            groups,unique=pd.factorize(g.run,sort=True)
+            improvements=[]
+            for _ in range(200):
+                weights=np.bincount(rng.integers(len(unique),size=len(unique)),minlength=len(unique))[groups]
+                idx=np.repeat(np.arange(len(g)),weights)
+                improvements.append(abs(np.median(g[["ec","nc"]].to_numpy()[idx],axis=0))-abs(np.median(g[["e1","n1"]].to_numpy()[idx],axis=0)))
+            rec["early_run_sensitivity_95_abs_zero_gain"]=np.quantile(improvements,[.025,.975],axis=0)
+            summary[key]=rec
+    save_json(work/"public/v26_color_pm_summary.json",dict(sample=summary,cores=len(selected),
+        scope="Frozen weights and original graph response, conditional point-prediction comparison. Coverage uses original conditional errors. Adoption also requires complete candidate uncertainty propagation and full robust refit."))
+
+
+if __name__=="__main__":
+    if not os.getenv("SLURM_JOB_ID"):
+        raise SystemExit("Use Slurm")
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion")

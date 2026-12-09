@@ -1,0 +1,52 @@
+"""Read a closed physical-source union on the exact v2.4 time/reference mask."""
+import os
+from pathlib import Path
+
+import healpy as hp
+import numpy as np
+
+from .footprint_counts_v25 import inside, support_mask
+from .galaxy_map_v26 import area, NSIDE
+from .io import digest, save_json
+from .mother_catalogue_v26 import open_mother
+
+MODES = ["frozen_recommended","added_long_joint","other_joint","sdss_only","nsc_only"]
+
+
+def run(base):
+    stage=base/"v2.6"
+    root=base/"v2.4/joint"
+    native=area(root)
+    mask,_=support_mask(root)
+    bins=np.zeros((len(MODES),len(native)),dtype=np.int64)
+    total=np.zeros(len(MODES),dtype=np.int64)
+    with open_mother(base,"all-owners") as db:
+        db.execute("SET threads=4")
+        db.execute("SET memory_limit='8GB'")
+        stream=db.execute("""SELECT ra,dec,CASE WHEN original_recommended THEN 0
+                        WHEN incremental_long_joint THEN 1 WHEN starts_with(mode,'joint_') THEN 2
+                        WHEN mode='sdss_only' THEN 3 WHEN mode='nsc_only' THEN 4 END AS cls
+                        FROM ground""").fetch_record_batch(200000)
+        for batch in stream:
+            if batch.column(2).null_count:
+                raise ValueError("Unknown PM solution mode")
+            ra,dec,cls=[c.to_numpy(zero_copy_only=False) for c in batch.columns]
+            take=inside(mask,ra,dec)
+            if not np.isfinite(ra+dec).all():
+                raise ValueError("Non-finite closed physical-source position")
+            pix=hp.ang2pix(NSIDE,ra[take]%360.,dec[take],lonlat=True)
+            total+=np.bincount(cls,minlength=len(MODES))
+            bins+=np.bincount(cls[take]*len(native)+pix,minlength=bins.size).reshape(bins.shape)
+    if total[0]!=85860706 or int(bins[0].sum())!=85209477:
+        raise ValueError("Frozen ground catalogue failed the same-footprint count")
+    save_json(stage/"public/v26_physical_density_summary.json",dict(
+        nside=NSIDE,modes=MODES,all_owned=total,within_mask=bins.sum(axis=1),
+        rows=[dict(pixel=int(i),supported_deg2=a,counts=bins[:,i]) for i,a in enumerate(native) if a>0],
+        ground_receipt=digest(stage/"closure/all-owners/receipt.json"),
+        frame="True J2015.5 positions, exact 0.025 degree reference/time support, unique finite ground PM. Rows without a finite PM stay in the association ledger."))
+
+
+if __name__=="__main__":
+    if not os.getenv("SLURM_JOB_ID"):
+        raise SystemExit("Use Slurm for the source catalogue")
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion")

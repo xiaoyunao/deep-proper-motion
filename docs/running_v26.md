@@ -19,6 +19,6 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 | 颜色与误差 | color_trial_v26 仅从训练星系与训练观测组估计模型。在独立组读取检验星系的天顶方向残差。color_pm_v26 使用原始成员与保存的权重比较同源 QSO、亮星和 HLC。提供 --sdss-sas 可读取实际 SDSS 颜色误差及共享 i 波段误差。系数/组误差尚未传播的结果只可作为条件比较。 |
 | 暗源增量 | incremental_catalogue_v26 按签名恢复。increment_closure_v26 关闭共用检测及相邻源竞争。boundary_increment_v26 根据已有物理成员恢复 J2015.5 归属，使用 --include-boundaries 生成独立归属版本。stripe_increment_v26 评价固定 HLC 分母。mother_catalogue_v26.open_mother 提供完整 4×4 协方差的只读联合查询。increment_aliases_v26 仅从已闭合的检测成员恢复 NSC 归档別名及真实 SDSS run/camcol/field/行号，与旧母表一对一交叉核实；同一外部别名的多个地基候选分别保留。 |
 | 高自行 | motion_rescue_v26 与 motion_ordinary_v26 使用地面检测产生候选，再读取 DR3 检验身份。分别报告挑战样本和普通区机会。对已经使用过某一历元的候选，删除该历元后重估的残差属于条件检查。 |
-| 论文图 | 只同步经核验的去标识汇总。paper_qso_v26、paper_galaxies_v26、paper_dcr_v26 与 paper_stars_v26 使用真实支持条件制图。保留原始输入版本、单位、图示分母和共同对象定义。 |
+| 论文图 | 只同步经核验的去标识汇总。paper_qso_v26、paper_galaxies_v26、paper_dcr_v26 与 paper_stars_v26 使用真实支持条件制图。variance_density_v26 及 paper_variance_v26 显示按真实时基和单／多 run 分组的条件方差分布。mother_density_v26 及 paper_mother_v26 只在全域所有者闭合后绘制全源密度，先复现基线掩膜内的 85,209,477 个唯一源。保留原始输入版本、单位、图示分母和共同对象定义。 |
 
 仅对缺失或明确失败的分片重新提交。已经完成的私有输出通过 JSON 回执和 SHA256 验证。尚未通过同源检验的候选、跨归属待定状态、无法取得正式外部表的项目和稀疏天区在科学表中分别记账。

@@ -1,8 +1,10 @@
 """Incremental ground solutions and J2015.5 boundary ownership in the same worker."""
 import argparse
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 import os
+import resource
+from time import monotonic
 from pathlib import Path
 
 from . import boundary_increment_v26 as boundary
@@ -22,6 +24,35 @@ def process(task):
         return index, {}, 0, f"{type(exc).__name__}: {exc}"
 
 
+def memory_bounded_results(pool, base, entries, indices, workers, budget_gib):
+    # Stripe 82 produced >15 GiB RSS for individual children. The registered
+    # footprint contains CSVs up to 25.2 GiB, with a median below 0.1 GiB.
+    # Keep contiguous inputs for cache locality, but limit outstanding memory
+    # as well as the worker count. Failed tasks still release their reservation.
+    pending={}
+    used=0.
+    ordered=iter(indices)
+    index=next(ordered,None)
+    while pending or index is not None:
+        while index is not None and len(pending)<workers:
+            source=Path(entries[index]["source"])/"detections.csv"
+            cost=4.+10.*source.stat().st_size/(1<<30)
+            if cost>budget_gib:
+                yield index,{},0,f"Input needs a dedicated memory allocation ({cost:.1f} GiB estimated)"
+                index=next(ordered,None)
+                continue
+            if used+cost>budget_gib:
+                break
+            pending[pool.submit(process,(base,index))]=cost
+            used+=cost
+            index=next(ordered,None)
+        if pending:
+            completed,_=wait(pending,return_when=FIRST_COMPLETED)
+            for future in completed:
+                used-=pending.pop(future)
+                yield future.result()
+
+
 def run(base,shard,shards,workers):
     root=base/"v2.4/joint"
     entries,_=increment.registry(root)
@@ -30,8 +61,11 @@ def run(base,shard,shards,workers):
     states=Counter()
     errors={}
     with_owner=0
+    started=monotonic()
+    # Leave 25% for shared reference data, worker reuse and filesystem buffers.
+    budget_gib=.75*int(os.environ["SLURM_MEM_PER_NODE"])/1024
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        for index,counts,owned,error in pool.map(process,[(base,i) for i in indices]):
+        for index,counts,owned,error in memory_bounded_results(pool,base,entries,indices,workers,budget_gib):
             if error:
                 errors[entries[index]["core"]]=error
             states.update(counts)
@@ -40,7 +74,8 @@ def run(base,shard,shards,workers):
         save_json(stage/"logs"/("increment-errors-"+os.environ["SLURM_JOB_ID"]+".json"),errors)
         raise ValueError(f"{len(errors)} incomplete origins; successful source and ownership shards are reusable")
     save_json(stage/"public"/f"v26_m0_increment_{shard}_of_{shards}_summary.json",dict(
-        registry=digest(root/"registration/private_full_coordinate_plan.json"),shard=shard,
+        wall_seconds=monotonic()-started,worker_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+        worker_budget_gib=budget_gib,max_workers=workers,registry=digest(root/"registration/private_full_coordinate_plan.json"),shard=shard,
         shards=shards,origins=len(indices),states=dict(states),deferred_with_owner=with_owner,
         scope="Interleaved chunks of 32 registered origin cores, before catalogue-wide member and source deduplication."))
 

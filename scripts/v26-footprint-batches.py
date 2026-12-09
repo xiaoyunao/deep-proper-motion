@@ -27,7 +27,7 @@ if __name__=="__main__":
         raise ValueError("Inspect the existing contiguous-shard dispatch before scheduling overlapping origins")
     if not a.whole_node and (work/"private_full_increment_nodes.json").exists():
         raise ValueError("Inspect the existing interleaved-shard dispatch before scheduling overlapping origins")
-    cpus,gib,workers,qos=(128,440,64,"regular") if a.whole_node else (32,64,26,"shared")
+    cpus,gib,workers,qos=(256,440,64,"regular") if a.whole_node else (32,64,26,"shared")
     prior=json.loads(signed.read_text()) if signed.exists() else {}
     submit=runpy.run_path(str(here/"scripts/v25-submit.py"))["submit"]
     for i in range(a.count):

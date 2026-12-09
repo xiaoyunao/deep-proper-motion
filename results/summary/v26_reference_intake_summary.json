@@ -1,0 +1,86 @@
+{
+  "ticket": {
+    "closure": "b5c98e34788574073ceb16795f91eb9149e7b04925b3fd3b274f7b0f6afd2b9f",
+    "plan": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+    "reference_inputs": "4347cbab0442d177be27a70013e4b61eb928e1b721d6bc5a00347a6dc1d25614",
+    "graph": "6b1b7af325c46be8453e3e680ebf59be62077b80a8ad107bb02a71363bed2dca",
+    "code": "6daa68a7c66a04e83a10653e9ebdd8eda5b9bdd4eec73e713a9764d3f04d5555"
+  },
+  "files": 17706,
+  "rows": 265930890,
+  "by_role_component": [
+    {
+      "is_holdout": false,
+      "component": -1,
+      "n": 47,
+      "objects": 31,
+      "cores": 29
+    },
+    {
+      "is_holdout": false,
+      "component": 0,
+      "n": 4712535,
+      "objects": 246901,
+      "cores": 16245
+    },
+    {
+      "is_holdout": false,
+      "component": 1,
+      "n": 165,
+      "objects": 15,
+      "cores": 5
+    },
+    {
+      "is_holdout": false,
+      "component": 2,
+      "n": 5,
+      "objects": 2,
+      "cores": 2
+    },
+    {
+      "is_holdout": false,
+      "component": 3,
+      "n": 343,
+      "objects": 46,
+      "cores": 20
+    },
+    {
+      "is_holdout": true,
+      "component": -1,
+      "n": 2677,
+      "objects": 1451,
+      "cores": 514
+    },
+    {
+      "is_holdout": true,
+      "component": 0,
+      "n": 261184828,
+      "objects": 13568869,
+      "cores": 16922
+    },
+    {
+      "is_holdout": true,
+      "component": 1,
+      "n": 8844,
+      "objects": 757,
+      "cores": 7
+    },
+    {
+      "is_holdout": true,
+      "component": 2,
+      "n": 370,
+      "objects": 135,
+      "cores": 11
+    },
+    {
+      "is_holdout": true,
+      "component": 3,
+      "n": 21076,
+      "objects": 2651,
+      "cores": 31
+    }
+  ],
+  "private_checksums": "ed7e2087d9eeb7e5ceb8e77f8110706aa6c5bcf1a60da90be59a4c6168b70589",
+  "elapsed_seconds": 1989.4313536010013,
+  "job": "62906390"
+}

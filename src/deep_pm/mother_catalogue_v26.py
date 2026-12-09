@@ -38,13 +38,14 @@ def open_mother(base, scope="all-owners"):
                    reference_model_sha256 AS graph,
                    CASE WHEN n_members>2 THEN 'joint_multi_epoch' ELSE 'joint_two_epoch' END AS mode,
                    kind AS anchor_class,joint_span AS span,
-                   true AS original_recommended,NULL::BOOLEAN AS incremental_long_joint
+                   true AS original_recommended,NULL::BOOLEAN AS incremental_long_joint,
+                   (n_members>2 AND joint_span>=5 AND greatest(se_e,se_n)<=10) AS recommended_long_joint
             FROM m0.accepted
             UNION ALL
             SELECT member_key,solution_provenance,NULL::BIGINT,
                    {("coalesce(owner,regexp_extract(filename,'([^/]+)[.]parquet$',1))" if proof.get("boundary_supplement") else "regexp_extract(filename,'([^/]+)[.]parquet$',1)")},
                    regexp_extract(filename,'([^/]+)[.]parquet$',1),epoch,ra,dec,pm_e,pm_n,
-                   se_e,se_n,covariance,graph,mode,NULL::VARCHAR,span,false,long_joint
+                   se_e,se_n,covariance,graph,mode,NULL::VARCHAR,span,false,long_joint,long_joint
             FROM incremental_solutions""")
         db.execute("CREATE TEMP VIEW increment_diagnostics AS SELECT * FROM new_states")
         return db

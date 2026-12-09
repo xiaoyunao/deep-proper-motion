@@ -23,3 +23,9 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 | 论文图 | 只同步经核验的去标识汇总。paper_qso_v26、paper_galaxies_v26、paper_dcr_v26 与 paper_stars_v26 使用真实支持条件制图。variance_density_v26 及 paper_variance_v26 显示按真实时基和单／多 run 分组的条件方差分布。mother_density_v26 及 paper_mother_v26 只在全域所有者闭合后绘制全源密度，先复现基线掩膜内的 85,209,477 个唯一源。保留原始输入版本、单位、图示分母和共同对象定义。 |
 
 仅对缺失或明确失败的分片重新提交。已经完成的私有输出通过 JSON 回执和 SHA256 验证。尚未通过同源检验的候选、跨归属待定状态、无法取得正式外部表的项目和稀疏天区在科学表中分别记账。
+
+## 全足迹归属与科学样本
+
+全域双向成员核验以 `all-owners` 为范围，合并来源块内的解和跨核心的 J2015.5 归属。先完成 `increment_closure_v26 all --include-boundaries`，再以相同私有回执运行 `increment_aliases_v26 all-owners`、`mother_density_v26` 和 `stripe_increment_v26 --all-owners`。后者使两个版本的真实源共同参加 HLC 的位置竞争，同时保留先固定旧匹配的历史回执。
+
+地面联合视图 `ground.recommended_long_joint` 以双巡天、至少三个测量、时基至少五年、两轴形式误差均不超过 10 mas/yr、标准化位置残差 P68 不超过 3 及唯一身份选取。M0 原入口已执行残差检查，`original_recommended` 单列保存旧标签。新增源保留独立的 `incremental_long_joint`，地面推荐样本可以按任意形态查询。对两端时基、单巡天解或绝对零点有特殊要求的使用者，可按模式、成员和校准版本复核。HLC/GPS1+ 的群体结果提供适用条件，单星真实运动仍有误差。

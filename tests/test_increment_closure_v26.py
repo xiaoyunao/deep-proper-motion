@@ -49,4 +49,5 @@ def test_signed_inputs_and_persistent_unique_view(tmp_path, monkeypatch):
         assert db.sql("select count(*) from new_states where old_near").fetchone() == (1,)
     with mother.open_mother(tmp_path, "all") as db:
         assert db.sql("select physical_id from ground order by physical_id").fetchall() == [("0",),("old",)]
+        assert db.sql("select count(*) from ground where recommended_long_joint").fetchone() == (2,)
         assert db.sql("select len(covariance) from ground").fetchall() == [(16,), (16,)]

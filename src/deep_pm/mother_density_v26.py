@@ -20,28 +20,34 @@ def run(base):
     mask,_=support_mask(root)
     bins=np.zeros((len(MODES),len(native)),dtype=np.int64)
     total=np.zeros(len(MODES),dtype=np.int64)
+    recommended=np.zeros(len(native),dtype=np.int64)
+    all_recommended=0
     with open_mother(base,"all-owners") as db:
         db.execute("SET threads=4")
         db.execute("SET memory_limit='8GB'")
         stream=db.execute("""SELECT ra,dec,CASE WHEN original_recommended THEN 0
                         WHEN incremental_long_joint THEN 1 WHEN starts_with(mode,'joint_') THEN 2
-                        WHEN mode='sdss_only' THEN 3 WHEN mode='nsc_only' THEN 4 END AS cls
+                        WHEN mode='sdss_only' THEN 3 WHEN mode='nsc_only' THEN 4 END AS cls,recommended_long_joint
                         FROM ground""").fetch_record_batch(200000)
         for batch in stream:
             if batch.column(2).null_count:
                 raise ValueError("Unknown PM solution mode")
-            ra,dec,cls=[c.to_numpy(zero_copy_only=False) for c in batch.columns]
+            ra,dec,cls,long_joint=[c.to_numpy(zero_copy_only=False) for c in batch.columns]
             take=inside(mask,ra,dec)
             if not np.isfinite(ra+dec).all():
                 raise ValueError("Non-finite closed physical-source position")
             pix=hp.ang2pix(NSIDE,ra[take]%360.,dec[take],lonlat=True)
+            all_recommended+=int(long_joint.sum())
+            recommended+=np.bincount(pix[long_joint[take]],minlength=len(native))
             total+=np.bincount(cls,minlength=len(MODES))
             bins+=np.bincount(cls[take]*len(native)+pix,minlength=bins.size).reshape(bins.shape)
     if total[0]!=85860706 or int(bins[0].sum())!=85209477:
         raise ValueError("Frozen ground catalogue failed the same-footprint count")
     save_json(stage/"public/v26_physical_density_summary.json",dict(
         nside=NSIDE,modes=MODES,all_owned=total,within_mask=bins.sum(axis=1),
-        rows=[dict(pixel=int(i),supported_deg2=a,counts=bins[:,i]) for i,a in enumerate(native) if a>0],
+        recommended_long_joint=dict(all_owned=all_recommended,within_mask=int(recommended.sum()),
+            definition="Joint survey, at least 3 measurements, span >= 5 yr, max axial formal error <= 10 mas/yr, normalized residual P68 <= 3; unique finite states. Selection does not use morphology. Individual identity and population zero point remain conditional."),
+        rows=[dict(pixel=int(i),supported_deg2=a,counts=bins[:,i],recommended_long_joint=int(recommended[i])) for i,a in enumerate(native) if a>0],
         ground_receipt=digest(stage/"closure/all-owners/receipt.json"),
         frame="True J2015.5 positions, exact 0.025 degree reference/time support, unique finite ground PM. Rows without a finite PM stay in the association ledger."))
 

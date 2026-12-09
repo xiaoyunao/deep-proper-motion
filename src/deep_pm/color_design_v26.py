@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import coo_matrix, hstack, csr_matrix
 from scipy.sparse.linalg import lsmr
+from scipy.sparse.csgraph import connected_components
 
 from .coordinate_metric import forward_jacobian
 from .dcr_geometry import BLANCO, zenith_vectors
@@ -55,7 +56,7 @@ def fold(group):
     return int.from_bytes(sha256(("v26-group:"+str(group)).encode()).digest()[:4],"big")%5
 
 
-def fit(frame,xy,cov,feat,names):
+def fit(frame,xy,cov,feat,names,draw_input=None):
     """Fit reference positions and supported physical groups together with beta.
 
     Unsolved groups retain M0. An arbitrary gauge does not change the colour
@@ -98,7 +99,42 @@ def fit(frame,xy,cov,feat,names):
             res=(y-design@coeff).reshape(-1,2)
             if it<4:
                 weight=np.minimum(1.,6/(4+(res**2).sum(axis=1)))
-        return coeff
-    control=regression(nuisance)
-    candidate=regression(hstack([nuisance,color],format="csr"))
-    return groups,control[2*len(refs):].reshape(-1,2),candidate[2*len(refs):off].reshape(-1,2),candidate[off:]
+        return coeff,weight
+    control,wn=regression(nuisance)
+    candidate,wa=regression(hstack([nuisance,color],format="csr"))
+    # A disconnected subgraph with no fixed boundary has a translation gauge.
+    # Pin only those subgraphs, using the same physical NSC groups in both models.
+    edge=coo_matrix((np.ones(active.sum()),(idx[active],len(refs)+member[active])),
+                    shape=(len(refs)+len(groups),len(refs)+len(groups)))
+    _,labels=connected_components(edge,directed=False)
+    anchored=set(labels[idx[~active]])
+    late=np.ones(len(groups),bool)
+    if "survey" in frame:
+        late=groups.isin(frame.loc[frame.survey.eq("NSC"),"group"])
+    gauges=[]
+    for comp in np.unique(labels[len(refs):]):
+        if comp in anchored:
+            continue
+        gidx=np.flatnonzero(labels[len(refs):]==comp)
+        refidx=np.flatnonzero(labels[:len(refs)]==comp)
+        gauge=gidx[late[gidx]]
+        if not len(gauge):
+            gauge=gidx
+        gauges.append((gidx,gauge))
+        for coef in (control,candidate):
+            source=coef[:2*len(refs)].reshape(-1,2)
+            offsets=coef[2*len(refs):off].reshape(-1,2)
+            translation=np.median(offsets[gauge],axis=0)
+            offsets[gidx]-=translation
+            source[refidx]+=translation
+    point=(groups,control[2*len(refs):].reshape(-1,2),candidate[2*len(refs):off].reshape(-1,2),candidate[off:])
+    if draw_input is None:
+        return point
+    from .colour_reference_draws_v26 import refit_draws
+    sampled,info=refit_draws(nuisance,color,y,white,typed,ok,wn,wa,control,candidate,len(refs),draw_input)
+    for delta,global_offset in zip(sampled[:2],point[1:3]):
+        for gidx,gauge in gauges:
+            translation=np.median(global_offset[None,gauge,:]+delta[:,gauge,:],axis=1)
+            delta[:,gidx,:]-=translation[:,None,:]
+    info["floating_subgraphs"]=len(gauges)
+    return (*point,sampled,info)

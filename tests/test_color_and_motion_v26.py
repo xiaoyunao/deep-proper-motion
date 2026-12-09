@@ -42,3 +42,25 @@ def test_shared_target_colour_does_not_average_down_across_exposures():
     delta=photometry_response(obs,np.ones((3,2)),np.ones(3),np.ones(3,bool),influence,
                               np.random.default_rng(1),measurements)
     np.testing.assert_array_equal(delta,np.zeros((48,4)))
+
+
+def test_floating_colour_gauge_and_synchronized_reference_draws():
+    rng=np.random.default_rng(88)
+    refs,g=np.indices((22,4)).reshape(2,-1)
+    z=np.array([[.6,.1],[.2,-.5],[.9,.4],[-.5,-.7]])[g]
+    colour=rng.normal(0.,.6,22)[refs]
+    feat=z*colour[:,None]
+    xy=rng.normal(0.,40.,(22,2))[refs]+rng.normal(0.,8.,(4,2))[g]+feat*9.
+    obs=pd.DataFrame(dict(reference=refs,group=g,kind="k",survey="NSC"))
+    shifts=rng.normal(0.,1.,(4,4,2))
+    sample=dict(ref=refs,weights=np.ones((4,22)),colour=np.zeros((4,22,2)),known=np.ones(22,bool),
+                original_active=np.ones(22,bool),early=np.zeros(len(g),bool),index=g,original=shifts,
+                zenith=z,replicates=4)
+    cc=np.broadcast_to(np.eye(2)*50**2,(len(g),2,2))
+    _,_,point,b,draws,info=fit(obs,xy,cc,feat,["k"],sample)
+    np.testing.assert_allclose(b,[9.],atol=1e-3)
+    np.testing.assert_allclose(np.median(point,axis=0),0.,atol=1e-6)
+    assert info["floating_subgraphs"]==1
+    total=shifts.transpose(1,0,2)+draws[1]
+    np.testing.assert_allclose(total-total[:,[0],:],0.,atol=.001)
+    np.testing.assert_allclose(draws[2],0.,atol=.001)

@@ -39,7 +39,7 @@ def design(frame,center):
     return f,v
 
 
-def core_model(base,comp,frame):
+def core_model(base,comp,frame,archive=None):
     root=base/"v2.4/joint"
     path=root/f"reference/component-{comp:04d}/private_c0_unfiltered.npz"
     center,names,offset,_,gcov,sha=calibration(path)
@@ -75,11 +75,21 @@ def core_model(base,comp,frame):
     feat[supported]=v[supported]*(f.loc[supported,"refcolor"]-f.loc[supported,"kind"].map(centers)).to_numpy()[:,None]
     enough=f.loc[train].groupby("reference")["group"].nunique()
     rows=train&f.reference.isin(enough.index[enough>=2])
-    groups,m0,m1,beta=fit(f.loc[rows].reset_index(drop=True),xy[rows],c[rows],feat[rows],kinds)
+    training=f.loc[rows].reset_index(drop=True)
+    bootstrap={}
+    draw_info={}
+    if archive is None:
+        groups,m0,m1,beta=fit(training,xy[rows],c[rows],feat[rows],kinds)
+    else:
+        from .colour_reference_draws_v26 import input_draws
+        directions=np.where(supported.to_numpy()[:,None],v,0.)
+        draw_input=input_draws(training,path,archive,directions[rows])
+        groups,m0,m1,beta,samples,draw_info=fit(training,xy[rows],c[rows],feat[rows],kinds,draw_input)
+        bootstrap=dict(zip(["null_draw_delta","color_draw_delta","beta_draw_delta"],samples))
     folder=base/"v2.6/private_colour"
     co=folder/f"component-{comp}.npz"
     np.savez_compressed(co,groups=groups.to_numpy(str),null=m0,color=m1,beta=beta,kinds=np.array(kinds,dtype=str),
-                        pivot=[centers[k] for k in kinds],domain=[domain[k] for k in kinds],graph=sha)
+                        pivot=[centers[k] for k in kinds],domain=[domain[k] for k in kinds],graph=sha,**bootstrap)
     index=groups.get_indexer(f["group"])
     null=np.zeros_like(xy)
     alternative=np.zeros_like(xy)
@@ -141,10 +151,10 @@ def core_model(base,comp,frame):
         result[k]=dict(beta=float(b),domain=domain[k],pivot=centers[k],**cc)
     return dict(component=int(comp),status="fit",solution=digest(co),trained_references=f.loc[rows,"reference"].nunique(),
         trained_observations=int(rows.sum()),graph=sha,conditions=result,
-        direction_density=density,x_edges=x_edges.tolist(),y_edges=y_edges.tolist())
+        bootstrap=draw_info,direction_density=density,x_edges=x_edges.tolist(),y_edges=y_edges.tolist())
 
 
-def run(base):
+def run(base,archive=None):
     work=base/"v2.6"
     root=base/"v2.4/joint"
     plan=root/"registration/private_full_coordinate_plan.json"
@@ -173,7 +183,7 @@ def run(base):
         raise ValueError("Repeated calibration measurements")
     results=[]
     for comp,g in frame[frame.component>=0].groupby("component"):
-        results.append(core_model(base,int(comp),g.reset_index(drop=True)))
+        results.append(core_model(base,int(comp),g.reset_index(drop=True),archive))
     save_json(work/"public/v26_colour_geometry_summary.json",dict(cores=len(selected),groups=results,
         purpose="Held-out static-galaxy positions with complete observing-group holdout. The PM decision needs separate validation objects and coefficient covariance."))
 
@@ -181,4 +191,10 @@ def run(base):
 if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use Slurm")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion")
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--sdss-sas",type=Path)
+    args=p.parse_args()
+    if args.sdss_sas is not None and not (args.sdss_sas/"photoObj").is_dir():
+        raise ValueError("Missing SDSS photometric uncertainty inputs")
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.sdss_sas)

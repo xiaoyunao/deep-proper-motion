@@ -19,7 +19,8 @@ from .io import digest, save_json
 from .paper_readout_v25 import verified
 from .reference_visits_v26 import read
 from .standard_motion import icrs_motion
-from .sdss_colour_cov_v26 import measured_colours, photometry_response
+from .sdss_colour_cov_v26 import measured_colours, source_colour_draws
+from .held_sky_v26 import calibration
 from .stream_json import array_items
 
 
@@ -39,6 +40,7 @@ def models(base):
             values={k:d[k] for k in d.files}
         values["center"]=reference_frame(base/f"v2.4/joint/reference/component-{component:04d}/private_c0_unfiltered.npz")
         values["index"]=pd.Index(values["groups"])
+        values["graph_path"]=base/f"v2.4/joint/reference/component-{component:04d}/private_c0_unfiltered.npz"
         out[row["graph"]]=values
     return out
 
@@ -144,27 +146,67 @@ def one(task):
             h,order=saved_reference_response(row,obs,years(obs.observation_time),np.hypot(obs[["sigma_east_mas","sigma_north_mas"]].to_numpy(),50.))
             state=np.asarray(row["tangent_state"])
             positions=[]
+            jacobians=[]
             for correction in (ctrl,alt):
                 new=state-np.einsum("pni,ni->p",h,correction[indices][order])
-                positions.append(icrs_motion(new[[0,2]],new[[1,3]],m["center"])["pm_icrs_masyr"])
+                state_out=icrs_motion(new[[0,2]],new[[1,3]],m["center"])
+                positions.append(state_out["pm_icrs_masyr"])
+                jacobians.append(state_out["state_jacobian"][[1,3]])
             early=obs.survey.eq("SDSS").to_numpy()[order]
             strength=np.linalg.norm(h[:,early,:],axis=(0,2))
             run=obs.exposure_id.to_numpy()[order][early][np.argmax(strength)]
+            ordered=indices[order]
+            mcol=col[ordered]
+            usable=supported[ordered]
+            directions=zen[ordered].copy()
+            directions[~usable]=0.
+            dc=np.zeros((48,len(order)))
             photo_cov=np.full((2,2),np.nan)
+            colour_complete=not usable.any()
             if phot_errors is not None:
                 rng=np.random.default_rng(int.from_bytes(sha256(f"v26-phot:{name}:{k}".encode()).digest()[:8],"big"))
-                ordered=indices[order]
-                slope=np.where(col[ordered]>=0,m["beta"][col[ordered]],0.)
-                samples=photometry_response(obs.iloc[order],zen[ordered],slope,supported[ordered],h,rng,phot_errors)
-                if samples is not None:
-                    state_j=icrs_motion(new[[0,2]],new[[1,3]],m["center"])["state_jacobian"][[1,3]]
-                    photo_cov=np.cov(samples@state_j.T,rowvar=False)
+                measurements=phot_errors.reindex(obs.iloc[order].loc[early,"detection_id"])
+                measured=source_colour_draws(measurements,rng)
+                if measured is not None:
+                    central,photo_draws=measured
+                    dc=(photo_draws-central)[:,np.where(early,0,1)]
+                    slope=np.where(mcol>=0,m["beta"][mcol],0.)
+                    dp=-np.einsum("pni,ni,dn,n->dp",h,directions,dc,slope)
+                    photo_cov=np.cov(dp@jacobians[1].T,rowvar=False)
+                    colour_complete=True
+            propagated=[np.nan]*4
+            common_pm=None
+            if "beta_draw_delta" in m:
+                _,graph_names,graph_zero,graph_draws,_,_=calibration(m["graph_path"])
+                orig=graph_names.get_indexer(f["group"].to_numpy()[ordered])
+                if min(orig)<0:
+                    raise ValueError("Target contains an unknown frozen calibration group")
+                orig_draw=(graph_draws[orig]-graph_zero[orig,None,:]).transpose(1,0,2)
+                local=ix[ordered]
+                active=local>=0
+                predictor=np.where(usable,f.refcolor.to_numpy()[ordered]-m["pivot"][mcol],0.)
+                beta=m["beta"][mcol]
+                dbeta=m["beta_draw_delta"][:,mcol]
+                for mi,(draw_name,jac) in enumerate(zip(["null_draw_delta","color_draw_delta"],jacobians)):
+                    shifts=orig_draw.copy()
+                    shifts[:,active,:]+=m[draw_name][:,local[active],:]
+                    if mi==1:
+                        diff=dbeta*predictor[None,:]+(beta[None,:]+dbeta)*dc
+                        shifts+=diff[:,:,None]*directions[None,:,:]
+                    state_response=-np.einsum("pni,dni->dp",h,shifts)
+                    pm_response=state_response@jac.T
+                    total=jac@np.asarray(row["independent_tangent_covariance"])@jac.T+np.cov(pm_response,rowvar=False)
+                    if np.linalg.eigvalsh(total).min()<=0:
+                        raise ValueError("Non-positive propagated PM covariance")
+                    propagated[mi*2:mi*2+2]=np.sqrt(np.diag(total)).tolist()
+                    if mi:
+                        common_pm=pm_response.astype(np.float32).ravel()
             for sample,mag,e,n in targets[k]:
                 truth=np.array([e,n])
                 ew,ns=row["pm_error_masyr"]
                 output.append([sample,mag,run,int(row["information"]["sdss_physical_runs"]),bool(supported[indices].any()),
-                               *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns,photo_cov[0,0],photo_cov[0,1],photo_cov[1,1]])
-    pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn","colour_var_e","colour_cov_en","colour_var_n"]).to_parquet(dest,index=False)
+                               *(np.array(row["pm_icrs_masyr"])-truth),*(positions[0]-truth),*(positions[1]-truth),ew,ns,photo_cov[0,0],photo_cov[0,1],photo_cov[1,1],*propagated,colour_complete,graph,common_pm])
+    pd.DataFrame(output,columns=["sample","mag","run","runs","supported","e0","n0","ec","nc","e1","n1","se","sn","colour_var_e","colour_cov_en","colour_var_n","null_se","null_sn","alt_se","alt_sn","target_colour_complete","graph","candidate_draws"]).to_parquet(dest,index=False)
     save_json(proof,dict(ticket=ticket,sha=digest(dest),rows=len(output),bright_schema=has_dr3))
 
 
@@ -205,6 +247,15 @@ def run(base):
                 median=np.median(xy,axis=0);rad=np.linalg.norm(xy,axis=1)
                 rec[kind]=dict(median=median,nmad=1.4826*np.median(abs(xy-median),axis=0),p68=np.quantile(rad,.68),
                     above20=int((rad>20).sum()),old_conditional_coverage=(abs(xy)<=g[["se","sn"]].to_numpy()).mean(axis=0))
+            for method,pair,err in [("null",["ec","nc"],["null_se","null_sn"]),("candidate",["e1","n1"],["alt_se","alt_sn"])]:
+                certified=g.dropna(subset=err)
+                if method=="candidate":
+                    certified=certified[certified.target_colour_complete]
+                rec[method]["propagated_error_n"]=len(certified)
+                if len(certified):
+                    standardized=abs(certified[pair].to_numpy()/certified[err].to_numpy())
+                    rec[method]["coverage_1sigma"]=(standardized<=1).mean(axis=0)
+                    rec[method]["coverage_2sigma"]=(standardized<=2).mean(axis=0)
             rng=np.random.default_rng(261209)
             groups,unique=pd.factorize(g.run,sort=True)
             improvements=[]
@@ -215,7 +266,7 @@ def run(base):
             rec["early_run_sensitivity_95_abs_zero_gain"]=np.quantile(improvements,[.025,.975],axis=0)
             summary[key]=rec
     save_json(work/"public/v26_color_pm_summary.json",dict(sample=summary,cores=len(selected),
-        scope="Frozen weights and original graph response, conditional point-prediction comparison. Coverage uses original conditional errors. Adoption also requires complete candidate uncertainty propagation and full robust refit."))
+        scope="Frozen weights and original graph response, conditional point-prediction comparison. C0, group and coefficient draws are synchronized. Measured r-i/g-i source perturbations are common across epochs. Propagated coverage is ground-only and conditional on measured training colours; HLC/DR3 include external uncertainties and shared-reference effects. Adoption requires a complete robust refit."))
 
 
 if __name__=="__main__":

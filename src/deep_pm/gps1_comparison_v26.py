@@ -19,7 +19,7 @@ from .paper_readout_v25 import CLOSURE
 from .stripe82_comparison_v24 import pair
 from .spectroscopic_update_v26 import stats
 
-COLS="objID,RAdeg,DEdeg,rmag,pmxRA,pmxDE,e_pmxRA,e_pmxDE,pmRA,pmDE,e_pmRA,e_pmDE,pmMRA,pmMDE,Flag,Nobs"
+COLS="objID,RA_ICRS,DE_ICRS,rmag,pmxRA,pmxDE,e_pmxRA,e_pmxDE,pmRA,pmDE,e_pmRA,e_pmDE,pmMRA,pmMDE,Flag,Nobs"
 MIRRORS=("https://vizier.cfa.harvard.edu","https://vizier.cds.unistra.fr")
 RADIUS=.35
 HALO=.025
@@ -104,7 +104,7 @@ def run(base):
     den=[]
     shifts=[]
     for name,vec,pix,df in readouts:
-        g=df.rename(columns={"RAdeg":"ra","DEdeg":"dec"}).copy()
+        g=df.rename(columns={"RA_ICRS":"ra","DE_ICRS":"dec"}).copy()
         inner=coordinates(g.ra,g.dec)@vec>=np.cos(np.deg2rad(RADIUS))
         den.extend(g.objID[inner].tolist())
         ground=cat.loc[cat.pixel128.isin(pix)].reset_index(drop=True)

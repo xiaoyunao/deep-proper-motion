@@ -22,26 +22,36 @@ def plot(stripe, gps, output):
         raise ValueError("No populated external comparison")
     output.mkdir(parents=True, exist_ok=True)
     with plt.rc_context(STYLE):
-        fig,grid=plt.subplots(2,len(sources),squeeze=False,figsize=(2.75*len(sources),5.3),
-                              layout="constrained",sharex=True,sharey=True)
-        norm=LogNorm(1,max(2,max(np.max(p["counts"]) for _,p,_ in sources)))
-        for col,(label,p,edges) in enumerate(sources):
-            for axis,ax in enumerate(grid[:,col]):
-                hist=np.asarray(p["counts"][axis])
-                if hist.sum() != p["in_plot"][axis]:
-                    raise ValueError("Stellar density does not conserve in-range pairs")
-                im=ax.pcolormesh(edges,edges,np.ma.masked_equal(hist.T,0),cmap="viridis",norm=norm,
-                                 rasterized=True)
-                ax.plot(edges[[0,-1]],edges[[0,-1]],lw=.7,ls="--",color="#777777")
-                ax.set(xlim=edges[[0,-1]],ylim=edges[[0,-1]],aspect="equal")
-                if axis == 0:
-                    ax.set_title(f"{label}\n$N={int(p['dark']):,}$")
-                else:
-                    ax.set_xlabel(f"External PM {UNIT}")
-                if col == 0:
-                    ax.set_ylabel("This work $" + AXES[axis] + "$ " + UNIT)
-        fig.colorbar(im,ax=grid.ravel().tolist(),orientation="horizontal",shrink=.73,
-                     pad=.04,label=r"Matched stars per (1 mas yr$^{-1}$)$^2$ bin")
+        n=len(sources)
+        fig,grid=plt.subplots(2*n,2,squeeze=False,figsize=(6.8,3.6*n+.5),
+                              gridspec_kw={"height_ratios":[2.4,1]*n},layout="constrained")
+        peak=max(np.max(p[field]) for _,p,_ in sources for field in ("counts","residual_counts"))
+        norm=LogNorm(1,max(2,peak))
+        for row,(label,p,edges) in enumerate(sources):
+            for axis in range(2):
+                main,delta=grid[2*row:2*row+2,axis]
+                for ax,field in ((main,"counts"),(delta,"residual_counts")):
+                    hist=np.asarray(p[field][axis])
+                    if field=="counts" and hist.sum()!=p["in_plot"][axis]:
+                        raise ValueError("Stellar density does not conserve in-range pairs")
+                    im=ax.pcolormesh(edges,edges,np.ma.masked_equal(hist.T,0),cmap="Spectral_r",
+                                     norm=norm,rasterized=True)
+                    ax.set_xlim(edges[0],edges[-1])
+                main.set_ylim(edges[0],edges[-1])
+                main.plot(edges[[0,-1]],edges[[0,-1]],lw=.8,ls="--",color="black")
+                main.set_title(f"{label}   ${AXES[axis]}$   $N={p['dark']:,}$")
+                main.set_ylabel("External PM "+UNIT)
+                main.tick_params(labelbottom=False)
+                delta.axhline(0,lw=.8,ls="--",color="black")
+                trend=np.asarray(p["trends"][axis])
+                if len(trend):
+                    delta.errorbar(trend[:,0],trend[:,1],yerr=trend[:,2],fmt="^",ms=3,
+                                   color="firebrick",ecolor="black",elinewidth=.6,zorder=4)
+                delta.set_ylim(-25,25)
+                delta.set_ylabel(r"$\Delta\mu$ "+UNIT)
+                delta.set_xlabel("This work "+UNIT)
+        fig.colorbar(im,ax=grid.ravel().tolist(),orientation="horizontal",shrink=.77,
+                     pad=.035,label=r"Matched stars per (1 mas yr$^{-1}$)$^2$ bin")
         save(fig,output,"P4_stellar_motion")
 
 

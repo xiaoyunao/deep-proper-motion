@@ -18,9 +18,23 @@ def joint(frame, magnitude, ours, external):
     ref = frame[list(external)].to_numpy(float)
     good = np.isfinite(xy).all(axis=1) & np.isfinite(ref).all(axis=1) & np.isfinite(mag)
     hist = []
+    residual_hist = []
+    trends = []
     selection = good & (mag >= 21.) & (mag < 23.)
     for k in range(2):
-        counts = np.histogram2d(ref[selection,k], xy[selection,k], bins=(EDGES,EDGES))[0]
+        x=xy[selection,k]
+        y=ref[selection,k]
+        counts = np.histogram2d(x,y,bins=(EDGES,EDGES))[0]
+        delta=x-y
+        residual_hist.append(np.histogram2d(x,delta,bins=(EDGES,EDGES))[0].astype(int))
+        axis_trend=[]
+        for lo in np.arange(-40,40,5):
+            use=(x>=lo)&(x<lo+5)
+            if use.sum()>=30:
+                med=np.median(delta[use])
+                axis_trend.append([float(np.median(x[use])),float(med),
+                                   float(1.4826*np.median(abs(delta[use]-med))),int(use.sum())])
+        trends.append(axis_trend)
         hist.append(counts.astype(int))
     bins = []
     for lo, hi in zip(MAG[:-1], MAG[1:]):
@@ -35,7 +49,7 @@ def joint(frame, magnitude, ours, external):
                          nmad=1.4826*np.median(abs(delta-med),axis=0), p68=np.quantile(radii,.68),
                          above20=int((radii>20.).sum())))
     return dict(total=int(good.sum()), dark=int(selection.sum()),
-                in_plot=[int(h.sum()) for h in hist], counts=hist, bins=bins)
+                in_plot=[int(h.sum()) for h in hist], counts=hist, residual_counts=residual_hist, trends=trends, bins=bins)
 
 
 def run(base, dataset):
@@ -61,9 +75,9 @@ def run(base, dataset):
         extra = (~ordinary) & stars.long_joint.fillna(False)
         output = {"original":joint(stars[ordinary], "r", ("ours_e","ours_n"), ("pm_e","pm_n")),
                   "new_long":joint(stars[extra], "r", ("inc_e","inc_n"), ("pm_e","pm_n"))}
-    save_json(work/f"public/v26_{dataset}_density_summary.json",
+    save_json(work/f"public/v26_{dataset}_paper_density_summary.json",
               dict(receipt=digest(receipt), pair_sha256=digest(match), edges=EDGES,
-                   magnitude_range_for_density=[21.,23.], populations=output,
+                   magnitude_range_for_density=[21.,23.], axes="This work on x; external PM or this work minus external on y", populations=output,
                    unit="mas/yr; away from the plotted axes all valid pairs remain in the magnitude statistics"))
 
 

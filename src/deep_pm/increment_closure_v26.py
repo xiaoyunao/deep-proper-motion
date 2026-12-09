@@ -15,7 +15,7 @@ from .paper_readout_v25 import CLOSURE
 from .reference_visits_v26 import read
 
 
-def run(base,sample):
+def run(base,sample,include_boundaries=False):
     work=base/"v2.6"
     root=base/"v2.4/joint"
     if digest(root/"catalogue/v22_catalogue_ownership_summary.json")!=CLOSURE:
@@ -28,7 +28,8 @@ def run(base,sample):
             raise ValueError("Changed S82 registry")
     elif sample=="ordinary":
         entries=[entries[i] for i in np.linspace(0,len(entries)-1,8,dtype=int)]
-    out=work/"closure"/sample
+    label = sample + "-owners" if include_boundaries else sample
+    out=work/"closure"/label
     out.mkdir(exist_ok=True,parents=True)
     files=[]
     source=work/"incremental"
@@ -38,6 +39,14 @@ def run(base,sample):
         if digest(p)!=proof["sha256"] or proof["ticket"]["input"]!=entry["source_receipt_sha256"]:
             raise ValueError("Changed candidate partition")
         files.append(str(p))
+        if include_boundaries:
+            boundary = work / "boundary" / p.name
+            marker = read(boundary.with_suffix(".json"))
+            if (marker["ticket"]["candidates"] != proof["sha256"] or
+                    marker["deferred"] != proof["counts"].get("cross_owner_deferred", 0) or
+                    digest(boundary) != marker["sha256"]):
+                raise ValueError("Deferred ledger and ownership supplement disagree")
+            files.append(str(boundary))
     model=digest(Path(__file__))
     catalog=out/"physical.duckdb"
     done=out/"receipt.json"
@@ -54,7 +63,7 @@ def run(base,sample):
         # Signed parquet files remain the primary per-candidate data product.
         # Retain non-finite states in the input ledger without conflating them
         # with measured PM. The same identity can be loaded by adjacent origins.
-        db.read_parquet(files,filename=True).create_view("inputs")
+        db.read_parquet(files,filename=True,union_by_name=True).create_view("inputs")
         db.execute("""CREATE TABLE finite AS SELECT member_key, ra,dec,mode,epoch,pm_e,pm_n,se_e,se_n,span,
           flags,graph,nsc_shape,filename, count(*) over(partition by member_key) copies FROM inputs
           WHERE status='finite_candidate' QUALIFY row_number() over(partition by member_key order by filename)=1""")
@@ -128,17 +137,18 @@ def run(base,sample):
             raise ValueError("Physical and fitted source counts disagree")
         db.execute("detach frozen")
     scratch.replace(catalog)
-    summary=dict(sample=sample,origins=len(files),baseline=CLOSURE,states=counts,modes=result,
+    summary=dict(sample=sample,origins=len(entries),boundary_supplement=include_boundaries,baseline=CLOSURE,states=counts,modes=result,
            scope="Same-member copies collapsed. All competing new claims, 0.7 arcsec J2015.5 ground neighbours or uncertain boundary states have explicit status. Long-joint quality is shape-neutral; scientifically validated recovery needs independent positions.",
            implementation=model,catalogue_sha256=digest(catalog))
     save_json(done,summary)
-    save_json(work/f"public/v26_closed_{sample}_summary.json",summary)
+    save_json(work/f"public/v26_closed_{label}_summary.json",summary)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("sample",choices=["ordinary","s82","all"])
+    p.add_argument("--include-boundaries", action="store_true")
     a=p.parse_args()
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use Slurm")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.sample)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.sample,a.include_boundaries)

@@ -39,3 +39,7 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 当一个来源内的拟合成为节点的主要耗时时，可在独占的已登记来源上运行 `dense_increment_v26 WORKERS CORE`。它先生成完整的球面候选和邻源竞争集合，再将独立轨迹分给同一计算节点上的进程，按原始顺序写出成员、稳健权重、自行和协方差。以 `--compare` 对已有签名的来源复算，可逐字节核对 Parquet。一个 0.6 GiB 真实输入的四进程复算重现了串行 SHA。此比较使用 PScratch 上的临时输出。
 
 常规分片的 `footprint_increment_v26 SHARD 6 WORKERS --defer CORE ...` 可避开另行处理的密集来源。所有子任务完成后，在相同分片上用 `--verify-only` 流式核对输入与边界 SHA，并生成该完整分片的汇总。只有 `.part` 的来源仍待恢复。若原分片超时只剩一个来源，`dense_increment_v26 WORKERS CORE --readback-shard SHARD` 可完成它，并保留同分片其余已签名结果。利用正在计费的节点补算时，负责相同来源的备用作业须等待前一分配结束，避免两个进程写同一分区。
+
+### 地面源与参考星系的关系
+
+在 `open_mother` 返回的只读会话中运行 `calibration_role_v26.attach_roles(db, base, core)` 可按来源块查询 `ground_calibration_role`，省略 core 时按全域查询。用 `physical_id` 与 `ground` 连接。训练身份逐一来自实际求解的 C0 分量索引，留出身份来自同一冻结参考图。关联依据是同一物理检测 ID。视图区分训练星系、留出星系、被图筛选退出的训练侧星系、成员指向多个参考身份和缺乏参考成员证据。恒星科学分析可显式排除训练身份或竞争成员。原生清单里没有匹配证据的源，其物理类别仍未知。

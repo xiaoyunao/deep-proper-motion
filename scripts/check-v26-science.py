@@ -28,6 +28,12 @@ def verify(folder):
     expected["finite_candidate"]+=with_owner
     expected["outside_registered_footprint"]+=inputs["cross_owner_deferred"]-with_owner
     check(Counter(owner["states"]),expected,"terminal origin rows")
+    pilot=load("bounded_owner_parity")
+    old_pilot=load("closed_ordinary-owners")
+    check(pilot["original"],old_pilot["catalogue_sha256"],"ordinary parity baseline")
+    check(pilot["origins"],old_pilot["origins"],"ordinary parity coverage")
+    check(pilot["counts"]["new_states"],sum(r["candidates"] for r in old_pilot["modes"]),"ordinary candidate parity")
+    check(pilot["counts"]["incremental_solutions"],sum(r["closed"] for r in old_pilot["modes"]),"ordinary unique parity")
     total_extra=sum(int(r["closed"]) for r in owner["modes"])
     added_long=sum(int(r["long_joint"]) for r in owner["modes"])
     density=load("physical_density")
@@ -52,6 +58,18 @@ def verify(folder):
     check(q["retained"]+q["lost"],mode["m0_alone"],"original QSO denominator")
     check(q["retained"]+q["previously_missing"],mode["combined_matches"],"competitive QSO matches")
     check(sum(mode["combined_counts"].values()),mode["combined_matches"],"QSO modes")
+    independent=load("qso_reference_independence")
+    check(independent["role_sha256"],roles["file_sha256"],"spectral reference roles")
+    check(independent["spectral_sha256"],mode["private_qso_sha256"],"spectroscopic identities")
+    for label,n in (("frozen",mode["m0_alone"]),("expanded",mode["combined_matches"])):
+        sample=independent[label]
+        check(sample["n"],n,label+" spectral denominator")
+        check(sum(sample["roles"].values()),n,label+" spectral role accounting")
+        check(sample["withheld"]+sample["independent"],n,label+" spectral independence")
+    for label in ("frozen","new_matterhorn","expanded"):
+        for row in independent[label]["metrics"]:
+            check(row["ground"]["n"]+row["withheld"],row["all_matches"],label+" spectral magnitude/mode")
+            check(len({r["n"] for r in row["strict_three"].values()}),1,label+" strict same-source comparison")
     hlc=load("stripe82_all_owners")
     for t in mode["hlc_transitions"]:
         b=hlc["bins"][t["magnitude"].split("-")[0]]

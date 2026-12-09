@@ -114,14 +114,23 @@ def one(task):
     path=root/name
     if not (path/"detections.csv").exists() or not (path/"validation/gaia.csv").exists():
         return name,None
-    verify_directory(path,("detections.csv","validation/gaia.csv"))
+    receipt=verify_directory(path,("detections.csv","validation/gaia.csv"))
+    cache=root.parent.parent/"v2.6/private_motion/challenge-fields"/root.name
+    cache.mkdir(parents=True,exist_ok=True)
+    signed=cache/(name+".json")
+    ticket=[digest(receipt),digest(root/"challenge_regions.toml"),digest(Path(__file__))]
+    if signed.exists():
+        previous=json.loads(signed.read_text())
+        if previous["ticket"]!=ticket:
+            raise ValueError("Changed independently frozen challenge field")
+        return name,previous["result"]
     center=(reg["ra"],reg["dec"])
     data,xy,t,sigma=detection_arrays(path,center,cfg)
     if len(data)<3:
         return name,None
     cov=projected_covariance(data.ra_deg,data.dec_deg,center,native_covariance(sigma))
     survey=data.survey.to_numpy();exp=data.exposure_id.to_numpy()
-    base=static_tracks(xy,exp,1000.,sky_center=center)
+    base=[np.asarray(track,dtype=int) for track in static_tracks(xy,exp,1000.,sky_center=center)]
     found,audit=generate(xy,t,cov,survey,exp)
     moved=xy.copy();moved[survey=="SDSS",0]+=7000.
     shifted,_=generate(moved,t,cov,survey,exp)
@@ -141,7 +150,9 @@ def one(task):
             return False
         result[str(row.source_id)]=dict(n=len(indices),motion=float(np.hypot(row.pmra,row.pmdec)),
               static=matched(base),rescue=matched(found),parallax=float(row.parallax),magnitude=float(row.phot_g_mean_mag))
-    return name,dict(result=result,audit=audit,control_tracks=len(shifted),tracks=len(found))
+    completed=dict(result=result,audit=audit,control_tracks=len(shifted),tracks=len(found))
+    save_json(signed,dict(ticket=ticket,result=completed))
+    return name,completed
 
 
 def run(base):

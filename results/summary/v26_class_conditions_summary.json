@@ -1,0 +1,470 @@
+{
+  "origins": 984,
+  "source_target_rows": 1723159,
+  "owned_target_rows": 1723159,
+  "held_with_all_fit_visits": 779777,
+  "conditions": {
+    "same_footprint": [
+      {
+        "sample": "DR3",
+        "magnitude": "15-20",
+        "eligible": 1556827,
+        "targets": 1063,
+        "galaxies": 760,
+        "cells": 30,
+        "runs": 11,
+        "difference_p16_p50_p84": [
+          [
+            -1.0171203543572447,
+            0.607209386034855,
+            1.5080778804550954
+          ],
+          [
+            -2.000678563583798,
+            -0.7109715362542298,
+            0.13057108400655967
+          ]
+        ]
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "20-21",
+        "eligible": 352,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "21-22",
+        "eligible": 55,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "22-23",
+        "eligible": 1,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "20-21",
+        "eligible": 647,
+        "targets": 214,
+        "galaxies": 2869,
+        "cells": 38,
+        "runs": 8,
+        "difference_p16_p50_p84": [
+          [
+            -4.530311093045214,
+            -2.014632590715675,
+            2.2180630123674208
+          ],
+          [
+            -3.493024628876279,
+            1.5121211517442203,
+            4.125588080043803
+          ]
+        ]
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "21-22",
+        "eligible": 110104,
+        "targets": 75281,
+        "galaxies": 57437,
+        "cells": 1063,
+        "runs": 45,
+        "difference_p16_p50_p84": [
+          [
+            -1.931111980535055,
+            -0.8187085453826495,
+            0.23257083788954364
+          ],
+          [
+            -0.34292144279716325,
+            0.5999195904376533,
+            1.7360066073534477
+          ]
+        ]
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "22-23",
+        "eligible": 17914,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "15-20",
+        "eligible": 11,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "20-21",
+        "eligible": 2066,
+        "targets": 67,
+        "galaxies": 761,
+        "cells": 16,
+        "runs": 10,
+        "difference_p16_p50_p84": [
+          [
+            -1.5885186434758416,
+            -0.260945242005719,
+            0.3326317094969198
+          ],
+          [
+            -1.0310464303389266,
+            -0.5130397280467649,
+            1.5247017631338085
+          ]
+        ]
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "21-22",
+        "eligible": 22929,
+        "targets": 5048,
+        "galaxies": 43232,
+        "cells": 850,
+        "runs": 256,
+        "difference_p16_p50_p84": [
+          [
+            -2.134825027791068,
+            -0.1855845788563273,
+            1.5482796247949708
+          ],
+          [
+            -1.8029451872526538,
+            0.03292530440911117,
+            1.6511505979112977
+          ]
+        ]
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "22-23",
+        "eligible": 7534,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      }
+    ],
+    "instrument_and_bands": [
+      {
+        "sample": "DR3",
+        "magnitude": "15-20",
+        "eligible": 1556827,
+        "targets": 67,
+        "galaxies": 183,
+        "cells": 7,
+        "runs": 4,
+        "difference_p16_p50_p84": [
+          [
+            0.29630579243321487,
+            0.5397409745845622,
+            1.214803877741477
+          ],
+          [
+            0.3650702481782443,
+            0.5871932100209568,
+            1.3671571531790105
+          ]
+        ]
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "20-21",
+        "eligible": 352,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "21-22",
+        "eligible": 55,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "22-23",
+        "eligible": 1,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "20-21",
+        "eligible": 647,
+        "targets": 117,
+        "galaxies": 1544,
+        "cells": 28,
+        "runs": 6,
+        "difference_p16_p50_p84": [
+          [
+            -5.461138758201597,
+            -1.7148352499182358,
+            2.9564616941801973
+          ],
+          [
+            -2.533524272636007,
+            1.079333261009269,
+            3.0464576699902035
+          ]
+        ]
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "21-22",
+        "eligible": 110104,
+        "targets": 48916,
+        "galaxies": 34442,
+        "cells": 962,
+        "runs": 37,
+        "difference_p16_p50_p84": [
+          [
+            -2.280759751547857,
+            -0.8098369359447196,
+            0.39143075513617237
+          ],
+          [
+            -0.4329450524308226,
+            0.6877820765512285,
+            1.9121681386175062
+          ]
+        ]
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "22-23",
+        "eligible": 17914,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "15-20",
+        "eligible": 11,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "20-21",
+        "eligible": 2066,
+        "targets": 21,
+        "galaxies": 216,
+        "cells": 6,
+        "runs": 5,
+        "difference_p16_p50_p84": [
+          [
+            -2.169865445113973,
+            -0.6063413515145968,
+            0.27398535927487533
+          ],
+          [
+            -0.5557342167516532,
+            -0.40825827196366227,
+            1.7398345731176255
+          ]
+        ]
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "21-22",
+        "eligible": 22929,
+        "targets": 2603,
+        "galaxies": 21107,
+        "cells": 539,
+        "runs": 196,
+        "difference_p16_p50_p84": [
+          [
+            -2.6100202034526396,
+            -0.45566856529571026,
+            1.7902661672434723
+          ],
+          [
+            -2.4413556008961246,
+            -0.12737712313184996,
+            1.9366051087644687
+          ]
+        ]
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "22-23",
+        "eligible": 7534,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      }
+    ],
+    "instrument_bands_seeing_neighbour": [
+      {
+        "sample": "DR3",
+        "magnitude": "15-20",
+        "eligible": 1556827,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "20-21",
+        "eligible": 352,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "21-22",
+        "eligible": 55,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "DR3",
+        "magnitude": "22-23",
+        "eligible": 1,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "20-21",
+        "eligible": 647,
+        "targets": 27,
+        "galaxies": 195,
+        "cells": 6,
+        "runs": 2,
+        "difference_p16_p50_p84": [
+          [
+            -6.030855706259101,
+            1.4409737274220866,
+            4.401176321206452
+          ],
+          [
+            -1.6078327750046846,
+            1.3640072310500337,
+            3.759516906119119
+          ]
+        ]
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "21-22",
+        "eligible": 110104,
+        "targets": 7116,
+        "galaxies": 2068,
+        "cells": 81,
+        "runs": 9,
+        "difference_p16_p50_p84": [
+          [
+            -1.979018974222178,
+            -1.0015983262421704,
+            0.5618736750519553
+          ],
+          [
+            -0.6439371023575164,
+            0.6197018077834068,
+            1.845648078659917
+          ]
+        ]
+      },
+      {
+        "sample": "HLC",
+        "magnitude": "22-23",
+        "eligible": 17914,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "15-20",
+        "eligible": 11,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "20-21",
+        "eligible": 2066,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "21-22",
+        "eligible": 22929,
+        "targets": 94,
+        "galaxies": 461,
+        "cells": 21,
+        "runs": 16,
+        "difference_p16_p50_p84": [
+          [
+            -2.537411183765307,
+            -0.37104436584395406,
+            2.920634813778098
+          ],
+          [
+            -1.842669235793176,
+            -0.15049619099107436,
+            1.5082774738177767
+          ]
+        ]
+      },
+      {
+        "sample": "QSO",
+        "magnitude": "22-23",
+        "eligible": 7534,
+        "targets": 0,
+        "galaxies": 0,
+        "cells": 0,
+        "runs": 0
+      }
+    ]
+  },
+  "target_receipt": "325c527bdcd27489e5bc4caf31897091a61f6400894b1f1f2f990b0da83a5fd6",
+  "galaxy_receipt": "9ee08e461f1dcc9346a0659aee7fd54aa921a15b100bc6c07fb7daa60d9eab76",
+  "scope": "Identical frozen colour-trial footprint. Only galaxies whose full fitted visit count is recovered in their chosen component. Exact NSC instrument set and filter set, median NSC FWHM in 0.5 arcsec bins, other frozen M0 position at 0.7 to 5 arcsec at J2015.5. At least 3 targets and 15 galaxies per cell; weighted medians of conditional class differences. Catalogue neighbours do not identify unresolved blends."
+}

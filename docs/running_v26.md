@@ -45,3 +45,5 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 在 `open_mother` 返回的只读会话中运行 `calibration_role_v26.attach_roles(db, base, core)` 可按来源块查询 `ground_calibration_role`，省略 core 时按全域查询。用 `physical_id` 与 `ground` 连接。训练身份逐一来自实际求解的 C0 分量索引，留出身份来自同一冻结参考图。关联依据是同一物理检测 ID。视图区分训练星系、留出星系、被图筛选退出的训练侧星系、成员指向多个参考身份和缺乏参考成员证据。恒星科学分析可显式排除训练身份或竞争成员。原生清单里没有匹配证据的源，其物理类别仍未知。
 
 全域成员清单完成后，`catalogue_reference_roles_v26` 将有确切成员证据的地面源及其角色写入 PScratch。生产科学查询可在同一会话中调用 `catalogue_reference_roles_v26.attach_published_roles(db, base)`，直接读取 `ground_with_role`。该视图也为未连到参考成员的有限解提供显式状态。以 8 个普通区作实测读回，155,814 个源中 13,930 个连到实际训练星系，5,769 个连到留出星系，136,115 个缺乏直接参考成员证据。[八区回执](../results/summary/v26_calibration_role_ordinary_summary.json)
+
+光谱验证最终读取 `qso_reference_roles_v26`。对照在原 M0、净新增正式 Matterhorn 以及竞争后的盲目录中分别进行。用地面真实成员键连接到参考角色，排除连到训练星系或同时指向多个参考身份的解，之后重新计算固定谱源的三目录精度和分母。它检验实际成员泄漏，曝光零点的公共误差仍由观测组与星系留出评价。

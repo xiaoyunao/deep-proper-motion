@@ -54,6 +54,32 @@ def open_mother(base, scope="all-owners"):
         raise
 
 
+def attach_candidate_ledger(db, boundary_supplement):
+    """Connect each deferred origin row to its signed terminal ownership."""
+    raw_ledger = """SELECT member_key AS candidate_key, regexp_extract(filename,'([^/]+)[.]parquet$',1) AS source_core,
+                           ids,status,mode,flags,graph,coordinate.ra,coordinate.dec
+                           FROM inputs AS coordinate WHERE status<>'finite_candidate'"""
+    if boundary_supplement:
+        db.execute("""CREATE TEMP VIEW boundary_lineage AS SELECT
+                   regexp_extract(i.filename,'([^/]+)[.]parquet$',1) AS source_core,
+                   i.initial_member_key AS candidate_key, i.owner, i.member_key AS fitted_key,
+                   CASE WHEN i.status='outside_registered_footprint' THEN 'outside_registered_footprint'
+                        WHEN s.unique_identity THEN 'unique_ground'
+                        WHEN s.member_key IS NOT NULL THEN 'competing_ground' ELSE 'unresolved' END AS boundary_state
+                   FROM inputs i LEFT JOIN new_states s ON i.member_key=s.member_key
+                   WHERE i.initial_member_key IS NOT NULL""")
+        db.execute(f"""CREATE TEMP VIEW candidate_ledger AS SELECT c.*,
+                   CASE WHEN c.status='cross_owner_deferred' THEN coalesce(b.boundary_state,'unresolved')
+                        ELSE c.status END AS final_disposition,
+                   CASE WHEN b.boundary_state='unique_ground' THEN b.fitted_key END AS final_ground_key
+                   FROM ({raw_ledger}) c LEFT JOIN boundary_lineage b
+                   ON c.status='cross_owner_deferred' AND c.candidate_key=b.candidate_key
+                   AND c.source_core=b.source_core""")
+    else:
+        db.execute(f"""CREATE TEMP VIEW candidate_ledger AS SELECT c.*,c.status AS final_disposition,
+                    NULL::VARCHAR AS final_ground_key FROM ({raw_ledger}) c""")
+
+
 def open_inventory(base, scope="all-owners"):
     """Expose native input rows, measured ground states and unresolved candidates.
 
@@ -95,9 +121,7 @@ def open_inventory(base, scope="all-owners"):
                            WHERE ground_per_native=1 AND native_per_ground=1 AND v24_source IS NULL
                              AND old_state NOT LIKE 'competing%') e ON e.native=p.{native_key}
                 LEFT JOIN (SELECT DISTINCT {alias_key} AS key FROM {competing}) b ON b.key=p.{native_key}""")
-        db.execute("""CREATE TEMP VIEW candidate_ledger AS SELECT member_key AS candidate_key,
-                   ids,status,mode,flags,graph,coordinate.ra,coordinate.dec
-                   FROM inputs AS coordinate WHERE status<>'finite_candidate'""")
+        attach_candidate_ledger(db,ground_receipt.get("boundary_supplement",False))
         return db
     except Exception:
         db.close()

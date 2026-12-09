@@ -39,12 +39,14 @@ def run(base, scope):
         if sum(n for _,_,n,_ in states)!=expected_n:
             raise ValueError("Ground states and the signed owner table disagree")
         unresolved=dict(db.sql("select status,count(*) from candidate_ledger group by status").fetchall())
+        deferred=dict(db.sql("""select final_disposition,count(*) from candidate_ledger
+                             where status='cross_owner_deferred' group by final_disposition""").fetchall())
         expected_unresolved={s:n for s,n in ground["states"].items() if s!="finite_candidate"}
         if unresolved!=expected_unresolved:
             raise ValueError("Missing candidate or competing assignment")
     save_json(work / ("public/v26_mother_audit_"+scope.replace("-","_")+"_summary.json"),dict(
               native=native,ground=[dict(provenance=p,mode=m,n=n,long_joint=q) for p,m,n,q in states],
-              unresolved_candidate_rows=unresolved,closure_sha256=digest(closure),
+              input_exit_rows=unresolved,final_boundary_disposition=deferred,closure_sha256=digest(closure),
               identity_sha256=digest(identity),native_inventory_sha256=digest(inventory),
               meaning="Ground counts refer to unique fitted physical identities. Native inventory counts are catalogue-specific, can overlap, and include externally published PM. Unfitted candidates can recur in more than one origin and are reported as rows."))
 

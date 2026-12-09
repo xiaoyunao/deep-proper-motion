@@ -51,3 +51,16 @@ def test_signed_inputs_and_persistent_unique_view(tmp_path, monkeypatch):
         assert db.sql("select physical_id from ground order by physical_id").fetchall() == [("0",),("old",)]
         assert db.sql("select count(*) from ground where recommended_long_joint").fetchone() == (2,)
         assert db.sql("select len(covariance) from ground").fetchall() == [(16,), (16,)]
+
+
+def test_resolved_boundary_row_keeps_its_original_reason():
+    with duckdb.connect() as db:
+        db.execute("""create table inputs as select 'initial' as member_key,'/input/a.parquet' as filename,
+                   ['d'] as ids,'cross_owner_deferred' as status,'joint_multi_epoch' as mode,[]::varchar[] as flags,
+                   'sha' as graph,7. as ra,0. as dec,NULL::varchar as initial_member_key,NULL::varchar as owner""")
+        db.execute("""insert into inputs select 'final','/boundary/a.parquet',ids,'finite_candidate',mode,
+                   flags,graph,ra,dec,'initial','b' from inputs""")
+        db.execute("create table new_states as select 'final' as member_key,true as unique_identity")
+        mother.attach_candidate_ledger(db,True)
+        assert db.sql("select status,final_disposition,final_ground_key from candidate_ledger").fetchall() == [
+            ("cross_owner_deferred","unique_ground","final")]

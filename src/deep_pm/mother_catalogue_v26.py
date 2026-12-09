@@ -51,3 +51,53 @@ def open_mother(base, scope="all-owners"):
     except Exception:
         db.close()
         raise
+
+
+def open_inventory(base, scope="all-owners"):
+    """Expose native input rows, measured ground states and unresolved candidates.
+
+    A published NSC object or Xiao row is an input identity. Only unambiguous
+    membership evidence supplies its common physical ground-source key.
+    """
+    from .alias_closure_v25 import literal
+    base=Path(base)
+    identity=base/"v2.6/identity"/scope
+    source=identity/"ground_external.duckdb"
+    binding=read(identity/"receipt.json")
+    ground_receipt=read(base/"v2.6/closure"/scope/"receipt.json")
+    if binding["ground"]!=ground_receipt["catalogue_sha256"] or digest(source)!=binding["database"]:
+        raise ValueError("Changed published identity links")
+    db=open_mother(base,scope)
+    try:
+        old=base/"v2.5"
+        for name,path in (("links",source),("nsc",old/"private_alias_closure/private_alias_inventory.duckdb"),
+                          ("xiao",old/"private_xiao_linkage/comparison.duckdb")):
+            db.execute(f"ATTACH {literal(path)} AS {name} (READ_ONLY)")
+        for name, parent, native_key, previous, alias_key, competing, no_solution in [
+                ("nsc","nsc.supported","id","nsc.exact_links","alias","nsc.nsc_links",
+                 "CASE WHEN p.official_has_finite_pm THEN 'published_nsc_only' ELSE 'unresolved' END"),
+                ("xiao","xiao.xiao","index_xiao","xiao.accepted_links","index_xiao","xiao.candidate",
+                 "'unresolved'")]:
+            db.execute(f"""CREATE TEMP VIEW {name}_input AS
+                SELECT p.*,m.member_sha256 AS previous_ground_key,e.member_key AS new_ground_key,
+                    CASE WHEN a.native IS NOT NULL AND e.native IS NULL THEN NULL
+                         WHEN e.native IS NOT NULL THEN e.member_key ELSE m.member_sha256 END AS physical_id,
+                    CASE WHEN a.native IS NOT NULL AND e.native IS NULL THEN 'competing_members'
+                         WHEN e.native IS NOT NULL THEN 'increment_exact'
+                         WHEN m.src IS NOT NULL THEN 'frozen_exact'
+                         WHEN b.key IS NOT NULL THEN 'competing_members' ELSE {no_solution} END AS solution_state
+                FROM {parent} p
+                LEFT JOIN {previous} o ON o.{alias_key}=p.{native_key}
+                LEFT JOIN m0.accepted m ON o.src=m.src
+                LEFT JOIN (SELECT DISTINCT native FROM links.{name}_evidence) a ON a.native=p.{native_key}
+                LEFT JOIN (SELECT native,member_key FROM links.{name}_evidence
+                           WHERE ground_per_native=1 AND native_per_ground=1 AND v24_source IS NULL
+                             AND old_state NOT LIKE 'competing%') e ON e.native=p.{native_key}
+                LEFT JOIN (SELECT DISTINCT {alias_key} AS key FROM {competing}) b ON b.key=p.{native_key}""")
+        db.execute("""CREATE TEMP VIEW candidate_ledger AS SELECT member_key AS candidate_key,
+                   ids,status,mode,flags,graph,coordinate.ra,coordinate.dec
+                   FROM inputs AS coordinate WHERE status<>'finite_candidate'""")
+        return db
+    except Exception:
+        db.close()
+        raise

@@ -15,13 +15,19 @@ from .paper_readout_v25 import CLOSURE
 from .reference_visits_v26 import read
 
 
-def run(base,sample,include_boundaries=False):
+def run(base,sample,include_boundaries=False,registered=None):
     work=base/"v2.6"
     root=base/"v2.4/joint"
     if digest(root/"catalogue/v22_catalogue_ownership_summary.json")!=CLOSURE:
         raise ValueError("Changed M0")
     entries=read(root/"registration/private_full_coordinate_plan.json")["cores"]
-    if sample=="s82":
+    if registered is not None:
+        if sample!="gps-ordinary" or not registered:
+            raise ValueError("Expected frozen ordinary GPS1+ coverage")
+        entries=[e for e in entries if e["core"] in registered]
+        if len(entries)!=len(registered):
+            raise ValueError("Unknown ordinary validation origin")
+    elif sample=="s82":
         known={p.stem for p in (base/"v2.5/private_s82_exit").glob("*.parquet")}
         entries=[e for e in entries if e["core"] in known]
         if len(entries)!=397:
@@ -51,7 +57,15 @@ def run(base,sample,include_boundaries=False):
     catalog=out/"physical.duckdb"
     done=out/"receipt.json"
     if done.exists():
-        if read(done)["implementation"]!=model or digest(catalog)!=read(done)["catalogue_sha256"]:
+        valid={model}
+        if registered is None:
+            # Before the optional GPS1+ origin selection was introduced, these
+            # registered scopes used identical closure and ownership rules.
+            valid.add("03bd21f7795f1f86ba8f4aa08dbd8a1748eb834d29e5b3e873d3d280e6c33756")
+        receipt=read(done)
+        if registered is not None and receipt.get("registered")!=sorted(registered):
+            raise ValueError("Changed GPS1+ origin registration")
+        if receipt["implementation"] not in valid or digest(catalog)!=receipt["catalogue_sha256"]:
             raise ValueError("Inconsistent closed catalogue")
         return
     scratch=out/("physical-"+os.environ["SLURM_JOB_ID"]+".duckdb")
@@ -140,8 +154,10 @@ def run(base,sample,include_boundaries=False):
     summary=dict(sample=sample,origins=len(entries),boundary_supplement=include_boundaries,baseline=CLOSURE,states=counts,modes=result,
            scope="Same-member copies collapsed. All competing new claims, 0.7 arcsec J2015.5 ground neighbours or uncertain boundary states have explicit status. Long-joint quality is shape-neutral; scientifically validated recovery needs independent positions.",
            implementation=model,catalogue_sha256=digest(catalog))
+    if registered is not None:
+        summary["registered"]=sorted(registered)
     save_json(done,summary)
-    save_json(work/f"public/v26_closed_{label}_summary.json",summary)
+    save_json(work/f"public/v26_closed_{label}_summary.json",{k:v for k,v in summary.items() if k!="registered"})
 
 
 if __name__=="__main__":

@@ -1,0 +1,140 @@
+{
+  "cores": 48,
+  "bins": {
+    "0": {
+      "opportunity": 205,
+      "static": {
+        "n": 199,
+        "denominator": 205,
+        "value": 0.9707317073170731,
+        "wilson95": [
+          0.9376275292397285,
+          0.9865184764904114
+        ]
+      },
+      "rescue": {
+        "n": 93,
+        "denominator": 205,
+        "value": 0.45365853658536587,
+        "wilson95": [
+          0.3869849576124123,
+          0.5220369381965375
+        ]
+      },
+      "union": {
+        "n": 201,
+        "denominator": 205,
+        "value": 0.9804878048780488,
+        "wilson95": [
+          0.9509127225603162,
+          0.9923865682626762
+        ]
+      },
+      "bounded": 101
+    },
+    "50": {
+      "opportunity": 2,
+      "static": {
+        "n": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      },
+      "rescue": {
+        "n": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      },
+      "union": {
+        "n": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      },
+      "bounded": 2
+    },
+    "100": {
+      "opportunity": 0,
+      "static": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "rescue": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "union": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "bounded": 0
+    },
+    "300": {
+      "opportunity": 0,
+      "static": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "rescue": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "union": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "bounded": 0
+    },
+    "1000": {
+      "opportunity": 0,
+      "static": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "rescue": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "union": {
+        "n": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "bounded": 0
+    }
+  },
+  "diagnostics": {
+    "shifted_tracks": 957,
+    "dense_or_high_cadence_field": 15,
+    "bound_hit": 15
+  },
+  "candidate_tracks": 1951,
+  "scope": "0.025 degree central circles, independently registered across the footprint. Bright DR3 detection-level truth only; bounded searches and positional controls."
+}

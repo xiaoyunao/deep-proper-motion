@@ -31,3 +31,5 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 地面联合视图 `ground.recommended_long_joint` 以双巡天、至少三个测量、时基至少五年、两轴形式误差均不超过 10 mas/yr、标准化位置残差 P68 不超过 3 及唯一身份选取。M0 原入口已执行残差检查，`original_recommended` 单列保存旧标签。新增源保留独立的 `incremental_long_joint`，地面推荐样本可以按任意形态查询。对两端时基、单巡天解或绝对零点有特殊要求的使用者，可按模式、成员和校准版本复核。HLC/GPS1+ 的群体结果提供适用条件，单星真实运动仍有误差。
 
 在全域 `candidate_ledger` 查询原始退出原因时，`status=cross_owner_deferred` 指来源块的中间状态。应读取 `final_disposition` 和 `final_ground_key` 判断该候选是否已由另一核心接收。对照记录保留原始成员键、来源核心和归属修订，候选退出行数与最终唯一物理源数分别计账。
+
+全域 HLC 共同竞争完成后运行 `mode_validation_v26`。原推荐、增量长基线、其余联合双／多历元与两种单巡天模式分别统计。以旧 M0 单独参加匹配时重现 1,607,072 个正式光谱对象作为基准，再读取全体有限候选的竞争结果。每档和外部星表的三方比较均固定在该档的同一批光谱对象上。

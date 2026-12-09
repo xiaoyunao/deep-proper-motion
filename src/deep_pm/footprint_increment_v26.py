@@ -53,11 +53,20 @@ def memory_bounded_results(pool, base, entries, indices, workers, budget_gib):
                 yield future.result()
 
 
-def run(base,shard,shards,workers):
+def run(base,shard,shards,workers,*,defer=(),verify_only=False):
     root=base/"v2.4/joint"
     entries,_=increment.registry(root)
     indices=[i for i in range(len(entries)) if (i//32)%shards==shard]
     stage=base/"v2.6"
+    if defer:
+        if len(defer)!=len(set(defer)) or set(defer)-{entries[i]["core"] for i in indices}:
+            raise ValueError("Dense origins must be distinct members of this shard")
+        indices=[i for i in indices if entries[i]["core"] not in defer]
+    if verify_only:
+        missing=[entries[i]["core"] for i in indices if not all(
+            (stage/part/(entries[i]["core"]+".json")).is_file() for part in ("incremental","boundary"))]
+        if missing:
+            raise ValueError(f"Missing {len(missing)} signed origins before final readback")
     states=Counter()
     errors={}
     with_owner=0
@@ -73,7 +82,10 @@ def run(base,shard,shards,workers):
     if errors:
         save_json(stage/"logs"/("increment-errors-"+os.environ["SLURM_JOB_ID"]+".json"),errors)
         raise ValueError(f"{len(errors)} incomplete origins; successful source and ownership shards are reusable")
-    save_json(stage/"public"/f"v26_m0_increment_{shard}_of_{shards}_summary.json",dict(
+    summary=stage/"public"/f"v26_m0_increment_{shard}_of_{shards}_summary.json"
+    if defer:
+        summary=stage/"logs"/("sparse-shard-"+os.environ["SLURM_JOB_ID"]+".json")
+    save_json(summary,dict(
         wall_seconds=monotonic()-started,worker_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
         worker_budget_gib=budget_gib,max_workers=workers,registry=digest(root/"registration/private_full_coordinate_plan.json"),shard=shard,
         shards=shards,origins=len(indices),states=dict(states),deferred_with_owner=with_owner,
@@ -84,7 +96,10 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("shard","shards","workers"):
         parser.add_argument(name,type=int)
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--defer",nargs="+",default=(),metavar="CORE",help="Separate dense origins with their own allocations")
+    group.add_argument("--verify-only",action="store_true",help="Require every signed input before publishing the shard summary")
     args=parser.parse_args()
     if not os.getenv("SLURM_JOB_ID") or not 0<=args.shard<args.shards or not 1<=args.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
         parser.error("Invalid shard or allocation")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.shard,args.shards,args.workers)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.shard,args.shards,args.workers,defer=args.defer,verify_only=args.verify_only)

@@ -29,7 +29,7 @@ def geometry(base, name, index, section, bins, mask, output):
     groups,models,sha,_=context(base)
     receipt=Path(section)/"receipt.json"
     ticket=dict(source=digest(receipt),reference=sha,bins=bins,
-                scope=mask.tobytes().hex()[:0]+digest(output/"mask.json"),kernel=digest(Path(mark.py_func.__code__.co_filename)))
+                scope=digest(output/"mask.json"),kernel=digest(Path(mark.py_func.__code__.co_filename)))
     signature=output/f"{name}-{index:03d}.json"
     target=signature.with_suffix(".parquet")
     if signature.is_file():

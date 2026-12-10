@@ -101,8 +101,11 @@ def stars_result(stars, catalogue, shifted, external_columns, magnitude):
     output["mode"]="absent"
     output["dm_e"]=np.nan
     output["dm_n"]=np.nan
+    output["adopted_e"]=np.nan
+    output["adopted_n"]=np.nan
     output.loc[output.index[i],"mode"]=catalogue.iloc[j]["mode"].to_numpy()
     for tag,index,name in zip(("e","n"),("pm_e","pm_n"),external_columns):
+        output.loc[output.index[i],"adopted_"+tag]=catalogue.iloc[j][index].to_numpy()
         output.loc[output.index[i],"dm_"+tag]=catalogue.iloc[j][index].to_numpy()-stars.iloc[i][name].to_numpy()
     output["shifted"]=False
     k,_=pair(shifted,catalogue)
@@ -175,6 +178,31 @@ def stellar_stats(frame,mag):
     return output
 
 
+def density(frame,x,y,xe,ye):
+    g=frame[[x,y]].dropna()
+    a,b=g.to_numpy().T
+    counts=np.histogram2d(a,b,bins=[xe,ye])[0].astype(int)
+    points=[]
+    for left,right in zip(xe[:-1],xe[1:]):
+        z=b[(a>=left)&(a<right)]
+        if len(z)>=30:
+            median=np.median(z)
+            points.append([(left+right)/2,median,1.4826*np.median(abs(z-median)),len(z)])
+    return dict(n=len(g),density=counts,trend=points,x_edges=xe,y_edges=ye)
+
+
+def stellar_density(stars,mag):
+    if not len(stars):
+        return {}
+    sample=stars[stars[mag].between(21,23.5,inclusive="left") & stars.matched].copy()
+    for axis in ("e","n"):
+        sample["external_"+axis]=sample["adopted_"+axis]-sample["dm_"+axis]
+    edges=np.arange(-45.,46.,1.)
+    return {axis:dict(paired=density(sample,"adopted_"+axis,"external_"+axis,edges,edges),
+                      residual=density(sample,"adopted_"+axis,"dm_"+axis,edges,edges))
+            for axis in ("e","n")}
+
+
 def run(base,scope,workers):
     start=monotonic()
     root=base/"v2.7/main-production"
@@ -201,6 +229,8 @@ def run(base,scope,workers):
                        FROM master WHERE pm_e IS NOT NULL GROUP BY ALL""").fetchdf()
         hlc=hcoords(db,base,entries)
         gps=gpscoords(db,base,entries)
+        high_motion=db.sql("""SELECT status,count(*) n FROM master
+                       WHERE list_contains(source_flags,'bounded_motion_candidate') GROUP BY 1""").fetchdf().to_dict("records")
     if len(spec):
         qso=dict(known_r=int(spec.r.notna().sum()),unknown_r=int(spec.r.isna().sum()),
                  strata=conditions(spec),spatial=map_stats(spec,5637434))
@@ -208,7 +238,7 @@ def run(base,scope,workers):
         y_edges=np.arange(-40,40.1,1.)
         for axis in ["e","n"]:
             frame=spec.loc[np.isfinite(spec.r+spec["pm_"+axis])]
-            qso[axis+"_density"]=np.histogram2d(frame.r,frame["pm_"+axis],bins=[m_edges,y_edges])[0].astype(int)
+            qso[axis+"_density"]=density(frame,"r","pm_"+axis,m_edges,y_edges)
         qso["r_edges"]=m_edges
         qso["pm_edges"]=y_edges
     else:
@@ -221,7 +251,8 @@ def run(base,scope,workers):
     save_json(base/"v2.7/public"/f"v27_production_science_{scope}_summary.json",dict(
         closure=digest(closure/"receipt.json"), qso=qso, held_galaxy=map_stats(galaxies,5637435),
         galaxy_total=len(galaxies),variance=variance.to_dict("records"),hlc=stellar_stats(hlc,"r"),
-        gps=stellar_stats(gps,"rmag"),elapsed_seconds=monotonic()-start,origins=len(entries),
+        gps=stellar_stats(gps,"rmag"),stellar_density={"HLC":stellar_density(hlc,"r"),"GPS1+":stellar_density(gps,"rmag")},
+        cached_bounded_motion=high_motion,elapsed_seconds=monotonic()-start,origins=len(entries),
         scope="Same adopted physical catalogue. Galaxy roles are direct admitted-reference identities. QSO r is source observed r. "
               "HLC and GPS1+ keep external magnitude and historical footprint, shared SDSS input and shifted controls. "
               "Map intervals resample the real group with maximum fitted slope influence."))

@@ -2,92 +2,92 @@
   "strata": {
     "ordinary": {
       "total": 8615,
-      "retained": 3249,
+      "retained": 5065,
       "bytes": 862337837161,
-      "measured_bytes": 311361689745,
-      "cpusec": 208008.2415550002,
-      "output_bytes": 55075178079,
-      "retained_sqdeg": 3027.770762013191,
-      "sum_wall": 227576.7513019491,
-      "peak_rss_mib": 16905.3359375,
-      "source_rows": 155276763,
+      "measured_bytes": 472604087914,
+      "cpusec": 317183.161921,
+      "output_bytes": 83588938905,
+      "retained_sqdeg": 4651.71658971802,
+      "sum_wall": 347338.9400930351,
+      "peak_rss_mib": 26555.9609375,
+      "source_rows": 237148582,
       "file_io": {
-        "rchar": 2630493600681,
-        "read_bytes": 208553063424,
-        "write_bytes": 55679369216
+        "rchar": 4084278365706,
+        "read_bytes": 518926787584,
+        "write_bytes": 84535156736
       },
-      "remaining": 5366,
-      "remaining_bytes": 550976147416,
-      "projected_remaining_cpuseconds": 368085.03851778427,
-      "projected_remaining_bytes_out": 97459354942.06012
+      "remaining": 3550,
+      "remaining_bytes": 389733749247,
+      "projected_remaining_cpuseconds": 261565.6234357081,
+      "projected_remaining_bytes_out": 68931757866.96158
     },
     "sparse": {
       "total": 6817,
-      "retained": 434,
+      "retained": 1474,
       "bytes": 206976509542,
-      "measured_bytes": 20545286755,
-      "cpusec": 17630.72532899999,
-      "output_bytes": 4634576196,
-      "retained_sqdeg": 383.2808555788329,
-      "sum_wall": 19438.004574914594,
-      "peak_rss_mib": 3907.47265625,
-      "source_rows": 14844978,
+      "measured_bytes": 65732909441,
+      "cpusec": 56023.281892000006,
+      "output_bytes": 14770784356,
+      "retained_sqdeg": 1227.2601174626427,
+      "sum_wall": 61735.47087793744,
+      "peak_rss_mib": 8533.50390625,
+      "source_rows": 49326604,
       "file_io": {
-        "rchar": 207434209995,
-        "read_bytes": 19331538944,
-        "write_bytes": 4688527360
+        "rchar": 766856528578,
+        "read_bytes": 105391345664,
+        "write_bytes": 14918955008
       },
-      "remaining": 6383,
-      "remaining_bytes": 186431222787,
-      "projected_remaining_cpuseconds": 159984.02557741283,
-      "projected_remaining_bytes_out": 42054886730.14158
+      "remaining": 5343,
+      "remaining_bytes": 141243600101,
+      "projected_remaining_cpuseconds": 120380.03628915385,
+      "projected_remaining_bytes_out": 31738725343.194424
     },
     "dense": {
       "total": 2481,
-      "retained": 309,
+      "retained": 747,
       "bytes": 1137521723746,
-      "measured_bytes": 126570762410,
-      "cpusec": 39970.111692,
-      "output_bytes": 10791145560,
-      "retained_sqdeg": 304.2057484660751,
-      "sum_wall": 42780.12519069118,
-      "peak_rss_mib": 16905.3359375,
-      "source_rows": 32417956,
+      "measured_bytes": 283567589826,
+      "cpusec": 93621.97093200017,
+      "output_bytes": 24556753306,
+      "retained_sqdeg": 741.2275911448528,
+      "sum_wall": 108573.75296949323,
+      "peak_rss_mib": 26555.9609375,
+      "source_rows": 66548220,
       "file_io": {
-        "rchar": 392833662850,
-        "read_bytes": 98527051776,
-        "write_bytes": 10920259584
+        "rchar": 976372453452,
+        "read_bytes": 402666502144,
+        "write_bytes": 25604608000
       },
-      "remaining": 2172,
-      "remaining_bytes": 1010950961336,
-      "projected_remaining_cpuseconds": 319250.84490557027,
-      "projected_remaining_bytes_out": 86191461361.82864
+      "remaining": 1734,
+      "remaining_bytes": 853954133920,
+      "projected_remaining_cpuseconds": 281939.37520214164,
+      "projected_remaining_bytes_out": 73951825785.80276
     },
     "S82": {
       "total": 197,
-      "retained": 4,
+      "retained": 70,
       "bytes": 175156194689,
-      "measured_bytes": 5009505150,
-      "cpusec": 1360.5729749999998,
-      "output_bytes": 462835383,
-      "retained_sqdeg": 3.999796924813179,
-      "sum_wall": 1746.7662568090163,
+      "measured_bytes": 53909197858,
+      "cpusec": 17691.885688000006,
+      "output_bytes": 3759932312,
+      "retained_sqdeg": 72.9962938778405,
+      "sum_wall": 24653.305927507026,
       "peak_rss_mib": 45915.57421875,
-      "source_rows": 775939,
+      "source_rows": 7018955,
       "file_io": {
-        "rchar": 51548601301,
-        "read_bytes": 3663888384,
-        "write_bytes": 463069184
+        "rchar": 617056062699,
+        "read_bytes": 155460995072,
+        "write_bytes": 4118327296
       },
-      "remaining": 193,
-      "remaining_bytes": 170146689539,
-      "projected_remaining_cpuseconds": 46211.547975447946,
-      "projected_remaining_bytes_out": 15720097267.285006
+      "remaining": 127,
+      "remaining_bytes": 121246996831,
+      "projected_remaining_cpuseconds": 39790.7610051561,
+      "projected_remaining_bytes_out": 8456451203.719532
     }
   },
-  "measured_effective_cpus": 45.075137329825786,
-  "projected_source_node_hours_at_benchmark_rate": 5.506432086434477,
-  "projected_remaining_source_bytes_at_benchmark_rate": 241425800301.31534,
+  "measured_effective_cpus": 44.148730504333905,
+  "projected_source_node_hours_at_benchmark_rate": 4.427431924704071,
+  "projected_remaining_source_bytes_at_benchmark_rate": 183078760199.6783,
   "unmeasured_strata": [],
   "actual_retained_closure": {
     "master": 23289814,
@@ -361,7 +361,7 @@
   "readout_seconds": 51.766545671998756,
   "area_sha": "dde58b4ab4e592996500877d9313b012c0664741994b83bec2f1bc6c82b5a11d",
   "science_sha": "471c001d1e49f5a12530cdf956845b58ea7c72c6195ac65ae3002e7f667ba390",
-  "elapsed_seconds": 12.862902460008627,
+  "elapsed_seconds": 15.872071337988018,
   "sustained_parent_allocations": [
     {
       "state": "COMPLETED",
@@ -384,6 +384,17 @@
       "node_hours": 0.37305555555555553,
       "origins_per_node_hour": 2570.66269545793,
       "cpu_seconds_per_node_hour": 161310.53432613515
+    },
+    {
+      "state": "COMPLETED",
+      "workers": 60,
+      "fresh_origins": 1152,
+      "failed_origins": 0,
+      "input_bytes": 94611473362,
+      "cpu_seconds": 69320.95605,
+      "node_hours": 0.45222222222222225,
+      "origins_per_node_hour": 2547.4201474201473,
+      "cpu_seconds_per_node_hour": 153289.58340294837
     }
   ],
   "rate_basis": "Fresh CPU seconds per billed parent-node hour",

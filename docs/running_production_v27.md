@@ -35,6 +35,8 @@
 
 `production_benchmark_v27` 在一个分配内运行首批生产、归属及真实科学读出。`--complete` 在全部来源齐备后执行最终归属、面积、科学读出和唯一主表指针校核。完成的组件和来源按签名恢复。公开空间汇总中的低支持单元只保留计数和组支持。
 
-并行正式生产用 `production_targets_v27 ARCHIVE --start START --stop STOP --workers WORKERS --disjoint-benchmark` 组织互不重叠的范围，与固定首批互斥。来源读入时核对原字节 SHA，只产生一次记录。若旧 v2.6 增量文件与原回执不同，使用冻结 02fd971 在新目录恢复，逐项核对旧 SHA、输入和计数再使用。`production_benchmark_v27 ARCHIVE --ready-only` 闭合一次固定保留范围，可与其他来源生产并行；其回执、聚合与全域版本分别保存。
+并行正式生产用 `production_targets_v27 ARCHIVE --start START --stop STOP --workers WORKERS --disjoint-benchmark` 组织互不重叠的范围，与固定首批互斥。来源读入时核对原字节 SHA，只产生一次记录。若旧 v2.6 增量文件与原回执不同，按源码票据使用冻结 02fd971 或 7b91de7 在新目录恢复，逐项核对旧 SHA、输入和计数再使用。`production_benchmark_v27 ARCHIVE --ready-only` 闭合一次固定保留范围，可与其他来源生产并行；其回执、聚合与全域版本分别保存。
+
+`production_densepack_v27 ARCHIVE DENSE START STOP` 可将一个极端稠密来源和另一互斥范围放入同一父分配。稠密来源关联后以原顺序拟合可独立的轨迹块；写回和证据顺序与逐源路线相同。计费用父分配一次，合并各成功来源的实际 CPU 用量。
 
 `production_area_v27 registered` 可在稳健点解确认后的抽样阶段预先积分全登记范围。采用完整物理组和投影、已有扫描和 CCD 元数据及固定网格。待全域闭合后核对完全相同的几何票据，绑定实际闭合回执并复用计算。

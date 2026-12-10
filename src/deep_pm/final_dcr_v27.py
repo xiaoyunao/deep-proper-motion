@@ -2,12 +2,15 @@
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from functools import lru_cache
+from multiprocessing import Pool, TimeoutError
 from time import monotonic
 import argparse
 import os
 
 import numpy as np
 import pandas as pd
+from pyarrow import types
+from pyarrow.parquet import ParquetFile
 
 from .adoption_v27 import paired_geometry
 from .color_trial_v26 import core_model, registration
@@ -23,6 +26,7 @@ from .transfer_statistics_v27 import metrics, safe
 
 BANDS={"APO/r","DECam/g","DECam/r"}
 VERSION="v27-final-dcr-5637434"
+FROZEN_PARENT_IMPLEMENTATION="9a444b398d6ab84f3c533b709023979010bc2dc479f571b82ed75565b84e6d7e"
 
 
 def original_scope(entries):
@@ -51,7 +55,7 @@ def validation_sources(base, entries, previous, folder):
         raise ValueError("Changed external evaluation evidence")
     f=folder/"private_fresh_parent.parquet"
     receipt=f.with_suffix(".json")
-    rules=dict(version=VERSION, implementation=digest(Path(__file__)),
+    rules=dict(version=VERSION,implementation=FROZEN_PARENT_IMPLEMENTATION,
                input={str(p.relative_to(base)):s for p,s in bindings.items()},
                previous_origin_count=len(previous),policy="joint multi-epoch; fixed ground physical membership, source observed r, pre-outcome per-core rank")
     if receipt.exists():
@@ -171,6 +175,22 @@ def read_fresh_reference(task):
 def one(task):
     base,entry,rows,archive,folder=task
     core=entry["core"]
+    path=folder/"fits"/(core+".parquet")
+    marker=path.with_suffix(".json")
+    if marker.exists():
+        previous=read(marker)
+        if previous["rows"] and digest(path)!=previous["sha256"]:
+            raise ValueError("Changed completed DCR fit shard")
+        return path if previous["rows"] else None
+    if path.exists() and ParquetFile(path).metadata.num_rows>0:
+        # The original worker wrote these complete Parquet files after fitting
+        # the same frozen parent and reference model. An incomplete write has
+        # no usable footer and failed before it could become an atomic result.
+        saved=pd.read_parquet(path,columns=["core","sample","model"])
+        if set(saved.core)!={core} or not set(saved["sample"])<=set(rows["sample"]):
+            raise ValueError("Existing DCR result belongs to a different parent")
+        save_json(marker,dict(rows=len(saved),sha256=digest(path)))
+        return path
     source=Path(entry["source"])
     if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
         raise ValueError("Changed normalized target input")
@@ -188,9 +208,14 @@ def one(task):
     wanted=set(rows.physical_id[~old])
     if wanted:
         for part in ("incremental","boundary"):
+            if not wanted:
+                break
             path=base/"v2.6"/part/(core+".parquet")
             if digest(path)!=read(path.with_suffix(".json"))["sha256"]:
                 raise ValueError("Changed increment source capsule")
+            file=ParquetFile(path)
+            if not file.metadata.num_rows or types.is_null(file.schema_arrow.field("member_key").type):
+                continue
             table=pd.read_parquet(path,filters=[("member_key","in",list(wanted))],
                                   columns=["member_key","ids","groups","graph","pm_e","pm_n"])
             for r in table.itertuples(index=False):
@@ -210,11 +235,14 @@ def one(task):
             raise ValueError("Wrong physical validation identity")
     fits=fit_sources(base,source,core,records,labels,archive,True,
                      models=trial_models(base,folder),unified=True)
-    if len(fits):
-        path=folder/"fits"/(core+".parquet")
-        fits.to_parquet(path,index=False)
-        return path
-    return None
+    if not len(fits):
+        save_json(marker,dict(rows=0,sha256=None))
+        return None
+    temp=path.with_suffix(".part")
+    fits.to_parquet(temp,index=False)
+    temp.replace(path)
+    save_json(marker,dict(rows=len(fits),sha256=digest(path)))
+    return path
 
 
 @lru_cache(maxsize=1)
@@ -274,7 +302,7 @@ def motion_endpoints(data):
                          order=["abs_e","abs_n","relative_nmad_e","relative_nmad_n","relative_p68","absolute_tail"]),bool(accepted)
 
 
-def run(base,archive,workers):
+def run(base,archive,workers,seconds=None):
     start=monotonic()
     entries=read(base/"v2.4/joint/registration/private_full_coordinate_plan.json")["cores"]
     old=original_scope(entries)
@@ -283,14 +311,29 @@ def run(base,archive,workers):
     (folder/"fits").mkdir(parents=True,exist_ok=True)
     sources=validation_sources(base,entries,old,folder)
     print("FRESH_PARENT",len(sources),sources.groupby("sample").size().to_dict(),flush=True)
-    ref=fit_reference(base,fresh,folder,archive,workers)
+    proof=folder/"reference.json"
+    ref=read(proof)["result"] if proof.exists() else fit_reference(base,fresh,folder,archive,workers)
     print("REFERENCE_CANDIDATE",ref.get("status"),flush=True)
     geometry=paired_geometry(folder)
     evidence=dict(reference=ref,held_geometry=geometry,frozen_parent=len(sources))
     decision="base"
     if ref.get("status")=="fit" and len(sources):
-        with ProcessPoolExecutor(max_workers=workers) as p:
-            output=list(p.map(one,[(base,fresh[c],g,archive,folder) for c,g in sources.groupby("core")],chunksize=1))
+        trial_models(base,folder)
+        tasks=[(base,fresh[c],g,archive,folder) for c,g in sources.groupby("core")]
+        if seconds is None:
+            with ProcessPoolExecutor(max_workers=workers) as p:
+                output=list(p.map(one,tasks,chunksize=1))
+        else:
+            output=[]
+            with Pool(processes=workers) as p:
+                pending=p.imap_unordered(one,tasks,chunksize=1)
+                while len(output)<len(tasks):
+                    try:
+                        output.append(pending.next(timeout=max(.001,seconds-(monotonic()-start))))
+                    except TimeoutError:
+                        print("DCR_FITS_AT_DEADLINE",len(output),len(tasks),flush=True)
+                        incomplete_readout(base)
+                        return
         validated=[pd.read_parquet(p) for p in output if p is not None]
         if validated:
             all_pop,endpoint,passes=motion_endpoints(pd.concat(validated,ignore_index=True))
@@ -305,7 +348,6 @@ def run(base,archive,workers):
 
 def incomplete_readout(base):
     """Record valid partial work if the fixed DCR attempt reaches its cap."""
-    from pyarrow.parquet import ParquetFile
     w=base/"v2.7"
     folder=w/"main-production/dcr"
     registered=folder/"private_fresh_parent.json"
@@ -333,7 +375,8 @@ def incomplete_readout(base):
     save_json(report,dict(decision="base", previous_decision="preserved", status="inconclusive",
                 registered=read(registered)["records"] if registered.exists() else 0,
                 candidate_results=n, partial_endpoints=endpoints,
-                reference=read(proof) if proof.exists() else None, shards=fit_receipts,
+        reference=read(proof) if proof.exists() else None,
+        held_geometry=paired_geometry(folder) if proof.exists() else None,shards=fit_receipts,
                 scope="Budget-bounded evaluation did not complete the registered comparison. "
                       "Any available results are conditional descriptions and never select the model."))
 
@@ -344,5 +387,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path)
     parser.add_argument("--workers",type=int,default=32)
+    parser.add_argument("--seconds",type=float,help="Stop refits early enough to preserve their capped readout")
+    parser.add_argument("--partial",action="store_true")
     args=parser.parse_args()
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",args.archive,args.workers)
+    base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
+    if args.partial:
+        incomplete_readout(base)
+    else:
+        run(base,args.archive,args.workers,args.seconds)

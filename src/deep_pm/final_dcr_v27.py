@@ -1,6 +1,7 @@
 """One prospective SDSS-inclusive DCR comparison on fresh physical sources."""
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from functools import lru_cache
 from time import monotonic
 import argparse
 import os
@@ -132,7 +133,8 @@ def fit_reference(base, fresh, folder, archive, workers):
     prior_conditions=set(x for d in old_parts if "condition" in d for x in d.condition)
     chosen=sorted(fresh,key=lambda c:hashed(VERSION+"-sky-"+c))[:192]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        frames=list(pool.map(read_fresh_reference,[(base,c,set(fields.reference)) for c in chosen],chunksize=8))
+        known=set(fields.reference)
+        frames=list(pool.map(read_fresh_reference,[(base,c,known) for c in chosen],chunksize=8))
     held=pd.concat(frames,ignore_index=True)
     frame=pd.concat([train,held],ignore_index=True)
     frame=frame.loc[frame.component.eq(0)].reset_index(drop=True)
@@ -215,14 +217,8 @@ def one(task):
     return None
 
 
-def trial_models(base,folder):
-    from functools import lru_cache
-    return _models(base,folder)
-
-
-from functools import lru_cache
 @lru_cache(maxsize=1)
-def _models(base,folder):
+def trial_models(base,folder):
     root=base/"v2.4/joint/reference/component-0000/private_c0_unfiltered.npz"
     center,names,b,draw,_,graph=calibration(root)
     path=folder/"component-0.npz"
@@ -248,7 +244,7 @@ def motion_endpoints(data):
                 dcr=safe(metrics(f[["east","north"]].to_numpy())),
                 external_se=safe(f[["external_e","external_n"]].median().to_numpy())))
         complete[label]=tables
-    q=joint.loc[supported & joint["sample"].eq("QSO")].reset_index(drop=True)
+    q=joint.loc[supported & joint["sample"].eq("QSO") & joint.run.map(test_fold).eq(0)].reset_index(drop=True)
     ix=[np.flatnonzero(np.floor(q.mag)==m) for m in [21,22]]
     if min(map(len,ix))==0:
         return complete,dict(status="missing_faint_bin"),False

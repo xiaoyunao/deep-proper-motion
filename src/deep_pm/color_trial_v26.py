@@ -65,7 +65,9 @@ def core_model(base,comp,frame,archive=None,*,output=None,strict=False,eligible_
     train=f.fold.ne(0)&~f.is_holdout
     if output is not None:
         train &= ~f.external_origin & f.condition.notna()
-        if strict:
+        if strict=="native":
+            train &= f.native_good
+        elif strict:
             train &= f.reference_eligible
     usable=f.kind.notna()&np.isfinite(v).all(axis=1)&np.isfinite(f.refcolor)
     stats=f.loc[train&usable].groupby("kind").agg(refs=("reference","nunique"),groups=("condition","nunique"))

@@ -31,7 +31,8 @@ def report(base,data,registered):
         external,sample,mag,instrument=key
         contrasts=[("C0",m) for m in f.model.unique() if m!="C0"]
         contrasts.extend([("original/base","original/DCR"),("strict/base","strict/DCR"),
-                          ("original/base","strict/base"),("original/DCR","strict/DCR")])
+                          ("original/base","quality/base"),("quality/base","quality/DCR"),
+                          ("quality/base","strict/base"),("quality/DCR","strict/DCR")])
         for baseline,tag in contrasts:
             control=f[f.model.eq(baseline)]
             g=f[f.model.eq(tag)]
@@ -46,7 +47,7 @@ def report(base,data,registered):
             rng=np.random.default_rng(270110)
             blocks=list(joint.groupby("run").indices.values())
             intervals=[None,None]
-            if len(blocks)>=2:
+            if len(blocks)>=2 and external:
                 draws=[effects(x[i],y[i]) for i in (np.concatenate([blocks[k] for k in rng.integers(0,len(blocks),len(blocks))]) for _ in range(600))]
                 intervals=[safe(v) for v in np.nanquantile(draws,[.025,.975],axis=0)]
             complete=joint.measured_colors | joint.chromatic_visits.eq(0)

@@ -168,10 +168,12 @@ def run(base,archive,workers,mode):
     mechanism=[]
     full_folder=folder/"all_band_diagnostic"
     full_folder.mkdir(exist_ok=True)
+    quality = "native" if mode=="quality" else mode=="strict"
     for comp,part in f.loc[f.component.ge(0)].groupby("component"):
         part=part.reset_index(drop=True)
-        mechanism.append(core_model(base,int(comp),part,output=full_folder,strict=mode=="strict"))
-        results.append(core_model(base,int(comp),part,archive,output=folder,strict=mode=="strict",
+        if mode!="quality":
+            mechanism.append(core_model(base,int(comp),part,output=full_folder,strict=quality))
+        results.append(core_model(base,int(comp),part,archive,output=folder,strict=quality,
                                   eligible_kinds={"DECam/g","DECam/r","DECam/VR"}))
     save_json(w/f"public/v27_{mode}_allband_mechanism_summary.json",dict(groups=mechanism))
     save_json(w/f"public/v27_{mode}_geometry_summary.json",dict(groups=results))
@@ -182,7 +184,7 @@ if __name__=="__main__":
         raise SystemExit("Use NERSC Slurm")
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
-    p.add_argument("mode",choices=["prepare","original","strict"])
+    p.add_argument("mode",choices=["prepare","original","quality","strict"])
     p.add_argument("--workers",type=int,default=12)
     a=p.parse_args()
     run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.workers,a.mode)

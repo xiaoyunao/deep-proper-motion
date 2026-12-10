@@ -37,7 +37,7 @@ def transfer(xy,time,cov,groups_draws,center,delta,extra,baseline):
 @lru_cache(maxsize=2)
 def calibration_models(base):
     found={}
-    for flavor in ["original","strict"]:
+    for flavor in ["original","quality","strict"]:
         proof=read(base/f"v2.7/public/v27_{flavor}_geometry_summary.json")
         for g in proof["groups"]:
             if g["status"]!="fit":

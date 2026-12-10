@@ -22,9 +22,11 @@
 
 上表用原生坏位参考样本的配对解，斜率单位 mas/mag。三个波段在此条件下的绝对位置斜率减小。全波段诊断中，SDSS APO r 的方向分量为 −23.84→−0.08 mas/mag，90Prime g 为 −108.52→−110.96 mas/mag。APO r 是位置端独立诊断，最终自行采用需同时通过相同源的稳健拟合、两轴零点、散布、异常尾及留出区间。按 Pal 5 颜色移除相容参考后，候选训练身份从 14,711 减为 8,573，DECam r 斜率的绝对值由 2.49 变为 2.65 mas/mag；参考纯度、支持代价与自行表现共同约束选择。[DECam 配对试验](../results/summary/v27_quality_geometry_summary.json) · [全波段诊断](../results/summary/v27_original_allband_mechanism_summary.json) · [颜色纯化试验](../results/summary/v27_strict_geometry_summary.json)
 
+[留出夜位置残差图（PDF）](../figures/v27/held_zenith_residuals.pdf) · [PNG](../figures/v27/held_zenith_residuals.png)。灰度表示基础模型的二维计数。圆点和三角分别为基础与残余 DCR 模型的分箱中位数，每箱至少 20 次测量。虚线是各自方向性斜率，画在基础直方图中心 95% 的色几何域内。各面板标出同一批测量的真实分母。APO r 使用原参考定义作位置诊断，其余三面板为原生坏位参考的成对试验。
+
 ## 主样本入口与成本
 
-固定源级 NSC MAG_AUTO (r)，以 SDSS modelMag (r) 补缺；保留缺 (r) 的对象，已知 (r\geq23.5) 的对象转内部输入账本。有限大误差进入拟合，时基、形态、近邻和参考角色记录为列。输入核对在 16 个预选来源的 21,478,702 条检测记录中新增准入 2,595,593 条、排除 16,176 条。整核试验共四个来源，得到 209,076 条试验记录及 104,050 个有限自行，其中 36,021 个成员完全相同的旧解两轴重现误差小于 7×10⁻¹⁴ mas/yr。其余记录需物理成员和邻区归属核验。试验行数用于实际入口和吞吐判断，尚未形成全域唯一源数。[目标入口](../results/summary/v27_selection_pilot_summary.json) · [整核真数据测试](../results/summary/v27_full_core_cost_summary.json)
+固定源级 NSC MAG_AUTO 的 `r`，以 SDSS modelMag 的 `r` 补缺；保留缺 `r` 的对象，已知 `r ≥ 23.5` 的对象转内部输入账本。有限大误差进入拟合，时基、形态、近邻和参考角色记录为列。输入核对在 16 个预选来源的 21,478,702 条检测记录中新增准入 2,595,593 条、排除 16,176 条。整核试验共四个来源，得到 209,076 条试验记录及 104,050 个有限自行，其中 36,021 个成员完全相同的旧解两轴重现误差小于 7×10⁻¹⁴ mas/yr。其余记录需物理成员和邻区归属核验。试验行数用于实际入口和吞吐判断，尚未形成全域唯一源数。[目标入口](../results/summary/v27_selection_pilot_summary.json) · [整核真数据测试](../results/summary/v27_full_core_cost_summary.json)
 
 历史 85,860,706 个科研解的整区源阶段耗费 14.866 节点小时，主分量 44 个同步抽样耗费 3.610 节点小时。包括 2 小时交付留量，这些历史工序的合计为 20.477 小时。在恢复时已有实际支出 22.793/40，余额 17.207。历史对照支持优先评估稀疏重放；新方法实际输出、完整参考重解、全域归属和档案空间仍按实测验收。[计费对照](../results/summary/v27_historical_replay_cost_summary.json)
 

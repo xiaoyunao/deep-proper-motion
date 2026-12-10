@@ -1,0 +1,101 @@
+{
+  "input": {
+    "v27_quality_geometry_summary.json": "4f5e2e3210270deefd7c7b990688d97a94c71a75bf2a2bde2ace4f02c4c1008b",
+    "v27_original_allband_mechanism_summary.json": "14dd264fc1a828308a63912474c046c06fa17bc14a242329f13071c483cda63f"
+  },
+  "output": {
+    "held_zenith_residuals.pdf": "f0e307983fdd68895b03665e935423ae0e36e938f4e9165397c3c808cd95b558",
+    "held_zenith_residuals.png": "991e263a99fa4055d0bc7dc1c465ced29eaa09a524acb27b37acfd3081e9bf48"
+  },
+  "panels": {
+    "DECam/g": {
+      "count": 785,
+      "slope": {
+        "beta": -31.543592011385563,
+        "domain": [
+          0.2685031890869105,
+          2.682742004394527
+        ],
+        "pivot": 1.1783065795898455,
+        "null": {
+          "held_visits": 785,
+          "independent_groups": 59,
+          "directional_slope": -20.634449061676513
+        },
+        "physical": {
+          "held_visits": 785,
+          "independent_groups": 59,
+          "directional_slope": 6.287299112780089
+        }
+      },
+      "base_density_visible": 711
+    },
+    "DECam/r": {
+      "count": 963,
+      "slope": {
+        "beta": -9.969115308204664,
+        "domain": [
+          0.3031921386718785,
+          2.982288360595703
+        ],
+        "pivot": 1.3478050231933558,
+        "null": {
+          "held_visits": 963,
+          "independent_groups": 74,
+          "directional_slope": -6.173657243629458
+        },
+        "physical": {
+          "held_visits": 963,
+          "independent_groups": 74,
+          "directional_slope": -0.06083114212021989
+        }
+      },
+      "base_density_visible": 902
+    },
+    "DECam/VR": {
+      "count": 152,
+      "slope": {
+        "beta": -26.21137515522097,
+        "domain": [
+          0.3386287689208984,
+          3.7686920166015625
+        ],
+        "pivot": 1.5411758422851562,
+        "null": {
+          "held_visits": 152,
+          "independent_groups": 5,
+          "directional_slope": -34.41824624794189
+        },
+        "physical": {
+          "held_visits": 152,
+          "independent_groups": 5,
+          "directional_slope": -17.701817933281454
+        }
+      },
+      "base_density_visible": 147
+    },
+    "APO/r": {
+      "count": 452,
+      "slope": {
+        "beta": -17.380188373536146,
+        "domain": [
+          -0.02999229431152345,
+          1.0943917274475108
+        ],
+        "pivot": 0.4269752502441406,
+        "null": {
+          "held_visits": 452,
+          "independent_groups": 63,
+          "directional_slope": -23.84434955059711
+        },
+        "physical": {
+          "held_visits": 452,
+          "independent_groups": 63,
+          "directional_slope": -0.08098160408187477
+        }
+      },
+      "base_density_visible": 389
+    }
+  },
+  "scope": "DECam native-quality fit and APO original-reference mechanism check; grey density is baseline. Line segments show directional no-intercept slopes over the central 95% of the displayed baseline histogram, points are bin medians with >=20 measurements. Figure is a conditional held-night position comparison; candidate proper motions assessed separately."
+}

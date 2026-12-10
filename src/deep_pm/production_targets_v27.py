@@ -58,12 +58,13 @@ LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(
                   ("related_source",pa.string())])
 
 
-# These versions have the same accepted physical claims and row values.
-# Direct propagation only changed an earlier numerical failure path.
+PREVIOUS_EXACT_METRIC="b4b8704bc65dde0e3ce6bf2c83b6039a0f1ac77289c3332c2b7afb0526f9aca5"
+# Explicit source/metric pairs with the same successful physical claims and values.
 EQUIVALENT_SUCCESSFUL_KERNELS=(
-    "cf3872dcd77c109f9e23f046ec2df51a276b0ea0f54dd8d729befcde8392cdf4",
-    "dd21aee363ee1b0098db64d3121529095439cab3476f05342cf0a6586f091f87",
-    "d4668c5e0dc6e0bc11d739057099311efd1e51d767adf7abebc9b2347214b608",
+    ("cf3872dcd77c109f9e23f046ec2df51a276b0ea0f54dd8d729befcde8392cdf4",PREVIOUS_EXACT_METRIC),
+    ("dd21aee363ee1b0098db64d3121529095439cab3476f05342cf0a6586f091f87",PREVIOUS_EXACT_METRIC),
+    ("d4668c5e0dc6e0bc11d739057099311efd1e51d767adf7abebc9b2347214b608",PREVIOUS_EXACT_METRIC),
+    ("7865621719dea3409fe3b522c9d36a51607399e29a2087c7cc373ed19506591f",PREVIOUS_EXACT_METRIC),
 )
 
 
@@ -324,9 +325,10 @@ def same_successful_ticket(ticket,written):
     if ticket["sha256"]==written:
         return True
     content=ticket["content"]
-    for previous_kernel in EQUIVALENT_SUCCESSFUL_KERNELS:
+    for previous_kernel,previous_metric in EQUIVALENT_SUCCESSFUL_KERNELS:
         previous={**content,"implementation":{**content["implementation"],
-                                              "production_targets_v27.py":previous_kernel}}
+                                               "production_targets_v27.py":previous_kernel,
+                                               "coordinate_metric.py":previous_metric}}
         if sha256(json.dumps(previous,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written:
             return True
     return False
@@ -452,8 +454,8 @@ def one(task):
     phot_unknown_finite=0
     temp=members.with_suffix(".part")
     ledger_temp=ledger.with_suffix(".part")
-    with (pq.ParquetWriter(ledger_temp,LEDGER,compression="zstd") as ledger_writer,
-          pq.ParquetWriter(temp,SCHEMA,compression="zstd") as writer):
+    with pq.ParquetWriter(ledger_temp,LEDGER,compression="zstd") as ledger_writer, \
+            pq.ParquetWriter(temp,SCHEMA,compression="zstd") as writer:
         rows=[]
 
         def record(reason,ix,key=None):

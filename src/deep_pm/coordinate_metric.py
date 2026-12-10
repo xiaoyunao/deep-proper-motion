@@ -152,11 +152,17 @@ def fit_vector_motion(xy,time,covariance,epoch,robust=True,frozen_weight=None):
         state=np.linalg.solve(normal,rhs)
         residual=xy-origin-np.einsum('nip,p->ni',design,state)
         distance=np.einsum('ni,nij,nj->n',residual,inverse,residual)
-        if iteration<iterations-1:weight=np.minimum(1,6/(4+distance))
+        if iteration<iterations-1:
+            updated=np.minimum(1,6/(4+distance))
+            # An exact fixed point repeats the same normal equation and residual.
+            if np.array_equal(updated,weight):
+                break
+            weight=updated
     transform=np.eye(4);transform[0,1]=transform[2,3]=epoch-middle
     coefficient=transform@state;coefficient[[0,2]]+=origin
-    independent=transform@np.linalg.inv(normal)@transform.T
-    h=transform@np.linalg.inv(normal)@np.einsum('nip,nij->pnj',design,w).reshape(4,-1)
+    scaled_inverse=transform@np.linalg.inv(normal)
+    independent=scaled_inverse@transform.T
+    h=scaled_inverse@np.einsum('nip,nij->pnj',design,w).reshape(4,-1)
     h=h.reshape(4,len(time),2)
     return VectorMotion(coefficient.reshape(2,2).T,independent,epoch,residual,weight,h,float(distance.sum()),float(np.ptp(time)))
 

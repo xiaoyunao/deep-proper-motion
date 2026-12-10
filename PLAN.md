@@ -10,7 +10,9 @@ The user accepts the current galaxy selection. Execute [the integrated task](doc
 
 The quality-corrected base is frozen. The final candidate consumed 0.957222 billed CPU node-hours and lacked support for the complete prospective PM endpoint. The repaired four-component reference, point solutions and all 48 synchronized draws have verified receipts. The 439-origin retained readout has 23,289,814 resolved physical sources and 12,991,094 finite motions. Production continues across disjoint ranges using the same model and policy. [Science and adoption record](reports/experiment_A_v2.7_integrated_production.md)
 
-The authorized cumulative budget is 40 billed CPU node-hours with at least two reserved for delivery. The audited starting charge was 23.3180186632. Reconcile active and terminal parents before dispatch. The +7 proposal awaits an actual remaining-work forecast. Retain production origins and readout by their signatures, then close the full owner ledger and publish from one adopted table.
+The authorized cumulative budget is 40 billed CPU node-hours with at least two reserved for delivery. The audited starting charge was 23.3180186632. Reconcile active and terminal parents before dispatch. The measured work forecast and current request are recorded below. Retain production origins and readout by their signatures, then close the full owner ledger and publish from one adopted table.
+
+**Terminal recovery point, 2026-12-11.** Exactly 17,639 registered origins are signed and 471 remain. All allocations are terminal. Cumulative charge is 37.9819075521 hours, leaving 0.0180924479 hours of ordinary capacity after the delivery reserve. The priced request is up to 2.0 additional hours. Resume from the private signed origin inventory, prioritize the four largest outstanding inputs in shared allocations, then process the remaining bounded waves. Run complete closure and science only when all registrations match. [Terminal inventory](results/summary/v27_production_terminal_inventory_summary.json) · [Resource ledger](results/summary/v27_resource_accounting_summary.json)
 
 ---
 

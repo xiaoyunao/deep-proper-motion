@@ -96,6 +96,21 @@ def test_motion_membership_uses_physical_sdss_identity():
     assert visit_key("NSC","NSC:c4d.10.3.42","NSC:other",3)!=visit_key("NSC","NSC:c4d.10.3.42","NSC:exp",3)
 
 
+def test_area_readout_streams_actual_joint_cells(tmp_path,monkeypatch):
+    pytest.importorskip("duckdb")
+    from deep_pm.production_area_v27 import integrate
+    monkeypatch.setenv("TMPDIR",str(tmp_path))
+    tile=90*360
+    n=20
+    early,late=(tmp_path/(s+".parquet") for s in ("early","late"))
+    pd.DataFrame(dict(id=[tile*n**2],lo=[52000.],hi=[52000.],first_group=[1],last_group=[1])).to_parquet(early)
+    pd.DataFrame(dict(id=[tile*n**2],lo=[57000.],hi=[57200.],first_group=[3],last_group=[5])).to_parquet(late)
+    totals,cells=integrate(dict(early=[early],late=[late]),tmp_path,[dict(spec=dict(ra=[0.,1.],dec=[0.,1.]))],n)
+    assert len(cells)==1
+    assert totals[0]>0
+    np.testing.assert_array_equal(totals>0,[True,True,False,True,True,True])
+
+
 def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     from deep_pm import production_targets_v27 as targets
     from deep_pm.io import digest

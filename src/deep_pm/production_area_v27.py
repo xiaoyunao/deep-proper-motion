@@ -96,7 +96,7 @@ def integrate(files, output, entries, bins):
             db.execute(f"""CREATE TEMP TABLE {survey} AS SELECT id,min(lo) AS lo,max(hi) AS hi,
                 min(first_group)<>max(last_group) AS independent FROM read_parquet(?) GROUP BY 1""",
                 [[str(p) for p in paths]])
-        stream=db.sql(f"""SELECT id%{period} AS pixel,bool_or(e.id IS NOT NULL) AS sdss_covered,
+        stream=db.execute(f"""SELECT id%{period} AS pixel,bool_or(e.id IS NOT NULL) AS sdss_covered,
                     bool_or(l.id IS NOT NULL) AS nsc_covered,
                     bool_or(coalesce(e.independent,false) AND e.hi>e.lo) AS sdss_time,
                     bool_or(coalesce(l.independent,false) AND l.hi>l.lo) AS nsc_time,

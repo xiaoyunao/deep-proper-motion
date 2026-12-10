@@ -494,9 +494,11 @@ def main_group_names(base):
 def run(base,archive,start,stop,workers,benchmark,small=False):
     entries,_=registry(base/"v2.4/joint")
     if small:
-        proof=read(base/"v2.4/joint/graph/v22_global_graph_summary.json")
-        centres=[e["center_deg"] for e in proof["components"] if e["component"]!=0]
-        ids=[i for i,e in enumerate(entries) if any(np.allclose(e["center"],centre,atol=1e-12,rtol=0) for centre in centres)]
+        import duckdb
+        catalog=base/"v2.4/joint/catalogue/catalogue.duckdb"
+        with duckdb.connect(str(catalog),read_only=True) as db:
+            previous={r[0] for r in db.sql("SELECT core FROM accepted GROUP BY 1 HAVING min(component)>0").fetchall()}
+        ids=[i for i,e in enumerate(entries) if e["core"] in previous]
         registered={"small":ids}
     elif benchmark:
         # Fixed sparse, middle-density, dense, and repeated S82 strata.

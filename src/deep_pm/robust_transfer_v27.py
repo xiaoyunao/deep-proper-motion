@@ -21,6 +21,7 @@ from .reference_visits_v26 import read
 from .sdss_colour_cov_v26 import measured_colours, source_colour_draws
 from .standard_motion import icrs_motion
 from .stream_json import array_items
+from .unified_selection_v27 import sdss_rows,target_mask
 
 
 def transfer(xy,time,cov,groups_draws,center,delta,extra,baseline):
@@ -130,10 +131,17 @@ def one(task):
     if len(sources)!=len(wanted):
         raise ValueError("Unknown physical source")
     ids={k for row in sources.values() for k in row["detection_ids"]}
-    columns=["detection_id","ra_deg","dec_deg","survey","instrument","band","exposure_id","color","observation_time","sigma_east_mas","sigma_north_mas"]
+    columns=["detection_id","ra_deg","dec_deg","survey","instrument","band","exposure_id","color","observation_time","sigma_east_mas","sigma_north_mas","quality_flags","magnitude","magnitude_error"]
     data=pd.concat([c[c.detection_id.isin(ids)] for c in pd.read_csv(src/"detections.csv",usecols=columns,chunksize=200000)]).set_index("detection_id",verify_integrity=True)
     photo=measured_colours(data.index[data.survey.eq("SDSS")],archive)
     data["psf_ri"]=photo.ri.reindex(data.index)
+    native=sdss_rows(data.index[data.survey.eq("SDSS")],archive)
+    data["admitted"]=target_mask(data.reset_index(),native)
+    late_r=data.survey.eq("NSC")&data.band.eq("r")&data.magnitude_error.gt(0)&data.magnitude.between(-10,50)
+    data["select_r"]=data.magnitude.where(late_r)
+    if len(native):
+        early=data.survey.eq("SDSS")
+        data.loc[early,"select_r"]=native.r.where(native.er.gt(0)&native.r.between(-10,50)).reindex(data.index[early]).to_numpy()
     graphs=calibration_models(base)
     result=[]
     for graph,g in graphs.items():
@@ -160,11 +168,26 @@ def one(task):
             b=fit_vector_motion(xy,time,cov,2015.5)
             old=np.asarray(row["pm_icrs_masyr"])
             np.testing.assert_allclose(icrs_motion(b.coeff[0],b.coeff[1],g["center"])["pm_icrs_masyr"],old,atol=1e-5,rtol=1e-8)
+            admitted=obs.admitted.to_numpy(bool)
+            if not admitted.all():
+                ix=ix[admitted]
+                obs=f.iloc[ix]
+                xy,time,cov,idx=xy[admitted],time[admitted],cov[admitted],idx[admitted]
+                if len(time)<2 or np.ptp(time)<=0 or obs.survey.nunique()<2:
+                    continue
+                b=fit_vector_motion(xy,time,cov,2015.5)
             early=obs.survey.eq("SDSS").to_numpy()
+            r=obs.select_r[~early].dropna()
+            if r.empty:
+                r=obs.select_r[early].dropna()
+            if not r.empty and r.median()>=23.5:
+                continue
+            base_common=-np.einsum("pni,dni->dp",b.influence,g["draw"][idx].transpose(1,0,2))
+            real_base=icrs_motion(b.coeff[0],b.coeff[1],g["center"],b.cov+np.cov(base_common,rowvar=False))
             color=source_colour_draws(photo.reindex(obs.loc[early,"detection_id"]),np.random.default_rng(hashed(core+str(slot))%2**64))
             dc=np.zeros((48,len(obs))) if color is None else (color[1]-color[0])[:,np.where(early,0,1)]
             early_run=obs.loc[early,"exposure_id"].iloc[np.argmax(np.linalg.norm(b.influence[[1,3]][:,early],axis=(0,2)))]
-            outputs=[("C0",old,row["pm_error_masyr"],0.,0)]
+            outputs=[("C0",real_base["pm_icrs_masyr"],real_base["pm_error_masyr"],0.,0)]
             for flavor,m in g["models"].items():
                 for chromatic in (False,True):
                     delta,extra,supported=perturb(m,obs,zen[ix],dc,chromatic)
@@ -174,7 +197,7 @@ def one(task):
                 for tag,motion,err,h_diff,n in outputs:
                     result.append(dict(core=core,slot=slot,external=external,run=early_run,sample=label.sample,mag=label.mag,model=tag,
                         east=motion[0]-label.e,north=motion[1]-label.n,se_e=err[0],se_n=err[1],h_difference=h_diff,
-                        chromatic_visits=n,measured_colors=color is not None,
+                        native_removed=int((~admitted).sum()),select_mag=None if r.empty else float(r.median()),chromatic_visits=n,measured_colors=color is not None,
                         external_e=label.external_e,external_n=label.external_n,sdss_runs=obs.loc[early,"exposure_id"].nunique(),
                         has_decam=bool(obs.kind.isin(["DECam/g","DECam/r","DECam/VR"]).any()),
                         has_north=bool(obs.kind.str.startswith(("90Prime/","Mosaic3/"),na=False).any())))

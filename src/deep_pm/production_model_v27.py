@@ -61,7 +61,9 @@ def release(base):
     c=read(f)
     if c["binding"]["scope"]!="complete" or c["summary"]["measured_origins"]!=18110:
         raise ValueError("All registered physical source claims must enter the complete release")
-    if read(files["science"])["closure"]!=digest(f) or read(files["area"])["registered_origins"]!=18110:
+    area=read(files["area"])
+    if (read(files["science"])["closure"]!=digest(f) or area["closure"]!=digest(f)
+            or area["registered_origins"]!=18110):
         raise ValueError("A release readout belongs to a different scope")
     database=f.with_name("master.duckdb")
     if digest(database)!=c["duckdb_sha"]:

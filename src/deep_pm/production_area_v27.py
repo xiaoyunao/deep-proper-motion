@@ -159,6 +159,7 @@ def run(base,scope,bins,workers):
     save_json(base/"v2.7/public"/f"v27_production_area_{scope}_summary.json",dict(
         areas_sqdeg=dict(zip(keys,values)),cells=geom,columns=["ra_bin","dec_bin",*keys],
         registered_origins=len(entries),cell_deg=1/bins,seconds=monotonic()-start,
+        closure=digest(closure/"receipt.json"),
         binding=digest(out/"mask.json"),scope="Native CCD and scan polygons, adopted finite reference groups, "
               "same-component joint observations, actual distinct physical runs/exposures. Position opportunity uses "
               "the same resolved cells. Reference precision flags and per-source magnitude limits are not an area cut."))

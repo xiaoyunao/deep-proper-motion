@@ -1,3 +1,10 @@
+## 2026-12-10 · v2.7 接续统一生产
+
+- 快进到 5637434，完整读取最新任务、参考选择和预登记。核对 113／28 个终态父分配及 PScratch 可用量，累计 23.318/40，保留最终读回两小时。
+- 主分量原生坏位图/导出提交 62952692，候选 APO r+DECam g/r 的独立最终试验单列 62952769，计费上限 1 小时。主分量的可恢复有序点解 62952814 依赖数值导出。既有三个小分量保持同一成员版本复用。
+- 接通生产策略签名、光度与天测的独立资格、实际原生成员和状态账本、参考模型、区域归属、协方差和原生足迹。测试两轮缓存的闭合子集、冲突 SQL、已签名 QA 输入、实际孔径位置与历元。完整数据验收仍随 NERSC 生产推进。
+- 后续按相同正式流程保留稀疏、普通、密集、S82 的首批成果，测归属和科学读回成本。方法和命令见 [运行说明](docs/running_production_v27.md)。
+
 ## 2026-12-10 · v2.7 scientific review and integrated production handoff
 
 - Audited head a2d030b4c6643c80c374a5aa879752f934f4db20 across code, summaries, report and actual DCR figure. Adopted global statistics remain v2.6; new-stage charge is 4.010, cumulative 23.318/40.

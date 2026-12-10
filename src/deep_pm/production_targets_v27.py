@@ -82,6 +82,19 @@ def registry_digest(root):
     return digest(root/"registration/private_full_coordinate_plan.json")
 
 
+@lru_cache(maxsize=1)
+def challenge_inputs(base):
+    folder=base/"v2.7/main-production/motion"
+    receipt=folder/"receipt.json"
+    if not receipt.is_file():
+        return None, set(), None
+    p=folder/"private_candidates.parquet"
+    checksum=read(receipt)["output"]
+    if digest(p)!=checksum:
+        raise ValueError("Changed bounded-motion membership")
+    return p,set(pd.read_parquet(p,columns=["owner"]).owner),checksum
+
+
 def source_files(base,core):
     prior=base/"v2.4/joint/sources"/core/"private_standard_motion.json.gz"
     proof=prior.with_name("v22_source_core_summary.json")
@@ -90,6 +103,9 @@ def source_files(base,core):
     ordinary=base/"v2.6/private_motion/ordinary"/(core+".members.parquet")
     sources=[(prior,read(proof)["private_output_sha256"][prior.name]),
              *[(p,read(p.with_suffix(".json"))["sha256"]) for p in [inc,more]]]
+    challenge,owners,checksum=challenge_inputs(base)
+    if core in owners:
+        sources.insert(0,(challenge,checksum))
     if ordinary.exists():
         old=read(ordinary.with_name(core+".json"))
         if pq.ParquetFile(ordinary).metadata.num_rows!=old["tracks"]:
@@ -100,13 +116,14 @@ def source_files(base,core):
 
 
 
-def historical_members(source_receipts,detindex):
+def historical_members(source_receipts,detindex,core):
     """Read earlier members as association hypotheses, with explicit competing claims."""
     for p,expected in source_receipts:
         if digest(p)!=expected:
             raise ValueError("Changed archived source members")
-        if p.name.endswith(".members.parquet"):
-            for members in pd.read_parquet(p,columns=["ids"]).ids:
+        if p.name.endswith(".members.parquet") or p.name=="private_candidates.parquet":
+            flt=[("owner","=",core)] if p.name=="private_candidates.parquet" else None
+            for members in pd.read_parquet(p,columns=["ids"],filters=flt).ids:
                 ix=detindex.get_indexer(members)
                 if np.any(ix<0):
                     raise ValueError("A bounded proper-motion hypothesis lacks a ground detection")
@@ -137,7 +154,7 @@ def tie_functions(base,index,d,archive,visited):
     members=[]
     ambiguous=[]
     competing=set()
-    for ix,prior in historical_members(visited,d.index):
+    for ix,prior in historical_members(visited,d.index,registry(base/"v2.4/joint")[0][index]["core"]):
         existing=np.unique(used[ix])
         previous=existing[existing>=0]
         if len(previous):

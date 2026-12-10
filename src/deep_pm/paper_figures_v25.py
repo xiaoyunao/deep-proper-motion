@@ -35,7 +35,7 @@ def sky_lon(ra):
     return -np.deg2rad((np.asarray(ra)-270.+180.)%360.-180.)
 
 
-def sky(ax, ra, dec, values, norm, cmap, size=.8, label_lat=None):
+def sky(ax, ra, dec, values, norm, cmap, size=.8, label_lat=None, *, paper_labels=False):
     lon = sky_lon(ra)
     dec=np.asarray(dec)
     finite = np.isfinite(values)
@@ -47,13 +47,20 @@ def sky(ax, ra, dec, values, norm, cmap, size=.8, label_lat=None):
     ax.set_yticks(np.deg2rad(np.arange(-75,76,15)))
     ax.tick_params(axis="y", labelsize=7)
     ax.tick_params(axis="x", pad=1)
+    if paper_labels:
+        from matplotlib import patheffects
+        ax.xaxis.set_zorder(4.5)
+        for tick in ax.get_xticklabels():
+            tick.set_zorder(6)
+            tick.set_path_effects([patheffects.withStroke(linewidth=2.2, foreground="white")])
     ax.grid(True,ls="--",lw=.35,color=".70",zorder=0)
     gal=SkyCoord(l=np.linspace(0,360,721)*u.deg,b=np.zeros(721)*u.deg,frame="galactic").icrs
     g_lon, g_lat = sky_lon(gal.ra.deg),gal.dec.rad
     for idx in np.split(np.arange(len(g_lon)),np.nonzero(abs(np.diff(g_lon))>np.pi)[0]+1):
         ax.plot(g_lon[idx],g_lat[idx],color="#8347a0",lw=.7,zorder=4)
     # Anchor the caption to a smooth, visible segment of the projected b=0 line.
-    i=np.argmin(np.hypot(g_lon+.12,g_lat-(-.30 if label_lat is None else label_lat)))
+    label_lon=-.63 if paper_labels else -.12
+    i=np.argmin(np.hypot(g_lon-label_lon,g_lat-(-.30 if label_lat is None else label_lat)))
     xy=ax.transData.transform(np.column_stack((g_lon[i:i+2],g_lat[i:i+2])))
     dx,dy=xy[1]-xy[0]
     angle=(np.degrees(np.arctan2(dy,dx))+90)%180-90

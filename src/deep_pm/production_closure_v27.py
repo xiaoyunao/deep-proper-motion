@@ -134,6 +134,7 @@ def source_roles(db, base, root, files):
                count(DISTINCT reference) AS reference_count FROM roles GROUP BY 1""",[str(flagged)])
     db.execute("DROP TABLE physical_members")
     db.execute("""CREATE OR REPLACE VIEW master AS SELECT a.*,
+               a.pm_e AS pmra,a.pm_n AS pmdec,
                coalesce(r.used_reference,false) AS reference_used,coalesce(r.held_reference,false) AS holdout_reference,
                coalesce(r.reference_count,0) AS reference_count,
                CASE WHEN r.direct_fit_training_overlap THEN 'conditional; shared reference self-inclusion cross covariance omitted'

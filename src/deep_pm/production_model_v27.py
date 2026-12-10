@@ -39,7 +39,8 @@ def freeze(base):
     choice=results.get("decision","base")
     if choice not in {"base","physical_dcr"}:
         raise ValueError("Unknown adoption decision")
-    reason="pre-registered evidence" if results else "evaluation inconclusive within its allotted budget"
+    reason=("pre-registered evidence" if results and results.get("status")!="inconclusive"
+            else "evaluation inconclusive within its allotted budget")
     final= root/"dcr_decision.json"
     record=dict(adopted=choice,reason=reason,final_dcr=digest(path) if path.is_file() else None,
                 allocated_experiment_hours=charged,ledger=digest(ledger),

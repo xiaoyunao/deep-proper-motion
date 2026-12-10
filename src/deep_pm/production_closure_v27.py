@@ -1,5 +1,6 @@
 """Close production origins by common-epoch owner and actual physical detection identity."""
 import argparse
+from collections import Counter
 import os
 from pathlib import Path
 from time import monotonic
@@ -169,15 +170,18 @@ def run(base,scope):
     comps,models,reference,model=context(base,scope=="detached")
     signatures={}
     files=[]
+    preclosure_status=Counter()
     for core in sorted(present):
         ticket=origin/(core+".json")
-        receipt=read(ticket)
-        if receipt["model"]!=model or receipt["reference"]!=reference_binding(receipt["reference_groups"],comps,models):
+        origin_receipt=read(ticket)
+        if (origin_receipt["model"]!=model or
+                origin_receipt["reference"]!=reference_binding(origin_receipt["reference_groups"],comps,models)):
             raise ValueError("Origin physical group reference differs from the adopted model")
         for suffix in (".parquet",".ledger.parquet"):
             p=origin/(core+suffix)
-            if digest(p)!=receipt[p.name]:
+            if digest(p)!=origin_receipt[p.name]:
                 raise ValueError("Origin table or diagnostic member ledger changed")
+        preclosure_status.update(origin_receipt["counts"])
         signatures[core]=digest(ticket)
         files.append(str(origin/(core+".parquet")))
     binding=dict(reference=reference,registry=digest(plan),inputs=signatures,code=digest(Path(__file__)),scope=scope)
@@ -236,6 +240,7 @@ def run(base,scope):
         db.execute("CHECKPOINT")
         measured("invariants_counts_and_checkpoint")
     summary=dict(summaries,measured_origins=len(present),registered_origins=len(expected),
+                 origin_status_totals=preclosure_status,
                  io_bytes=sum(p.stat().st_size for p in claims),graph=reference,timings=timings,
                  database_bytes=(output/"master.duckdb").stat().st_size,
                  elapsed_seconds=monotonic()-t,

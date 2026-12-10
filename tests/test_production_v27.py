@@ -134,7 +134,7 @@ def test_area_readout_streams_actual_joint_cells(tmp_path,monkeypatch):
 
 def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     from deep_pm import production_targets_v27 as targets
-    from deep_pm.io import digest
+    from deep_pm.io import digest,save_json
     from deep_pm.precision_v03 import calibration_groups
     source=tmp_path/"raw"
     source.mkdir()
@@ -148,13 +148,14 @@ def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
         sigma_east_mas=[30.,35.,np.nan,100.],sigma_north_mas=[22.,23.,34.,100.],
         magnitude=[24.,21.,22.,21.],magnitude_error=[.1]*4,quality_flags=["0"]*4))
     frame.to_csv(path,index=False)
-    entry=dict(core="core",source=str(source),source_receipt_sha256=digest(path),spec={"ra":[9.,11.],"dec":[-1.,1.]})
+    manifest=source/"run_manifest.json"
+    save_json(manifest,dict(stages={"normalize":[dict(state="completed",outputs={"detections.csv":digest(path)})]}))
+    entry=dict(core="core",source=str(source),source_receipt_sha256=digest(manifest),spec={"ra":[9.,11.],"dec":[-1.,1.]})
     groups=calibration_groups(frame)
     model=((10.,0.),groups,np.zeros((4,2)),np.zeros((4,48,2)),np.zeros((4,2,2)),"abc")
     monkeypatch.setattr(targets,"registry",lambda root:([entry],np.array([[9.,11.,-1.,1.]])))
     monkeypatch.setattr(targets,"registry_digest",lambda root:"registry")
     monkeypatch.setattr(targets,"source_files",lambda base,core:[])
-    monkeypatch.setattr(targets,"verify_directory",lambda *args:path)
     monkeypatch.setattr(targets,"raw_errors",lambda *args:0)
     monkeypatch.setattr(targets,"context",lambda base,small:({g:(0,i) for i,g in enumerate(groups)},[model],"ref","model"))
     monkeypatch.setattr(targets,"sdss_rows",lambda ids,arc:pd.DataFrame(dict(flags=[0],flags2=[0],r=[24.],er=[.1]),index=["sd"]))
@@ -167,5 +168,5 @@ def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     assert pd.isna(main.query("status=='insufficient_time_rank'").iloc[0].pm_e)
     assert targets.one((tmp_path,0,tmp_path))["ticket"]==result["ticket"]
     path.write_text(path.read_text()+"\n")
-    with pytest.raises(ValueError,match="Changed normalized"):
+    with pytest.raises(ValueError,match="Unverified input"):
         targets.one((tmp_path,0,tmp_path))

@@ -23,7 +23,8 @@ def maps(data,output,stem):
         cmap="RdBu_r" if k=="median" else "viridis"
         for j,axis in enumerate(["East","North"]):
             ax=axs[i,j]
-            artist=sky(ax,[r["ra"] for r in g],[r["dec"] for r in g],[r[k][j] for r in g],norm,cmap,size=2.4,paper_labels=True)
+            artist=sky(ax,[r["ra"] for r in g],[r["dec"] for r in g],[r[k][j] for r in g],norm,cmap,
+                       size=2.4,label_lat=-.65,paper_labels=True)
             ax.set_title(axis,loc="left",fontsize=10)
             bar(fig,artist,ax,("Median" if i==0 else "NMAD")+r" (mas yr$^{-1}$)","both" if i==0 else "max")
     save(fig,output,stem)
@@ -41,9 +42,11 @@ def paired_improvement(data,output):
             values=[r for r in rows if r["mag"]==mag and r["improvement_pct"][baseline] is not None]
             ax=axs[i,j]
             artist=sky(ax,[r["ra"] for r in values],[r["dec"] for r in values],
-                       [r["improvement_pct"][baseline] for r in values],norm,"RdBu",size=3,paper_labels=True)
+                       [r["improvement_pct"][baseline] for r in values],norm,"RdBu",size=3,
+                       label_lat=-.65,paper_labels=True)
             ax.set_title(f"{label}   {title}",loc="left",fontsize=9)
-        bar(fig,artist,axs[:,j],r"$100\,[1-P_{68}/P_{68,\,\mathrm{ref}}]$ (%)","both")
+        fig.colorbar(artist,ax=axs[:,j],orientation="horizontal",shrink=.83,pad=.055,aspect=30,
+                     extend="both",label=r"$100\,[1-P_{68}/P_{68,\,\mathrm{ref}}]$ (%)")
     stem="qso_same_object_improvement"
     save(fig,output,stem)
     return [stem]
@@ -55,7 +58,7 @@ def time_baseline(data,output):
     _,ax=plt.subplots(figsize=(7.2,3.4),layout="constrained",subplot_kw={"projection":"mollweide"})
     values=np.asarray(data)
     a,d,_,t=values.T
-    artist=sky(ax,a+.5,d+.5,t,Normalize(5,22),"jet_r",size=3,paper_labels=True)
+    artist=sky(ax,a+.5,d+.5,t,Normalize(5,22),"jet_r",size=3,label_lat=-.65,paper_labels=True)
     bar(ax.figure,artist,ax,"Median time baseline (yr)","both")
     stem="finite_motion_baseline"
     save(ax.figure,output,stem)
@@ -92,9 +95,9 @@ def density_panels(data,output,stem,signature="QSO"):
                 axs[2,j].plot(trend[:,0],trend[:,2],"^",color="#335a7b",ms=2.3)
             axs[1,j].axhline(0,color=".4",ls="--",linewidth=.55)
             axs[2,j].set_xlabel("Observed source r (mag)")
-        for i,label in enumerate(("Proper motion","Median","NMAD")):
-            axs[i,0].set_ylabel(label+r" (mas yr$^{-1}$)")
-        bar_axes=axs[0,:]
+        axs[0,0].set_ylabel(r"Proper motion (mas yr$^{-1}$)")
+        axs[1,0].set_ylabel("Median")
+        axs[2,0].set_ylabel("NMAD")
     else:
         fig,axs=plt.subplots(2,2,figsize=(7.2,5.2),layout="constrained",sharex="col",gridspec_kw={"height_ratios":[2.6,1.5]})
         norm=LogNorm(1,max(2,max(np.max(p["density"]) for q in data.values() for p in q.values())))
@@ -111,8 +114,7 @@ def density_panels(data,output,stem,signature="QSO"):
                     ax.set_xlabel(r"Adopted proper motion (mas yr$^{-1}$)")
         axs[0,0].set_ylabel(signature+r" (mas yr$^{-1}$)")
         axs[1,0].set_ylabel(r"Difference (mas yr$^{-1}$)")
-        bar_axes=axs
-    fig.colorbar(c,ax=bar_axes,orientation="horizontal",shrink=.70,aspect=35,pad=.03,label="Sources per bin")
+    fig.colorbar(c,ax=axs,orientation="horizontal",shrink=.70,aspect=35,pad=.03,label="Sources per bin")
     save(fig,output,stem)
     return [stem]
 
@@ -121,7 +123,7 @@ def stellar_recovery(data,output):
     cohorts={label:[row for row in data[key] if row["opportunities"]>=30]
              for label,key in (("HLC","hlc"),("GPS1+","gps"))}
     cohorts={label:rows for label,rows in cohorts.items() if len(rows)>=3}
-    if not any(cohorts.values()):
+    if sum(map(len,cohorts.values()))<8:
         return []
     fig,axs=plt.subplots(3,1,figsize=(4.3,5.7),layout="constrained",sharex=True)
     for (label,rows),color in zip(cohorts.items(),("#214b79","#a54131")):
@@ -193,7 +195,7 @@ def run(repo,scope):
         result.extend(density_panels(q,out,"qso_magnitude_pm"))
     result.extend(paired_improvement(q.get("strict_three",{}),out))
     for dataset,g in data["stellar_density"].items():
-        result.extend(density_panels(g,out,dataset.lower().replace("+","1")+"_pm",dataset))
+        result.extend(density_panels(g,out,dataset.lower().replace("+","_plus")+"_pm",dataset))
     result.extend(stellar_recovery(data,out))
     result.extend(variance_panels(data["variance"],out))
     save_json(repo/"results/summary"/f"v27_production_figures_{scope}_summary.json",dict(input=digest(src),scope=scope,

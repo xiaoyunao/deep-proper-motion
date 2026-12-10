@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import faulthandler
 from functools import lru_cache
 from hashlib import sha256
+from io import BufferedReader
 import json
 import os
 from pathlib import Path
@@ -33,7 +34,7 @@ from .selection_ticket_v27 import signature
 from .standard_motion import icrs_motion
 from .stream_json import array_items
 from .unified_selection_v27 import archive_stamp, native_quality, observing_night, photometric_visits, sdss_rows, source_photometry, target_mask
-from .unified_trial_v27 import raw_errors
+from .unified_trial_v27 import CheckedInput, raw_errors
 
 SCHEMA=pa.schema([
     ("physical_id",pa.string()),("fit_member_sha",pa.string()),("origin",pa.string()),("owner",pa.string()),
@@ -56,6 +57,9 @@ SCHEMA=pa.schema([
 ])
 LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(pa.string())),
                   ("related_source",pa.string())])
+DETECTION_COLUMNS=("detection_id","survey","band","exposure_id","detector_id","instrument",
+                   "time_scale","morphology","ra_deg","dec_deg","observation_time",
+                   "sigma_east_mas","sigma_north_mas","magnitude","magnitude_error","quality_flags")
 
 
 PREVIOUS_EXACT_METRIC="b4b8704bc65dde0e3ce6bf2c83b6039a0f1ac77289c3332c2b7afb0526f9aca5"
@@ -69,7 +73,8 @@ EQUIVALENT_SUCCESSFUL_KERNELS=(
     ("d014a378f57d24c783dd762a46bfc175586e0777aaf1f04a8f8c4c5af400904b",
      "5afe0f1cbfc6c9964ad5f91a9159aed2a1ff783a0525d7cf145fdd3c63ecce2c"),
 )
-PREVIOUS_STREAMED_KERNEL="320ae961a9839204531c15f577b52e7a573e6b853770f245086315c21d17d706"
+PREVIOUS_STREAMED_KERNELS=("320ae961a9839204531c15f577b52e7a573e6b853770f245086315c21d17d706",
+                           "b4faedea0f73c7cc44d407b878d541b255857eb670cfa8995bbe57faf14c345b")
 
 
 @lru_cache(maxsize=1)
@@ -331,10 +336,10 @@ def same_successful_ticket(ticket,written):
     if ticket["sha256"]==written:
         return True
     content=ticket["content"]
-    streamed={**content,"implementation":{**content["implementation"],
-                                         "production_targets_v27.py":PREVIOUS_STREAMED_KERNEL}}
-    if sha256(json.dumps(streamed,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written:
-        return True
+    for kernel in PREVIOUS_STREAMED_KERNELS:
+        streamed={**content,"implementation":{**content["implementation"],"production_targets_v27.py":kernel}}
+        if sha256(json.dumps(streamed,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written:
+            return True
     for previous_kernel,previous_metric in EQUIVALENT_SUCCESSFUL_KERNELS:
         previous={**content,"implementation":{**content["implementation"],
                                                "production_targets_v27.py":previous_kernel,
@@ -384,6 +389,20 @@ def process_io():
     return {k:int(values[k]) for k in keys}
 
 
+def signed_detections(source,manifest):
+    expected={name:value for versions in read(manifest)["stages"].values()
+              for stage in versions[-1:] if stage["state"]=="completed"
+              for name,value in stage["outputs"].items()}.get("detections.csv")
+    if not expected:
+        raise ValueError("Unsigned normalized detections")
+    checked=CheckedInput(source/"detections.csv")
+    with BufferedReader(checked,buffer_size=1024**2) as handle:
+        frame=pd.read_csv(handle,usecols=DETECTION_COLUMNS,low_memory=False)
+    if checked.hash.hexdigest()!=expected:
+        raise ValueError("Changed normalized detections")
+    return frame
+
+
 def one(task):
     base,index,archive=task[:3]
     small=len(task)>3 and task[3]
@@ -404,9 +423,11 @@ def one(task):
                             registry=registry_digest(root),
                             covariance="conditional IRLS plus synchronized draws; self inclusion flagged"))
     policy_sha=digest(Path(__file__).parents[2]/"configs/target_selection_v27.toml")
-    if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
+    source_manifest=verify_directory(source,())
+    if digest(source_manifest)!=entry["source_receipt_sha256"]:
         raise ValueError("Changed normalized detections")
     if marker.exists():
+        verify_directory(source,("detections.csv",))
         note=read(marker)
         inputs=note["native_sdss_inputs"]
         if any(archive_stamp(archive/name)!=stamp for name,stamp in inputs):
@@ -419,7 +440,7 @@ def one(task):
         return note
     cpu=resource.getrusage(resource.RUSAGE_SELF)
     io_start=process_io()
-    d=pd.read_csv(source/"detections.csv",low_memory=False)
+    d=signed_detections(source,source_manifest)
     restored=raw_errors(d,source)
     d=d.set_index("detection_id",drop=False,verify_integrity=True)
     previous=sdss_rows(d.detection_id[d.survey.eq("SDSS")],archive)

@@ -136,7 +136,7 @@ def hcoords(db,base,entries):
 
 def gpscoords(db,base,entries):
     from .gps_increment_v26 import RADIUS
-    from .paper_readout_v25 import inside as support_inside, support_mask
+    from .footprint_counts_v25 import inside as support_inside, support_mask
     folder=base/"v2.6/private_gps1_verified"
     registered={r[0]:r[1:] for r in read(folder/"registration.json")["fields"]}
     mask,_=support_mask(base/"v2.4/joint")

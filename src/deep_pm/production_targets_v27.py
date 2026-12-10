@@ -87,8 +87,17 @@ def source_files(base,core):
     proof=prior.with_name("v22_source_core_summary.json")
     inc=base/"v2.6/incremental"/(core+".parquet")
     more=base/"v2.6/boundary"/(core+".parquet")
-    return [(prior,read(proof)["private_output_sha256"][prior.name]),*
-            [(p,read(p.with_suffix(".json"))["sha256"]) for p in [inc,more]]]
+    ordinary=base/"v2.6/private_motion/ordinary"/(core+".members.parquet")
+    sources=[(prior,read(proof)["private_output_sha256"][prior.name]),
+             *[(p,read(p.with_suffix(".json"))["sha256"]) for p in [inc,more]]]
+    if ordinary.exists():
+        old=read(ordinary.with_name(core+".json"))
+        if pq.ParquetFile(ordinary).metadata.num_rows!=old["tracks"]:
+            raise ValueError("Ordinary-motion candidate ledger has a changed denominator")
+        if old["tracks"]:
+            sources.insert(0,(ordinary,digest(ordinary)))
+    return sources
+
 
 
 def historical_members(source_receipts,detindex):
@@ -96,7 +105,13 @@ def historical_members(source_receipts,detindex):
     for p,expected in source_receipts:
         if digest(p)!=expected:
             raise ValueError("Changed archived source members")
-        if p.suffix==".gz":
+        if p.name.endswith(".members.parquet"):
+            for members in pd.read_parquet(p,columns=["ids"]).ids:
+                ix=detindex.get_indexer(members)
+                if np.any(ix<0):
+                    raise ValueError("A bounded proper-motion hypothesis lacks a ground detection")
+                yield ix,"bounded_motion:"+member_key(members)
+        elif p.suffix==".gz":
             for row in array_items(p):
                 keys=row["detection_ids"]
                 ix=detindex.get_indexer(keys)
@@ -121,6 +136,7 @@ def tie_functions(base,index,d,archive,visited):
     histories=[]
     members=[]
     ambiguous=[]
+    competing=set()
     for ix,prior in historical_members(visited,d.index):
         existing=np.unique(used[ix])
         previous=existing[existing>=0]
@@ -130,20 +146,21 @@ def tie_functions(base,index,d,archive,visited):
                     histories[previous[0]].append(prior)
             else:
                 ambiguous.append(("competing_previous_claim",ix,prior))
+                competing.update(previous.tolist())
             continue
         used[ix]=len(members)
         members.append(ix.tolist())
         histories.append([prior])
-    return used,members,histories,ambiguous
+    return used,members,histories,ambiguous,competing
 
 
 def associate(base,index,d,archive,visited,quality,ra,dec,obs):
-    used,members,histories,ledger=tie_functions(base,index,d,archive,visited)
+    used,members,histories,ledger,competing=tie_functions(base,index,d,archive,visited)
     # Search only usable sky coordinates. Unknown errors/times/reference
     # remain associated as photometry or explicit no-solution members.
     valid=np.flatnonzero(quality & np.isfinite(ra+dec) & (abs(dec)<=90))
     if not len(valid):
-        return members,histories,ledger,set()
+        return members,histories,ledger,set(),competing
     uv=coordinates(ra[valid],dec[valid])
     tree=cKDTree(uv)
     old=used[valid]>=0
@@ -205,7 +222,7 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
     remaining=np.flatnonzero(used<0)
     if len(remaining):
         ledger.append(("excluded_bad_or_unusable_position",remaining,None))
-    return members,histories,ledger,suspect
+    return members,histories,ledger,suspect,competing
 
 
 def fit_row(ix,arrays,models):
@@ -309,7 +326,7 @@ def one(task):
     xyz=coordinates(ra,dec)
     true_core=inside(ra,dec,entry["spec"])
     arrays=(survey,component,gid,xy,time,cov,raw_cov,seasons,nights,group)
-    tracks,history,issues,suspect=associate(base,index,d,archive,source_receipts,good,ra,dec,obs)
+    tracks,history,issues,suspect,competing=associate(base,index,d,archive,source_receipts,good,ra,dec,obs)
     ids=d.detection_id.to_numpy()
     morphology=frame.morphology.to_numpy(float)
     counters=Counter()
@@ -328,7 +345,7 @@ def one(task):
             priors=history[track]
             # A shared historical track is stronger evidence than a static
             # isolated discovery; neither relaxes per-visit bad flags.
-            unresolved=not priors and len(set(obs[ix]))<len(ix)
+            unresolved=track in competing or (not priors and len(set(obs[ix]))<len(ix))
             all_ids=ids[ix].tolist()
             if unresolved:
                 errors.append(("unresolved_identity",ix,None))
@@ -344,6 +361,8 @@ def one(task):
             if track in suspect: source_flags.append("crowded")
             if len(vi) and (err[vi]>200).any(): source_flags.append("large_native_uncertainty")
             if len(priors): source_flags.append("prior_membership")
+            if any(p.startswith("bounded_motion:") for p in priors):
+                source_flags.append("bounded_motion_candidate")
             if len(unique)>1:
                 source_flags.append("multi_reference_component")
                 status="reference_component_ambiguous"

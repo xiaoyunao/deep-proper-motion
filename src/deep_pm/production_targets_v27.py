@@ -1,13 +1,15 @@
 """Generate checkpointed physical-source claims from the adopted reference."""
 import argparse
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import faulthandler
 from functools import lru_cache
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import resource
+import sys
 from time import monotonic
 
 import numpy as np
@@ -159,12 +161,10 @@ def historical_members(source_receipts,detindex,core):
                     yield ix,row.member_key
 
 
-def tie_functions(base,index,d,archive,visited):
-    ids=d.detection_id.to_numpy()
+def tie_functions(base,index,d,visited,record):
     used=np.full(len(d),-1,dtype=np.int64)
     histories=[]
     members=[]
-    ambiguous=[]
     competing=set()
     for ix,prior in historical_members(visited,d.index,registry(base/"v2.4/joint")[0][index]["core"]):
         existing=np.unique(used[ix])
@@ -174,22 +174,22 @@ def tie_functions(base,index,d,archive,visited):
                 if prior not in histories[previous[0]]:
                     histories[previous[0]].append(prior)
             else:
-                ambiguous.append(("competing_previous_claim",ix,prior))
+                record("competing_previous_claim",ix,prior)
                 competing.update(previous.tolist())
             continue
         used[ix]=len(members)
         members.append(ix.tolist())
         histories.append([prior])
-    return used,members,histories,ambiguous,competing
+    return used,members,histories,competing
 
 
-def associate(base,index,d,archive,visited,quality,ra,dec,obs):
-    used,members,histories,ledger,competing=tie_functions(base,index,d,archive,visited)
+def associate(base,index,d,visited,quality,ra,dec,obs,record):
+    used,members,histories,competing=tie_functions(base,index,d,visited,record)
     # Search only usable sky coordinates. Unknown errors/times/reference
     # remain associated as photometry or explicit no-solution members.
     valid=np.flatnonzero(quality & np.isfinite(ra+dec) & (abs(dec)<=90))
     if not len(valid):
-        return members,histories,ledger,set(),competing,set()
+        return members,histories,set(),competing,set()
     uv=coordinates(ra[valid],dec[valid])
     tree=cKDTree(uv)
     old=used[valid]>=0
@@ -199,21 +199,25 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
     phot_conflict=set()
     is_r=d.band.eq("r").to_numpy()
     candidates=valid[~old]
-    tree_old=cKDTree(uv[old])
     if old.any() and len(candidates):
-        overlap=tree_old.query_ball_point(uv[~old],tighter)
+        tree_old=cKDTree(uv[old])
+        candidate_positions=uv[~old]
         a=valid[old]
         extra={}
-        for ix,links in zip(candidates,overlap):
-            owners=np.unique(used[a[links]]) if len(links) else []
-            if len(owners)==1:
-                slot=int(owners[0])
-                extra.setdefault(slot,[]).append(ix)
-            elif len(owners)>1:
-                suspect.update(int(x) for x in owners)
-                if is_r[ix]:
-                    phot_conflict.update(int(x) for x in owners)
-                ledger.append(("ambiguous_supplement",np.r_[ix,a[np.asarray(links,dtype=int)]],None))
+        # Bound neighbor-list memory without capping or changing candidate order.
+        for start in range(0,len(candidates),2048):
+            stop=start+2048
+            overlap=tree_old.query_ball_point(candidate_positions[start:stop],tighter)
+            for ix,links in zip(candidates[start:stop],overlap):
+                owners=np.unique(used[a[links]]) if len(links) else []
+                if len(owners)==1:
+                    slot=int(owners[0])
+                    extra.setdefault(slot,[]).append(ix)
+                elif len(owners)>1:
+                    suspect.update(int(x) for x in owners)
+                    if is_r[ix]:
+                        phot_conflict.update(int(x) for x in owners)
+                    record("ambiguous_supplement",np.r_[ix,a[np.asarray(links,dtype=int)]])
         for slot,proposal in extra.items():
             visits=set(obs[members[slot]])
             by_exposure={}
@@ -227,7 +231,7 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
                     suspect.add(slot)
                     if np.any(is_r[ix]):
                         phot_conflict.add(slot)
-                    ledger.append(("multiple_supplements_same_exposure",np.asarray(ix),None))
+                    record("multiple_supplements_same_exposure",np.asarray(ix))
     # Process the physical detection order rather than the CSV's row order.
     # Different simultaneous detections retain independent membership.
     indexes=np.flatnonzero(used[valid]<0)
@@ -245,7 +249,7 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
             cluster=available.tolist()
             used[available]=slot
             suspect.add(slot)
-            ledger.append(("ambiguous_new_association",available,None))
+            record("ambiguous_new_association",available)
             histories.append([])
             members.append(cluster)
             continue
@@ -256,8 +260,8 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
         members.append(available.tolist())
     remaining=np.flatnonzero(used<0)
     if len(remaining):
-        ledger.append(("excluded_bad_or_unusable_position",remaining,None))
-    return members,histories,ledger,suspect,competing,phot_conflict
+        record("excluded_bad_or_unusable_position",remaining)
+    return members,histories,suspect,competing,phot_conflict
 
 
 def fit_row(ix,arrays,models):
@@ -439,24 +443,36 @@ def one(task):
     xyz=coordinates(ra,dec)
     true_core=inside(ra,dec,entry["spec"])
     arrays=(survey,component,gid,xy,time,cov,raw_cov,seasons,nights,group)
-    tracks,history,issues,suspect,competing,phot_conflict=associate(base,index,d,archive,source_receipts,good,ra,dec,obs)
     ids=d.detection_id.to_numpy()
     morphology=frame.morphology.to_numpy(float)
     band=frame.band.to_numpy(str)
     instrument=frame.instrument.to_numpy(str)
     counters=Counter()
     phot_unknown_finite=0
-    started=monotonic()
     temp=members.with_suffix(".part")
-    errors=[]
-    with pq.ParquetWriter(temp,SCHEMA,compression="zstd") as writer:
+    ledger_temp=ledger.with_suffix(".part")
+    with (pq.ParquetWriter(ledger_temp,LEDGER,compression="zstd") as ledger_writer,
+          pq.ParquetWriter(temp,SCHEMA,compression="zstd") as writer):
+        rows=[]
+
+        def record(reason,ix,key=None):
+            for start in range(0,len(ix),4096):
+                rows.append(dict(origin=name,reason=reason,ids=ids[ix[start:start+4096]].tolist(),
+                                 related_source=key))
+                if len(rows)>=2048:
+                    ledger_writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
+                    rows.clear()
+
+        tracks,history,suspect,competing,phot_conflict=associate(
+            base,index,d,source_receipts,good,ra,dec,obs,record)
+        started=monotonic()
         buffer=[]
         for track,raw in enumerate(tracks):
             ix=np.asarray(raw,int)
             if not true_core[ix].any():
                 continue
             if not good[ix].any():
-                errors.append(("excluded_native_bad",ix,None))
+                record("excluded_native_bad",ix)
                 counters["excluded_native_bad"]+=1
                 continue
             known=np.isfinite(ra[ix]+dec[ix])
@@ -467,14 +483,14 @@ def one(task):
             unresolved=track in competing or (not priors and len(set(obs[ix]))<len(ix))
             all_ids=ids[ix].tolist()
             if unresolved:
-                errors.append(("unresolved_identity",ix,None))
+                record("unresolved_identity",ix)
                 counters["unresolved_identity"]+=1
                 continue
             kept=source_photometry(photo,ix,vi)
             if track in phot_conflict and kept["select_mag"] is None:
                 kept["mag_status"]="ambiguous_r_identity"
             if kept["select_mag"] is not None and kept["select_mag"]>=23.5:
-                errors.append(("r_at_least_23_5",ix,member_key(all_ids)))
+                record("r_at_least_23_5",ix,member_key(all_ids))
                 counters["r_at_least_23_5"]+=1
                 continue
             unique=np.unique(component[vi])
@@ -502,7 +518,7 @@ def one(task):
                     status="numerical_time_rank"
             if status!="finite":
                 if not known.any():
-                    errors.append((status,ix,None))
+                    record(status,ix)
                     counters[status]+=1
                     continue
                 v=xyz[ix][known].sum(axis=0)
@@ -516,7 +532,7 @@ def one(task):
             owner=name if inside(row["ra_deg"],row["dec_deg"],entry["spec"]) else indexed_owner(
                 row["ra_deg"],row["dec_deg"],owner_index(root))
             if owner!=name:
-                errors.append(("outside_footprint" if owner is None else "transfer_owner",ix,member_key(all_ids)))
+                record("outside_footprint" if owner is None else "transfer_owner",ix,member_key(all_ids))
             late=morphology[ix][ns[ix]]
             late=late[np.isfinite(late)&(late>=0)&(late<=1)]
             types=morphology[ix][~ns[ix]]
@@ -541,21 +557,10 @@ def one(task):
                 buffer.clear()
         if buffer:
             writer.write_table(pa.Table.from_pylist(buffer,schema=SCHEMA))
-    temp.replace(members)
-    temp=ledger.with_suffix(".part")
-    with pq.ParquetWriter(temp,LEDGER,compression="zstd") as writer:
-        rows=[]
-        for reason,ix,key in issues+errors:
-            # Keep batches bounded even if an origin has many bad positions.
-            for start in range(0,len(ix),4096):
-                rows.append(dict(origin=name,reason=reason,ids=ids[ix[start:start+4096]].tolist(),
-                                 related_source=key))
-            if len(rows)>=2048:
-                writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
-                rows.clear()
         if rows:
-            writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
-    temp.replace(ledger)
+            ledger_writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
+    temp.replace(members)
+    ledger_temp.replace(ledger)
     usage=resource.getrusage(resource.RUSAGE_SELF)
     io_end=process_io()
     note=dict(ticket=ticket["sha256"], origin=name,reference_groups=observed,reference=reference,model=model_sha,
@@ -576,6 +581,14 @@ def one(task):
 def main_group_names(base):
     p=base/"v2.7/main-production/graph/private_group_components.parquet"
     return set(pd.read_parquet(p,columns=["group"])["group"])
+
+
+def diagnostic_origin(task):
+    faulthandler.dump_traceback_later(240,repeat=True)
+    try:
+        return one(task)
+    finally:
+        faulthandler.cancel_dump_traceback_later()
 
 
 def run(base,archive,start,stop,workers,benchmark,small=False):
@@ -616,8 +629,24 @@ def run(base,archive,start,stop,workers,benchmark,small=False):
     if small:
         main_group_names(base)
     started=monotonic()
+    receipts={}
+    failures=[]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        receipts=[r for r in pool.map(one,[(base,i,archive,small) for i in ids],chunksize=1) if r is not None]
+        work=diagnostic_origin if benchmark else one
+        futures={pool.submit(work,(base,i,archive,small)):i for i in ids}
+        for future in as_completed(futures):
+            index=futures[future]
+            try:
+                result=future.result()
+            except Exception as exc:
+                failures.append(entries[index]["core"])
+                print(f"Origin {failures[-1]} failed: {exc!r}",file=sys.stderr,flush=True)
+            else:
+                if result is not None:
+                    receipts[index]=result
+    if failures:
+        raise RuntimeError(f"{len(failures)} origins failed; successful origin receipts remain available")
+    receipts=[receipts[i] for i in sorted(receipts)]
     stage=base/"v2.7/public"
     name="v27_production_small_origins_summary.json" if small else "v27_production_first_partitions_summary.json" if benchmark else f"v27_production_origins_{start}_{stop}_summary.json"
     save_json(stage/name,dict(origins=len(receipts),records=sum(r["records"] for r in receipts),

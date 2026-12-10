@@ -29,14 +29,15 @@ def sustained_rates(public):
     rates=[]
     for line in account:
         job,state,elapsed,written,*_=line.split("|")
-        if job not in waves or state!="COMPLETED":
+        if job not in waves or state not in ("COMPLETED","FAILED"):
             continue
         resources=dict(kv.split("=",1) for kv in written.split(","))
         hours=int(elapsed)*int(resources["billing"])/(3600*256)
         if hours<=0:
             raise ValueError("A completed source wave lacks its actual billing denominator")
         r=waves[job]
-        rates.append(dict(workers=r["workers"],fresh_origins=r["fresh_origins"],
+        rates.append(dict(state=state,workers=r["workers"],fresh_origins=r["fresh_origins"],
+                          failed_origins=r.get("failed_origins",0),
                           input_bytes=r["fresh_input_bytes"],cpu_seconds=r["fresh_cpu_seconds"],
                           node_hours=hours,origins_per_node_hour=r["fresh_origins"]/hours,
                           cpu_seconds_per_node_hour=r["fresh_cpu_seconds"]/hours))
@@ -75,26 +76,29 @@ def run(base,scope="ready"):
     report=base/"v2.7/public"
     fp=report/f"v27_production_area_{scope}_summary.json"
     sc=report/f"v27_production_science_{scope}_summary.json"
-    base_fit=read(report/"v27_production_first_partitions_summary.json")
+    first=report/"v27_production_first_partitions_summary.json"
+    base_fit=read(first) if first.is_file() else {}
     rates=sustained_rates(report)
     speed=(sum(r["cpu_seconds"] for r in rates)/sum(r["node_hours"] for r in rates)/3600 if rates else
-           base_fit.get("fresh_cpu_seconds",base_fit["cpu_seconds"])/base_fit["wall_seconds"])
+           base_fit.get("fresh_cpu_seconds",base_fit.get("cpu_seconds",0.))/max(1.,base_fit.get("wall_seconds",0.)))
     estimated=0.
     bytes_out=0.
     unknown=[]
     for kind,g in groups.items():
         g["remaining"]=g["total"]-g["retained"]
         g["remaining_bytes"]=g["bytes"]-g["measured_bytes"]
-        if not g["measured_bytes"] or speed<=0:
+        if not g["measured_bytes"]:
             unknown.append(kind)
+            continue
+        if speed<=0:
             continue
         g["projected_remaining_cpuseconds"]=g["remaining_bytes"]*g["cpusec"]/g["measured_bytes"]
         g["projected_remaining_bytes_out"]=g["remaining_bytes"]*g["output_bytes"]/g["measured_bytes"]
         estimated+=g["projected_remaining_cpuseconds"]/speed/3600
         bytes_out+=g["projected_remaining_bytes_out"]
     save_json(report/"v27_production_capacity_summary.json",dict(strata=groups,measured_effective_cpus=speed,
-              projected_source_node_hours_at_benchmark_rate=None if unknown else estimated,
-              projected_remaining_source_bytes_at_benchmark_rate=None if unknown else bytes_out,
+              projected_source_node_hours_at_benchmark_rate=None if unknown or speed<=0 else estimated,
+              projected_remaining_source_bytes_at_benchmark_rate=None if unknown or speed<=0 else bytes_out,
               unmeasured_strata=unknown, actual_retained_closure=c["summary"],area_seconds=read(fp)["seconds"] if fp.exists() else None,
               readout_seconds=read(sc)["elapsed_seconds"] if sc.exists() else None,
               area_sha=digest(fp) if fp.exists() else None,science_sha=digest(sc) if sc.exists() else None,

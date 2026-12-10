@@ -8,11 +8,13 @@ The user accepts the current galaxy selection. Execute [the integrated task](doc
 4. Adopt one consistent complete reference/model, perform one source update, close all identities, and expose one main table.
 5. Read out full-footprint/faint-star/QSO/galaxy results, mode-dependent uncertainty and paper figures from that table; answer all user questions in the scientific report.
 
-Existing total authorization: 40 billed CPU node-hours. Actual used 23.3180186632; balance 16.6819813368 including >=2 for delivery. +7 is a proposal. First production partitions provide measured complete-cost forecasting and remain reusable. Continue authorized work; a necessary resource request gives completed outputs and the priced remaining delivery.
+The quality-corrected base is frozen. The final candidate consumed 0.957222 billed CPU node-hours and lacked support for the complete prospective PM endpoint. The main physical graph is repaired and exported. The point solution, disjoint draw jobs, reference assembly and retained production benchmark are in the active Slurm chain. [Science and adoption record](reports/experiment_A_v2.7_integrated_production.md)
+
+The authorized cumulative budget is 40 billed CPU node-hours with at least two reserved for delivery. The audited starting charge was 23.3180186632. Reconcile active and terminal parents before dispatch. The +7 proposal awaits an actual remaining-work forecast. Retain production origins and readout by their signatures, then close the full owner ledger and publish from one adopted table.
 
 ---
 
-## v2.7 当前状态
+## v2.7 科学审阅前的状态
 
 冻结成员稳健对照、独立光谱纯度、三个完整小分量及真实成员追溯均已完成。保留基础 C0 位置模型及原参考延展性定义，不采用 DCR 或 Pal 5 色筛。四个分量均有原生坏位；全域更新需要重新核定整个分量和关联源。累计实计 23.318/40，余额 16.682 含交付预留 2。当前无待跑的 v2.7 分配。最终唯一主表、同口径足迹和论文图等待预算批准后的单次统一重放。[科学报告](reports/experiment_A_v2.7_unified_main.md)
 

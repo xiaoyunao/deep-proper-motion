@@ -1,0 +1,78 @@
+{
+  "input": {
+    "v27_final_dcr_summary.json": "077c890397d881b8bd6446a26edc32f7e788de1de19b72ef6103a8a49c041236"
+  },
+  "output": {
+    "dcr_held_geometry.pdf": "ef5c77120242f7b7cf9eaa95a9c400863c99f60ab78a8887441d7f4ceef42ee7",
+    "dcr_held_geometry.png": "1a69252626ec2b512316ff73b5a9ec333adc644d594c52f76ce3430a028b23cc"
+  },
+  "panels": {
+    "APO/r": {
+      "count": 3221,
+      "slope": {
+        "beta": -15.366244024008102,
+        "domain": [
+          -0.02817058563232422,
+          1.0859591484069806
+        ],
+        "pivot": 0.4235982894897461,
+        "null": {
+          "held_visits": 3221,
+          "independent_groups": 78,
+          "directional_slope": -24.734979455318257
+        },
+        "physical": {
+          "held_visits": 3221,
+          "independent_groups": 78,
+          "directional_slope": -4.72317828651145
+        }
+      },
+      "base_density_visible": 2803
+    },
+    "DECam/g": {
+      "count": 641,
+      "slope": {
+        "beta": -29.657748426131818,
+        "domain": [
+          0.2946119308471697,
+          2.6606618881225583
+        ],
+        "pivot": 1.1487483978271484,
+        "null": {
+          "held_visits": 641,
+          "independent_groups": 36,
+          "directional_slope": -25.771024793392613
+        },
+        "physical": {
+          "held_visits": 641,
+          "independent_groups": 36,
+          "directional_slope": 0.6753937201331616
+        }
+      },
+      "base_density_visible": 544
+    },
+    "DECam/r": {
+      "count": 2108,
+      "slope": {
+        "beta": -9.30777329421352,
+        "domain": [
+          0.3067665100097656,
+          2.935770034790039
+        ],
+        "pivot": 1.3166828155517614,
+        "null": {
+          "held_visits": 2108,
+          "independent_groups": 46,
+          "directional_slope": -3.488175277034947
+        },
+        "physical": {
+          "held_visits": 2108,
+          "independent_groups": 46,
+          "directional_slope": 3.971802678055216
+        }
+      },
+      "base_density_visible": 1936
+    }
+  },
+  "scope": "Registered APO r and DECam g/r on held physical references and observing groups. The paired position diagnostic is separate from the frozen catalogue adoption decision. Grey density shows the base. Line segments show directional no-intercept slopes over the central 95% of the displayed baseline histogram, points are bin medians with >=20 measurements. Figure is a conditional held-night position comparison; candidate proper motions assessed separately."
+}

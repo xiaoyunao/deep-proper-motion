@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 
-def run(base,archive,workers):
+def run(base,archive,workers,small=False):
     log=base/"v2.7/logs"
     public=base/"v2.7/public"
     job=os.environ["SLURM_JOB_ID"]
@@ -17,6 +17,10 @@ def run(base,archive,workers):
         with (log/f"{module}-{job}.log").open("a") as f:
             subprocess.run([sys.executable,"-um","deep_pm."+module,*map(str,args)],check=True,
                            env=env,stdout=f,stderr=subprocess.STDOUT)
+    if small:
+        invoke("production_reference_v27","small")
+        invoke("production_targets_v27",archive,"--workers",workers,"--small")
+        return
     if not (public/"v27_production_first_partitions_summary.json").is_file():
         invoke("production_targets_v27",archive,"--workers",workers,"--benchmark")
     invoke("production_closure_v27","ready")
@@ -35,5 +39,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
     p.add_argument("--workers",type=int,default=20)
+    p.add_argument("--small",action="store_true")
     a=p.parse_args()
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.workers)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.workers,a.small)

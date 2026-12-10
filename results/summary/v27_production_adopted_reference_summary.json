@@ -1,0 +1,109 @@
+{
+  "reference_sha256": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "adopted_model_sha256": "4ae3500fb0a481f4d108c4b3864de98d6da9af766d1cb25641f186d47d6f814b",
+  "components": [
+    {
+      "previous_component": 0,
+      "groups": 166106,
+      "measurements": 609329132,
+      "training_identities": 31646415,
+      "numeric": "0f1f2b39c1ddd83d29db741959865b9c6f133f73b5da19a38b99b07731285a14",
+      "solution": "6ae474fd48d4f0c088a609565f996917e97bcb394aae6450bca945d810066f3a",
+      "graph": "d938d021885dcff562a825614a88f84ec5fd84ebd648c4bbfef7c5699df2e6cc",
+      "plane_se_p16_p50_p84": [
+        [
+          1.2177289162807756,
+          1.2247901895704543
+        ],
+        [
+          2.226596628895977,
+          2.21656120332154
+        ],
+        [
+          4.382895540060867,
+          4.38481718648861
+        ]
+      ],
+      "recorded_assembly_seconds": 69.50838985100563,
+      "reference_nsc_group_count": 161740
+    },
+    {
+      "previous_component": 1,
+      "groups": 34,
+      "measurements": 19353,
+      "training_identities": 1685,
+      "numeric": "3f695bb7b7719420ae6a4ccd92fb068b6b122b7e0f870970d465a3c3e1fbe52e",
+      "solution": "b28252459eef2534714abde4dc895f1eaafe2582d9c6da30a6251d20bd934605",
+      "graph": "1b4a7740ea615cbf1401e9d654601610e7c7f694d8d1a58ce2cae473b839c03e",
+      "plane_se_p16_p50_p84": [
+        [
+          1.4960081463720694,
+          1.4292182940342293
+        ],
+        [
+          5.161497494147383,
+          4.597747996075272
+        ],
+        [
+          8.893986367644706,
+          9.953178308943901
+        ]
+      ],
+      "recorded_assembly_seconds": 3.084461990001728,
+      "reference_nsc_group_count": 24
+    },
+    {
+      "previous_component": 2,
+      "groups": 18,
+      "measurements": 823,
+      "training_identities": 282,
+      "numeric": "a7f8611abd123288f8744fed835c7bcca13218c39fa644eebb4354e88e7a13fd",
+      "solution": "ffc7d0ae0d54380110fe9faac5cbc436bbf1dd62feada2cdb4b843123301efa6",
+      "graph": "a23788fa70fae97abd2cf0e207656afd957ed16b3758ddabceb789e3a2ed261f",
+      "plane_se_p16_p50_p84": [
+        [
+          9.601538471614704,
+          11.446449608447374
+        ],
+        [
+          19.8336913813133,
+          23.408282226066028
+        ],
+        [
+          28.6817144912527,
+          34.80327352227203
+        ]
+      ],
+      "recorded_assembly_seconds": 0.3144215670035919,
+      "reference_nsc_group_count": 8
+    },
+    {
+      "previous_component": 3,
+      "groups": 300,
+      "measurements": 49291,
+      "training_identities": 6180,
+      "numeric": "784f71e898c079ac6df7f96d4ed0b361f84d2b1940716b68f398c754c307d238",
+      "solution": "23116e554fe2cb895fc32a0e3cf427537f91809241d62a308559a2bc545e9930",
+      "graph": "5d48b2e46c2368c767e4c54c9d5341860788b8d92b97f30020ad516efdeef128",
+      "plane_se_p16_p50_p84": [
+        [
+          3.8009571241961315,
+          3.791848728562203
+        ],
+        [
+          4.9024899309781205,
+          4.930913786015121
+        ],
+        [
+          7.519223507290308,
+          7.384248078322867
+        ]
+      ],
+      "recorded_assembly_seconds": 0.595978921992355,
+      "reference_nsc_group_count": 294
+    }
+  ],
+  "total_groups": 166458,
+  "draws_per_component": 48,
+  "convention": "ICRS axis floor 50mas once; synchronized native source bootstrap; one solution per physical group"
+}

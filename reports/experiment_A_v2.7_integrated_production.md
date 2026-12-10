@@ -55,3 +55,7 @@
 读回使用 0.05° 原生扫描与 CCD 积分，两种机会面积可以重叠。当前 33 块不覆盖既定 HLC 或 GPS1+ 验证机会。全域科学判断仍使用共同参考就绪后的实际足迹和独立外部样本。[来源回执](../results/summary/v27_production_small_origins_summary.json) · [成员闭合](../results/summary/v27_production_closure_detached_summary.json) · [面积](../results/summary/v27_production_area_detached_summary.json) · [科学读回](../results/summary/v27_production_science_detached_summary.json)
 
 单巡天极短观测时基会使参考历元的形式外推变得非常弱。实际有 29,074 个已闭合源的形式位置落在登记足迹外，其中 28,998 个 NSC-only 有限解的时基短于一天。这些源保留在同一主表，标记为形式位置超出足迹，以观测来源记账。它们的观测时基、拟合状态和协方差仍能追溯。有限值数目应按观测方式解释，高速候选验证采用上节已登记的双巡天观测组。
+
+## 全登记范围的几何机会
+
+对 18,110 个已登记来源的真实 SDSS 扫描、NSC CCD、物理组时刻及修复后的参考图，用 0.05° 网格积分。新版口径下，同一参考分量的联合时基几何机会为 **12,821.13 deg²**，其中 **12,779.81 deg²** 具备联合多历元机会。单独可由 NSC 和 SDSS 提供有效时间约束的区域分别为 14,149.09 和 6,093.80 deg²。机会面积可重叠。新版参考组保留有限校准的实际观测，用源协方差记录参考误差；旧 12,411.97 deg² 掩膜仍用于明确定义的历史对照。新面积描述测量机会，最终源产出及科学质量由完整主表读回。[全登记范围几何回执](../results/summary/v27_production_area_registered_summary.json)

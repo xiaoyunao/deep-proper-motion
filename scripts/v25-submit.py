@@ -32,8 +32,8 @@ def submit(work, cpus, gib, minutes, name, launcher_args, final, after, *,
             if not match:
                 raise ValueError("Cannot verify available PScratch blocks and inodes")
             used,limit,files,file_limit=map(int,match.groups())
-            gib,inodes=required_free
-            if limit-used<gib*1024**2 or file_limit-files<inodes:
+            free_gib,inodes=required_free
+            if limit-used<free_gib*1024**2 or file_limit-files<inodes:
                 raise ValueError("Insufficient headroom for the registered final readback")
         if after and not all(job in usage for job in after):
             raise ValueError("Dependency must already be in this stage's allocation ledger")

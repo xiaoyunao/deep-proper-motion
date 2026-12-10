@@ -1,0 +1,80 @@
+{
+  "file": "0856f24aa8e2d79fea5cdacdcc0f38d4e5a77b6013e021785fe6cc74dcf0345b",
+  "original_sources": 984,
+  "external_sources": 128,
+  "counts": [
+    {
+      "sample": "GPS1+",
+      "mag_bin": 21,
+      "held_origin": false,
+      "count": 4647
+    },
+    {
+      "sample": "GPS1+",
+      "mag_bin": 21,
+      "held_origin": true,
+      "count": 1221
+    },
+    {
+      "sample": "GPS1+",
+      "mag_bin": 22,
+      "held_origin": false,
+      "count": 256
+    },
+    {
+      "sample": "GPS1+",
+      "mag_bin": 22,
+      "held_origin": true,
+      "count": 17
+    },
+    {
+      "sample": "HLC",
+      "mag_bin": 21,
+      "held_origin": false,
+      "count": 111894
+    },
+    {
+      "sample": "HLC",
+      "mag_bin": 21,
+      "held_origin": true,
+      "count": 93
+    },
+    {
+      "sample": "HLC",
+      "mag_bin": 22,
+      "held_origin": false,
+      "count": 16523
+    },
+    {
+      "sample": "HLC",
+      "mag_bin": 22,
+      "held_origin": true,
+      "count": 9
+    },
+    {
+      "sample": "QSO",
+      "mag_bin": 21,
+      "held_origin": false,
+      "count": 38425
+    },
+    {
+      "sample": "QSO",
+      "mag_bin": 21,
+      "held_origin": true,
+      "count": 4190
+    },
+    {
+      "sample": "QSO",
+      "mag_bin": 22,
+      "held_origin": false,
+      "count": 8433
+    },
+    {
+      "sample": "QSO",
+      "mag_bin": 22,
+      "held_origin": true,
+      "count": 637
+    }
+  ],
+  "scope": "Unique source slot per validation catalogue, excluding C0 training-member overlaps. Each published catalogue retains its own denominator."
+}

@@ -12,7 +12,7 @@ from .astrometry import project,unproject,years
 from .color_trial_v26 import registration
 from .continuous_reference import verify_directory
 from .coordinate_metric import projected_covariance,native_covariance,fit_vector_motion,reference_covariance,forward_jacobian
-from .exposure_catalogues import coordinates
+from .exposure_catalogues import coordinates,inside
 from .full_coordinate_catalogue import member_key
 from .full_coordinate_sources import component_map
 from .held_sky_v26 import calibration
@@ -48,7 +48,7 @@ def raw_errors(frame,source):
     return n
 
 
-def one(base,entry,archive):
+def one(base,entry,archive,whole=False):
     start=monotonic()
     cpu=process_time()
     source=Path(entry["source"])
@@ -61,6 +61,8 @@ def one(base,entry,archive):
     center=coordinates([ra],[dec])[0]
     radius=.065
     def inner(ra,dec,rad):
+        if whole:
+            return inside(np.asarray(ra),np.asarray(dec),spec,halo=.004 if rad>radius else 0)
         return coordinates(ra,dec)@center>=np.cos(np.deg2rad(rad))
     d=pd.concat([c[inner(c.ra_deg,c.dec_deg,radius+.004)] for c in pd.read_csv(source/"detections.csv",chunksize=200000,low_memory=False)],ignore_index=True)
     if not len(d):
@@ -153,12 +155,12 @@ def one(base,entry,archive):
                 legacy_error_limit_exceeded=bool((err[ix]>200).any()),shape=f.morphology.iloc[ix].tolist(),
                 native_flags=f.quality_flags.iloc[ix].astype(str).tolist(),position=state["position_deg"] if state else sky[seed],
                 pm=state["pm_icrs_masyr"] if state else None,cov4=np.asarray(state["covariance"]).ravel().tolist() if state else None))
-    out=base/"v2.7/target_trial"
+    out=base/("v2.7/full_core_trial" if whole else "v2.7/target_trial")
     out.mkdir(exist_ok=True)
     path=out/(entry["core"]+".parquet")
     frame=pd.DataFrame(result)
     frame.to_parquet(path,index=False)
-    return dict(rows=len(frame),finite=sum(r["pm"] is not None for r in result),counts=dict(Counter(r["mode"] for r in result)),
+    return dict(input_bytes=(source/"detections.csv").stat().st_size,output_bytes=path.stat().st_size,rows=len(frame),finite=sum(r["pm"] is not None for r in result),counts=dict(Counter(r["mode"] for r in result)),
         unknown_mag=sum(r["select_mag"] is None for r in result),target_detections=len(d),unmapped_groups=int(d.component.isna().sum()),restored_errors=restored,
         conflicts=conflicts,output=digest(path),cpu_seconds=process_time()-cpu,seconds=monotonic()-start)
 
@@ -169,10 +171,14 @@ if __name__=="__main__":
     from concurrent.futures import ProcessPoolExecutor
     p=argparse.ArgumentParser()
     p.add_argument("archive",type=Path)
+    p.add_argument("--cost",action="store_true")
     a=p.parse_args()
     base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
     e=sorted(registration(read(base/"v2.4/joint/registration/private_full_coordinate_plan.json")["cores"]),key=lambda e:order(e["core"]))[:16]
+    if a.cost:
+        e.sort(key=lambda entry:(Path(entry["source"])/"detections.csv").stat().st_size)
+        e=[e[i] for i in [1,5,9,13]]
     with ProcessPoolExecutor(max_workers=8) as pool:
-        result=list(pool.map(one,[base]*len(e),e,[a.archive]*len(e)))
-    save_json(base/"v2.7/public/v27_unified_target_trial_summary.json",dict(origins=len(e),registered_radius_deg=.065,records=result,
-        scope="Fixed central disks, frozen C0, trial of target admission and conditional errors. Cross-core closure and training-source cross-covariance are pending."))
+        result=list(pool.map(one,[base]*len(e),e,[a.archive]*len(e),[a.cost]*len(e)))
+    save_json(base/("v2.7/public/v27_full_core_cost_summary.json" if a.cost else "v2.7/public/v27_unified_target_trial_summary.json"),dict(origins=len(e),whole_core=a.cost,registered_radius_deg=None if a.cost else .065,records=result,
+        scope="Registered geometry, frozen C0, trial of target admission and conditional errors. Cross-core closure and training-source cross-covariance are pending."))

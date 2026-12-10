@@ -1,0 +1,29 @@
+{
+  "graph": "925ab313d3f4d505890ac5a3cc9213dda99d6fe379ec8bb400b142167cd6a02a",
+  "groups_varied": 1,
+  "training_objects": 21,
+  "measured_objects": 21,
+  "observations": 3133,
+  "draws": 48,
+  "conditional_pm_variance_ratio_p16_p50_p84": [
+    [
+      0.9908935631598794,
+      0.9913544392323742
+    ],
+    [
+      0.9950133165760421,
+      0.9943766831738263
+    ],
+    [
+      0.99791480254514,
+      0.9977127243623698
+    ]
+  ],
+  "draw_identity_max_masyr": 5.329070518200751e-15,
+  "zero_response_max_masyr": 0.0,
+  "false_shift_from_subtracting_point_p50_p90_masyr": [
+    1.1978729321960493,
+    2.1050035699365077
+  ],
+  "scope": "Fixed surrounding group offsets, largest-supported early physical group in the registered 16 origins; Gaussian calibration linearization and frozen target influence. Full-component cross terms require all coupled groups."
+}

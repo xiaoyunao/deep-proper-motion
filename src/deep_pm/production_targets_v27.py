@@ -78,7 +78,8 @@ EQUIVALENT_SUCCESSFUL_KERNELS=(
 PREVIOUS_STREAMED_KERNELS=("320ae961a9839204531c15f577b52e7a573e6b853770f245086315c21d17d706",
                            "b4faedea0f73c7cc44d407b878d541b255857eb670cfa8995bbe57faf14c345b",
                            "d0a96018efe884f9e34f402420f2e5253508f8beeff8fdfbf0377b4824b93dd7",
-                           "c49a65ebe9c23be39563308d7afc01cc6c6484ec5dd419b61e00b3df612e6fb1")
+                           "c49a65ebe9c23be39563308d7afc01cc6c6484ec5dd419b61e00b3df612e6fb1",
+                           "c922ceb7f0c4acd1d63914004d5f0b7c4cf2dc8e7a7eb35dcec698c70681b954")
 
 
 @lru_cache(maxsize=1)
@@ -691,7 +692,8 @@ def benchmark_origins(entries):
             for k,ix in strata.items()}
 
 
-def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark=False,dense_fit_workers=1):
+def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark=False,
+        dense_fit_workers=1,missing_under_gib=None):
     started=monotonic()
     entries,_=registry(base/"v2.4/joint")
     if small:
@@ -712,6 +714,11 @@ def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark
     folder=base/"v2.7/main-production/origins"
     folder.mkdir(exist_ok=True)
     reused={i for i in ids if (folder/(entries[i]["core"]+".json")).is_file()}
+    if missing_under_gib is not None:
+        sized=[((Path(entries[i]["source"])/"detections.csv").stat().st_size,i)
+               for i in ids if i not in reused]
+        ids=[i for size,i in sorted(sized) if size<=missing_under_gib*2**30]
+        registered={"recovery_range":ids}
     # Fork shares the large immutable reference draws and group arrays.
     context(base,small)
     owner_index(base/"v2.4/joint")
@@ -736,6 +743,8 @@ def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark
     receipts=[receipts[i] for i in sorted(receipts)]
     stage=base/"v2.7/public"
     name="v27_production_small_origins_summary.json" if small else "v27_production_first_partitions_summary.json" if benchmark else f"v27_production_origins_{start}_{stop}_summary.json"
+    if missing_under_gib is not None:
+        name=f"v27_production_origins_recovery_{os.environ['SLURM_JOB_ID']}_summary.json"
     save_json(stage/name,dict(origins=len(receipts),records=sum(r["records"] for r in receipts),
         detections=sum(r["detections"] for r in receipts), input_bytes=sum(r["source_bytes"] for r in receipts),
         cpu_seconds=sum(r["cpu_seconds"] for r in receipts), wall_seconds=monotonic()-started,
@@ -763,13 +772,17 @@ if __name__=="__main__":
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--benchmark",action="store_true")
     mode.add_argument("--small",action="store_true")
+    mode.add_argument("--missing-under-gib",type=float,
+                      help="Process uncheckpointed origins by size up to this input size in GiB")
     a=p.parse_args()
     if not os.getenv("SLURM_JOB_ID"):
         p.error("Use NERSC Slurm")
     if not 0<=a.start<a.stop<=18110 or not 1<=a.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
         p.error("Invalid source range or worker count for this allocation")
+    if a.missing_under_gib is not None and not 0<a.missing_under_gib<100:
+        p.error("Invalid recovery input size limit")
     if a.dense_fit_workers!=1 and (a.benchmark or a.small or a.workers!=1 or a.stop-a.start!=1
             or not 2<=a.dense_fit_workers<int(os.environ["SLURM_CPUS_PER_TASK"])):
         p.error("Dense fitting requires a single origin and sufficient allocated CPUs")
     run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.start,a.stop,a.workers,
-        a.benchmark,a.small,a.disjoint_benchmark,a.dense_fit_workers)
+        a.benchmark,a.small,a.disjoint_benchmark,a.dense_fit_workers,a.missing_under_gib)

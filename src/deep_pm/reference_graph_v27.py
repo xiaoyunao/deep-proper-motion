@@ -12,15 +12,19 @@ from .io import digest,save_json
 from .reference_visits_v26 import read
 
 
-def build(base, calibration_only=False):
+def build(base, calibration_only=False, prepare_main=False):
     old=base/"v2.4/joint"
     work=base/"v2.7"
-    output=work/("reference-cost/graph" if calibration_only else "adopted/graph")
+    folder = "main-production" if prepare_main else "reference-cost" if calibration_only else "adopted"
+    output=work/folder/"graph"
     output.mkdir(parents=True,exist_ok=True)
     decision=work/"decision.json"
     audit=work/"public/v27_full_reference_amendment_summary.json"
     costs=work/"public/v27_replay_cost_and_parity_summary.json"
-    if calibration_only:
+    if prepare_main:
+        selected = [0]
+        binding = dict(amendment=digest(audit), scoped_components=selected)
+    elif calibration_only:
         selected = [1, 2, 3]
         binding = dict(amendment=digest(audit), scoped_components=selected)
     else:
@@ -98,10 +102,26 @@ if __name__=="__main__":
         raise SystemExit("Use Slurm")
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--calibration-only",action="store_true")
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--calibration-only",action="store_true")
+    modes.add_argument("--prepare-main",action="store_true")
     args=parser.parse_args()
     base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
-    build(base, args.calibration_only)
+    build(base, args.calibration_only, args.prepare_main)
+    if args.prepare_main:
+        from .full_reference_graph import export_component
+        from time import monotonic
+        t=monotonic()
+        root=base/"v2.7/main-production"
+        graph=read(root/"graph/v22_global_graph_summary.json")
+        for comp in graph["components"]:
+            if comp["status"]=="ready":
+                export_component(root,comp["component"],"146GB",48)
+        save_json(base/"v2.7/public/v27_production_reference_input_summary.json",
+                  dict(graph=digest(root/"graph/v22_global_graph_summary.json"),components=[
+                      dict(component=c["component"],groups=c["groups"],measurements=c["measurements"],
+                           references=c["reference_sources"],status=c["status"])
+                      for c in graph["components"]],peeling=graph["peeling"], export_seconds=monotonic()-t))
     if args.calibration_only:
         from .full_reference_graph import export_component
         from .full_reference_run import solve

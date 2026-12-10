@@ -147,7 +147,15 @@ def hlc_opportunities(base):
     v=read(base/"v2.6/public/v26_stripe82_all_owners_summary.json")
     if digest(f)!=v["private_pairs"]:
         raise ValueError("Changed HLC opportunity set")
-    return pd.read_parquet(f,columns=["identity","r","ra","dec","pm_e","pm_n"])
+    targets=pd.read_parquet(f,columns=["identity","ra","dec"])
+    path=base/"v2.4/joint/assessment/s82/private_pairs.parquet"
+    if digest(path)!=v["hlc"]:
+        raise ValueError("Changed HLC competing-identity set")
+    stars=pd.read_parquet(path,columns=["identity","r","ra","dec","pm_e","pm_n",
+                                       "xiao_e","xiao_n","nsc_e","nsc_n"])
+    if stars.identity.duplicated().any() or targets.identity.duplicated().any() or not targets.identity.isin(stars.identity).all():
+        raise ValueError("HLC opportunity and competing identities do not close")
+    return targets,stars
 
 
 def stellar_positions(db,stars,gps_entries):
@@ -168,10 +176,9 @@ def stellar_positions(db,stars,gps_entries):
     db.unregister("external_footprints")
 
 
-def hcoords(db,stars,entries):
-    eligible=matcher.owns_spectrum(stars,entries)
+def hcoords(db,stars,eligible):
     out=[]
-    for segment in np.unique(np.floor(stars.ra[eligible]).to_numpy(int)):
+    for segment in np.unique(np.floor(eligible.ra).to_numpy(int)):
         candidate=stars.loc[abs((stars.ra-segment-.5+180)%360-180)<.51].reset_index(drop=True)
         if not len(candidate):
             continue
@@ -182,7 +189,10 @@ def hcoords(db,stars,entries):
     if not out:
         return pd.DataFrame()
     result=pd.concat(out,ignore_index=True)
-    return result[result.identity.isin(stars.identity[eligible])].drop_duplicates("identity")
+    result=result[result.identity.isin(eligible.identity)]
+    if len(result)!=len(eligible) or result.identity.duplicated().any():
+        raise ValueError("The HLC recovery readout changed its opportunity denominator")
+    return result
 
 
 def gps_registration(base,entries):
@@ -224,10 +234,19 @@ def stellar_stats(frame,mag):
         return []
     output=[]
     for value,g in frame.groupby("bin",observed=True):
-        output.append(dict(magnitude=str(value),opportunities=len(g),recover=binomial(g.matched.sum(),len(g)),
+        outcomes=dict(zip(("outside_radius","forward_competition","not_mutual","reverse_competition","invalid_catalogue_motion","matched"),
+                          np.bincount(g.state.to_numpy(),minlength=6).tolist()))
+        row=dict(magnitude=str(value),opportunities=len(g),recover=binomial(g.matched.sum(),len(g)),
                            shifted=binomial(g.shifted.sum(),len(g)),
+                           identity_outcomes=outcomes,
                            modes={k:science_stats(v.dm_e,v.dm_n) for k,v in g[g.matched].groupby("mode")},
-                           all_matched=science_stats(g.dm_e,g.dm_n)))
+                           all_matched=science_stats(g.dm_e,g.dm_n))
+        if "xiao_e" in g:
+            common=g.loc[g.matched].dropna(subset=["xiao_e","xiao_n","nsc_e","nsc_n"])
+            row["strict_three"]=dict(n=len(common),adopted=science_stats(common.dm_e,common.dm_n),
+                xiao=science_stats(common.xiao_e-common.pm_e,common.xiao_n-common.pm_n),
+                nsc=science_stats(common.nsc_e-common.pm_e,common.nsc_n-common.pm_n))
+        output.append(row)
     return output
 
 
@@ -283,10 +302,11 @@ def run(base,scope,workers):
         variance=db.sql(f"""SELECT mode, floor(r*2)/2 AS lower_r,count(*) AS n,{','.join(query)}
                        FROM master WHERE pm_e IS NOT NULL GROUP BY ALL""").fetchdf()
         checkpoint=monotonic()
-        stars=hlc_opportunities(base)
+        opportunities,stars=hlc_opportunities(base)
+        eligible=opportunities[matcher.owns_spectrum(opportunities,entries)]
         folder,registered,gps_entries=gps_registration(base,entries)
-        stellar_positions(db,stars if matcher.owns_spectrum(stars,entries).any() else stars.iloc[:0],gps_entries)
-        hlc=hcoords(db,stars,entries)
+        stellar_positions(db,stars if len(eligible) else stars.iloc[:0],gps_entries)
+        hlc=hcoords(db,stars,eligible)
         gps=gpscoords(db,base,folder,registered,gps_entries)
         stellar_scan=monotonic()-checkpoint
         high_motion=db.sql("""SELECT status,count(*) n FROM master

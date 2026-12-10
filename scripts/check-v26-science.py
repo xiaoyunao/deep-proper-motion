@@ -70,6 +70,18 @@ def verify(folder):
         for row in independent[label]["metrics"]:
             check(row["ground"]["n"]+row["withheld"],row["all_matches"],label+" spectral magnitude/mode")
             check(len({r["n"] for r in row["strict_three"].values()}),1,label+" strict same-source comparison")
+    joint=load("long_joint_qso")
+    check(joint["source"],independent["spectral_sha256"],"final map spectral pairing")
+    check(joint["roles"],independent["role_sha256"],"final map reference exclusion")
+    for name,g in joint["statistics"].items():
+        rows=[r for r in independent["expanded"]["metrics"] if r["magnitude"]==name.replace("_","-")
+              and r["mode"] in ("frozen_M0","added_long_joint")]
+        check(g["n"],sum(r["ground"]["n"] for r in rows),"long joint map parent")
+        for key,v in joint["strict_three"][name].items():
+            check(v["n"],sum(r["strict_three"][key]["n"] for r in rows),"pooled strict QSO")
+        cells=joint["spatial"][name]
+        if len({c["pixel"] for c in cells})!=len(cells) or any(c["n"]<30 for c in cells) or sum(c["n"] for c in cells)>g["n"]:
+            raise ValueError("Inconsistent final QSO map support")
     hlc=load("stripe82_all_owners")
     for t in mode["hlc_transitions"]:
         b=hlc["bins"][t["magnitude"].split("-")[0]]

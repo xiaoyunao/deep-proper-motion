@@ -69,3 +69,5 @@ with open_mother(base, "all-owners") as db:
 `ground` 是冻结 M0 与唯一新增有限解的并集。`original_recommended` 保留原选择，`recommended_long_joint` 是统一长基线条件；单巡天和两次位置的解另有模式。`increment_diagnostics` 保留与其他增量或原来 M0 竞争的状态。成员前缀和天空邻域的签名可通过 `wide-owners/final.json` 与私有目录文件核查。面密度使用相同 0.025° 积分单元归集分子和面积。
 
 `identity_buckets_v26` 读取已核验的逐来源外部编号，先按实际观测编号连接原生行，再按地基成员和原生编号计算双向多重度。`reference_buckets_v26 --evaluate-spectra` 依次按检测和物理源连接冻结参考训练索引，最后在固定光谱匹配中评价直接成员重合。`bounded_mother_audit_v26` 从发布的双向对应独立重算各原生状态，并对全部跨区转交记录双向逐行核验。各分区带签名，重试时重新检查输入和输出校验和。
+
+最终光谱图使用 `recommended_qso_v26`。它在已冻结的竞争配对中取原 M0 和新增长基线解，按实际成员剔除训练重叠与混合身份，逐类重现独立读回的分母，然后对合并后的对象直接求分位数。空间位置采用目录 J2015.5 坐标，网格为 NSIDE=16 RING。聚合回执保存完整样本与三方严格同源样本，以及每个显示网格的实际数目、零点、散布、P68 与尾部。

@@ -1,3 +1,7 @@
+## v2.6 · 全域独立光谱与解的适用范围
+
+地基唯一归属、独立光谱成员核查、HLC 竞争和掩膜内密度均已完成。原生 NSC、Xiao 归档行的双向链接读回、合并长基线 QSO 地图及实际资源终账是本轮最后的验收项。 [科学报告](reports/experiment_A_v2.6_color_completeness.md)
+
 ## v2.6 · 唯一物理源已归属
 
 全域 492,746,434 个有限地基解已形成。当前验收原生目录对应、相同掩膜密度、S82 与光谱 QSO 竞争匹配、参考训练成员排除、最终论文图和资源核算。[全域归属回执](results/summary/v26_closed_all-owners_summary.json)

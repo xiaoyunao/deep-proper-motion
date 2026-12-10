@@ -12,7 +12,7 @@ OPS = runpy.run_path(str(Path(__file__).with_name("dispatch-v24-intake.py")))
 
 
 def submit(work, cpus, gib, minutes, name, launcher_args, final, after, *,
-           budget=BUDGET, reserve=EXTRA, prefix='dpm25', qos='shared'):
+           budget=BUDGET, reserve=EXTRA, prefix='dpm25', qos='shared', required_free=None):
     work.mkdir(parents=True, exist_ok=True)
     (work / "logs").mkdir(exist_ok=True)
     ledger = work / "private_allocations.txt"
@@ -23,8 +23,18 @@ def submit(work, cpus, gib, minutes, name, launcher_args, final, after, *,
         bound = min(256, max(2*cpus, 2*gib))*minutes/15360
         if committed + bound > budget - (0 if final else reserve):
             raise ValueError(f"Budget: {committed:.4f} committed plus {bound:.4f} CPU-node-hours")
-        if OPS["scratch_fraction"]() >= .95:
-            raise ValueError("PScratch quota check")
+        if required_free is None:
+            if OPS["scratch_fraction"]() >= .95:
+                raise ValueError("PScratch quota check")
+        else:
+            quota=OPS["command"]("lfs","quota","-u",os.environ["USER"],os.environ["PSCRATCH"])
+            match=re.search(r"^\s*(\d+)\s+(\d+)\s+\d+\s+-\s+(\d+)\s+(\d+)\s+\d+\s+-\s*$",quota,re.M)
+            if not match:
+                raise ValueError("Cannot verify available PScratch blocks and inodes")
+            used,limit,files,file_limit=map(int,match.groups())
+            gib,inodes=required_free
+            if limit-used<gib*1024**2 or file_limit-files<inodes:
+                raise ValueError("Insufficient headroom for the registered final readback")
         if after and not all(job in usage for job in after):
             raise ValueError("Dependency must already be in this stage's allocation ledger")
         dependencies = ["--dependency=afterok:"+":".join(after),"--kill-on-invalid-dep=yes"] if after else []

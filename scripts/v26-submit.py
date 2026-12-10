@@ -27,4 +27,5 @@ if __name__ == "__main__":
     launcher = [str(checkout / "scripts/v26-worker.sh"), str(checkout), a.module, *a.arguments]
     submit = runpy.run_path(str(checkout / "scripts/v25-submit.py"))["submit"]
     submit(work, a.cpus, a.gib, a.minutes, a.name, launcher, a.final, a.after,
-           budget=40., reserve=2., prefix="dpm26", qos=a.qos)
+           budget=40., reserve=2., prefix="dpm26", qos=a.qos,
+           required_free=(480,180000) if a.module in {"native_prep_v26","identity_buckets_v26","bounded_mother_audit_v26"} else None)

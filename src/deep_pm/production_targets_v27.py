@@ -178,13 +178,15 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
     # remain associated as photometry or explicit no-solution members.
     valid=np.flatnonzero(quality & np.isfinite(ra+dec) & (abs(dec)<=90))
     if not len(valid):
-        return members,histories,ledger,set(),competing
+        return members,histories,ledger,set(),competing,set()
     uv=coordinates(ra[valid],dec[valid])
     tree=cKDTree(uv)
     old=used[valid]>=0
     radius=2*np.sin(np.deg2rad(1/3600)/2)
     tighter=radius*.65
     suspect=set()
+    phot_conflict=set()
+    is_r=d.band.eq("r").to_numpy()
     candidates=valid[~old]
     tree_old=cKDTree(uv[old])
     if old.any() and len(candidates):
@@ -198,6 +200,8 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
                 extra.setdefault(slot,[]).append(ix)
             elif len(owners)>1:
                 suspect.update(int(x) for x in owners)
+                if is_r[ix]:
+                    phot_conflict.update(int(x) for x in owners)
                 ledger.append(("ambiguous_supplement",np.r_[ix,a[np.asarray(links,dtype=int)]],None))
         for slot,proposal in extra.items():
             visits=set(obs[members[slot]])
@@ -210,6 +214,8 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
                     used[ix[0]]=slot
                 elif len(ix)>1:
                     suspect.add(slot)
+                    if np.any(is_r[ix]):
+                        phot_conflict.add(slot)
                     ledger.append(("multiple_supplements_same_exposure",np.asarray(ix),None))
     # Process the physical detection order rather than the CSV's row order.
     # Different simultaneous detections retain independent membership.
@@ -240,7 +246,7 @@ def associate(base,index,d,archive,visited,quality,ra,dec,obs):
     remaining=np.flatnonzero(used<0)
     if len(remaining):
         ledger.append(("excluded_bad_or_unusable_position",remaining,None))
-    return members,histories,ledger,suspect,competing
+    return members,histories,ledger,suspect,competing,phot_conflict
 
 
 def fit_row(ix,arrays,models):
@@ -345,7 +351,7 @@ def one(task):
     xyz=coordinates(ra,dec)
     true_core=inside(ra,dec,entry["spec"])
     arrays=(survey,component,gid,xy,time,cov,raw_cov,seasons,nights,group)
-    tracks,history,issues,suspect,competing=associate(base,index,d,archive,source_receipts,good,ra,dec,obs)
+    tracks,history,issues,suspect,competing,phot_conflict=associate(base,index,d,archive,source_receipts,good,ra,dec,obs)
     ids=d.detection_id.to_numpy()
     morphology=frame.morphology.to_numpy(float)
     counters=Counter()
@@ -375,6 +381,8 @@ def one(task):
                 counters["unresolved_identity"]+=1
                 continue
             kept=source_photometry(photo,ix,vi)
+            if track in phot_conflict and kept["select_mag"] is None:
+                kept["mag_status"]="ambiguous_r_identity"
             if kept["select_mag"] is not None and kept["select_mag"]>=23.5:
                 errors.append(("r_at_least_23_5",ix,member_key(all_ids)))
                 counters["r_at_least_23_5"]+=1

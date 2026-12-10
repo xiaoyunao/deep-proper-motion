@@ -1,0 +1,22 @@
+import duckdb
+from deep_pm import identity_buckets_v26 as b
+
+
+def test_bidirectional_ownership_and_archive_multiplicity(tmp_path,monkeypatch):
+    monkeypatch.setattr(b,"NBUCKET",1)
+    with duckdb.connect() as db:
+        def data(stage,values,columns,by):
+            folder=tmp_path/stage/"all"
+            folder.mkdir(parents=True)
+            b.shards(db,"SELECT * FROM (VALUES "+values+") v("+columns+")",folder/"data",by)
+        data("members","('a','one'),('a','one'),('b','two'),('c','two'),('d','three'),('d','four'),('e','five'),('f','six')","member_key,lookup_key","lookup_key")
+        data("lookup",",".join(f"({i},'{v}')" for i,v in enumerate(["one","two","three","four","five","six"],1)),"native,lookup_key","lookup_key")
+        data("old","(5,55,true),(5,null,false),(6,null,false),(7,77,true)","native,src,exact","native")
+        data("parent","(1,false),(2,false),(3,false),(4,false),(5,false),(6,false),(7,false),(8,true),(9,false),(9,false)","native,published","native")
+        for name,fn in (("candidate",b.candidate),("per_member",b.per_member),("evidence",b.evidence)):
+            dest=tmp_path/name/"0"
+            dest.mkdir(parents=True)
+            r=fn(db,dest,0,tmp_path)
+        assert r==dict(rows=7,exact=1,states=dict(increment_exact=1,competing_members=5,frozen_exact=1,published_nsc_only=1,unresolved=2))
+        path=tmp_path/"evidence/0/evidence.parquet"
+        assert db.execute("SELECT native_per_ground,ground_per_native FROM read_parquet(?) WHERE member_key='d' AND native=3",[str(path)]).fetchone()==(2,1)

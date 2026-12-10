@@ -1,3 +1,9 @@
+## 2026-12-10 · v2.7 统一主样本与残余 DCR
+
+生产科学基线为 `7db7a8f`。一张形态中性主表采用观测 r<23.5 或 r 缺测；有限大误差进入拟合，形态与近邻作质量信息。四整核真实试验已验证同成员自行逐值复现。核查全部 18,110 来源，四个旧参考分量均检测到需要排除的训练测量，合计 376,411 次。DECam g/r/VR 的固定留出位置斜率减弱；最终采用以独立暗端自行的配对终点为准。保留已冻结全域目录，更新前须测算完整参考及受影响源的统一重放。
+
+[当前科学报告](reports/experiment_A_v2.7_unified_main.md) · [预登记](docs/protocol_v27.md) · [主表字段](docs/main_table_layout_v27.md)
+
 ## v2.7 统一主样本的第一批直接测量
 
 新 SDSS 原生 r 坏位与宽位置误差入口在 16 来源同时带来测量加入和退出。16 个局部视场已实际拟合，当前全域科学计数继续使用已验收的 v2.6 版本。试验的检测计数、源级有限自行数、无 r 记录分别汇总。[入口回执](results/summary/v27_selection_pilot_summary.json) · [局部试验](results/summary/v27_unified_target_trial_summary.json)

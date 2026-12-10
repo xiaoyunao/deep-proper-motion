@@ -303,6 +303,41 @@ def run(base,archive,workers):
                 elapsed_seconds=monotonic()-start,scope="Fresh, previously uninspected origins with held groups and physical references. Fixed APO r and DECam g/r. Paired robust PM, resampling dominant physical SDSS runs."))
 
 
+def incomplete_readout(base):
+    """Record valid partial work if the fixed DCR attempt reaches its cap."""
+    from pyarrow.parquet import ParquetFile
+    w=base/"v2.7"
+    folder=w/"main-production/dcr"
+    registered=folder/"private_fresh_parent.json"
+    fit_receipts=[]
+    partial=[]
+    for path in sorted((folder/"fits").glob("*.parquet")):
+        try:
+            meta=ParquetFile(path).metadata
+            if meta.num_rows:
+                partial.append(pd.read_parquet(path))
+                fit_receipts.append(digest(path))
+        except (OSError,ValueError):
+            continue
+    if partial:
+        table=pd.concat(partial,ignore_index=True)
+        _, endpoints, _=motion_endpoints(table)
+        n=len(table)
+    else:
+        endpoints=None
+        n=0
+    proof=folder/"reference.json"
+    report=w/"public/v27_final_dcr_summary.json"
+    if report.exists():
+        raise ValueError("A complete DCR outcome already exists")
+    save_json(report,dict(decision="base", previous_decision="preserved", status="inconclusive",
+                registered=read(registered)["records"] if registered.exists() else 0,
+                candidate_results=n, partial_endpoints=endpoints,
+                reference=read(proof) if proof.exists() else None, shards=fit_receipts,
+                scope="Budget-bounded evaluation did not complete the registered comparison. "
+                      "Any available results are conditional descriptions and never select the model."))
+
+
 if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use Slurm")

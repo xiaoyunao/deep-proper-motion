@@ -1,3 +1,17 @@
+## Current stage after v2.7 review: complete one catalogue
+
+The user accepts the current galaxy selection. Execute [the integrated task](docs/next_stage_20261210_production.md); [scientific review](reports/review_v27_20261210.md) explains the decisions. This current stage takes precedence over historical trial/stopping arrangements below.
+
+1. Finish the actual wide-target production path, source photometry, physical identity/status/owner accounting and dependency checkpoints.
+2. Freeze the reference classification; apply verified native bad-measurement repair. Reuse completed reference components where signatures agree.
+3. Make one prospective SDSS-r plus supported DECam g/r DCR decision, with a representative physically unified validation set and a <=1 billed node-hour additional experiment. Preserve the recorded v2.7 decision; select quality-corrected base and continue if the final candidate is inconclusive.
+4. Adopt one consistent complete reference/model, perform one source update, close all identities, and expose one main table.
+5. Read out full-footprint/faint-star/QSO/galaxy results, mode-dependent uncertainty and paper figures from that table; answer all user questions in the scientific report.
+
+Existing total authorization: 40 billed CPU node-hours. Actual used 23.3180186632; balance 16.6819813368 including >=2 for delivery. +7 is a proposal. First production partitions provide measured complete-cost forecasting and remain reusable. Continue authorized work; a necessary resource request gives completed outputs and the priced remaining delivery.
+
+---
+
 ## v2.7 当前状态
 
 冻结成员稳健对照、独立光谱纯度、三个完整小分量及真实成员追溯均已完成。保留基础 C0 位置模型及原参考延展性定义，不采用 DCR 或 Pal 5 色筛。四个分量均有原生坏位；全域更新需要重新核定整个分量和关联源。累计实计 23.318/40，余额 16.682 含交付预留 2。当前无待跑的 v2.7 分配。最终唯一主表、同口径足迹和论文图等待预算批准后的单次统一重放。[科学报告](reports/experiment_A_v2.7_unified_main.md)

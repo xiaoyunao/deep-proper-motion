@@ -1,3 +1,12 @@
+## 2026-12-10 · v2.7 scientific review and integrated production handoff
+
+- Audited head a2d030b4c6643c80c374a5aa879752f934f4db20 across code, summaries, report and actual DCR figure. Adopted global statistics remain v2.6; new-stage charge is 4.010, cumulative 23.318/40.
+- Recorded the user's acceptance of the existing reference-galaxy selection. Confirmed 724/1816 spectroscopic galaxies would be lost to the transferred colour cut; closed further threshold exploration. Kept native bad-measurement repair distinct.
+- Identified actual candidate scope DECam g/r/VR, with SDSS/APO r present only in the separate position test. Preserved favourable independent DECam increment evidence and explained rare-tail sampling precision in the former adoption gate.
+- Identified production integration tasks: source r drawn only from adopted astrometric members, status/boundary/member ledgers, actual role/signature wiring and final global identity closure. Exact-member parity is useful; altered members still require fits.
+- Added reports/review_v27_20261210.md, docs/next_stage_20261210_production.md and docs/current_task.md. Updated AGENTS/PROJECT_CONTEXT/PLAN and paper-figure guidance. The next task makes one bounded prospective SDSS-inclusive DCR decision and proceeds to one full catalogue/science delivery; uncertainty closes with base rather than another trial-only stage.
+- Preserved the existing 40-node-hour authorization and >=2 delivery reserve. Proposed +7 stays subject to a concrete full-run forecast. No science jobs, catalogue products or aggregate data were changed by this documentation commit.
+
 ## 2026-12-10 · v2.7 预算内验证与计费读回
 
 - 完成 DESI DR1 Iron 原生列分块读回。2,728 个高质量唯一光谱对应中有 2,706 个星系、19 个 QSO 和 3 个恒星；颜色纯化会排除 724/1,816 个在可检验色域内的确证星系。无采用依据。

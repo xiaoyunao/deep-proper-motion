@@ -2,6 +2,22 @@
 
 科学问题 → 可检验假设 → 最小真实数据实验 → 结果判断 → 调整研究路线。每项改动说明瓶颈、指标、验收和无效时停止/调整；保存正负结果、失败回执、参数、版本与决定。代码跑通/源变多本身不是科学进展。
 
+## Current task: 2026-12-10 after the v2.7 review
+
+The user accepts the existing reference-galaxy selection. Keep it and close the Pal 5 colour–colour filtering branch. Verified native bad-measurement removal is the separate data-quality repair. This section and [the current task](docs/current_task.md) supersede conflicting historical colour-purification, trial-only stopping and old-budget statements below.
+
+- Deliver one morphology-neutral master, one physical-source identity/owner and one adopted PM per resolved source. Known observed r<23.5 and unknown-r statuses use one frozen policy. Large valid position errors propagate; morphology, proximity, time support, fit quality and calibration role remain columns.
+- Source photometry must distinguish genuine absence from exclusion of astrometric measurements. Reuse cached quality-valid photometry with established physical identity. Preserve all boundary/conflict/rank-failure ledgers and wire dependency signatures into actual checkpoints.
+- Scientific baseline remains v2.6 / 7db7a8f; the reviewed v2.7 head is a2d030b4c6643c80c374a5aa879752f934f4db20. v2.7 completed calibration decisions and trials, while unified full-footprint production is the next deliverable.
+- Resolve the remaining SDSS-r residual DCR question in one prospective representative experiment with supported DECam g/r terms. Preserve the v2.7 registered decision. Follow the current task's fixed operational endpoints, fresh validation and <=1.0 additional billed node-hour cap for this experiment. If inconclusive, select the quality-corrected base and continue production inside the same stage.
+- Update affected complete reference components and their synchronized errors consistently, then perform one adopted-model source update and global identity closure. Reuse successful small components and unchanged inputs when signatures agree.
+- From the same final master deliver whole-footprint held-galaxy/QSO maps, strict Xiao2025/NSC comparison, HLC/GPS1+ faint recovery and errors, a mode-complete variance budget, existing high-motion integration status and the paper figure set. Main reporting includes real support at r=23–23.5 and unknown r.
+- Keep Gaia DR4, PSF/pixel work and new all-footprint high-motion discovery paused. Reuse existing validation catalogues. Real science remains NERSC Slurm; public artifacts remain approved aggregates/code/docs/figures.
+- Authorized cumulative ceiling is 40 billed CPU node-hours; audited use 23.3180186632, balance 16.6819813368 including >=2 for delivery. Reconcile live parent billing. Proposed +7 hours is an unapproved extension. Measure complete remaining cost from retained real production partitions; any necessary extension request states the priced deliverable and completed reusable work.
+- Routine implementation and intermediate diagnostics continue autonomously through the complete stage. Final output is the one usable catalogue and scientific evaluation, or a concrete priced resource/access blocker.
+
+[Scientific review](reports/review_v27_20261210.md) · [Complete prompt](docs/next_stage_20261210_production.md) · [Paper style](docs/paper_figure_style.md)
+
 ## 存储、执行和记忆
 
 - 真实科学计算全部NERSC Slurm；个人PScratch为工作根，原始/逐检测/逐源/像素/参考/私人验证不进本地或GitHub，不追加Home备份或HPSS前置。
@@ -21,7 +37,7 @@
 
 科学快照54c9ce5286b8b74797cf1bcc69c8b177fbcb0f26（2026-12-03）已完成18,110来源块、Stripe82和六组科学图，最终85,860,706源，产出支持面积12,411.59deg²。原阶段预算48计费CPU节点小时，实际38.557含失败/取消。科学数值与定义见[全域报告](reports/experiment_A_v2.4_full_footprint.md)。
 
-## 2026-12-10 当前任务：唯一主样本与颜色校准定案
+## 2026-12-10 早一轮任务（历史）：唯一主样本与颜色校准定案
 
 科学审阅基线为 v2.6 的 7db7a8f216ec17397c4c6a791f8694bfd71ba4ba。已完成全部18,110来源和492,746,434个有限解；共同12,411.9733deg²掩膜内412,111,789个。当前生产采用C0/M0，跨仪器残余DCR已在984来源验证。完整审阅见[科学审阅](reports/review_20261210.md)，执行以[本轮完整任务](docs/next_stage_20261210.md)为准。以下要求优先于所有历史样本/发布安排。
 

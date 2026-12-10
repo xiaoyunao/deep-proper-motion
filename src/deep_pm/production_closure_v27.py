@@ -1,0 +1,209 @@
+"""Close production origins by common-epoch owner and actual physical detection identity."""
+import argparse
+import os
+from pathlib import Path
+from time import monotonic
+
+import duckdb
+import numpy as np
+
+from .alias_closure_v25 import literal
+from .io import digest, save_json
+from .reference_visits_v26 import read
+
+
+def inputs(base, scope):
+    w=base/"v2.7/main-production"
+    plan=base/"v2.4/joint/registration/private_full_coordinate_plan.json"
+    entries=read(plan)["cores"]
+    candidates=w/"origins"
+    present={p.stem for p in candidates.glob("*.json")}
+    expected={e["core"] for e in entries}
+    if not present or not present<=expected or (scope=="complete" and present!=expected):
+        raise ValueError("Origin inventory does not support this closure scope")
+    return w,plan,present,expected
+
+
+def create_index(db):
+    db.execute("""CREATE TABLE clones AS
+      SELECT physical_id,count(*) AS copies,
+        count(DISTINCT COALESCE(owner,''))>1
+        OR count(DISTINCT COALESCE(reference_model_sha,''))>1
+        OR count(DISTINCT fit_member_sha)>1
+        OR count(DISTINCT status)>1
+        OR greatest(max(ra_deg)-min(ra_deg),max(dec_deg)-min(dec_deg))>3e-10
+        OR greatest(max(pm_e)-min(pm_e),max(pm_n)-min(pm_n))>1e-5 AS inconsistent
+      FROM raw GROUP BY physical_id""")
+    db.execute("""CREATE TABLE picked AS
+      SELECT row_number() OVER (ORDER BY g.physical_id) AS key_id, g.* FROM (
+        SELECT r.physical_id,r.origin,r.owner,r.status,r.reference_model_sha,r.ra_deg,r.dec_deg,
+               list_count(r.ids) AS size,c.copies,coalesce(c.inconsistent,false) AS inconsistent
+        FROM raw r JOIN clones c USING(physical_id)
+        QUALIFY row_number() OVER (PARTITION BY physical_id ORDER BY (r.origin=r.owner) DESC,r.origin)=1) g""")
+    if db.sql("SELECT count(*) FROM picked WHERE size<=0").fetchone()[0]:
+        raise ValueError("An identity claim lacks physical evidence")
+    db.execute("""CREATE VIEW chosen AS SELECT p.key_id,r.*
+          FROM picked p JOIN raw r USING(physical_id,origin)""")
+    if db.sql("SELECT count(*) FROM chosen").fetchone()!=db.sql("SELECT count(*) FROM picked").fetchone():
+        raise ValueError("Repeated origin candidates for one physical-member set")
+
+
+def partitions(db, output):
+    output.mkdir(exist_ok=True)
+    manifest=output/"member_partitions.json"
+    if manifest.exists():
+        index=read(manifest)
+        if any(digest(output/f)!=s for f,s in index.items()):
+            raise ValueError("Changed detection claim partitions")
+        return sorted(output/f for f in index)
+    dest=output/"members"
+    db.execute(f"""COPY (SELECT *,hash(id)%128 AS bucket FROM
+              (SELECT key_id,unnest(ids) AS id FROM chosen) s)
+              TO {literal(dest)} (FORMAT PARQUET, PARTITION_BY(bucket),COMPRESSION ZSTD,OVERWRITE_OR_IGNORE)""")
+    outputs=sorted(dest.glob("*/*.parquet"))
+    save_json(manifest,{str(p.relative_to(output)):digest(p) for p in outputs})
+    return outputs
+
+
+def conflicts(db, files):
+    keys={p.parent for p in files}
+    db.execute("CREATE TABLE overlaps(left_id BIGINT,right_id BIGINT,n BIGINT)")
+    db.execute("CREATE TABLE very_dense(key_id BIGINT)")
+    for directory in sorted(keys):
+        hit=str(directory/"*.parquet")
+        db.execute("""CREATE TEMP TABLE repeated AS SELECT id,count(*) AS n
+                     FROM read_parquet(?) GROUP BY id HAVING count(*)>1""",[hit])
+        db.execute("""INSERT INTO very_dense SELECT key_id FROM read_parquet(?)
+                        SEMI JOIN (SELECT id FROM repeated WHERE n>64) USING(id)""",[hit])
+        db.execute("""CREATE TEMP TABLE c AS SELECT key_id,id FROM read_parquet(?)
+                        SEMI JOIN (SELECT id FROM repeated WHERE n<=64) USING(id)""",[hit])
+        db.execute("""INSERT INTO overlaps SELECT a.key_id,b.key_id,count(*)
+                      FROM c a JOIN c b ON a.id=b.id AND a.key_id<b.key_id GROUP BY 1,2""")
+        db.execute("DROP TABLE c")
+        db.execute("DROP TABLE repeated")
+    db.execute("""CREATE TABLE physical_competition AS WITH totals AS
+      (SELECT left_id,right_id,sum(n) AS n FROM overlaps GROUP BY 1,2)
+      SELECT left_id,right_id,n,CASE
+          WHEN a.reference_model_sha IS DISTINCT FROM b.reference_model_sha THEN 'reference_incompatible'
+          WHEN a.inconsistent OR b.inconsistent OR a.owner IS NULL OR b.owner IS NULL THEN 'inconsistent_peer'
+          WHEN least(abs(a.ra_deg-b.ra_deg),360-abs(a.ra_deg-b.ra_deg))>.002
+            OR abs(a.dec_deg-b.dec_deg)>.002 THEN 'position_incompatible'
+          WHEN n=a.size AND n<b.size THEN 'left_subset'
+          WHEN n=b.size AND n<a.size THEN 'right_subset'
+          ELSE 'conflicting_members' END AS relation
+      FROM totals JOIN picked a ON a.key_id=left_id JOIN picked b ON b.key_id=right_id""")
+    db.execute("""CREATE TABLE unresolved AS
+             SELECT key_id FROM very_dense
+             UNION SELECT left_id FROM physical_competition WHERE relation NOT IN ('left_subset','right_subset')
+             UNION SELECT right_id FROM physical_competition WHERE relation NOT IN ('left_subset','right_subset')""")
+    db.execute("""CREATE TABLE subset_alias AS
+      SELECT left_id AS key_id,right_id AS kept_key FROM physical_competition WHERE relation='left_subset'
+      UNION ALL SELECT right_id,left_id FROM physical_competition WHERE relation='right_subset'""")
+    # A conflicted larger claim cannot certify its smaller alternatives.
+    db.execute("""INSERT INTO unresolved SELECT key_id FROM subset_alias
+              SEMI JOIN (SELECT key_id AS kept_key FROM unresolved) USING(kept_key)""")
+    db.execute("""CREATE TABLE accepted_ids AS SELECT p.key_id
+                FROM picked p ANTI JOIN unresolved USING(key_id) ANTI JOIN subset_alias USING(key_id)
+                WHERE NOT inconsistent AND owner IS NOT NULL""")
+    db.execute("""CREATE VIEW accepted_unlabelled AS SELECT * FROM chosen SEMI JOIN accepted_ids USING(key_id)""")
+
+
+def source_roles(db, base, root, files):
+    """Label published object roles from the actual rebuilt reference memberships."""
+    full=root/"graph/reference.duckdb"
+    small=base/"v2.7/reference-cost/graph/reference.duckdb"
+    old=base/"v2.4/joint/graph/reference.duckdb"
+    for tag,path in [("full_ref",full),("small_ref",small),("prior_ref",old)]:
+        db.execute(f"ATTACH {literal(path)} AS {tag} (READ_ONLY)")
+    flagged=base/"v2.7/reference-flags/*.parquet"
+    db.execute("""CREATE TEMP TABLE training AS SELECT detection_id,reference FROM full_ref.active
+               UNION ALL SELECT detection_id,reference FROM small_ref.active""")
+    db.execute("""CREATE TEMP TABLE holdings AS
+                  SELECT detection_id,reference FROM prior_ref.clean
+                  ANTI JOIN (SELECT DISTINCT detection_id FROM read_parquet(?)) b USING(detection_id)
+                  WHERE is_holdout""",[str(flagged)])
+    db.execute("""CREATE TABLE calibration_roles AS WITH fit_members AS
+                 (SELECT key_id,unnest(fit_ids) AS id FROM accepted_unlabelled),
+        roles AS (SELECT m.key_id,t.reference,true AS training FROM fit_members m
+                  JOIN training t ON t.detection_id=m.id
+          UNION ALL SELECT m.key_id,h.reference,false AS training FROM fit_members m JOIN holdings h ON h.detection_id=m.id)
+        SELECT key_id,bool_or(training) AS used_reference,bool_or(NOT training) AS held_reference,
+               count(DISTINCT reference) AS reference_count FROM roles GROUP BY 1""")
+    db.execute("""CREATE VIEW master AS SELECT a.*,
+               coalesce(r.used_reference,false) AS reference_used,coalesce(r.held_reference,false) AS holdout_reference,
+               coalesce(r.reference_count,0) AS reference_count,
+               CASE WHEN r.used_reference THEN 'conditional; shared reference self-inclusion cross covariance omitted'
+                    ELSE 'conditional; synchronized common reference covariance' END AS covariance_convention
+               FROM accepted_unlabelled a LEFT JOIN calibration_roles r USING(key_id)""")
+
+
+def run(base,scope):
+    t=monotonic()
+    root,plan,present,expected=inputs(base,scope)
+    origin=root/"origins"
+    reference=digest(root/"adopted_reference.json")
+    signatures={}
+    files=[]
+    for core in sorted(present):
+        ticket=origin/(core+".json")
+        receipt=read(ticket)
+        if receipt["reference"]!=reference:
+            raise ValueError("Origin reference version differs from adopted reference")
+        for suffix in (".parquet",".ledger.parquet"):
+            p=origin/(core+suffix)
+            if digest(p)!=receipt[p.name]:
+                raise ValueError("Origin table or diagnostic member ledger changed")
+        signatures[core]=digest(ticket)
+        files.append(str(origin/(core+".parquet")))
+    output=root/("closure" if scope=="complete" else "closure-ready-origins")
+    output.mkdir(exist_ok=True)
+    receipt=output/"receipt.json"
+    binding=dict(reference=reference,registry=digest(plan),inputs=signatures,code=digest(Path(__file__)),scope=scope)
+    if receipt.exists():
+        previous=read(receipt)
+        if previous["binding"]!=binding:
+            raise ValueError("A completed closure has a different origin scope")
+        if digest(output/"master.duckdb")!=previous["duckdb_sha"]:
+            raise ValueError("Changed completed master database")
+        return
+    with duckdb.connect(str(output/"master.duckdb")) as db:
+        db.execute("SET threads=32")
+        db.execute("SET memory_limit='96GB'")
+        db.execute("SET preserve_insertion_order=false")
+        db.execute("SET temp_directory=?",[os.environ["TMPDIR"]])
+        db.read_parquet(files).create_view("raw",replace=True)
+        create_index(db)
+        measured=partitions(db,output)
+        conflicts(db,measured)
+        source_roles(db,base,root,measured)
+        if db.sql("""SELECT count(*) FROM master WHERE pm_e IS NOT NULL AND
+                    (reference_epoch<>2015.5 OR len(cov4)<>16 OR reference_model_sha IS NULL)""").fetchone()[0]:
+            raise ValueError("A finite source lacks the adopted covariance or epoch")
+        if db.sql("""SELECT count(*) FROM
+                    (SELECT unnest(ids) AS id FROM master) g GROUP BY id HAVING count(*)>1 LIMIT 1""").fetchone():
+            raise ValueError("A retained physical detection is duplicated")
+        counts=db.sql("""SELECT mode,status,mag_status,count(*) AS n,count(pm_e) AS finite,
+                    count(*) FILTER(WHERE r>=23 AND r<23.5) AS faint_tail FROM master GROUP BY ALL""").fetchdf()
+        summaries=dict(master=int(counts.n.sum()),finite=int(counts.finite.sum()),
+                       modes=counts.to_dict("records"),
+                       owner_count=db.sql("SELECT count(DISTINCT owner) FROM master").fetchone()[0],
+                       candidate_count=db.sql("SELECT count(*) FROM raw").fetchone()[0],
+                       outside=db.sql("SELECT count(*) FROM picked WHERE owner IS NULL").fetchone()[0],
+                       exact_aliases=db.sql("SELECT sum(copies-1) FROM clones").fetchone()[0],
+                       actual_reference_training_sources=db.sql("SELECT count(*) FROM master WHERE reference_used").fetchone()[0],
+                       conflicting=db.sql("SELECT count(DISTINCT key_id) FROM unresolved").fetchone()[0])
+        db.execute("CHECKPOINT")
+    summary=dict(summaries,measured_origins=len(present),registered_origins=len(expected),
+                 io_bytes=sum(p.stat().st_size for p in measured),graph=reference,
+                 elapsed_seconds=monotonic()-t,
+                 scope="Complete master" if scope=="complete" else "Closed retained production partitions, excluding unprocessed origin claims. Not full-footprint science.")
+    save_json(receipt,dict(binding=binding,summary=summary,duckdb_sha=digest(output/"master.duckdb")))
+    save_json(base/"v2.7/public"/f"v27_production_closure_{scope}_summary.json",summary)
+
+
+if __name__=="__main__":
+    if not os.getenv("SLURM_JOB_ID"):
+        raise SystemExit("Use NERSC Slurm")
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("scope",choices=["complete","ready"])
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",p.parse_args().scope)

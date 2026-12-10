@@ -1,0 +1,73 @@
+{
+  "stages": {
+    "v2.6": {
+      "parent_count": 113,
+      "billing_seconds": 17794270,
+      "cpu_node_hours": 19.308018663194446,
+      "by_state": {
+        "CANCELLED": {
+          "parents": 84,
+          "billing_seconds": 0,
+          "cpu_node_hours": 0.0
+        },
+        "COMPLETED": {
+          "parents": 18,
+          "billing_seconds": 9092210,
+          "cpu_node_hours": 9.865679253472223
+        },
+        "FAILED": {
+          "parents": 7,
+          "billing_seconds": 2364584,
+          "cpu_node_hours": 2.565737847222222
+        },
+        "TIMEOUT": {
+          "parents": 4,
+          "billing_seconds": 6337476,
+          "cpu_node_hours": 6.8766015625
+        }
+      },
+      "node_billing_units": 256,
+      "authorized_node_hours": 40,
+      "within_budget": true,
+      "ledger_sha256": "a92d7d24c6f69d96c72294a815b2ac630d8ec39281ee2590905fa40603365fb1"
+    },
+    "v2.7": {
+      "parent_count": 28,
+      "billing_seconds": 3695616,
+      "cpu_node_hours": 4.01,
+      "by_state": {
+        "CANCELLED": {
+          "parents": 10,
+          "billing_seconds": 0,
+          "cpu_node_hours": 0.0
+        },
+        "COMPLETED": {
+          "parents": 15,
+          "billing_seconds": 3076352,
+          "cpu_node_hours": 3.3380555555555556
+        },
+        "FAILED": {
+          "parents": 2,
+          "billing_seconds": 154880,
+          "cpu_node_hours": 0.16805555555555557
+        },
+        "TIMEOUT": {
+          "parents": 1,
+          "billing_seconds": 464384,
+          "cpu_node_hours": 0.5038888888888889
+        }
+      },
+      "node_billing_units": 256,
+      "authorized_node_hours": 40,
+      "within_budget": true,
+      "ledger_sha256": "80de17bbd470b8910b5fcbb09c780d4fd2960a462d10482c68274cec133bda97"
+    }
+  },
+  "total_parent_allocations": 141,
+  "charged_node_hours": 23.318018663194444,
+  "authorized_node_hours": 40.0,
+  "remaining_node_hours": 16.681981336805556,
+  "within_budget": true,
+  "as_of_utc": "2026-12-10T09:17:09.578217+00:00",
+  "definition": "Unique terminal Slurm parent allocation elapsed seconds \u00d7 billing TRES / (256 \u00d7 3600)."
+}

@@ -1,6 +1,8 @@
 """Integrate native polygons and real distinct visits under the adopted group policy."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -26,8 +28,32 @@ from .production_targets_v27 import context
 from .reference_visits_v26 import read
 
 
-def geometry(base, name, index, section, bins, mask, output,detached=False):
-    groups,models,sha,_=context(base,detached)
+@lru_cache(maxsize=2)
+def reference_geometry(base,scope):
+    """The opportunity area depends on physical groups and frames, including a verified point."""
+    if scope=="registered":
+        root=base/"v2.7/main-production/reference/component-0000"
+        numerics=root/"private_numeric_binding.json"
+        proof=read(root/"private_point_receipt.json")
+        source=read(numerics)
+        if proof["numeric"]!=digest(numerics) or source["files"]["names.npy"]!=digest(root/"names.npy"):
+            raise ValueError("Changed physical reference geometry")
+        names=np.load(root/"names.npy",allow_pickle=False)
+        small,models,_,_=context(base,True)
+        groups={g:(0,j) for j,g in enumerate(names)}
+        if set(groups).intersection(small):
+            raise ValueError("Physical reference geometry repeats a group")
+        groups.update({g:(i+1,j) for g,(i,j) in small.items()})
+        centers=[source["component"]["center_deg"],*[m[0] for m in models]]
+    else:
+        groups,models,_,_=context(base,scope=="detached")
+        centers=[m[0] for m in models]
+    serialized=json.dumps([centers,list(groups.items())],separators=(",",":"))
+    return groups,np.asarray([basis(*center) for center in centers]),sha256(serialized.encode()).hexdigest()
+
+
+def geometry(base, name, index, section, bins, mask, output,scope):
+    groups,frames,sha=reference_geometry(base,scope)
     receipt=Path(section)/"receipt.json"
     ticket=dict(source=digest(receipt),reference=sha,bins=bins,
                 scope=digest(output/"mask.json"),kernel=digest(Path(mark.py_func.__code__.co_filename)))
@@ -42,7 +68,6 @@ def geometry(base, name, index, section, bins, mask, output,detached=False):
     comps=np.array([groups[s][0] for s in valid])
     # The new primary geometry requires a finite adopted group. The
     # historical 12 mas application cut belongs to the old quality mask.
-    frames=np.asarray([basis(*m[0]) for m in models])
     cov=np.zeros((len(valid),2,2))
     tiles=Dict.empty(key_type=types.int64,value_type=types.float64[:,:,::1])
     def add(labels, g, identity):
@@ -132,11 +157,24 @@ def call(task):
 def run(base,scope,bins,workers):
     start=monotonic()
     work=base/"v2.7/main-production"
-    detached=scope=="detached"
-    closure=scope_dir(work,scope)
-    ticket=read(closure/"receipt.json")
-    plan=read(base/"v2.4/joint/registration/private_full_coordinate_plan.json")["cores"]
-    entries=[e for e in plan if e["core"] in ticket["binding"]["inputs"]]
+    closure=None if scope=="registered" else scope_dir(work,scope)/"receipt.json"
+    ticket=read(closure) if closure else None
+    plan=base/"v2.4/joint/registration/private_full_coordinate_plan.json"
+    entries=[e for e in read(plan)["cores"] if ticket is None or e["core"] in ticket["binding"]["inputs"]]
+    inputs={name:base/"v2.4/geometry"/f"private_{name}_{bins}.json" for name in ("early","late")}
+    _,_,graph=reference_geometry(base,scope)
+    area_ticket=dict(plan=digest(plan),physical_reference=graph,
+                     inputs={name:digest(path) for name,path in inputs.items()},bins=bins,
+                     implementation=digest(Path(__file__)),
+                     raster_kernel=digest(Path(mark.py_func.__code__.co_filename)))
+    public=base/"v2.7/public"/f"v27_production_area_{scope}_summary.json"
+    registered=public.with_name("v27_production_area_registered_summary.json")
+    if scope=="complete" and registered.is_file():
+        preview=read(registered)
+        if preview["geometry_ticket"]==area_ticket and preview["registered_origins"]==len(entries):
+            save_json(public,dict(preview,closure=digest(closure),registration_receipt=digest(registered),
+                                  seconds=monotonic()-start,source_closure_bound=True))
+            return
     out=work/f"native-area-{scope}-{bins}"
     out.mkdir(exist_ok=True)
     mask=np.zeros(64800,bool)
@@ -146,30 +184,29 @@ def run(base,scope,bins,workers):
         for x in range(int(np.floor(w)),int(np.ceil(e))):
             for y in range(int(np.floor(s)),int(np.ceil(n))):
                 mask[(y+90)*360+x%360]=True
-    save_json(out/"mask.json",dict(closure=digest(closure/"receipt.json"),tiles=np.flatnonzero(mask)))
-    context(base,detached)
+    save_json(out/"mask.json",dict(geometry=area_ticket,tiles=np.flatnonzero(mask)))
     tasks=[]
-    for name in ("early","late"):
-        root=base/"v2.4/geometry"/f"private_{name}_{bins}.json"
+    for name,root in inputs.items():
         for i,section in enumerate(read(root)["directories"]):
-            tasks.append((base,name,i,section,bins,mask,out,detached))
+            tasks.append((base,name,i,section,bins,mask,out,scope))
     with ProcessPoolExecutor(max_workers=workers) as p:
         result=list(p.map(call,tasks,chunksize=1))
     files={s:[p for p in result if p.name.startswith(s+"-")] for s in ("early","late")}
     values,geom=integrate(files,out,entries,bins)
     keys=["sdss_covered","nsc_covered","sdss_motion","nsc_motion","joint_motion","joint_multi_epoch"]
-    save_json(base/"v2.7/public"/f"v27_production_area_{scope}_summary.json",dict(
+    save_json(public,dict(
         areas_sqdeg=dict(zip(keys,values)),cells=geom,columns=["ra_bin","dec_bin",*keys],
         registered_origins=len(entries),cell_deg=1/bins,seconds=monotonic()-start,
-        closure=digest(closure/"receipt.json"),
-        binding=digest(out/"mask.json"),scope="Native CCD and scan polygons, adopted finite reference groups, "
+        closure=digest(closure) if closure else None,geometry_ticket=area_ticket,
+        binding=digest(out/"mask.json"),scope="Native CCD and scan polygons, exact repaired physical reference groups, "
               "same-component joint observations, actual distinct physical runs/exposures. Position opportunity uses "
-              "the same resolved cells. Reference precision flags and per-source magnitude limits are not an area cut."))
+              "the same resolved cells. Reference precision flags and per-source magnitude limits are not an area cut.",
+        source_closure_bound=closure is not None))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("scope",choices=["complete","ready","detached"])
+    p.add_argument("scope",choices=["complete","ready","detached","registered"])
     p.add_argument("--bins",choices=[20,40],type=int,default=20)
     p.add_argument("--workers",type=int,default=8)
     a=p.parse_args()

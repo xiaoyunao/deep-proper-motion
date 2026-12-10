@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from .astrometry import project, years
-from .color_trial_v26 import design, registration
+from .color_trial_v26 import colors, design, registration
 from .continuous_reference import verify_directory
 from .coordinate_metric import native_covariance, projected_covariance, fit_vector_motion
 from .held_sky_v26 import calibration
@@ -171,7 +171,8 @@ def one(task):
             admitted=obs.admitted.to_numpy(bool)
             if not admitted.all():
                 ix=ix[admitted]
-                obs=f.iloc[ix]
+                obs=f.iloc[ix].copy()
+                obs["refcolor"]=colors(obs)
                 xy,time,cov,idx=xy[admitted],time[admitted],cov[admitted],idx[admitted]
                 if len(time)<2 or np.ptp(time)<=0 or obs.survey.nunique()<2:
                     continue

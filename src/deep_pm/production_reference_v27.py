@@ -118,6 +118,31 @@ def draw_range(root, component, start, stop, workers):
                    slurm_job=os.environ["SLURM_JOB_ID"]))
 
 
+def small_manifest(base, write=False):
+    work=base/"v2.7"
+    root=work/"main-production"
+    dcr=root/"dcr_decision.json"
+    short=read(work/"public/v27_small_component_rebuild_summary.json")
+    if read(dcr)["adopted"]!="base":
+        raise ValueError("The small-reference path needs the adopted base model")
+    trials=work/"reference-cost"
+    result=[]
+    for small in short["solved"]:
+        folder=trials/"reference"/f"component-{small['component']:04d}"
+        summary=folder/"v22_reference_component_summary.json"
+        if digest(summary)!=small["receipt"]:
+            raise ValueError("Changed native-repair small component")
+        result.append(dict(origin_component=small["previous_component"],component=small["component"],
+                           folder=str(folder.relative_to(base)),solution=digest(summary)))
+    for r in result:
+        folder=base/r["folder"]
+        proof=read(folder/"v22_reference_component_summary.json")
+        r["graph"]=proof["graph_sha256"]
+    if write:
+        save_json(root/"small_reference.json",dict(components=result,decision=digest(dcr)))
+    return result
+
+
 def finalize(base):
     work=base/"v2.7"
     root=work/"main-production"
@@ -141,13 +166,7 @@ def finalize(base):
             native_output.solve(root,i)
         result.append(dict(origin_component=component["previous_component"],component=i,
                            folder=str(folder.relative_to(base)), solution=digest(output)))
-    for small in short["solved"]:
-        folder=trials/"reference"/f"component-{small['component']:04d}"
-        summary=folder/"v22_reference_component_summary.json"
-        if digest(summary)!=small["receipt"]:
-            raise ValueError("Changed native-repair small component")
-        result.append(dict(origin_component=small["previous_component"],component=small["component"],
-                           folder=str(folder.relative_to(base)),solution=digest(summary)))
+    result.extend(small_manifest(base))
     names=set()
     for r in result:
         folder=base/r["folder"]
@@ -169,14 +188,16 @@ if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use NERSC Slurm")
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase",choices=["point","draw","finalize"])
+    p.add_argument("phase",choices=["point","draw","finalize","small"])
     p.add_argument("--component",type=int,default=0)
     p.add_argument("--workers",type=int,default=8)
     p.add_argument("--start",type=int,default=0)
     p.add_argument("--stop",type=int,default=48)
     a=p.parse_args()
     root=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
-    if a.phase=="finalize":
+    if a.phase=="small":
+        small_manifest(root,write=True)
+    elif a.phase=="finalize":
         finalize(root)
     elif a.phase=="point":
         point(root/"v2.7/main-production",a.component,a.workers)

@@ -143,14 +143,15 @@ def run(base,scope):
     t=monotonic()
     root,plan,present,expected=inputs(base,scope)
     origin=root/"origins"
-    reference=digest(root/"adopted_reference.json")
+    from .production_targets_v27 import context, reference_binding
+    comps,models,reference,model=context(base)
     signatures={}
     files=[]
     for core in sorted(present):
         ticket=origin/(core+".json")
         receipt=read(ticket)
-        if receipt["reference"]!=reference:
-            raise ValueError("Origin reference version differs from adopted reference")
+        if receipt["model"]!=model or receipt["reference"]!=reference_binding(receipt["reference_groups"],comps,models):
+            raise ValueError("Origin physical group reference differs from the adopted model")
         for suffix in (".parquet",".ledger.parquet"):
             p=origin/(core+suffix)
             if digest(p)!=receipt[p.name]:

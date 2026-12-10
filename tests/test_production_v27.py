@@ -69,7 +69,7 @@ def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     monkeypatch.setattr(targets,"verify_directory",lambda *args:path)
     monkeypatch.setattr(targets,"raw_errors",lambda *args:0)
     monkeypatch.setattr(targets,"calibration_groups",lambda f:f.group)
-    monkeypatch.setattr(targets,"context",lambda base:({g:(0,i) for i,g in enumerate(frame.group)},[model],"ref","model"))
+    monkeypatch.setattr(targets,"context",lambda base,small:({g:(0,i) for i,g in enumerate(frame.group)},[model],"ref","model"))
     monkeypatch.setattr(targets,"sdss_rows",lambda ids,arc:pd.DataFrame(dict(flags=[0],flags2=[0],r=[24.],er=[.1]),index=["sd"]))
     monkeypatch.setattr(targets,"historical_members",lambda *a:iter([(np.arange(3),"member")]))
     result=targets.one((tmp_path,0,tmp_path))

@@ -54,9 +54,9 @@ LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(
 
 
 @lru_cache(maxsize=1)
-def context(base):
+def context(base, small=False):
     work=base/"v2.7/main-production"
-    manifest=work/"adopted_reference.json"
+    manifest=work/("small_reference.json" if small else "adopted_reference.json")
     binding=read(manifest)
     policy=read(work/"dcr_decision.json")
     if binding["decision"]!=digest(work/"dcr_decision.json"):
@@ -283,8 +283,13 @@ def fit_row(ix,arrays,models):
                 reference_model_sha=graph,mode=mode,status="finite")
 
 
+def reference_binding(observed,components,models):
+    return {g:models[components[g][0]][-1] if g in components else None for g in observed}
+
+
 def one(task):
-    base,index,archive=task
+    base,index,archive=task[:3]
+    small=len(task)>3 and task[3]
     root=base/"v2.4/joint"
     entries,axes=registry(root)
     entry=entries[index]
@@ -295,18 +300,19 @@ def one(task):
     members=dest/(name+".parquet")
     ledger=dest/(name+".ledger.parquet")
     ts=monotonic()
-    comp_index,models,graph_sha,model_sha=context(base)
+    comp_index,models,graph_sha,model_sha=context(base,small)
     source_receipts=source_files(base,name)
-    ticket=signature(entry["source_receipt_sha256"],graph_sha,model_sha,
-                     dependencies=("production_targets_v27.py","unified_trial_v27.py","boundary_increment_v26.py"),
-                     extra=dict(legacy_members=[sha for _,sha in source_receipts],
-                                registry=registry_digest(root),
-                                covariance="conditional IRLS plus synchronized draws; self inclusion flagged"))
+    options=dict(dependencies=("production_targets_v27.py","unified_trial_v27.py","boundary_increment_v26.py"),
+                 extra=dict(legacy_members=[sha for _,sha in source_receipts],
+                            registry=registry_digest(root),
+                            covariance="conditional IRLS plus synchronized draws; self inclusion flagged"))
     policy_sha=digest(Path(__file__).parents[2]/"configs/target_selection_v27.toml")
     if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
         raise ValueError("Changed normalized detections")
     if marker.exists():
         note=read(marker)
+        reference=reference_binding(note["reference_groups"],comp_index,models)
+        ticket=signature(entry["source_receipt_sha256"],reference,model_sha,**options)
         if note["ticket"]!=ticket["sha256"] or any(digest(p)!=note[p.name] for p in (members,ledger)):
             raise ValueError("Changed completed production origin")
         return note
@@ -320,6 +326,13 @@ def one(task):
     good=native_quality(frame,previous)
     photo=photometric_visits(frame,previous)
     group=calibration_groups(frame).to_numpy()
+    observed=sorted(set(group))
+    if small:
+        main_groups=main_group_names(base)
+        if main_groups.intersection(observed):
+            return None
+    reference=reference_binding(observed,comp_index,models)
+    ticket=signature(entry["source_receipt_sha256"],reference,model_sha,**options)
     keys=pd.Series(group).map(comp_index)
     component=np.asarray([x[0] if isinstance(x,tuple) else -1 for x in keys])
     gid=np.asarray([x[1] if isinstance(x,tuple) else -1 for x in keys])
@@ -460,7 +473,7 @@ def one(task):
             writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
     temp.replace(ledger)
     usage=resource.getrusage(resource.RUSAGE_SELF)
-    note=dict(ticket=ticket["sha256"], origin=name,reference=graph_sha,model=model_sha,
+    note=dict(ticket=ticket["sha256"], origin=name,reference_groups=observed,reference=reference,model=model_sha,
               source_bytes=(source/"detections.csv").stat().st_size, detections=len(d),
               records=pq.ParquetFile(members).metadata.num_rows, counts=counters,
               unknown_r_finite=phot_unknown_finite, unresolved_group_visits=int((astro&(component<0)).sum()),
@@ -472,9 +485,20 @@ def one(task):
     return note
 
 
-def run(base,archive,start,stop,workers,benchmark):
+@lru_cache(maxsize=1)
+def main_group_names(base):
+    p=base/"v2.7/main-production/graph/private_group_components.parquet"
+    return set(pd.read_parquet(p,columns=["group"])["group"])
+
+
+def run(base,archive,start,stop,workers,benchmark,small=False):
     entries,_=registry(base/"v2.4/joint")
-    if benchmark:
+    if small:
+        proof=read(base/"v2.4/joint/graph/v22_global_graph_summary.json")
+        centres=[e["center_deg"] for e in proof["components"] if e["component"]!=0]
+        ids=[i for i,e in enumerate(entries) if any(np.allclose(e["center"],centre,atol=1e-12,rtol=0) for centre in centres)]
+        registered={"small":ids}
+    elif benchmark:
         # Fixed sparse, middle-density, dense, and repeated S82 strata.
         strata={}
         for i,e in enumerate(entries):
@@ -498,16 +522,18 @@ def run(base,archive,start,stop,workers,benchmark):
     folder=base/"v2.7/main-production/origins"
     folder.mkdir(exist_ok=True)
     # Fork shares the large immutable reference draws and group arrays.
-    context(base)
+    context(base,small)
+    if small:
+        main_group_names(base)
     started=monotonic()
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        receipts=list(pool.map(one,[(base,i,archive) for i in ids],chunksize=1))
+        receipts=[r for r in pool.map(one,[(base,i,archive,small) for i in ids],chunksize=1) if r is not None]
     stage=base/"v2.7/public"
-    name="v27_production_first_partitions_summary.json" if benchmark else f"v27_production_origins_{start}_{stop}_summary.json"
+    name="v27_production_small_origins_summary.json" if small else "v27_production_first_partitions_summary.json" if benchmark else f"v27_production_origins_{start}_{stop}_summary.json"
     save_json(stage/name,dict(origins=len(receipts),records=sum(r["records"] for r in receipts),
         detections=sum(r["detections"] for r in receipts), input_bytes=sum(r["source_bytes"] for r in receipts),
         cpu_seconds=sum(r["cpu_seconds"] for r in receipts), wall_seconds=monotonic()-started,
-        high_rss_mib=max(r["peak_rss_mib"] for r in receipts), output_bytes=sum(r["output_bytes"] for r in receipts),
+        high_rss_mib=max([r["peak_rss_mib"] for r in receipts]+[0.]), output_bytes=sum(r["output_bytes"] for r in receipts),
         counts=sum((Counter(r["counts"]) for r in receipts),Counter()),
         strata={k:len(v) for k,v in registered.items()},receipts=[digest(folder/(r["origin"]+".json")) for r in receipts],
         scope="Persistent production origin claims. Final identity, footprint and public science use the closed owner table."))
@@ -519,8 +545,10 @@ if __name__=="__main__":
     p.add_argument("--start",type=int,default=0)
     p.add_argument("--stop",type=int,default=18110)
     p.add_argument("--workers",type=int,default=16)
-    p.add_argument("--benchmark",action="store_true")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--benchmark",action="store_true")
+    mode.add_argument("--small",action="store_true")
     a=p.parse_args()
     if not os.getenv("SLURM_JOB_ID"):
         p.error("Use NERSC Slurm")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.start,a.stop,a.workers,a.benchmark)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.start,a.stop,a.workers,a.benchmark,a.small)

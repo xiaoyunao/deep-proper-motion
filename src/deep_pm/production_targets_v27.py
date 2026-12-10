@@ -28,6 +28,7 @@ from .held_sky_v26 import calibration
 from .incremental_catalogue_v26 import registry
 from .io import digest, save_json
 from .precision_v03 import calibration_groups
+from .production_archive_restore_v27 import restore_increment
 from .reference_visits_v26 import optional_input, read
 from .selection_ticket_v27 import signature
 from .standard_motion import icrs_motion
@@ -59,12 +60,15 @@ LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(
 
 
 PREVIOUS_EXACT_METRIC="b4b8704bc65dde0e3ce6bf2c83b6039a0f1ac77289c3332c2b7afb0526f9aca5"
+PREVIOUS_RAW_READER="4ee0b2f66656454aa5ad94064f7e83f45744c6b10d6c40e53917935332b18fbd"
 # Explicit source/metric pairs with the same successful physical claims and values.
 EQUIVALENT_SUCCESSFUL_KERNELS=(
     ("cf3872dcd77c109f9e23f046ec2df51a276b0ea0f54dd8d729befcde8392cdf4",PREVIOUS_EXACT_METRIC),
     ("dd21aee363ee1b0098db64d3121529095439cab3476f05342cf0a6586f091f87",PREVIOUS_EXACT_METRIC),
     ("d4668c5e0dc6e0bc11d739057099311efd1e51d767adf7abebc9b2347214b608",PREVIOUS_EXACT_METRIC),
     ("7865621719dea3409fe3b522c9d36a51607399e29a2087c7cc373ed19506591f",PREVIOUS_EXACT_METRIC),
+    ("d014a378f57d24c783dd762a46bfc175586e0777aaf1f04a8f8c4c5af400904b",
+     "5afe0f1cbfc6c9964ad5f91a9159aed2a1ff783a0525d7cf145fdd3c63ecce2c"),
 )
 
 
@@ -132,11 +136,13 @@ def source_files(base,core):
 
 
 
-def historical_members(source_receipts,detindex,core):
+def historical_members(source_receipts,detindex,base,index,core):
     """Read earlier members as association hypotheses, with explicit competing claims."""
     for p,expected in source_receipts:
         if digest(p)!=expected:
-            raise ValueError("Changed archived source members")
+            if p.parent!=base/"v2.6/incremental":
+                raise ValueError(f"Changed archived source members in {p.parent.name}/{p.name}")
+            p=restore_increment(base,p,expected,index)
         if p.name.endswith(".members.parquet") or p.name=="private_candidates.parquet":
             flt=[("owner","=",core)] if p.name=="private_candidates.parquet" else None
             for members in pd.read_parquet(p,columns=["ids"],filters=flt).ids:
@@ -168,7 +174,7 @@ def tie_functions(base,index,d,visited,record):
     histories=[]
     members=[]
     competing=set()
-    for ix,prior in historical_members(visited,d.index,registry(base/"v2.4/joint")[0][index]["core"]):
+    for ix,prior in historical_members(visited,d.index,base,index,registry(base/"v2.4/joint")[0][index]["core"]):
         existing=np.unique(used[ix])
         previous=existing[existing>=0]
         if len(previous):
@@ -328,7 +334,8 @@ def same_successful_ticket(ticket,written):
     for previous_kernel,previous_metric in EQUIVALENT_SUCCESSFUL_KERNELS:
         previous={**content,"implementation":{**content["implementation"],
                                                "production_targets_v27.py":previous_kernel,
-                                               "coordinate_metric.py":previous_metric}}
+                                               "coordinate_metric.py":previous_metric,
+                                               "unified_trial_v27.py":PREVIOUS_RAW_READER}}
         if sha256(json.dumps(previous,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written:
             return True
     return False
@@ -649,8 +656,6 @@ def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark
             else:
                 if result is not None:
                     receipts[index]=result
-    if failures:
-        raise RuntimeError(f"{len(failures)} origins failed; successful origin receipts remain available")
     fresh=[r for i,r in receipts.items() if i not in reused]
     receipts=[receipts[i] for i in sorted(receipts)]
     stage=base/"v2.7/public"
@@ -658,13 +663,15 @@ def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark
     save_json(stage/name,dict(origins=len(receipts),records=sum(r["records"] for r in receipts),
         detections=sum(r["detections"] for r in receipts), input_bytes=sum(r["source_bytes"] for r in receipts),
         cpu_seconds=sum(r["cpu_seconds"] for r in receipts), wall_seconds=monotonic()-started,
-        workers=workers,parent_allocation=os.environ["SLURM_JOB_ID"],fresh_origins=len(fresh),
+        workers=workers,parent_allocation=os.environ["SLURM_JOB_ID"],fresh_origins=len(fresh),failed_origins=len(failures),
         fresh_cpu_seconds=sum(r["cpu_seconds"] for r in fresh),fresh_input_bytes=sum(r["source_bytes"] for r in fresh),
         high_rss_mib=max([r["peak_rss_mib"] for r in receipts]+[0.]), output_bytes=sum(r["output_bytes"] for r in receipts),
         io=dict(sum((Counter(r["io"]) for r in receipts),Counter())),
         counts=sum((Counter(r["counts"]) for r in receipts),Counter()),
         strata={k:len(v) for k,v in registered.items()},receipts=[digest(folder/(r["origin"]+".json")) for r in receipts],
         scope="Persistent production origin claims. Final identity, footprint and public science use the closed owner table."))
+    if failures:
+        raise RuntimeError(f"{len(failures)} origins failed; successful origin receipts remain available")
 
 
 if __name__=="__main__":

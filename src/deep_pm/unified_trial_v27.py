@@ -1,5 +1,7 @@
 """A registered narrow-field trial of the broad target policy on actual detections."""
 from collections import Counter
+from hashlib import sha256
+from io import BufferedReader, RawIOBase
 from pathlib import Path
 from time import monotonic, process_time
 import argparse
@@ -25,6 +27,24 @@ from .standard_motion import icrs_motion
 from .unified_selection_v27 import sdss_rows,target_mask,observing_night
 
 
+class CheckedInput(RawIOBase):
+    def __init__(self, path):
+        self.source=path.open("rb",buffering=0)
+        self.hash=sha256()
+
+    def readable(self):
+        return True
+
+    def readinto(self, buffer):
+        count=self.source.readinto(buffer)
+        self.hash.update(memoryview(buffer)[:count])
+        return count
+
+    def close(self):
+        self.source.close()
+        super().close()
+
+
 def raw_errors(frame,source):
     missing=frame[["sigma_east_mas","sigma_north_mas"]].isna().any(axis=1)
     n=0
@@ -32,12 +52,35 @@ def raw_errors(frame,source):
         mask=missing & frame.survey.eq(survey)
         if not mask.any() or not (source/file).exists():
             continue
-        verify_directory(source,(file,))
+        receipt=read(verify_directory(source,()))
+        expected={name:value for versions in receipt["stages"].values()
+                  for stage in versions[-1:] if stage["state"]=="completed"
+                  for name,value in stage["outputs"].items()}
+        if file not in expected:
+            raise ValueError(f"Unsigned published position-error input: {file}")
         columns=["exposure","ccdnum","measid","objid","raerr","decerr"]
-        data=pd.read_csv(source/file,usecols=lambda c:c.lower() in columns,low_memory=False,dtype={"objid":str})
-        data.columns=data.columns.str.lower()
-        names="NSC:"+measurement_ids(data).astype(str) if survey=="NSC" else "SDSS:"+data.objid.astype(str)
-        values=data.set_index(names)[["raerr","decerr"]].reindex(frame.detection_id[mask]).to_numpy(float)*1000
+        required=pd.Index(frame.detection_id[mask])
+        serials=required.str.split(":",n=1).str[1].str.split("@",n=1).str[0]
+        matches=np.full((len(required),2),np.nan)
+        seen=np.zeros(len(required),bool)
+        checked=CheckedInput(source/file)
+        with BufferedReader(checked,buffer_size=1024**2) as input_file:
+            for data in pd.read_csv(input_file,usecols=lambda c:c.lower() in columns,
+                                    dtype={"objid":str,"OBJID":str},chunksize=200_000):
+                data.columns=data.columns.str.lower()
+                key="measid" if survey=="NSC" else "objid"
+                data=data[data[key].astype(str).isin(serials)]
+                names="NSC:"+measurement_ids(data).astype(str) if survey=="NSC" else "SDSS:"+data.objid.astype(str)
+                slots=required.get_indexer(names)
+                selected=slots>=0
+                slots=slots[selected]
+                if seen[slots].any() or len(np.unique(slots))!=len(slots):
+                    raise ValueError("Repeated native position-error identity")
+                matches[slots]=data.loc[selected,["raerr","decerr"]].to_numpy(float)
+                seen[slots]=True
+        if checked.hash.hexdigest()!=expected[file]:
+            raise ValueError(f"Changed published position-error input: {file}")
+        values=matches*1000
         # Exact published missing values must never create giant finite covariance.
         values[(values<=0)|~np.isfinite(values)|(values==999999000)]=np.nan
         cols=["sigma_east_mas","sigma_north_mas"]

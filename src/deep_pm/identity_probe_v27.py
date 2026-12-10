@@ -40,7 +40,7 @@ def run(base):
         db.execute("""CREATE TEMP TABLE possible AS SELECT DISTINCT previous_key,id FROM
                    (SELECT member_key AS previous_key,unnest(ids) AS id FROM read_parquet(?,union_by_name=true)
                    WHERE status='finite_candidate') z SEMI JOIN targets USING(id)""", [files])
-        db.execute("INSERT INTO old_claim SELECT prior,id FROM possible SEMI JOIN incremental_solutions s ON s.member_key=possible.previous_key")
+        db.execute("INSERT INTO old_claim SELECT previous_key,id FROM possible SEMI JOIN incremental_solutions s ON s.member_key=possible.previous_key")
         db.execute("""CREATE TEMP TABLE links AS SELECT DISTINCT member_sha,previous_key FROM targets JOIN old_claim USING(id)""")
         db.execute("""CREATE TEMP TABLE changes AS WITH n AS (SELECT member_sha,count(*) AS old_count FROM links GROUP BY 1),
              m AS (SELECT previous_key,count(*) AS new_count FROM links GROUP BY 1),

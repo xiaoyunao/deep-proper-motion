@@ -303,13 +303,13 @@ def one(task):
                                 registry=registry_digest(root),
                                 covariance="conditional IRLS plus synchronized draws; self inclusion flagged"))
     policy_sha=digest(Path(__file__).parents[2]/"configs/target_selection_v27.toml")
+    if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
+        raise ValueError("Changed normalized detections")
     if marker.exists():
         note=read(marker)
         if note["ticket"]!=ticket["sha256"] or any(digest(p)!=note[p.name] for p in (members,ledger)):
             raise ValueError("Changed completed production origin")
         return note
-    if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
-        raise ValueError("Changed normalized detections")
     cpu=resource.getrusage(resource.RUSAGE_SELF)
     d=pd.read_csv(source/"detections.csv",low_memory=False)
     restored=raw_errors(d,source)

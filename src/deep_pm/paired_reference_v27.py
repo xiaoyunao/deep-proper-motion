@@ -165,8 +165,15 @@ def run(base,archive,workers,mode):
     folder=w/"paired"/mode
     folder.mkdir(exist_ok=True)
     results=[]
+    mechanism=[]
+    full_folder=folder/"all_band_diagnostic"
+    full_folder.mkdir(exist_ok=True)
     for comp,part in f.loc[f.component.ge(0)].groupby("component"):
-        results.append(core_model(base,int(comp),part.reset_index(drop=True),archive,output=folder,strict=mode=="strict"))
+        part=part.reset_index(drop=True)
+        mechanism.append(core_model(base,int(comp),part,output=full_folder,strict=mode=="strict"))
+        results.append(core_model(base,int(comp),part,archive,output=folder,strict=mode=="strict",
+                                  eligible_kinds={"DECam/g","DECam/r","DECam/VR"}))
+    save_json(w/f"public/v27_{mode}_allband_mechanism_summary.json",dict(groups=mechanism))
     save_json(w/f"public/v27_{mode}_geometry_summary.json",dict(groups=results))
 
 

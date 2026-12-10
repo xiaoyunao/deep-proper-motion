@@ -39,7 +39,7 @@ def design(frame,center):
     return f,v
 
 
-def core_model(base,comp,frame,archive=None,*,output=None,strict=False):
+def core_model(base,comp,frame,archive=None,*,output=None,strict=False,eligible_kinds=None):
     root=base/"v2.4/joint"
     path=root/f"reference/component-{comp:04d}/private_c0_unfiltered.npz"
     center,names,offset,_,gcov,sha=calibration(path)
@@ -70,6 +70,8 @@ def core_model(base,comp,frame,archive=None,*,output=None,strict=False):
     usable=f.kind.notna()&np.isfinite(v).all(axis=1)&np.isfinite(f.refcolor)
     stats=f.loc[train&usable].groupby("kind").agg(refs=("reference","nunique"),groups=("condition","nunique"))
     kinds=stats.index[(stats.refs>=80)&(stats.groups>=4)].tolist()
+    if eligible_kinds is not None:
+        kinds=[name for name in kinds if name in eligible_kinds]
     if not kinds:
         return dict(component=int(comp),status="insufficient_joint_colour_geometry")
     centers={}; domain={}

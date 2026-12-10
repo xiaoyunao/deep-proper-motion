@@ -1,0 +1,18 @@
+# Physical target selection for the single ground catalogue.
+schema = 1
+epoch_jyear_tt = 2015.5
+allowed_surveys = ["SDSS_DR17_r_physical_run", "NSC_DR2_single_exposure"]
+select_mag_priority = ["median_valid_NSC_r_MAG_AUTO", "median_valid_SDSS_r_modelMag"]
+select_mag_limit_exclusive = 23.5
+retain_missing_select_mag = true
+require_finite_native_positive_covariance = true
+position_error_floor_mas = 50.0
+sdss_fatal_flags_any = ["EDGE", "SATURATED"]
+sdss_fatal_flags_together = ["CR", "INTERP_CENTER"]
+nsc_fatal_flag_mask = 252
+reference_group_requires_finite_solution = true
+primary_static_radius_arcsec = 1.0
+shared_epoch_neighbour_diagnostic_arcsec = 0.7
+minimum_distinct_times_for_motion = 2
+rank_failure = "retain_unique_identity_with_null_pm"
+diagnostic_only = ["morphology", "large_sigma", "high_reference_se", "photometric_snr", "crowding", "baseline", "reference_role", "historical_quality"]

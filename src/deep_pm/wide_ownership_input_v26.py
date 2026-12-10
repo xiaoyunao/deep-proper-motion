@@ -28,18 +28,23 @@ def database(temp, threads=3, gib=8):
     return db
 
 
-def outputs(directory):
-    return {str(p.relative_to(directory)):digest(p) for p in sorted(directory.rglob("*.parquet"))}
+def outputs(directory, workers=1):
+    paths=sorted(directory.rglob("*.parquet"))
+    if workers>1 and len(paths)>1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            return {str(p.relative_to(directory)):sha for p,sha in zip(paths,pool.map(digest,paths))}
+    return {str(p.relative_to(directory)):digest(p) for p in paths}
 
 
-def checked(directory,ticket):
+def checked(directory,ticket,workers=1):
     marker=directory/"receipt.json"
     if not marker.exists():
         if directory.exists():
             raise ValueError("Unsigned published ownership stage")
         return None
     record=read(marker)
-    if record["ticket"]!=ticket or record["files"]!=outputs(directory):
+    if record["ticket"]!=ticket or record["files"]!=outputs(directory,workers):
         raise ValueError("Changed signed ownership intermediate")
     return record
 

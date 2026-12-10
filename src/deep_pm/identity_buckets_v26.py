@@ -1,5 +1,5 @@
 """Bounded exact-key joins for the final full-footprint identity ledgers."""
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from collections import Counter
 from functools import partial
 import inspect
@@ -31,7 +31,7 @@ def segment(root,name,key,binding,operation,arguments,threads=1,memory=16):
     directory=root/name/str(key)
     ticket=dict(stage=name,key=str(key),input=binding,duckdb=duckdb.__version__,
                 code=signature([inspect.getsource(f) for f in (operation,shards,rows_to)]))
-    existing=checked(directory,ticket)
+    existing=checked(directory,ticket,workers=8 if key=="all" else 1)
     if existing:
         return existing
     temp=draft(directory)
@@ -145,13 +145,14 @@ def source_binding(base):
     if registry["catalogue"]!=owner["catalogue_sha256"]:
         raise ValueError("Source and member receipts disagree")
     claims=sorted((out/"claims").glob("core=*"))
-    keys=[]
-    for group in claims:
+    def verify_origin(group):
         folder=out/"links"/group.name[5:]
         record=read(folder/"links.json")
         if digest(folder/"links.parquet")!=record["sha"]:
             raise ValueError("Changed origin identity evidence")
-        keys.append(signature(record))
+        return signature(record)
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        keys=list(pool.map(verify_origin,claims))
     return owner,signature([signature(registry),*keys]),len(keys)
 
 
@@ -209,9 +210,12 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit",action="store_true")
+    parser.add_argument("--workers",type=int,default=6)
     args=parser.parse_args()
     base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
-    run(base)
+    if not 1<=args.workers<=24:
+        parser.error("Use one to 24 bounded archive workers")
+    run(base,args.workers)
     if args.audit:
         from .bounded_mother_audit_v26 import run as audit
         audit(base)

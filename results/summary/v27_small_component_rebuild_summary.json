@@ -1,0 +1,45 @@
+{
+  "graph": "96e62fadb99ec6fef6c51e3d88c379d560653d52387fa5f806781232f5fbbed1",
+  "solved": [
+    {
+      "previous_component": 1,
+      "component": 0,
+      "groups": 34,
+      "measurements": 19353,
+      "references": 1685,
+      "elapsed_seconds": 3.084461990001728,
+      "receipt": "b28252459eef2534714abde4dc895f1eaafe2582d9c6da30a6251d20bd934605"
+    },
+    {
+      "previous_component": 2,
+      "component": 1,
+      "groups": 18,
+      "measurements": 823,
+      "references": 282,
+      "elapsed_seconds": 0.3144215670035919,
+      "receipt": "ffc7d0ae0d54380110fe9faac5cbc436bbf1dd62feada2cdb4b843123301efa6"
+    },
+    {
+      "previous_component": 3,
+      "component": 2,
+      "groups": 300,
+      "measurements": 49291,
+      "references": 6180,
+      "elapsed_seconds": 0.595978921992355,
+      "receipt": "23116e554fe2cb895fc32a0e3cf427537f91809241d62a308559a2bc545e9930"
+    }
+  ],
+  "peeling": [
+    {
+      "measurements": 69491,
+      "low_group_pairs": 0,
+      "low_reference_pairs": 24
+    },
+    {
+      "measurements": 69467,
+      "low_group_pairs": 0,
+      "low_reference_pairs": 0
+    }
+  ],
+  "scope": "Complete smaller physical components after native bad-flag removal. Private timing and numerical test only; never used as an adopted catalogue."
+}

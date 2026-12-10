@@ -1,0 +1,207 @@
+{
+  "robust_sha256": "844554642727ea95be136ae82d2bf2d22e7752e4464d818ac40b192fa41312d5",
+  "alternatives": {
+    "original": {
+      "geometry": {
+        "DECam/VR": {
+          "groups": 5,
+          "visits": 152,
+          "abs_slope_change": -16.715856201520356,
+          "interval": [
+            -24.424623183963327,
+            10.22857597263005
+          ]
+        },
+        "DECam/g": {
+          "groups": 59,
+          "visits": 785,
+          "abs_slope_change": -14.5670289023011,
+          "interval": [
+            -27.00259417360452,
+            2.8591332790576245
+          ]
+        },
+        "DECam/r": {
+          "groups": 74,
+          "visits": 963,
+          "abs_slope_change": -6.111645781532048,
+          "interval": [
+            -6.653069871565629,
+            6.096338741150681
+          ]
+        }
+      },
+      "endpoints": {
+        "21": {
+          "count": 2991,
+          "runs": 178,
+          "north_zero_improves": true,
+          "east_within_tolerance": true,
+          "scatter_and_tail_within_tolerance": false,
+          "supported": false,
+          "upper_95": [
+            0.05080409997086337,
+            -0.2995600853140335,
+            0.015962159510992367,
+            0.02718264463661687,
+            -0.00014555512463012218,
+            0.1669642857142854
+          ]
+        },
+        "22": {
+          "count": 558,
+          "runs": 117,
+          "north_zero_improves": false,
+          "east_within_tolerance": false,
+          "scatter_and_tail_within_tolerance": true,
+          "supported": false,
+          "upper_95": [
+            0.11952231798514973,
+            0.4860998492461035,
+            0.035951331908939024,
+            0.03901692007635022,
+            0.02201096939831974,
+            0.0
+          ]
+        }
+      },
+      "joint_geometry_supported": false,
+      "joint_pm_supported": false
+    },
+    "quality": {
+      "geometry": {
+        "DECam/VR": {
+          "groups": 5,
+          "visits": 152,
+          "abs_slope_change": -16.716428314660433,
+          "interval": [
+            -24.425406559895116,
+            10.229491449061108
+          ]
+        },
+        "DECam/g": {
+          "groups": 59,
+          "visits": 785,
+          "abs_slope_change": -14.347149948896423,
+          "interval": [
+            -27.0163966466968,
+            3.484585037190128
+          ]
+        },
+        "DECam/r": {
+          "groups": 74,
+          "visits": 963,
+          "abs_slope_change": -6.112826101509237,
+          "interval": [
+            -6.65463620452818,
+            6.099088288563448
+          ]
+        }
+      },
+      "endpoints": {
+        "21": {
+          "count": 2991,
+          "runs": 178,
+          "north_zero_improves": true,
+          "east_within_tolerance": true,
+          "scatter_and_tail_within_tolerance": false,
+          "supported": false,
+          "upper_95": [
+            0.04920306512042391,
+            -0.30239580385560644,
+            0.014953528252803371,
+            0.025921751855890254,
+            -0.001291562699247707,
+            0.16666666666666655
+          ]
+        },
+        "22": {
+          "count": 558,
+          "runs": 117,
+          "north_zero_improves": false,
+          "east_within_tolerance": false,
+          "scatter_and_tail_within_tolerance": true,
+          "supported": false,
+          "upper_95": [
+            0.11792592471416073,
+            0.4914448084843876,
+            0.03256981721510254,
+            0.03974231627967003,
+            0.023177451562749304,
+            0.0
+          ]
+        }
+      },
+      "joint_geometry_supported": false,
+      "joint_pm_supported": false
+    },
+    "strict": {
+      "geometry": {
+        "DECam/VR": {
+          "groups": 5,
+          "visits": 152,
+          "abs_slope_change": -5.924580528940025,
+          "interval": [
+            -9.556813540208065,
+            5.471391084124925
+          ]
+        },
+        "DECam/g": {
+          "groups": 59,
+          "visits": 796,
+          "abs_slope_change": -9.372516869520513,
+          "interval": [
+            -24.91128806165491,
+            5.730560862049832
+          ]
+        },
+        "DECam/r": {
+          "groups": 74,
+          "visits": 968,
+          "abs_slope_change": 0.16188733713045966,
+          "interval": [
+            -5.916161753787027,
+            5.494490024660139
+          ]
+        }
+      },
+      "endpoints": {
+        "21": {
+          "count": 2991,
+          "runs": 178,
+          "north_zero_improves": false,
+          "east_within_tolerance": false,
+          "scatter_and_tail_within_tolerance": false,
+          "supported": false,
+          "upper_95": [
+            0.13161433890466726,
+            0.018762276930556,
+            0.019433630129527063,
+            0.029622428626281373,
+            0.0049961354796865245,
+            0.2223484848484848
+          ]
+        },
+        "22": {
+          "count": 558,
+          "runs": 117,
+          "north_zero_improves": false,
+          "east_within_tolerance": false,
+          "scatter_and_tail_within_tolerance": false,
+          "supported": false,
+          "upper_95": [
+            0.1876325893049562,
+            0.905455369324092,
+            0.0507250411354937,
+            0.04464754721154175,
+            0.029489217053120857,
+            0.0
+          ]
+        }
+      },
+      "joint_geometry_supported": false,
+      "joint_pm_supported": false
+    }
+  },
+  "scope": "Fixed DECam-only candidate, observations in wholly new origins, paired by dominant SDSS run for PM and local night for geometry. Evaluate purity and external stars separately."
+}

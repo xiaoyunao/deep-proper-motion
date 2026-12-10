@@ -6,7 +6,7 @@
 
 18,110 个来源全部回接 SDSS r 原生整型坏位和 NSC 发布测量质量。对归并并剥除弱支持后实际进入旧参考求解的检测，识别出 **376,411 次需要排除的训练测量**。主分量占 376,257 次，其中 SDSS 376,251 次、NSC 6 次，对应 4,349 和 4 个物理观测组。三个小分量另有 154 次。四个分量均受影响。30% 物理身份留出侧也识别出 161,655 次相同口径的坏测量。[全域原生坏位](../results/summary/v27_full_reference_amendment_summary.json)
 
-坏位修复改变训练数据。直接受影响组与通过共有参考星系传播的范围必须分别计算。旧 v2.6 的 492,746,434 个有限解来自这四套参考解。若换图，每个完成分量的同源结果必须在相同参考版本下重建其点值和协方差。[全域影响范围](../results/summary/v27_replay_cost_and_parity_summary.json)
+坏位修复改变训练数据。直接受影响组与通过共有参考星系传播的范围必须分别计算。旧 v2.6 的 492,746,434 个有限解来自这四套参考解。若换图，每个完成分量的同源结果必须在相同参考版本下重建其点值和协方差。三套完整小分量用原生坏位重建后保留 352 个物理组、69,467 次位置及 8,147 个训练参考，另外 24 次位置随弱支持身份剥除。48 个同步抽样全部完成，三个小分量均保持连通。[小分量真实重放](../results/summary/v27_small_component_rebuild_summary.json)[全域影响范围](../results/summary/v27_replay_cost_and_parity_summary.json)
 
 试验固定 984 个既有来源和 128 个新来源，得到 960,964 次签名测量和 28,826 个参考身份。可检验去消光色的 19,582 个身份中，11,889 个满足 SDSS model grz 下的恒星轨迹相容条件。原 Gaia veto 后，没有在此样本查到符合本次一对一和显著运动条件的 DR3 对应；相容颜色本身没有确认运动身份。[固定试验输入](../results/summary/v27_reference_trial_intake_summary.json)
 
@@ -20,13 +20,13 @@
 | DECam r | 963 | −6.17 | −0.06 |
 | DECam VR | 152 | −34.42 | −17.70 |
 
-上表用原生坏位参考样本的配对解，斜率单位 mas/mag。三个波段在此条件下的绝对位置斜率减小。全波段诊断中，SDSS APO r 的方向分量为 −23.84→−0.08 mas/mag，90Prime g 为 −108.52→−110.96 mas/mag。APO r 是位置端独立诊断，最终自行采用需同时通过相同源的稳健拟合、两轴零点、散布、异常尾及留出区间。按 Pal 5 颜色移除相容参考后，候选训练身份从 14,711 减为 8,573，DECam r 斜率的绝对值由 2.49 变为 2.65 mas/mag；参考纯度、支持代价与自行表现共同约束选择。[DECam 配对试验](../results/summary/v27_quality_geometry_summary.json) · [全波段诊断](../results/summary/v27_original_allband_mechanism_summary.json) · [颜色纯化试验](../results/summary/v27_strict_geometry_summary.json)
+上表用原生坏位参考样本的配对解，斜率单位 mas/mag。三个波段的绝对位置斜率点估计减小。独立的实际夜组数分别为 59、74、5；以夜为单位重抽后，斜率绝对变化的 95% 区间都覆盖零。全波段诊断中，SDSS APO r 的方向分量为 −23.84→−0.08 mas/mag，90Prime g 为 −108.52→−110.96 mas/mag。APO r 是位置端独立诊断，最终自行采用需同时通过相同源的稳健拟合、两轴零点、散布、异常尾及留出区间。按 Pal 5 颜色移除相容参考后，候选训练身份从 14,711 减为 8,573，DECam r 斜率的绝对值由 2.49 变为 2.65 mas/mag；参考纯度、支持代价与自行表现共同约束选择。[DECam 配对试验](../results/summary/v27_quality_geometry_summary.json) · [全波段诊断](../results/summary/v27_original_allband_mechanism_summary.json) · [颜色纯化试验](../results/summary/v27_strict_geometry_summary.json) · [独立组区间](../results/summary/v27_registered_endpoints_summary.json)
 
 [留出夜位置残差图（PDF）](../figures/v27/held_zenith_residuals.pdf) · [PNG](../figures/v27/held_zenith_residuals.png)。灰度表示基础模型的二维计数。圆点和三角分别为基础与残余 DCR 模型的分箱中位数，每箱至少 20 次测量。虚线是各自方向性斜率，画在基础直方图中心 95% 的色几何域内。各面板标出同一批测量的真实分母。APO r 使用原参考定义作位置诊断，其余三面板为原生坏位参考的成对试验。
 
 ## 独立暗端自行与采用判断
 
-用签名冻结的 186,345 条外部目录比较记录进行实际稳健重拟合，产出 945 个来源分片。共同样本保留同一物理检测资格，排除 C0 训练成员及多参考身份。用未参与模型选择的新来源、独立 SDSS run 重抽计算配对区间。DECam g/r/VR 联合候选以每档 QSO 的绝对北向中位数为主要终点。
+用签名冻结的 186,345 条外部目录比较记录进行实际稳健重拟合，产出 945 个来源分片，186,188 条比较进入实际基础/DCR 共同统计。共同样本保留同一物理检测资格，排除 C0 训练成员及多参考身份。用未参与模型选择的新来源、独立 SDSS run 重抽计算配对区间。DECam g/r/VR 联合候选以每档 QSO 的绝对北向中位数为主要终点。
 
 | 光谱 r | 共同 QSO | SDSS run | 北向中位，基础→DCR | 二维 P68，基础→DCR | 绝对北向零点变化 95% 区间 |
 |---|---:|---:|---:|---:|---:|

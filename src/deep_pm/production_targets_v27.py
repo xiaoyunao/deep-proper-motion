@@ -6,7 +6,9 @@ import faulthandler
 from functools import lru_cache
 from hashlib import sha256
 from io import BufferedReader
+from itertools import islice
 import json
+from multiprocessing import get_context
 import os
 from pathlib import Path
 import resource
@@ -74,7 +76,8 @@ EQUIVALENT_SUCCESSFUL_KERNELS=(
      "5afe0f1cbfc6c9964ad5f91a9159aed2a1ff783a0525d7cf145fdd3c63ecce2c"),
 )
 PREVIOUS_STREAMED_KERNELS=("320ae961a9839204531c15f577b52e7a573e6b853770f245086315c21d17d706",
-                           "b4faedea0f73c7cc44d407b878d541b255857eb670cfa8995bbe57faf14c345b")
+                           "b4faedea0f73c7cc44d407b878d541b255857eb670cfa8995bbe57faf14c345b",
+                           "d0a96018efe884f9e34f402420f2e5253508f8beeff8fdfbf0377b4824b93dd7")
 
 
 @lru_cache(maxsize=1)
@@ -230,7 +233,7 @@ def associate(base,index,d,visited,quality,ra,dec,obs,record):
                     suspect.update(int(x) for x in owners)
                     if is_r[ix]:
                         phot_conflict.update(int(x) for x in owners)
-                    record("ambiguous_supplement",np.r_[ix,a[np.asarray(links,dtype=int)]])
+                    record("ambiguous_supplement",np.concatenate(([ix],a[np.asarray(links,dtype=int)])))
         for slot,proposal in extra.items():
             visits=set(obs[members[slot]])
             by_exposure={}
@@ -403,9 +406,37 @@ def signed_detections(source,manifest):
     return frame
 
 
+_DENSE_FITTER=None
+
+
+def fit_track_block(bounds):
+    return [_DENSE_FITTER(i) for i in range(*bounds)]
+
+
+def fitted_tracks(fitter,n,workers):
+    if workers==1:
+        yield from map(fitter,range(n))
+        return
+    global _DENSE_FITTER
+    _DENSE_FITTER=fitter
+    spans=iter((i,min(i+1024,n)) for i in range(0,n,1024))
+    try:
+        # Inherit the read-only geometry and maintain ordered, bounded results.
+        with ProcessPoolExecutor(max_workers=workers,mp_context=get_context("fork")) as pool:
+            pending=[pool.submit(fit_track_block,span) for span in islice(spans,2*workers)]
+            for span in spans:
+                yield from pending.pop(0).result()
+                pending.append(pool.submit(fit_track_block,span))
+            for future in pending:
+                yield from future.result()
+    finally:
+        _DENSE_FITTER=None
+
+
 def one(task):
     base,index,archive=task[:3]
     small=len(task)>3 and task[3]
+    dense_workers=task[4] if len(task)>4 else 1
     root=base/"v2.4/joint"
     entries,_=registry(root)
     entry=entries[index]
@@ -439,6 +470,7 @@ def one(task):
             raise ValueError("Changed completed production origin")
         return note
     cpu=resource.getrusage(resource.RUSAGE_SELF)
+    child_cpu=resource.getrusage(resource.RUSAGE_CHILDREN)
     io_start=process_io()
     d=signed_detections(source,source_manifest)
     restored=raw_errors(d,source)
@@ -509,15 +541,13 @@ def one(task):
         tracks,history,suspect,competing,phot_conflict=associate(
             base,index,d,source_receipts,good,ra,dec,obs,record)
         started=monotonic()
-        buffer=[]
-        for track,raw in enumerate(tracks):
-            ix=np.asarray(raw,int)
+
+        def fit_track(track):
+            ix=np.asarray(tracks[track],int)
             if not true_core[ix].any():
-                continue
+                return None,None
             if not good[ix].any():
-                record("excluded_native_bad",ix)
-                counters["excluded_native_bad"]+=1
-                continue
+                return None,("excluded_native_bad",ix,None)
             known=np.isfinite(ra[ix]+dec[ix])
             vi=ix[astro[ix]&(component[ix]>=0)]
             priors=history[track]
@@ -526,16 +556,12 @@ def one(task):
             unresolved=track in competing or (not priors and len(set(obs[ix]))<len(ix))
             all_ids=ids[ix].tolist()
             if unresolved:
-                record("unresolved_identity",ix)
-                counters["unresolved_identity"]+=1
-                continue
+                return None,("unresolved_identity",ix,None)
             kept=source_photometry(photo,ix,vi)
             if track in phot_conflict and kept["select_mag"] is None:
                 kept["mag_status"]="ambiguous_r_identity"
             if kept["select_mag"] is not None and kept["select_mag"]>=23.5:
-                record("r_at_least_23_5",ix,member_key(all_ids))
-                counters["r_at_least_23_5"]+=1
-                continue
+                return None,("r_at_least_23_5",ix,member_key(all_ids))
             unique=np.unique(component[vi])
             source_flags=[]
             if track in suspect: source_flags.append("crowded")
@@ -561,9 +587,7 @@ def one(task):
                     status="numerical_time_rank"
             if status!="finite":
                 if not known.any():
-                    record(status,ix)
-                    counters[status]+=1
-                    continue
+                    return None,(status,ix,None)
                 v=xyz[ix][known].sum(axis=0)
                 v/=np.linalg.norm(v)
                 row=dict(ra_deg=float(np.rad2deg(np.arctan2(v[1],v[0]))%360),
@@ -574,14 +598,14 @@ def one(task):
                          span_years=float(np.ptp(time[vi])) if len(vi) else None)
             owner=name if inside(row["ra_deg"],row["dec_deg"],entry["spec"]) else indexed_owner(
                 row["ra_deg"],row["dec_deg"],owner_index(root))
-            if owner!=name:
-                record("outside_footprint" if owner is None else "transfer_owner",ix,member_key(all_ids))
+            identity=member_key(all_ids)
+            evidence=("outside_footprint" if owner is None else "transfer_owner",ix,identity) if owner!=name else None
             late=morphology[ix][ns[ix]]
             late=late[np.isfinite(late)&(late>=0)&(late<=1)]
             types=morphology[ix][~ns[ix]]
             types=np.unique(types[np.isfinite(types)]).astype(int).tolist()
             late_visits=vi[ns[vi]]
-            row.update(physical_id=member_key(all_ids),fit_member_sha=member_key(ids[vi]),
+            row.update(physical_id=identity,fit_member_sha=member_key(ids[vi]),
                origin=name,owner=owner,ids=all_ids,fit_ids=ids[vi].tolist(),groups=group[vi].tolist(),
                lineage=priors,native_flag_words=flags[ix].tolist(),source_flags=source_flags,
                has_neighbour_competition=track in suspect,
@@ -590,6 +614,17 @@ def one(task):
                median_nsc_class_star=float(np.median(late)) if len(late) else None,sdss_native_types=types,
                r=kept.pop("select_mag"),policy_sha=policy_sha,source_checkpoint_sha=ticket["sha256"],
                adopted_model_sha=model_sha,chromatic_support="base",**kept)
+            return row,evidence
+
+        buffer=[]
+        for row,evidence in fitted_tracks(fit_track,len(tracks),dense_workers):
+            if evidence is not None:
+                record(*evidence)
+            if row is None:
+                if evidence is not None:
+                    counters[evidence[0]]+=1
+                continue
+            status=row["status"]
             counters[status]+=1
             if row["mag_status"]!="available":
                 counters[row["mag_status"]]+=1
@@ -605,6 +640,7 @@ def one(task):
     temp.replace(members)
     ledger_temp.replace(ledger)
     usage=resource.getrusage(resource.RUSAGE_SELF)
+    child_usage=resource.getrusage(resource.RUSAGE_CHILDREN)
     io_end=process_io()
     note=dict(ticket=ticket["sha256"], origin=name,reference_groups=observed,reference=reference,model=model_sha,
               native_sdss_inputs=inputs,
@@ -612,7 +648,9 @@ def one(task):
               records=pq.ParquetFile(members).metadata.num_rows, counts=counters,
               unknown_r_finite=phot_unknown_finite, unresolved_group_visits=int((astro&(component<0)).sum()),
               restored_errors=restored, seconds=monotonic()-ts,fit_and_write_seconds=monotonic()-started,
-              cpu_seconds=usage.ru_utime+usage.ru_stime-cpu.ru_utime-cpu.ru_stime,
+              dense_fit_workers=dense_workers,
+              cpu_seconds=(usage.ru_utime+usage.ru_stime-cpu.ru_utime-cpu.ru_stime+
+                           child_usage.ru_utime+child_usage.ru_stime-child_cpu.ru_utime-child_cpu.ru_stime),
               peak_rss_mib=usage.ru_maxrss/1024,output_bytes=members.stat().st_size+ledger.stat().st_size,
               io={k:io_end[k]-v for k,v in io_start.items()},
               **{p.name:digest(p) for p in (members,ledger)})
@@ -648,7 +686,7 @@ def benchmark_origins(entries):
             for k,ix in strata.items()}
 
 
-def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark=False):
+def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark=False,dense_fit_workers=1):
     started=monotonic()
     entries,_=registry(base/"v2.4/joint")
     if small:
@@ -678,7 +716,7 @@ def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark
     failures=[]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         work=diagnostic_origin if benchmark else one
-        futures={pool.submit(work,(base,i,archive,small)):i for i in ids}
+        futures={pool.submit(work,(base,i,archive,small,dense_fit_workers)):i for i in ids}
         for future in as_completed(futures):
             index=futures[future]
             try:
@@ -713,6 +751,8 @@ if __name__=="__main__":
     p.add_argument("--start",type=int,default=0)
     p.add_argument("--stop",type=int,default=18110)
     p.add_argument("--workers",type=int,default=16)
+    p.add_argument("--dense-fit-workers",type=int,default=1,
+                   help="Parallelize ordered track fitting inside one exceptional origin")
     p.add_argument("--disjoint-benchmark",action="store_true",
                    help="Skip the fixed retained benchmark origins during a concurrent production wave")
     mode=p.add_mutually_exclusive_group()
@@ -723,5 +763,8 @@ if __name__=="__main__":
         p.error("Use NERSC Slurm")
     if not 0<=a.start<a.stop<=18110 or not 1<=a.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
         p.error("Invalid source range or worker count for this allocation")
+    if a.dense_fit_workers!=1 and (a.benchmark or a.small or a.workers!=1 or a.stop-a.start!=1
+            or not 2<=a.dense_fit_workers<int(os.environ["SLURM_CPUS_PER_TASK"])):
+        p.error("Dense fitting requires a single origin and sufficient allocated CPUs")
     run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.start,a.stop,a.workers,
-        a.benchmark,a.small,a.disjoint_benchmark)
+        a.benchmark,a.small,a.disjoint_benchmark,a.dense_fit_workers)

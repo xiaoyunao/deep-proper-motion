@@ -167,6 +167,11 @@ def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     assert valid.r==22.0 and valid.phot_only_r_count==1 and len(valid.cov4)==16
     assert pd.isna(main.query("status=='insufficient_time_rank'").iloc[0].pm_e)
     assert targets.one((tmp_path,0,tmp_path))["ticket"]==result["ticket"]
+    (stages/"core.json").rename(stages/"first-receipt")
+    parallel=targets.one((tmp_path,0,tmp_path,False,2))
+    assert parallel["counts"]==result["counts"]
+    assert parallel["core.parquet"]==result["core.parquet"]
+    assert parallel["core.ledger.parquet"]==result["core.ledger.parquet"]
     path.write_text(path.read_text()+"\n")
     with pytest.raises(ValueError,match="Unverified input"):
         targets.one((tmp_path,0,tmp_path))

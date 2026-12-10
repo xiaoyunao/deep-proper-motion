@@ -61,9 +61,11 @@ def inputs(root, component):
                 solver_sha256=digest(Path(native.__file__)),bootstrap_draws=48,seed=45116+component,
                 final_IRLS="6updates then finalsolve",bootstrap_IRLS="frozen final",native_application_se_mas=12)
     path=folder/"private_solution_binding.json"
-    if path.exists() and read(path)!=ticket:
-        raise ValueError("Changed corrected reference solution")
-    save_json(path,ticket)
+    if path.exists():
+        if read(path)!=ticket:
+            raise ValueError("Changed corrected reference solution")
+    else:
+        save_json(path,ticket)
     return folder,check,ticket,files
 
 

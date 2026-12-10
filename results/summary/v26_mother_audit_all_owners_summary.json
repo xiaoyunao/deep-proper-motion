@@ -1,0 +1,76 @@
+{
+  "native": {
+    "nsc": {
+      "parent": 665187381,
+      "key": "id",
+      "states": {
+        "increment_exact": 313009857,
+        "competing_members": 24296013,
+        "frozen_exact": 84587205,
+        "unresolved": 218768972,
+        "published_nsc_only": 24525334
+      }
+    },
+    "xiao": {
+      "parent": 262548338,
+      "key": "index_xiao",
+      "states": {
+        "increment_exact": 119314300,
+        "competing_members": 528048,
+        "frozen_exact": 70040337,
+        "unresolved": 72665653
+      }
+    }
+  },
+  "ground": [
+    {
+      "provenance": "frozen_ground_M0",
+      "mode": "joint_multi_epoch",
+      "n": 85860706,
+      "long_joint": 85860706
+    },
+    {
+      "provenance": "ground_M0",
+      "mode": "joint_multi_epoch",
+      "n": 141934748,
+      "long_joint": 90498404
+    },
+    {
+      "provenance": "ground_M0",
+      "mode": "joint_two_epoch",
+      "n": 9401850,
+      "long_joint": 0
+    },
+    {
+      "provenance": "ground_M0",
+      "mode": "nsc_only",
+      "n": 250103766,
+      "long_joint": 0
+    },
+    {
+      "provenance": "ground_M0",
+      "mode": "sdss_only",
+      "n": 5445364,
+      "long_joint": 0
+    }
+  ],
+  "input_exit_rows": {
+    "cross_owner_deferred": 15120827,
+    "association_ambiguous": 1743891,
+    "numerical_covariance": 22938,
+    "outside_registered_footprint": 4991374,
+    "no_reference": 13802297,
+    "one_supported_detection": 261783295,
+    "v24_claim_conflict": 85663996
+  },
+  "final_boundary_disposition": {
+    "competing_ground": 62868,
+    "unique_ground": 10066585,
+    "outside_registered_footprint": 4991374
+  },
+  "closure_sha256": "c8ac3ac03935f05956c78d9d43019564903e6818549649abd87b4d46771527df",
+  "identity_sha256": "4a3af147a14237bd58a932ec2a51a877d194475f65180c6664705f5780873b44",
+  "native_inventory_sha256": "199b7cf37d645c9b35d56d4040459fe3453ca507007de4818c94f9a8c552a360",
+  "resolution_sha256": "fd50aaf134348b3f0d391b27a386bcc7b5d5f12ffbdd1de00b3208a8cb843bd4",
+  "meaning": "Native archive rows can overlap. Their status is derived from measured member evidence in both directions. Physical finite solutions are counted separately from archive rows and unevaluable candidates. Every cross-owner initial key is compared in both directions with its terminal supplement."
+}

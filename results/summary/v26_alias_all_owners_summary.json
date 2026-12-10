@@ -1,0 +1,38 @@
+{
+  "ground": "bc33acd29ad9ca069b2a4fbe2a357788c3464fe5dbc0608f0fd940a78c28a49a",
+  "database": "7a38cac800ce6de25b383aa1d6836e35916dbfaf13d4a38f068e9b003e657660",
+  "origins": 17767,
+  "counts": {
+    "nsc": {
+      "links": 336741353,
+      "exact_new": 313009857,
+      "baseline_exact": 84590046
+    },
+    "xiao": {
+      "links": 119768738,
+      "exact_new": 119314300,
+      "baseline_exact": 70040337
+    }
+  },
+  "parts": {
+    "nsc": "ff3edaa6cd21a1b8faf8c020398a2cf912c467f0067b527b9df9fe8c0a290fed",
+    "xiao": "c228ed96a0dac01c8e7316c7d48eef444cfe6ca4e7db2e6e38ff51432a6f9d3f"
+  },
+  "scope": "all-owners",
+  "native_states": {
+    "nsc": {
+      "frozen_exact": 84587205,
+      "competing_members": 24296013,
+      "increment_exact": 313009857,
+      "unresolved": 218768972,
+      "published_nsc_only": 24525334
+    },
+    "xiao": {
+      "frozen_exact": 70040337,
+      "competing_members": 528048,
+      "increment_exact": 119314300,
+      "unresolved": 72665653
+    }
+  },
+  "meaning": "Exact source/native evidence after full bidirectional counts. Archive rows with multiple claims retain ambiguity."
+}

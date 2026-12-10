@@ -1,0 +1,33 @@
+{
+  "parent_count": 113,
+  "billing_seconds": 17794270,
+  "cpu_node_hours": 19.308018663194446,
+  "by_state": {
+    "CANCELLED": {
+      "parents": 84,
+      "billing_seconds": 0,
+      "cpu_node_hours": 0.0
+    },
+    "COMPLETED": {
+      "parents": 18,
+      "billing_seconds": 9092210,
+      "cpu_node_hours": 9.865679253472223
+    },
+    "FAILED": {
+      "parents": 7,
+      "billing_seconds": 2364584,
+      "cpu_node_hours": 2.565737847222222
+    },
+    "TIMEOUT": {
+      "parents": 4,
+      "billing_seconds": 6337476,
+      "cpu_node_hours": 6.8766015625
+    }
+  },
+  "node_billing_units": 256,
+  "authorized_node_hours": 40,
+  "within_budget": true,
+  "ledger_sha256": "a92d7d24c6f69d96c72294a815b2ac630d8ec39281ee2590905fa40603365fb1",
+  "as_of_utc": "2026-12-10T03:22:07.759871+00:00",
+  "definition": "Sum over unique parent allocations of ElapsedRaw times AllocTRES.billing, divided by 256 times 3600. Job steps are already included in the parent allocation."
+}

@@ -71,3 +71,11 @@ with open_mother(base, "all-owners") as db:
 `identity_buckets_v26` 读取已核验的逐来源外部编号，先按实际观测编号连接原生行，再按地基成员和原生编号计算双向多重度。`reference_buckets_v26 --evaluate-spectra` 依次按检测和物理源连接冻结参考训练索引，最后在固定光谱匹配中评价直接成员重合。`bounded_mother_audit_v26` 从发布的双向对应独立重算各原生状态，并对全部跨区转交记录双向逐行核验。各分区带签名，重试时重新检查输入和输出校验和。
 
 最终光谱图使用 `recommended_qso_v26`。它在已冻结的竞争配对中取原 M0 和新增长基线解，按实际成员剔除训练重叠与混合身份，逐类重现独立读回的分母，然后对合并后的对象直接求分位数。空间位置采用目录 J2015.5 坐标，网格为 NSIDE=16 RING。聚合回执保存完整样本与三方严格同源样本，以及每个显示网格的实际数目、零点、散布、P68 与尾部。
+
+最终私有产品位于 NERSC 的 `$PSCRATCH/deep-proper-motion/v2.6/`。地基解和归属在 `closure/all-owners/`，原生身份和参考角色在 `identity/all-owners/`。从 Slurm 中使用 `open_inventory(base, "all-owners")` 可查询 `ground`、`nsc_input`、`xiao_input` 和 `candidate_ledger`。两个原生目录视图分别按各自的归档行定义，`physical_id` 只在可确证的地基对应上有值。训练成员排除可通过 `attach_published_roles` 的视图补充。全域逐源查询应按需要选择列或分区；公开数量和论文统计可直接用下列命令核对。
+
+```bash
+python3 scripts/check-v26-science.py results/summary
+```
+
+该读回联合核对六片来源、唯一物理归属、两套原生行分母、相同支持掩膜的面积与数量、HLC 竞争、光谱参考成员排除、合并后的真正三方同源分母及实际资源账本。

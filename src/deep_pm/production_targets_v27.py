@@ -42,7 +42,7 @@ SCHEMA=pa.schema([
     ("sdss_var",pa.list_(pa.float32())),("nsc_var",pa.list_(pa.float32())),
     ("floor_var",pa.list_(pa.float32())),("shared_reference_var",pa.list_(pa.float32())),
     ("sdss_runs",pa.int32()),("nsc_nights",pa.int32()),("nsc_seasons",pa.int32()),("span_years",pa.float32()),
-    ("maximum_group_leverage",pa.float32()),("reduced_mahalanobis",pa.float32()),
+    ("maximum_group_leverage",pa.float32()),("dominant_group",pa.string()),("reduced_mahalanobis",pa.float32()),
     ("median_nsc_class_star",pa.float32()),("sdss_native_types",pa.list_(pa.int16())),
     ("r",pa.float32()),("mag_status",pa.string()),("phot_n",pa.int32()),("phot_only_r_count",pa.int32()),
     ("magnitude_source",pa.string()),("photometric_system",pa.string()),("magnitude_error_median",pa.float32()),
@@ -228,7 +228,7 @@ def fit_row(ix,arrays,models):
     if not np.allclose(variance,np.diag(covariance)[[1,3]],rtol=1e-6,atol=1e-7) or np.linalg.eigvalsh(covariance).min()<=0:
         raise ValueError("Non-closing conditional ICRS covariance")
     leverage=np.linalg.norm(effect,axis=(0,2))
-    _,index=np.unique(group[ix],return_inverse=True)
+    group_names,index=np.unique(group[ix],return_inverse=True)
     contribution=np.bincount(index,weights=leverage)
     mode="joint_multi_epoch" if early.any() and (~early).any() and len(ix)>2 else "joint_two_epoch" if early.any() and (~early).any() else "sdss_only" if early.any() else "nsc_only"
     return dict(ra_deg=float(state["position_deg"][0]),dec_deg=float(state["position_deg"][1]),reference_epoch=2015.5,
@@ -237,7 +237,7 @@ def fit_row(ix,arrays,models):
                 nsc_var=single[:,~early].sum(axis=1).tolist(),floor_var=floor.sum(axis=1).tolist(),
                 shared_reference_var=shared.tolist(), sdss_runs=len(set(night[ix][early])),
                 nsc_nights=len(set(night[ix][~early])-{""}),nsc_seasons=len(set(julian_year[ix][~early])),
-                span_years=float(model.span),maximum_group_leverage=float(contribution.max()/contribution.sum()),
+                span_years=float(model.span),dominant_group=str(group_names[contribution.argmax()]),maximum_group_leverage=float(contribution.max()/contribution.sum()),
                 reduced_mahalanobis=model.chi2/(2*len(ix)-4) if len(ix)>2 else None,
                 reference_model_sha=graph,mode=mode,status="finite")
 

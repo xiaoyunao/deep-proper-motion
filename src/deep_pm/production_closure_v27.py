@@ -32,10 +32,10 @@ def inputs(base, scope):
 def create_index(db):
     db.execute("""CREATE OR REPLACE TABLE clones AS
       SELECT physical_id,count(*) AS copies,
-        count(DISTINCT COALESCE(owner,''))>1
-        OR count(DISTINCT COALESCE(reference_model_sha,''))>1
-        OR count(DISTINCT fit_member_sha)>1
-        OR count(DISTINCT status)>1
+        min(COALESCE(owner,''))<>max(COALESCE(owner,''))
+        OR min(COALESCE(reference_model_sha,''))<>max(COALESCE(reference_model_sha,''))
+        OR coalesce(min(fit_member_sha)<>max(fit_member_sha),false)
+        OR coalesce(min(status)<>max(status),false)
         OR greatest(least(max(ra_deg)-min(ra_deg),360-(max(ra_deg)-min(ra_deg))),max(dec_deg)-min(dec_deg))>3e-10
         OR greatest(max(pm_e)-min(pm_e),max(pm_n)-min(pm_n))>1e-5 AS inconsistent
       FROM raw GROUP BY physical_id""")
@@ -64,7 +64,8 @@ def partitions(db, output):
     dest=output/"members"
     db.execute(f"""COPY (SELECT *,hash(id)%128 AS bucket FROM
               (SELECT key_id,unnest(ids) AS id FROM chosen) s)
-              TO {literal(dest)} (FORMAT PARQUET, PARTITION_BY(bucket),COMPRESSION ZSTD,OVERWRITE_OR_IGNORE)""")
+              TO {literal(dest)} (FORMAT PARQUET, PARTITION_BY(bucket),COMPRESSION ZSTD,
+                                  ROW_GROUP_SIZE 8192,OVERWRITE_OR_IGNORE)""")
     outputs=sorted(dest.glob("*/*.parquet"))
     save_json(manifest,{str(p.relative_to(output)):digest(p) for p in outputs})
     return outputs

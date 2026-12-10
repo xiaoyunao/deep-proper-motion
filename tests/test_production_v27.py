@@ -96,6 +96,17 @@ def test_motion_membership_uses_physical_sdss_identity():
     assert visit_key("NSC","NSC:c4d.10.3.42","NSC:other",3)!=visit_key("NSC","NSC:c4d.10.3.42","NSC:exp",3)
 
 
+def test_external_opportunity_keeps_disputed_matches_as_failures():
+    from deep_pm.production_science_v27 import one_external_identity
+    stars=pd.DataFrame(dict(identity=[1,1,2,3,4],ground_id=["a","b","c","c","d"],matched=[True]*5,
+                            mode=["joint_multi_epoch"]*5,state=[5]*5,dm_e=[1.]*5,dm_n=[1.]*5,
+                            adopted_e=[1.]*5,adopted_n=[1.]*5))
+    resolved=one_external_identity(stars,"identity")
+    assert resolved.identity.tolist()==[1,2,3,4]
+    assert resolved.matched.tolist()==[False,False,False,True]
+    assert resolved.dm_e.isna().sum()==3
+
+
 def test_area_readout_streams_actual_joint_cells(tmp_path,monkeypatch):
     pytest.importorskip("duckdb")
     from deep_pm.production_area_v27 import integrate

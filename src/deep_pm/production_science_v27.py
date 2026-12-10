@@ -18,7 +18,7 @@ from .io import digest, save_json
 from .mode_validation_v26 import spectral_parent
 from .production_closure_v27 import scope_dir
 from .reference_visits_v26 import read
-from .stripe82_comparison_v24 import binomial, pair
+from .stripe82_comparison_v24 import PAIR_STATES, binomial, pair
 from .transfer_statistics_v27 import metrics, safe
 
 R_EDGES=[20,21,22,22.5,23,23.5]
@@ -132,7 +132,9 @@ def stars_result(stars, catalogue, shifted, external_columns, magnitude):
     output["dm_n"]=np.nan
     output["adopted_e"]=np.nan
     output["adopted_n"]=np.nan
+    output["ground_id"]=pd.Series(None,index=output.index,dtype=object)
     output.loc[output.index[i],"mode"]=catalogue.iloc[j]["mode"].to_numpy()
+    output.loc[output.index[i],"ground_id"]=catalogue.iloc[j].physical_id.to_numpy()
     for tag,index,name in zip(("e","n"),("pm_e","pm_n"),external_columns):
         output.loc[output.index[i],"adopted_"+tag]=catalogue.iloc[j][index].to_numpy()
         output.loc[output.index[i],"dm_"+tag]=catalogue.iloc[j][index].to_numpy()-stars.iloc[i][name].to_numpy()
@@ -142,6 +144,19 @@ def stars_result(stars, catalogue, shifted, external_columns, magnitude):
     output["state"]=detail
     output["bin"]=pd.cut(output[magnitude],R_EDGES,right=False)
     return output
+
+
+def one_external_identity(frame,key):
+    repeats=frame[frame[key].duplicated(keep=False)]
+    disagreements=repeats.groupby(key).ground_id.nunique(dropna=False)
+    kept=frame.drop_duplicates(key).copy()
+    reused=kept.matched&kept.ground_id.duplicated(keep=False)
+    conflict=kept[key].isin(disagreements[disagreements>1].index)|reused
+    kept.loc[conflict,"matched"]=False
+    kept.loc[conflict,"mode"]="absent"
+    kept.loc[conflict,["dm_e","dm_n","adopted_e","adopted_n"]]=np.nan
+    kept.loc[conflict,"state"]=len(PAIR_STATES)
+    return kept
 
 
 def hlc_opportunities(base):
@@ -194,13 +209,14 @@ def hcoords(db,stars,eligible):
     result=result[result.identity.isin(eligible.identity)]
     if len(result)!=len(eligible) or result.identity.duplicated().any():
         raise ValueError("The HLC recovery readout changed its opportunity denominator")
-    return result
+    return one_external_identity(result,"identity")
 
 
 def gps_registration(base,entries):
     folder=base/"v2.6/private_gps1_verified"
     registered={r[0]:r[1:] for r in read(folder/"registration.json")["fields"]}
-    return folder,registered,[e for e in entries if e["core"] in registered and
+    stripe={p.stem for p in (base/"v2.5/private_s82_exit").glob("*.parquet")}
+    return folder,registered,[e for e in entries if e["core"] in registered and e["core"] not in stripe and
                              (folder/(e["core"]+".parquet")).is_file()]
 
 
@@ -228,7 +244,7 @@ def gpscoords(db,base,folder,registered,entries):
         out.append(classified.loc[within])
     if not out:
         return pd.DataFrame()
-    return pd.concat(out,ignore_index=True).drop_duplicates("objID")
+    return one_external_identity(pd.concat(out,ignore_index=True),"objID")
 
 
 def stellar_stats(frame,mag):
@@ -236,8 +252,8 @@ def stellar_stats(frame,mag):
         return []
     output=[]
     for value,g in frame.groupby("bin",observed=True):
-        outcomes=dict(zip(("outside_radius","forward_competition","not_mutual","reverse_competition","invalid_catalogue_motion","matched"),
-                          np.bincount(g.state.to_numpy(),minlength=6).tolist()))
+        outcomes=dict(zip(PAIR_STATES+("overlapping_footprint_competition",),
+                          np.bincount(g.state.to_numpy(),minlength=len(PAIR_STATES)+1).tolist()))
         row=dict(magnitude=str(value),opportunities=len(g),recover=binomial(g.matched.sum(),len(g)),
                            shifted=binomial(g.shifted.sum(),len(g)),
                            identity_outcomes=outcomes,

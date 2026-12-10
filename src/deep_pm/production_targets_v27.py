@@ -58,11 +58,12 @@ LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(
                   ("related_source",pa.string())])
 
 
-# Direct propagation only changed the previous failure path. The owner
-# index keeps the same exact geometry for every successful claim.
+# These versions have the same accepted physical claims and row values.
+# Direct propagation only changed an earlier numerical failure path.
 EQUIVALENT_SUCCESSFUL_KERNELS=(
     "cf3872dcd77c109f9e23f046ec2df51a276b0ea0f54dd8d729befcde8392cdf4",
     "dd21aee363ee1b0098db64d3121529095439cab3476f05342cf0a6586f091f87",
+    "d4668c5e0dc6e0bc11d739057099311efd1e51d767adf7abebc9b2347214b608",
 )
 
 
@@ -591,7 +592,22 @@ def diagnostic_origin(task):
         faulthandler.cancel_dump_traceback_later()
 
 
-def run(base,archive,start,stop,workers,benchmark,small=False):
+def benchmark_origins(entries):
+    from .paired_reference_v27 import hashed
+    from .production_cost_v27 import classify
+
+    strata={}
+    for i,e in enumerate(entries):
+        if len(e["spec"]["ra"])!=2:
+            raise ValueError("Unsupported origin geometry")
+        size=(Path(e["source"])/"detections.csv").stat().st_size
+        strata.setdefault(classify(e,size),[]).append(i)
+    return {k:sorted(ix,key=lambda i:hashed("production-v27:"+entries[i]["core"]))[:8]
+            for k,ix in strata.items()}
+
+
+def run(base,archive,start,stop,workers,benchmark,small=False,disjoint_benchmark=False):
+    started=monotonic()
     entries,_=registry(base/"v2.4/joint")
     if small:
         import duckdb
@@ -602,33 +618,20 @@ def run(base,archive,start,stop,workers,benchmark,small=False):
         registered={"small":ids}
     elif benchmark:
         # Fixed sparse, middle-density, dense, and repeated S82 strata.
-        strata={}
-        for i,e in enumerate(entries):
-            if len(e["spec"]["ra"])!=2:
-                raise ValueError("Unsupported origin geometry")
-            centre=np.mean(e["spec"]["ra"])%360
-            stripe=abs(np.mean(e["spec"]["dec"]))<1.12 and (centre<50 or centre>310)
-            if stripe:
-                tag="S82"
-            else:
-                size=(Path(e["source"])/"detections.csv").stat().st_size
-                tag="sparse" if size<60e6 else "ordinary" if size<200e6 else "dense"
-            strata.setdefault(tag,[]).append(i)
-        from .paired_reference_v27 import hashed
-        registered={k:sorted(ix,key=lambda i:hashed("production-v27:"+entries[i]["core"]))[:8]
-                    for k,ix in strata.items()}
+        registered=benchmark_origins(entries)
         ids=sorted(i for v in registered.values() for i in v)
     else:
-        ids=range(start,stop)
-        registered={"range":[start,stop]}
+        excluded={i for ix in benchmark_origins(entries).values() for i in ix} if disjoint_benchmark else set()
+        ids=[i for i in range(start,stop) if i not in excluded]
+        registered={"range":ids}
     folder=base/"v2.7/main-production/origins"
     folder.mkdir(exist_ok=True)
+    reused={i for i in ids if (folder/(entries[i]["core"]+".json")).is_file()}
     # Fork shares the large immutable reference draws and group arrays.
     context(base,small)
     owner_index(base/"v2.4/joint")
     if small:
         main_group_names(base)
-    started=monotonic()
     receipts={}
     failures=[]
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -646,12 +649,15 @@ def run(base,archive,start,stop,workers,benchmark,small=False):
                     receipts[index]=result
     if failures:
         raise RuntimeError(f"{len(failures)} origins failed; successful origin receipts remain available")
+    fresh=[r for i,r in receipts.items() if i not in reused]
     receipts=[receipts[i] for i in sorted(receipts)]
     stage=base/"v2.7/public"
     name="v27_production_small_origins_summary.json" if small else "v27_production_first_partitions_summary.json" if benchmark else f"v27_production_origins_{start}_{stop}_summary.json"
     save_json(stage/name,dict(origins=len(receipts),records=sum(r["records"] for r in receipts),
         detections=sum(r["detections"] for r in receipts), input_bytes=sum(r["source_bytes"] for r in receipts),
         cpu_seconds=sum(r["cpu_seconds"] for r in receipts), wall_seconds=monotonic()-started,
+        workers=workers,parent_allocation=os.environ["SLURM_JOB_ID"],fresh_origins=len(fresh),
+        fresh_cpu_seconds=sum(r["cpu_seconds"] for r in fresh),fresh_input_bytes=sum(r["source_bytes"] for r in fresh),
         high_rss_mib=max([r["peak_rss_mib"] for r in receipts]+[0.]), output_bytes=sum(r["output_bytes"] for r in receipts),
         io=dict(sum((Counter(r["io"]) for r in receipts),Counter())),
         counts=sum((Counter(r["counts"]) for r in receipts),Counter()),
@@ -665,10 +671,15 @@ if __name__=="__main__":
     p.add_argument("--start",type=int,default=0)
     p.add_argument("--stop",type=int,default=18110)
     p.add_argument("--workers",type=int,default=16)
+    p.add_argument("--disjoint-benchmark",action="store_true",
+                   help="Skip the fixed retained benchmark origins during a concurrent production wave")
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--benchmark",action="store_true")
     mode.add_argument("--small",action="store_true")
     a=p.parse_args()
     if not os.getenv("SLURM_JOB_ID"):
         p.error("Use NERSC Slurm")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.start,a.stop,a.workers,a.benchmark,a.small)
+    if not 0<=a.start<a.stop<=18110 or not 1<=a.workers<=int(os.environ["SLURM_CPUS_PER_TASK"]):
+        p.error("Invalid source range or worker count for this allocation")
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.start,a.stop,a.workers,
+        a.benchmark,a.small,a.disjoint_benchmark)

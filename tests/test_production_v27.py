@@ -58,19 +58,19 @@ def test_physical_ownership_quarantines_nonnested_competitors(tmp_path):
     duckdb=pytest.importorskip("duckdb")
     pa=pytest.importorskip("pyarrow")
     from deep_pm.production_closure_v27 import create_index,partitions,conflicts
-    ids=[["a","b"],["a","b"],["a","b","c"],["p","q"],["q","r"],["z"]]
-    data=pa.table(dict(physical_id=["A","A","B","C","D","E"],origin=["X","Y","X","X","X","X"],
-        owner=["X"]*6,status=["finite"]*6,reference_model_sha=["m"]*6,
-        fit_member_sha=["A","A","B","C","D","E"],ra_deg=[1.]*6,dec_deg=[2.]*6,
-        pm_e=[3.]*6,pm_n=[4.]*6,ids=ids))
+    ids=[["a","b"],["a","b"],["a","b","c"],["p","q"],["q","r"],["z"],["q0"]]
+    data=pa.table(dict(physical_id=["A","A","B","C","D","E","F"],origin=["X","Y","X","X","X","X","X"],
+        owner=["X"]*6+[None],status=["finite"]*7,reference_model_sha=["m"]*7,
+        fit_member_sha=["A","A","B","C","D","E","F"],ra_deg=[1.]*7,dec_deg=[2.]*7,
+        pm_e=[3.]*7,pm_n=[4.]*7,ids=ids))
     with duckdb.connect() as db:
         db.register("raw",data)
         create_index(db)
         conflicts(db,partitions(db,tmp_path))
-        assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",)]
+        assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",),("F",)]
         create_index(db)
         conflicts(db,partitions(db,tmp_path))
-        assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",)]
+        assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",),("F",)]
 
 
 def test_stellar_readout_stages_seam_and_rejected_motion(tmp_path):

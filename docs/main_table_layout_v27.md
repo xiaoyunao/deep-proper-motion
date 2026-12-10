@@ -5,6 +5,7 @@
 | 字段 | 含义 |
 |---|---|
 | `physical_id`, `fit_member_sha`, `origin`, `owner`, `lineage` | 关联检测集与拟合检测集各自的 SHA、计算来源和参考历元的唯一归属。保留可核验的历史成员关系。 |
+| `ownership_status` | 形式参考历元位置位于现有足迹内时按实际格子归属。外推位置落在足迹外的已闭合物理源保留在主表，用原观测来源记账，并标识为足迹外形式位置。该状态及观测时基共同说明单巡天短时基外推的局限。 |
 | `ra_deg`, `dec_deg`, `reference_epoch` | 标准 ICRS 位置，参考历元 J2015.5。仅有一个位置的源提供实际位置历元与状态。 |
 | `pmra`, `pmdec`, `cov4` | 东向 `mu_alpha_cos_delta` 及北向 `mu_delta`，单位 mas/yr。4×4 协方差按局部 α*（mas）、东向 PM、局部 δ（mas）、北向 PM 排列。斜率不可辨识时 PM 与相应协方差为空。 |
 | `mode`, `status`, `source_flags` | 联合多历元、联合两历元、NSC-only、SDSS-only 和位置记录。缺参考、时基不可辨识和身份不确定分别报告。有竞争的备择轨迹保留于关联账本。 |

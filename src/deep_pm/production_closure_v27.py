@@ -109,7 +109,7 @@ def conflicts(db, files):
               SEMI JOIN (SELECT key_id AS kept_key FROM unresolved) USING(kept_key)""")
     db.execute("""CREATE OR REPLACE TABLE accepted_ids AS SELECT p.key_id
                 FROM picked p ANTI JOIN unresolved USING(key_id) ANTI JOIN subset_alias USING(key_id)
-                WHERE NOT inconsistent AND owner IS NOT NULL""")
+                WHERE NOT inconsistent""")
     db.execute("""CREATE OR REPLACE VIEW accepted_unlabelled AS SELECT * FROM chosen SEMI JOIN accepted_ids USING(key_id)""")
 
 
@@ -138,7 +138,11 @@ def source_roles(db, base, root, files):
                bool_or(shared_fit) AS direct_fit_training_overlap,
                count(DISTINCT reference) AS reference_count FROM roles GROUP BY 1""",[str(flagged)])
     db.execute("DROP TABLE physical_members")
-    db.execute("""CREATE OR REPLACE VIEW master AS SELECT a.*,
+    db.execute("""CREATE OR REPLACE VIEW master AS SELECT a.* EXCLUDE(owner),
+               coalesce(a.owner,a.origin) AS owner,
+               CASE WHEN a.owner IS NULL THEN 'formal_position_outside_registered_footprint'
+                    WHEN a.owner<>a.origin THEN 'transferred_to_registered_core'
+                    ELSE 'registered_acquisition_core' END AS ownership_status,
                a.pm_e AS pmra,a.pm_n AS pmdec,
                coalesce(r.used_reference,false) AS reference_used,coalesce(r.held_reference,false) AS holdout_reference,
                coalesce(r.reference_count,0) AS reference_count,
@@ -214,6 +218,10 @@ def run(base,scope):
         summaries=dict(master=int(counts.n.sum()),finite=int(counts.finite.sum()),
                        modes=counts.to_dict("records"),
                        owner_count=db.sql("SELECT count(DISTINCT owner) FROM master").fetchone()[0],
+                       ownership=db.sql("""SELECT ownership_status,mode,count(*) AS n,
+                             count(*) FILTER(WHERE span_years<1/365.25 AND pm_e IS NOT NULL) AS subday_fits,
+                             approx_quantile(span_years,.5) AS median_baseline_year
+                             FROM master GROUP BY ALL""").fetchdf().astype(object).replace({np.nan:None}).to_dict("records"),
                        candidate_count=db.sql("SELECT count(*) FROM raw").fetchone()[0],
                        outside=db.sql("SELECT count(*) FROM picked WHERE owner IS NULL").fetchone()[0],
                        exact_aliases=db.sql("SELECT sum(copies-1) FROM clones").fetchone()[0],

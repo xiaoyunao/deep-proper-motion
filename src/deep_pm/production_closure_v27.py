@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import os
 from pathlib import Path
+from tempfile import mkdtemp
 from time import monotonic
 
 import duckdb
@@ -62,11 +63,11 @@ def partitions(db, output):
         if any(digest(output/f)!=s for f,s in index.items()):
             raise ValueError("Changed detection claim partitions")
         return sorted(output/f for f in index)
-    dest=output/"members"
+    # A cancelled COPY cannot become part of a later receipt.
+    dest=Path(mkdtemp(prefix="members-",dir=output))/"parts"
     db.execute(f"""COPY (SELECT *,hash(id)%128 AS bucket FROM
               (SELECT key_id,unnest(ids) AS id FROM chosen) s)
-              TO {literal(dest)} (FORMAT PARQUET, PARTITION_BY(bucket),COMPRESSION ZSTD,
-                                  ROW_GROUP_SIZE 8192,OVERWRITE_OR_IGNORE)""")
+              TO {literal(dest)} (FORMAT PARQUET, PARTITION_BY(bucket),COMPRESSION ZSTD,ROW_GROUP_SIZE 8192)""")
     outputs=sorted(dest.glob("*/*.parquet"))
     save_json(manifest,{str(p.relative_to(output)):digest(p) for p in outputs})
     return outputs
@@ -113,6 +114,16 @@ def conflicts(db, files):
                 FROM picked p ANTI JOIN unresolved USING(key_id) ANTI JOIN subset_alias USING(key_id)
                 WHERE NOT inconsistent""")
     db.execute("""CREATE OR REPLACE VIEW accepted_unlabelled AS SELECT * FROM chosen SEMI JOIN accepted_ids USING(key_id)""")
+
+
+def verify_unique_members(db,files):
+    # A detection hashes to exactly one partition. This checks the full set
+    # without grouping all member strings in one all-footprint aggregation.
+    for directory in sorted({p.parent for p in files}):
+        if db.execute("""SELECT id FROM read_parquet(?) SEMI JOIN accepted_ids USING(key_id)
+                         GROUP BY id HAVING count(*)>1 LIMIT 1""",
+                      [str(directory/"*.parquet")]).fetchone():
+            raise ValueError("A retained physical detection is duplicated")
 
 
 def source_roles(db, base, root, files):
@@ -196,33 +207,37 @@ def run(base,scope):
         raise ValueError("Interrupted identity closure has different physical inputs")
     if not pending.exists():
         save_json(pending,binding)
-    clock=monotonic()
-    timings=dict(read_input_signatures=clock-t)
-    def measured(stage):
-        nonlocal clock
-        now=monotonic()
-        timings[stage]=now-clock
-        clock=now
+    timings=dict(read_input_signatures=monotonic()-t)
     with duckdb.connect(str(output/"master.duckdb")) as db:
         db.execute("SET threads=32")
         db.execute("SET memory_limit='96GB'")
+        db.execute("SET enable_progress_bar=false")
         db.execute("SET preserve_insertion_order=false")
         db.execute("SET temp_directory=?",[os.environ["TMPDIR"]])
         db.read_parquet(files).create_view("raw",replace=True)
-        create_index(db)
-        measured("source_and_clone_index")
-        claims=partitions(db,output)
-        measured("partition_physical_members")
-        conflicts(db,claims)
-        measured("resolve_member_competition")
-        source_roles(db,base,root,claims)
-        measured("reference_role_join")
+        db.execute("CREATE TABLE IF NOT EXISTS closure_phases(stage VARCHAR PRIMARY KEY,seconds DOUBLE NOT NULL)")
+        completed=dict(db.sql("SELECT stage,seconds FROM closure_phases").fetchall())
+
+        def phase(stage,work,*,readback=False):
+            if stage in completed:
+                timings[stage]=completed[stage]
+                return work() if readback else None
+            start=monotonic()
+            result=work()
+            timings[stage]=monotonic()-start
+            db.execute("INSERT INTO closure_phases VALUES (?,?)",[stage,timings[stage]])
+            db.execute("CHECKPOINT")
+            return result
+
+        phase("source_and_clone_index",lambda:create_index(db))
+        claims=phase("partition_physical_members",lambda:partitions(db,output),readback=True)
+        phase("resolve_member_competition",lambda:conflicts(db,claims))
+        phase("reference_role_join",lambda:source_roles(db,base,root,claims))
+        phase("unique_detection_audit",lambda:verify_unique_members(db,claims))
+        start=monotonic()
         if db.sql("""SELECT count(*) FROM master WHERE pm_e IS NOT NULL AND
                     (reference_epoch<>2015.5 OR len(cov4)<>16 OR reference_model_sha IS NULL)""").fetchone()[0]:
             raise ValueError("A finite source lacks the adopted covariance or epoch")
-        if db.sql("""SELECT count(*) FROM
-                    (SELECT unnest(ids) AS id FROM master) g GROUP BY id HAVING count(*)>1 LIMIT 1""").fetchone():
-            raise ValueError("A retained physical detection is duplicated")
         counts=db.sql("""SELECT mode,status,mag_status,count(*) AS n,count(pm_e) AS finite,
                     count(*) FILTER(WHERE r>=23 AND r<23.5) AS faint_tail FROM master GROUP BY ALL""").fetchdf()
         summaries=dict(master=int(counts.n.sum()),finite=int(counts.finite.sum()),
@@ -238,7 +253,7 @@ def run(base,scope):
                        actual_reference_training_sources=db.sql("SELECT count(*) FROM master WHERE reference_used").fetchone()[0],
                        conflicting=db.sql("SELECT count(DISTINCT key_id) FROM unresolved").fetchone()[0])
         db.execute("CHECKPOINT")
-        measured("invariants_counts_and_checkpoint")
+        timings["invariants_counts_and_checkpoint"]=monotonic()-start
     summary=dict(summaries,measured_origins=len(present),registered_origins=len(expected),
                  origin_status_totals=preclosure_status,
                  io_bytes=sum(p.stat().st_size for p in claims),graph=reference,timings=timings,

@@ -57,7 +57,7 @@ def test_direct_covariance_preserves_two_short_visits(monkeypatch):
 def test_physical_ownership_quarantines_nonnested_competitors(tmp_path):
     duckdb=pytest.importorskip("duckdb")
     pa=pytest.importorskip("pyarrow")
-    from deep_pm.production_closure_v27 import create_index,partitions,conflicts
+    from deep_pm.production_closure_v27 import create_index,partitions,conflicts,verify_unique_members
     ids=[["a","b"],["a","b"],["a","b","c"],["p","q"],["q","r"],["z"],["q0"]]
     data=pa.table(dict(physical_id=["A","A","B","C","D","E","F"],origin=["X","Y","X","X","X","X","X"],
         owner=["X"]*6+[None],status=["finite"]*7,reference_model_sha=["m"]*7,
@@ -66,8 +66,13 @@ def test_physical_ownership_quarantines_nonnested_competitors(tmp_path):
     with duckdb.connect() as db:
         db.register("raw",data)
         create_index(db)
-        conflicts(db,partitions(db,tmp_path))
+        files=partitions(db,tmp_path)
+        conflicts(db,files)
         assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",),("F",)]
+        verify_unique_members(db,files)
+        db.execute("INSERT INTO accepted_ids SELECT key_id FROM picked WHERE physical_id='A'")
+        with pytest.raises(ValueError,match="duplicated"):
+            verify_unique_members(db,files)
         create_index(db)
         conflicts(db,partitions(db,tmp_path))
         assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",),("F",)]

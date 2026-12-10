@@ -39,7 +39,7 @@ def design(frame,center):
     return f,v
 
 
-def core_model(base,comp,frame,archive=None,*,output=None,strict=False,eligible_kinds=None):
+def core_model(base,comp,frame,archive=None,*,output=None,strict=False,eligible_kinds=None, independent_filter=None):
     root=base/"v2.4/joint"
     path=root/f"reference/component-{comp:04d}/private_c0_unfiltered.npz"
     center,names,offset,_,gcov,sha=calibration(path)
@@ -117,6 +117,8 @@ def core_model(base,comp,frame,archive=None,*,output=None,strict=False,eligible_
     evaluation=f.is_holdout & f.fold.eq(0) & supported
     if output is not None:
         evaluation &= f.external_origin
+    if independent_filter is not None:
+        evaluation &= independent_filter(f)
     test=f.index[evaluation].to_numpy()
     diagnostics=[]
     density={}

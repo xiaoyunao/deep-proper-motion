@@ -21,7 +21,7 @@ from .reference_visits_v26 import read
 from .sdss_colour_cov_v26 import measured_colours, source_colour_draws
 from .standard_motion import icrs_motion
 from .stream_json import array_items
-from .unified_selection_v27 import observing_night,sdss_rows,target_mask
+from .unified_selection_v27 import observing_night,photometric_visits,sdss_rows,source_photometry,target_mask
 
 
 def transfer(xy,time,cov,groups_draws,center,delta,extra,baseline):
@@ -135,7 +135,7 @@ def one(task):
     return [path] if len(frame) else []
 
 
-def fit_sources(base,src,core,sources,labels,archive,external):
+def fit_sources(base,src,core,sources,labels,archive,external, *, models=None, unified=False):
     ids={k for row in sources.values() for k in row["detection_ids"]}
     columns=["detection_id","ra_deg","dec_deg","survey","instrument","band","exposure_id","color","observation_time","sigma_east_mas","sigma_north_mas","quality_flags","magnitude","magnitude_error"]
     data=pd.concat([c[c.detection_id.isin(ids)] for c in pd.read_csv(src/"detections.csv",usecols=columns,chunksize=200000)]).set_index("detection_id",verify_integrity=True)
@@ -148,7 +148,10 @@ def fit_sources(base,src,core,sources,labels,archive,external):
     if len(native):
         early=data.survey.eq("SDSS")
         data.loc[early,"select_r"]=native.r.where(native.er.gt(0)&native.r.between(-10,50)).reindex(data.index[early]).to_numpy()
-    graphs=calibration_models(base)
+    if unified:
+        data["det_index"]=np.arange(len(data))
+        photometry=photometric_visits(data.reset_index(),native)
+    graphs=calibration_models(base) if models is None else models
     result=[]
     for graph,g in graphs.items():
         members=[]
@@ -175,6 +178,12 @@ def fit_sources(base,src,core,sources,labels,archive,external):
             old=np.asarray(row["pm_icrs_masyr"])
             np.testing.assert_allclose(icrs_motion(b.coeff[0],b.coeff[1],g["center"])["pm_icrs_masyr"],old,atol=1e-5,rtol=1e-8)
             admitted=obs.admitted.to_numpy(bool)
+            adopted_mag=None
+            if unified:
+                indices=obs.det_index.to_numpy()
+                adopted_mag=source_photometry(photometry,indices,indices[admitted])["select_mag"]
+                if adopted_mag is None or not 21<=adopted_mag<23:
+                    continue
             if not admitted.all():
                 ix=ix[admitted]
                 obs=f.iloc[ix].copy()
@@ -187,7 +196,7 @@ def fit_sources(base,src,core,sources,labels,archive,external):
             r=obs.select_r[~early].dropna()
             if r.empty:
                 r=obs.select_r[early].dropna()
-            if not r.empty and r.median()>=23.5:
+            if not unified and not r.empty and r.median()>=23.5:
                 continue
             base_common=-np.einsum("pni,dni->dp",b.influence,g["draw"][idx].transpose(1,0,2))
             real_base=icrs_motion(b.coeff[0],b.coeff[1],g["center"],b.cov+np.cov(base_common,rowvar=False))
@@ -206,10 +215,12 @@ def fit_sources(base,src,core,sources,labels,archive,external):
                     outputs.append((flavor+("/DCR" if chromatic else "/base"),motion,error,difference,supported))
             for label in labels[labels.slot.eq(slot)].itertuples():
                 for tag,motion,err,h_diff,n in outputs:
-                    result.append(dict(core=core,slot=slot,external=external,run=early_run,sample=label.sample,mag=label.mag,model=tag,
+                    result.append(dict(core=core,slot=slot,external=external,run=early_run,sample=label.sample,mag=adopted_mag if unified else label.mag,model=tag,
                         east=motion[0]-label.e,north=motion[1]-label.n,se_e=err[0],se_n=err[1],h_difference=h_diff,
                         native_removed=int((~admitted).sum()),select_mag=None if r.empty else float(r.median()),chromatic_visits=n,measured_colors=color is not None,
                         external_e=label.external_e,external_n=label.external_n,sdss_runs=obs.loc[early,"exposure_id"].nunique(),
+                        is_joint_multi=bool(early.any() and (~early).any() and len(obs)>2),
+                        chromatic_support=bool(obs.kind.isin(["APO/r","DECam/g","DECam/r"]).any()),
                         has_decam=bool(obs.kind.isin(["DECam/g","DECam/r","DECam/VR"]).any()),
                         has_north=bool(obs.kind.str.startswith(("90Prime/","Mosaic3/"),na=False).any())))
     return pd.DataFrame(result)

@@ -1,0 +1,21 @@
+{
+  "graph": "6b1b7af325c46be8453e3e680ebf59be62077b80a8ad107bb02a71363bed2dca",
+  "components": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "member_receipt": "8e8897b77ce553d471c35d3660dae6d7256cc9c23bf29a72c42df79a91005d50",
+  "ownership_sha256": "bc33acd29ad9ca069b2a4fbe2a357788c3464fe5dbc0608f0fd940a78c28a49a",
+  "ground_sources": 492746434,
+  "roles": {
+    "held_galaxy": 13538933,
+    "C0_training_galaxy": 31579654,
+    "multiple_reference_identities": 2303,
+    "no_reference_member_evidence": 447625544
+  },
+  "file_sha256": "aab0c465d06a9f65b09ea1a5452bcf24312c7a830bd1c5a31c1cd7112bf2941b",
+  "parts": "071f9496910f7708bead3c85b9f5e68562bd963f5ad17fb8a48aa1387056cbbe",
+  "scope": "Exact physical detections join the signed clean C0 graph and solved training indices. All rows sharing one physical source are grouped together across detection buckets. Sources without member evidence remain explicit in ground_with_role."
+}

@@ -77,15 +77,24 @@ def density_panels(data,output,stem,signature="QSO"):
     if not data:
         return []
     if signature=="QSO":
-        fig,axs=plt.subplots(1,2,figsize=(7.2,3.8),layout="constrained",sharey=True)
+        fig,axs=plt.subplots(3,2,figsize=(7.2,5),layout="constrained",sharex="col",sharey="row",
+                            gridspec_kw={"height_ratios":[3,.9,.9]})
         values=[data[k+"_density"] for k in ("e","n")]
         norm=LogNorm(1,max(2,max(np.max(v["density"]) for v in values)))
-        for component,ax,v in zip(("East","North"),axs,values):
+        for j,(component,v) in enumerate(zip(("East","North"),values)):
+            ax=axs[0,j]
             c=heat(ax,v,norm)
             ax.axhline(0,color=".30",ls="--",linewidth=.6)
-            ax.set_xlabel("Observed source r (mag)")
             ax.set_title(component,loc="left")
-        axs[0].set_ylabel(r"Proper motion (mas yr$^{-1}$)")
+            trend=np.asarray(v["trend"])
+            if len(trend):
+                axs[1,j].plot(trend[:,0],trend[:,1],"^",color="#b2182b",ms=2.3)
+                axs[2,j].plot(trend[:,0],trend[:,2],"^",color="#335a7b",ms=2.3)
+            axs[1,j].axhline(0,color=".4",ls="--",linewidth=.55)
+            axs[2,j].set_xlabel("Observed source r (mag)")
+        for i,label in enumerate(("Proper motion","Median","NMAD")):
+            axs[i,0].set_ylabel(label+r" (mas yr$^{-1}$)")
+        bar_axes=axs[0,:]
     else:
         fig,axs=plt.subplots(2,2,figsize=(7.2,5.2),layout="constrained",sharex="col",gridspec_kw={"height_ratios":[2.6,1.5]})
         norm=LogNorm(1,max(2,max(np.max(p["density"]) for q in data.values() for p in q.values())))
@@ -102,7 +111,69 @@ def density_panels(data,output,stem,signature="QSO"):
                     ax.set_xlabel(r"Adopted proper motion (mas yr$^{-1}$)")
         axs[0,0].set_ylabel(signature+r" (mas yr$^{-1}$)")
         axs[1,0].set_ylabel(r"Difference (mas yr$^{-1}$)")
-    fig.colorbar(c,ax=axs,orientation="horizontal",shrink=.70,aspect=35,pad=.03,label="Sources per bin")
+        bar_axes=axs
+    fig.colorbar(c,ax=bar_axes,orientation="horizontal",shrink=.70,aspect=35,pad=.03,label="Sources per bin")
+    save(fig,output,stem)
+    return [stem]
+
+
+def stellar_recovery(data,output):
+    cohorts={label:[row for row in data[key] if row["opportunities"]>=30]
+             for label,key in (("HLC","hlc"),("GPS1+","gps"))}
+    cohorts={label:rows for label,rows in cohorts.items() if len(rows)>=3}
+    if not any(cohorts.values()):
+        return []
+    fig,axs=plt.subplots(3,1,figsize=(4.3,5.7),layout="constrained",sharex=True)
+    for (label,rows),color in zip(cohorts.items(),("#214b79","#a54131")):
+        for i,row in enumerate(rows):
+            lo,hi=map(float,row["magnitude"][1:-1].split(","))
+            mag=(lo+hi)/2
+            rate=row["recover"]
+            value=rate["rate"]
+            lower,upper=rate["wilson95"]
+            axs[0].errorbar(mag,value,xerr=(hi-lo)/2,yerr=[[max(0.,value-lower)],[max(0.,upper-value)]],
+                            fmt="o",color=color,ms=3.1,capsize=2,linewidth=.7,label=label if i==0 else None)
+            measurement=row["all_matched"]
+            if measurement["n"]>=30:
+                for axis,marker in enumerate(("o","s")):
+                    axs[1].plot(mag,measurement["median"][axis],marker,color=color,ms=3.1,
+                                mfc=color if axis==0 else "white")
+                axs[2].plot(mag,measurement["radial_p68"],"o",color=color,ms=3.1)
+    axs[0].legend(frameon=False)
+    axs[0].set_ylim(-.02,1.02)
+    axs[0].set_ylabel("Recovery fraction")
+    axs[1].axhline(0,color=".5",lw=.6,ls="--")
+    axs[1].set_ylabel(r"Median $\Delta\mu$ (mas yr$^{-1}$)")
+    axs[2].set_ylabel(r"$P_{68}(|\Delta\mu|)$ (mas yr$^{-1}$)")
+    axs[2].set_xlabel("External observed r (mag)")
+    stem="stellar_recovery_residuals"
+    save(fig,output,stem)
+    return [stem]
+
+
+def variance_panels(rows,output):
+    modes=[("joint_multi_epoch","Joint multi-epoch"),("joint_two_epoch","Joint two-epoch"),("nsc_only","NSC only")]
+    visible=[r for r in rows if r["n"]>=30 and r["lower_r"] is not None and 18<=r["lower_r"]<23.5]
+    supported=[(mode,label) for mode,label in modes if any(r["mode"]==mode for r in visible)]
+    if not supported:
+        return []
+    fig,axs=plt.subplots(2,len(supported),figsize=(7.2,4.1),layout="constrained",squeeze=False,sharey=True,sharex=True)
+    for j,(mode,title) in enumerate(supported):
+        table=sorted((r for r in visible if r["mode"]==mode),key=lambda r:r["lower_r"])
+        for i,axis in enumerate(("East","North")):
+            ax=axs[i,j]
+            for tag,label,color in [("sdss","SDSS","#a54131"),("nsc","NSC","#214b79"),
+                                    ("floor","Position floor","#167b61"),("shared_reference","Reference","#8347a0")]:
+                ax.plot([r["lower_r"]+.25 for r in table],[r[f"{tag}_{i+1}"] for r in table],
+                        "o-",ms=2.4,linewidth=.75,label=label,color=color)
+            if i==0:
+                ax.set_title(title,fontsize=9)
+            if j==0:
+                ax.set_ylabel(f"{axis} variance fraction")
+            if i==1:
+                ax.set_xlabel("Observed source r (mag)")
+    axs[0,0].legend(frameon=False,fontsize=7,loc="upper right")
+    stem="motion_variance_by_mode"
     save(fig,output,stem)
     return [stem]
 
@@ -123,12 +194,16 @@ def run(repo,scope):
     result.extend(paired_improvement(q.get("strict_three",{}),out))
     for dataset,g in data["stellar_density"].items():
         result.extend(density_panels(g,out,dataset.lower().replace("+","1")+"_pm",dataset))
+    result.extend(stellar_recovery(data,out))
+    result.extend(variance_panels(data["variance"],out))
     save_json(repo/"results/summary"/f"v27_production_figures_{scope}_summary.json",dict(input=digest(src),scope=scope,
             figures={f.name:digest(f) for s in result for f in [out/(s+".pdf"),out/(s+".png")]},
             caption_scope="Fixed master input, source observed r, independent reference roles, physical influence-group uncertainty. "
                           "Stationary maps show actual NSIDE16 centres with >=30 sources and >=5 groups. Scatter is 1.4826 MAD. "
                           "Comparison maps use NSIDE32 centres and at least 30 shared spectra. Positive fractional improvements are blue. "
-                          "External differences may share SDSS measurement noise."))
+                          "External recovery uses Wilson 95% bands; stellar bias uses filled east and open north symbols. "
+                          "External differences may share SDSS measurement noise. Each variance component is a separate median. "
+                          "Those medians do not have to sum to one."))
 
 
 if __name__=="__main__":

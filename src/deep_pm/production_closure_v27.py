@@ -154,6 +154,15 @@ def source_roles(db, base, root, files):
 def run(base,scope):
     t=monotonic()
     root,plan,present,expected=inputs(base,scope)
+    output=scope_dir(root,scope)
+    output.mkdir(exist_ok=True)
+    receipt=output/"receipt.json"
+    pending=output/"input_binding.json"
+    if scope=="ready" and pending.exists():
+        registered=set(read(pending)["inputs"])
+        if not registered<=present:
+            raise ValueError("A retained origin is missing from the frozen readout scope")
+        present=registered
     origin=root/"origins"
     from .production_targets_v27 import context, reference_binding
     comps,models,reference,model=context(base,scope=="detached")
@@ -170,9 +179,6 @@ def run(base,scope):
                 raise ValueError("Origin table or diagnostic member ledger changed")
         signatures[core]=digest(ticket)
         files.append(str(origin/(core+".parquet")))
-    output=scope_dir(root,scope)
-    output.mkdir(exist_ok=True)
-    receipt=output/"receipt.json"
     binding=dict(reference=reference,registry=digest(plan),inputs=signatures,code=digest(Path(__file__)),scope=scope)
     if receipt.exists():
         previous=read(receipt)
@@ -181,7 +187,6 @@ def run(base,scope):
         if digest(output/"master.duckdb")!=previous["duckdb_sha"]:
             raise ValueError("Changed completed master database")
         return
-    pending=output/"input_binding.json"
     if pending.exists() and read(pending)!=binding:
         raise ValueError("Interrupted identity closure has different physical inputs")
     if not pending.exists():

@@ -1,6 +1,7 @@
 """Report the measured remaining workload in units of the retained production waves."""
 import os
 from pathlib import Path
+import subprocess
 from time import monotonic
 
 import numpy as np
@@ -16,6 +17,30 @@ def classify(entry,bytes_):
     if abs(dec)<1.12 and (ra<50 or ra>310):
         return "S82"
     return "sparse" if bytes_<60e6 else "ordinary" if bytes_<200e6 else "dense"
+
+
+def sustained_rates(public):
+    waves=[read(p) for p in sorted(public.glob("v27_production_origins_*_summary.json"))]
+    waves={r["parent_allocation"]:r for r in waves if r.get("fresh_origins",0)>=30}
+    if not waves:
+        return []
+    command=["sacct","-nPX","-j",",".join(waves),"-o","JobIDRaw,State,ElapsedRaw,AllocTRES"]
+    account=subprocess.run(command,text=True,capture_output=True,check=True).stdout.splitlines()
+    rates=[]
+    for line in account:
+        job,state,elapsed,written,*_=line.split("|")
+        if job not in waves or state!="COMPLETED":
+            continue
+        resources=dict(kv.split("=",1) for kv in written.split(","))
+        hours=int(elapsed)*int(resources["billing"])/(3600*256)
+        if hours<=0:
+            raise ValueError("A completed source wave lacks its actual billing denominator")
+        r=waves[job]
+        rates.append(dict(workers=r["workers"],fresh_origins=r["fresh_origins"],
+                          input_bytes=r["fresh_input_bytes"],cpu_seconds=r["fresh_cpu_seconds"],
+                          node_hours=hours,origins_per_node_hour=r["fresh_origins"]/hours,
+                          cpu_seconds_per_node_hour=r["fresh_cpu_seconds"]/hours))
+    return rates
 
 
 def run(base,scope="ready"):
@@ -51,7 +76,9 @@ def run(base,scope="ready"):
     fp=report/f"v27_production_area_{scope}_summary.json"
     sc=report/f"v27_production_science_{scope}_summary.json"
     base_fit=read(report/"v27_production_first_partitions_summary.json")
-    speed=base_fit["cpu_seconds"]/base_fit["wall_seconds"]
+    rates=sustained_rates(report)
+    speed=(sum(r["cpu_seconds"] for r in rates)/sum(r["node_hours"] for r in rates)/3600 if rates else
+           base_fit.get("fresh_cpu_seconds",base_fit["cpu_seconds"])/base_fit["wall_seconds"])
     estimated=0.
     bytes_out=0.
     unknown=[]
@@ -72,6 +99,8 @@ def run(base,scope="ready"):
               readout_seconds=read(sc)["elapsed_seconds"] if sc.exists() else None,
               area_sha=digest(fp) if fp.exists() else None,science_sha=digest(sc) if sc.exists() else None,
               elapsed_seconds=monotonic()-start,
+              sustained_parent_allocations=rates,
+              rate_basis="Fresh CPU seconds per billed parent-node hour" if rates else "Cold or recovered retained wave; not a sustained allocation rate",
               scope="Real signed origin throughput, stratified by input volume and prior S82 coverage. "
                     "Source fit is forecast separate from whole-footprint reference, identity closure and final readout. "
                     "Small closure/readout timings include their actual fixed scanning costs; no extrapolated science counts."))

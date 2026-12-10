@@ -12,36 +12,44 @@ from .io import digest,save_json
 from .reference_visits_v26 import read
 
 
-def build(base):
+def build(base, calibration_only=False):
     old=base/"v2.4/joint"
     work=base/"v2.7"
-    output=work/"adopted/graph"
+    output=work/("reference-cost/graph" if calibration_only else "adopted/graph")
     output.mkdir(parents=True,exist_ok=True)
     decision=work/"decision.json"
-    policy=read(decision)
-    if policy["reference"]!="native_flags" or not policy["whole_component_budget_verified"]:
-        raise ValueError("This builder requires the adopted native-flag model and its full-component budget")
     audit=work/"public/v27_full_reference_amendment_summary.json"
     costs=work/"public/v27_replay_cost_and_parity_summary.json"
-    if digest(audit)!=policy["amendment_sha256"] or digest(costs)!=policy["cost_sha256"]:
-        raise ValueError("Adopted decision and complete measurements differ")
+    if calibration_only:
+        selected = [1, 2, 3]
+        binding = dict(amendment=digest(audit), scoped_components=selected)
+    else:
+        policy=read(decision)
+        if policy["reference"]!="native_flags" or not policy["whole_component_budget_verified"]:
+            raise ValueError("This builder requires the adopted native-flag model and its full-component budget")
+        if digest(audit)!=policy["amendment_sha256"] or digest(costs)!=policy["cost_sha256"]:
+            raise ValueError("Adopted decision and complete measurements differ")
+        selected = [0, 1, 2, 3]
+        binding = dict(decision=digest(decision), scoped_components=selected)
     before_path=old/"graph/v22_global_graph_summary.json"
     before=read(before_path)
-    ticket=dict(graph=digest(before_path),decision=digest(decision),code=digest(Path(__file__)))
+    ticket=dict(graph=digest(before_path),binding=binding,code=digest(Path(__file__)))
     proof=output/"v22_global_graph_summary.json"
     if proof.exists():
         if read(proof)["ticket"]!=ticket:
             raise ValueError("Incompatible adopted graph")
         return
     with duckdb.connect(str(output/"reference.duckdb")) as db:
-        db.execute("SET threads=24")
-        db.execute("SET memory_limit='150GB'")
+        db.execute("SET threads="+os.environ.get("SLURM_CPUS_PER_TASK","8"))
+        db.execute("SET memory_limit=?",["28GB" if calibration_only else "150GB"])
         db.execute("SET preserve_insertion_order=false")
         db.execute("SET temp_directory=?",[os.environ["TMPDIR"]])
         db.execute("ATTACH "+literal(old/"graph/reference.duckdb")+" AS prior (READ_ONLY)")
         db.execute("CREATE OR REPLACE TEMP VIEW bad AS SELECT DISTINCT detection_id FROM read_parquet("+literal(work/"reference-flags/*.parquet")+")")
         # Never introduce a measurement by deleting data from a peeled graph.
-        db.execute("CREATE OR REPLACE TABLE active AS SELECT a.* FROM prior.active a ANTI JOIN bad b USING(detection_id)")
+        db.execute("""CREATE OR REPLACE TABLE active AS SELECT a.* FROM prior.active a
+                   SEMI JOIN (SELECT "group" FROM read_parquet(?) WHERE component IN (SELECT unnest(?))) s USING("group")
+                   ANTI JOIN bad b USING(detection_id)""",[str(old/"graph/private_group_components.parquet"),selected])
         history=[]
         while True:
             db.execute('CREATE OR REPLACE TABLE active_pairs AS SELECT DISTINCT reference,"group" FROM active')
@@ -88,4 +96,30 @@ def build(base):
 if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use Slurm")
-    build(Path(os.environ["PSCRATCH"])/"deep-proper-motion")
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--calibration-only",action="store_true")
+    args=parser.parse_args()
+    base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
+    build(base, args.calibration_only)
+    if args.calibration_only:
+        from .full_reference_graph import export_component
+        from .full_reference_run import solve
+        root=base/"v2.7/reference-cost"
+        graph=read(root/"graph/v22_global_graph_summary.json")
+        receipts=[]
+        for c in graph["components"]:
+            if c["status"]=="ready":
+                component=c["component"]
+                export_component(root,component,"28GB",8)
+                solve(root,component,8)
+                path=root/f"reference/component-{component:04d}/v22_reference_component_summary.json"
+                summary=read(path)
+                receipts.append(dict(previous_component=c["previous_component"],component=component,
+                                     groups=c["groups"],measurements=c["measurements"],
+                                     references=c["reference_sources"], elapsed_seconds=summary["elapsed_seconds"],
+                                     receipt=digest(path)))
+        save_json(base/"v2.7/public/v27_small_component_rebuild_summary.json",
+                  dict(graph=digest(root/"graph/v22_global_graph_summary.json"), solved=receipts,
+                       peeling=graph["peeling"],
+                       scope="Complete smaller physical components after native bad-flag removal. Private timing and numerical test only; never used as an adopted catalogue."))

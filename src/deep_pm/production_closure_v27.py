@@ -12,6 +12,11 @@ from .io import digest, save_json
 from .reference_visits_v26 import read
 
 
+def scope_dir(root,scope):
+    names={"complete":"closure","ready":"closure-ready-origins","detached":"closure-detached"}
+    return root/names[scope]
+
+
 def inputs(base, scope):
     w=base/"v2.7/main-production"
     plan=base/"v2.4/joint/registration/private_full_coordinate_plan.json"
@@ -147,7 +152,7 @@ def run(base,scope):
     root,plan,present,expected=inputs(base,scope)
     origin=root/"origins"
     from .production_targets_v27 import context, reference_binding
-    comps,models,reference,model=context(base)
+    comps,models,reference,model=context(base,scope=="detached")
     signatures={}
     files=[]
     for core in sorted(present):
@@ -161,7 +166,7 @@ def run(base,scope):
                 raise ValueError("Origin table or diagnostic member ledger changed")
         signatures[core]=digest(ticket)
         files.append(str(origin/(core+".parquet")))
-    output=root/("closure" if scope=="complete" else "closure-ready-origins")
+    output=scope_dir(root,scope)
     output.mkdir(exist_ok=True)
     receipt=output/"receipt.json"
     binding=dict(reference=reference,registry=digest(plan),inputs=signatures,code=digest(Path(__file__)),scope=scope)
@@ -229,5 +234,5 @@ if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use NERSC Slurm")
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("scope",choices=["complete","ready"])
+    p.add_argument("scope",choices=["complete","ready","detached"])
     run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",p.parse_args().scope)

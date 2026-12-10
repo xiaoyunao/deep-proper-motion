@@ -16,6 +16,7 @@ from .exposure_catalogues import coordinates, inside
 from .gps1_comparison_v26 import at2010
 from .io import digest, save_json
 from .mode_validation_v26 import spectral_parent
+from .production_closure_v27 import scope_dir
 from .reference_visits_v26 import read
 from .stripe82_comparison_v24 import binomial, pair
 from .transfer_statistics_v27 import metrics, safe
@@ -278,7 +279,7 @@ def stellar_density(stars,mag):
 def run(base,scope,workers):
     start=monotonic()
     root=base/"v2.7/main-production"
-    closure=root/("closure" if scope=="complete" else "closure-ready-origins")
+    closure=scope_dir(root,scope)
     parent=read(closure/"receipt.json")
     archive=closure/"master.duckdb"
     if digest(archive)!=parent["duckdb_sha"]:
@@ -347,7 +348,7 @@ if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):
         raise SystemExit("Use NERSC Slurm")
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("scope",choices=["ready","complete"])
+    p.add_argument("scope",choices=["ready","complete","detached"])
     p.add_argument("--workers",type=int,default=12)
     a=p.parse_args()
     run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.scope,a.workers)

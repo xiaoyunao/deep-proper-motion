@@ -21,12 +21,13 @@ from .exposure_catalogues import inside
 from .footprint_raster_v24 import chip_geometry, sdss_geometry, sdss_window_mask
 from .footprint_supported_area_v24 import mark
 from .io import digest,save_json
+from .production_closure_v27 import scope_dir
 from .production_targets_v27 import context
 from .reference_visits_v26 import read
 
 
-def geometry(base, name, index, section, bins, mask, output):
-    groups,models,sha,_=context(base)
+def geometry(base, name, index, section, bins, mask, output,detached=False):
+    groups,models,sha,_=context(base,detached)
     receipt=Path(section)/"receipt.json"
     ticket=dict(source=digest(receipt),reference=sha,bins=bins,
                 scope=digest(output/"mask.json"),kernel=digest(Path(mark.py_func.__code__.co_filename)))
@@ -131,7 +132,8 @@ def call(task):
 def run(base,scope,bins,workers):
     start=monotonic()
     work=base/"v2.7/main-production"
-    closure=work/("closure" if scope=="complete" else "closure-ready-origins")
+    detached=scope=="detached"
+    closure=scope_dir(work,scope)
     ticket=read(closure/"receipt.json")
     plan=read(base/"v2.4/joint/registration/private_full_coordinate_plan.json")["cores"]
     entries=[e for e in plan if e["core"] in ticket["binding"]["inputs"]]
@@ -145,12 +147,12 @@ def run(base,scope,bins,workers):
             for y in range(int(np.floor(s)),int(np.ceil(n))):
                 mask[(y+90)*360+x%360]=True
     save_json(out/"mask.json",dict(closure=digest(closure/"receipt.json"),tiles=np.flatnonzero(mask)))
-    context(base)
+    context(base,detached)
     tasks=[]
     for name in ("early","late"):
         root=base/"v2.4/geometry"/f"private_{name}_{bins}.json"
         for i,section in enumerate(read(root)["directories"]):
-            tasks.append((base,name,i,section,bins,mask,out))
+            tasks.append((base,name,i,section,bins,mask,out,detached))
     with ProcessPoolExecutor(max_workers=workers) as p:
         result=list(p.map(call,tasks,chunksize=1))
     files={s:[p for p in result if p.name.startswith(s+"-")] for s in ("early","late")}
@@ -167,7 +169,7 @@ def run(base,scope,bins,workers):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("scope",choices=["complete","ready"])
+    p.add_argument("scope",choices=["complete","ready","detached"])
     p.add_argument("--bins",choices=[20,40],type=int,default=20)
     p.add_argument("--workers",type=int,default=8)
     a=p.parse_args()

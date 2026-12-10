@@ -54,11 +54,7 @@ def sdss_rows(ids,archive):
     return pd.concat(parts) if parts else pd.DataFrame(index=keys.index)
 
 
-def target_mask(frame,early):
-    native=frame[["sigma_east_mas","sigma_north_mas"]].to_numpy(float)
-    valid=np.isfinite(native).all(1)&(native>0).all(1)
-    valid &= np.isfinite(frame[["ra_deg","dec_deg","observation_time"]]).all(axis=1).to_numpy()
-    valid &= frame.dec_deg.between(-90,90).to_numpy()
+def native_quality(frame,early):
     sdss=frame.survey.eq("SDSS").to_numpy()
     late=frame.survey.eq("NSC").to_numpy()
     use=np.zeros(len(frame),bool)
@@ -70,7 +66,57 @@ def target_mask(frame,early):
     flag=pd.to_numeric(frame.loc[late,"quality_flags"],errors="coerce").to_numpy(float)
     known=np.isfinite(flag)&(flag>=0)&(flag<=255)&(flag==np.floor(flag))
     use[late]=known&((np.where(known,flag,0).astype(int)&252)==0)
-    return valid&use
+    return use
+
+
+def target_mask(frame,early):
+    native=frame[["sigma_east_mas","sigma_north_mas"]].to_numpy(float)
+    valid=np.isfinite(native).all(1)&(native>0).all(1)
+    valid &= np.isfinite(frame[["ra_deg","dec_deg","observation_time"]]).all(axis=1).to_numpy()
+    valid &= frame.dec_deg.between(-90,90).to_numpy()
+    return valid & native_quality(frame,early)
+
+
+def photometric_visits(frame,early):
+    """Quality-valid r measurements with a trusted detection-to-source link."""
+    r=frame.band.eq("r").to_numpy()
+    late=frame.survey.eq("NSC").to_numpy()
+    passed=native_quality(frame,early)&r
+    mag=frame.magnitude.to_numpy(float).copy()
+    err=frame.magnitude_error.to_numpy(float).copy()
+    if (~late).any():
+        rows=early.loc[frame.loc[~late,"detection_id"]]
+        mag[~late]=rows.r
+        err[~late]=rows.er
+    available=passed & np.isfinite(mag+err) & (mag>0) & (mag<50) & (err>0)
+    return r,late,available,mag,err
+
+
+def source_photometry(data,members,used):
+    """Summarize the same physical source before astrometric member eligibility."""
+    is_r,is_nsc,available,mag,err=data
+    observed=members[is_r[members]]
+    eligible=members[available[members]]
+    chosen=eligible[is_nsc[eligible]]
+    source="NSC_DR2_MAG_AUTO"
+    if not len(chosen):
+        chosen=eligible[~is_nsc[eligible]]
+        source="SDSS_DR17_modelMag" if len(chosen) else "unknown"
+    if len(chosen):
+        values=mag[chosen]
+        # The component is reported from actual input errors. Same-visit
+        # calibration covariance is not assumed known.
+        point=float(np.median(values))
+        uncertainty=float(np.median(err[chosen]))
+        status="available"
+    else:
+        point,uncertainty=None,None
+        status="unusable_r" if len(observed) else "no_associated_r"
+    return dict(select_mag=point,magnitude_source=source,
+                photometric_system={"NSC_DR2_MAG_AUTO":"NSC native r", "SDSS_DR17_modelMag":"SDSS native r"}.get(source),
+                phot_n=len(chosen),magnitude_error_median=uncertainty,mag_status=status,
+                phot_only_r_count=int((~np.isin(chosen,used)).sum()) if len(chosen) else 0)
+
 
 
 def observing_night(frame):

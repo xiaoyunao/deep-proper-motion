@@ -46,7 +46,8 @@ SCHEMA=pa.schema([
     ("median_nsc_class_star",pa.float32()),("sdss_native_types",pa.list_(pa.int16())),
     ("r",pa.float32()),("mag_status",pa.string()),("phot_n",pa.int32()),("phot_only_r_count",pa.int32()),
     ("magnitude_source",pa.string()),("photometric_system",pa.string()),("magnitude_error_median",pa.float32()),
-    ("reference_model_sha",pa.string()),("policy_sha",pa.string()),("chromatic_support",pa.string()),
+    ("reference_model_sha",pa.string()),("policy_sha",pa.string()),("adopted_model_sha",pa.string()),
+    ("source_checkpoint_sha",pa.string()),("chromatic_support",pa.string()),
 ])
 LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(pa.string())),
                   ("related_source",pa.string())])
@@ -295,6 +296,7 @@ def one(task):
                      extra=dict(legacy_members=[sha for _,sha in source_receipts],
                                 registry=registry_digest(root),
                                 covariance="conditional IRLS plus synchronized draws; self inclusion flagged"))
+    policy_sha=digest(Path(__file__).parents[2]/"configs/target_selection_v27.toml")
     if marker.exists():
         note=read(marker)
         if note["ticket"]!=ticket["sha256"] or any(digest(p)!=note[p.name] for p in (members,ledger)):
@@ -422,7 +424,8 @@ def one(task):
                origin=name,owner=owner,ids=all_ids,fit_ids=ids[vi].tolist(),groups=group[vi].tolist(),
                lineage=priors,native_flag_words=flags[ix].tolist(),source_flags=source_flags,
                median_nsc_class_star=float(np.median(late)) if len(late) else None,sdss_native_types=types,
-               r=kept.pop("select_mag"),policy_sha=ticket["sha256"],chromatic_support="base",**kept)
+               r=kept.pop("select_mag"),policy_sha=policy_sha,source_checkpoint_sha=ticket["sha256"],
+               adopted_model_sha=model_sha,chromatic_support="base",**kept)
             counters[status]+=1
             if row["mag_status"]!="available":
                 counters[row["mag_status"]]+=1

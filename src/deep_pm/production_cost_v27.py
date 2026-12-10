@@ -20,8 +20,12 @@ def classify(entry,bytes_):
 
 
 def sustained_rates(public):
-    waves=[read(p) for p in sorted(public.glob("v27_production_origins_*_summary.json"))]
-    waves={r["parent_allocation"]:r for r in waves if r.get("fresh_origins",0)>=30}
+    waves={}
+    for path in sorted(public.glob("v27_production_origins_*_summary.json")):
+        r=read(path)
+        if "parent_allocation" in r:
+            waves.setdefault(r["parent_allocation"],[]).append(r)
+    waves={job:r for job,r in waves.items() if sum(b["fresh_origins"] for b in r)>=30}
     if not waves:
         return []
     command=["sacct","-nPX","-j",",".join(waves),"-o","JobIDRaw,State,ElapsedRaw,AllocTRES"]
@@ -36,11 +40,12 @@ def sustained_rates(public):
         if hours<=0:
             raise ValueError("A completed source wave lacks its actual billing denominator")
         r=waves[job]
-        rates.append(dict(state=state,workers=r["workers"],fresh_origins=r["fresh_origins"],
-                          failed_origins=r.get("failed_origins",0),
-                          input_bytes=r["fresh_input_bytes"],cpu_seconds=r["fresh_cpu_seconds"],
-                          node_hours=hours,origins_per_node_hour=r["fresh_origins"]/hours,
-                          cpu_seconds_per_node_hour=r["fresh_cpu_seconds"]/hours))
+        fresh=sum(b["fresh_origins"] for b in r)
+        cpu=sum(b["fresh_cpu_seconds"] for b in r)
+        rates.append(dict(state=state,workers=sum(b["workers"] for b in r),fresh_origins=fresh,
+                          failed_origins=sum(b.get("failed_origins",0) for b in r),
+                          input_bytes=sum(b["fresh_input_bytes"] for b in r),cpu_seconds=cpu,
+                          node_hours=hours,origins_per_node_hour=fresh/hours,cpu_seconds_per_node_hour=cpu/hours))
     return rates
 
 

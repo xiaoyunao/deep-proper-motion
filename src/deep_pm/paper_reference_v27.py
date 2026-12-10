@@ -15,7 +15,7 @@ def run(repo):
     directory=repo/"figures/v27"
     directory.mkdir(exist_ok=True,parents=True)
     spectra=data/"v27_reference_spectral_classes_summary.json"
-    groups=data/"v27_original_geometry_summary.json"
+    groups=data/"v27_original_allband_mechanism_summary.json"
     classes=json.loads(spectra.read_text())
     trial=json.loads(groups.read_text())
     plt.rcParams.update(STYLE)

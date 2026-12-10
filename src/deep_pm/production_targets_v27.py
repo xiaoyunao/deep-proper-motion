@@ -340,6 +340,10 @@ def one(task):
             ix=np.asarray(raw,int)
             if not true_core[ix].any():
                 continue
+            if not good[ix].any():
+                errors.append(("excluded_native_bad",ix,None))
+                counters["excluded_native_bad"]+=1
+                continue
             known=np.isfinite(ra[ix]+dec[ix])
             vi=ix[astro[ix]&(component[ix]>=0)]
             priors=history[track]

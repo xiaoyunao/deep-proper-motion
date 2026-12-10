@@ -14,7 +14,8 @@ from .reference_visits_v26 import read
 
 
 def maps(data,output,stem):
-    if not data:
+    g=[r for r in data if r["n"]>=30 and r["groups"]>=5]
+    if not g:
         return []
     fig,axs=plt.subplots(2,2,figsize=(7.2,5.1),layout="constrained",subplot_kw={"projection":"mollweide"})
     for i,k in enumerate(["median","nmad"]):
@@ -22,7 +23,6 @@ def maps(data,output,stem):
         cmap="RdBu_r" if k=="median" else "viridis"
         for j,axis in enumerate(["East","North"]):
             ax=axs[i,j]
-            g=[r for r in data if r["n"]>=30 and r["groups"]>=5]
             artist=sky(ax,[r["ra"] for r in g],[r["dec"] for r in g],[r[k][j] for r in g],norm,cmap,size=2.4,paper_labels=True)
             ax.set_title(axis,loc="left",fontsize=10)
             bar(fig,artist,ax,("Median" if i==0 else "NMAD")+r" (mas yr$^{-1}$)","both" if i==0 else "max")

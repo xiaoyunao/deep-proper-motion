@@ -250,7 +250,7 @@ def run(base,scope,workers):
         spec.drop(columns=["bin"]).to_parquet(closure/"private_spectra.parquet",index=False)
     save_json(base/"v2.7/public"/f"v27_production_science_{scope}_summary.json",dict(
         closure=digest(closure/"receipt.json"), qso=qso, held_galaxy=map_stats(galaxies,5637435),
-        galaxy_total=len(galaxies),variance=variance.to_dict("records"),hlc=stellar_stats(hlc,"r"),
+        galaxy_total=len(galaxies),variance=variance.astype(object).where(variance.notna(),None).to_dict("records"),hlc=stellar_stats(hlc,"r"),
         gps=stellar_stats(gps,"rmag"),stellar_density={"HLC":stellar_density(hlc,"r"),"GPS1+":stellar_density(gps,"rmag")},
         cached_bounded_motion=high_motion,elapsed_seconds=monotonic()-start,origins=len(entries),
         scope="Same adopted physical catalogue. Galaxy roles are direct admitted-reference identities. QSO r is source observed r. "

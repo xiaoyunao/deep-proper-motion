@@ -122,17 +122,19 @@ def source_roles(db, base, root, files):
                   SELECT detection_id,reference FROM prior_ref.clean
                   ANTI JOIN (SELECT DISTINCT detection_id FROM read_parquet(?)) b USING(detection_id)
                   WHERE is_holdout""",[str(flagged)])
-    db.execute("""CREATE TABLE calibration_roles AS WITH fit_members AS
-                 (SELECT key_id,unnest(fit_ids) AS id FROM accepted_unlabelled),
-        roles AS (SELECT m.key_id,t.reference,true AS training FROM fit_members m
+    db.execute("""CREATE TABLE calibration_roles AS WITH physical_members AS
+                 (SELECT key_id,fit_ids,unnest(ids) AS id FROM accepted_unlabelled),
+        roles AS (SELECT m.key_id,t.reference,true AS training,list_contains(m.fit_ids,m.id) AS shared_fit FROM physical_members m
                   JOIN training t ON t.detection_id=m.id
-          UNION ALL SELECT m.key_id,h.reference,false AS training FROM fit_members m JOIN holdings h ON h.detection_id=m.id)
+          UNION ALL SELECT m.key_id,h.reference,false AS training,false AS shared_fit
+                    FROM physical_members m JOIN holdings h ON h.detection_id=m.id)
         SELECT key_id,bool_or(training) AS used_reference,bool_or(NOT training) AS held_reference,
+               bool_or(shared_fit) AS direct_fit_training_overlap,
                count(DISTINCT reference) AS reference_count FROM roles GROUP BY 1""")
     db.execute("""CREATE VIEW master AS SELECT a.*,
                coalesce(r.used_reference,false) AS reference_used,coalesce(r.held_reference,false) AS holdout_reference,
                coalesce(r.reference_count,0) AS reference_count,
-               CASE WHEN r.used_reference THEN 'conditional; shared reference self-inclusion cross covariance omitted'
+               CASE WHEN r.direct_fit_training_overlap THEN 'conditional; shared reference self-inclusion cross covariance omitted'
                     ELSE 'conditional; synchronized common reference covariance' END AS covariance_convention
                FROM accepted_unlabelled a LEFT JOIN calibration_roles r USING(key_id)""")
 

@@ -1,0 +1,38 @@
+{
+  "origins": 1,
+  "records": 1710831,
+  "detections": 64736855,
+  "input_bytes": 15363445195,
+  "cpu_seconds": 4768.649967,
+  "wall_seconds": 3145.748063888,
+  "workers": 1,
+  "parent_allocation": "62962512",
+  "fresh_origins": 1,
+  "failed_origins": 0,
+  "fresh_cpu_seconds": 4768.649967,
+  "fresh_input_bytes": 15363445195,
+  "high_rss_mib": 56934.73828125,
+  "output_bytes": 2450222257,
+  "io": {
+    "rchar": 32717431661,
+    "wchar": 5332614687,
+    "read_bytes": 36234883072,
+    "write_bytes": 2451574784
+  },
+  "counts": {
+    "finite": 792634,
+    "r_at_least_23_5": 79744,
+    "ambiguous_r_identity": 1892,
+    "no_associated_r": 1301720,
+    "unresolved_identity": 2054,
+    "insufficient_time_rank": 918059,
+    "no_valid_astrometry": 138
+  },
+  "strata": {
+    "range": 1
+  },
+  "receipts": [
+    "a4aba3540b3f3ec06b5377c9f3e9cd4a074ca116ffc6e50bda65947e3135879d"
+  ],
+  "scope": "Persistent production origin claims. Final identity, footprint and public science use the closed owner table."
+}

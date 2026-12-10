@@ -25,3 +25,9 @@
 ![APO r 和 DECam g/r 的留出天顶残差](../figures/v27_production/dcr_held_geometry.png)
 
 每个面板以灰色显示基础模型的真实二维留出分布。圆点和三角分别表示基础与物理候选的分箱中位数，虚线为实测色几何区间内的方向斜率。图中位置残差以 mas 计，采用判据使用对应暗端的自行残差。可复现图件见 [PDF](../figures/v27_production/dcr_held_geometry.pdf) 和 [图件签名](../results/summary/v27_final_dcr_figure_summary.json)。
+
+## 既有高自行候选的物理成员
+
+重现 51 个有归档候选的视场中的 564 条地基候选轨迹。原始字符串核对未找到完整成员。三视场诊断确认两版 SDSS 标准化检测采用不同编号表达。按原生 SDSS run、camcol、field、row 和 NSC exposure、CCD、测量序号回接后，564 条轨迹均有完整成员，其中 3,726 次成员回接涉及不同的原生编号表达。43 个候选归属块随后按与普通源相同的模型和成员唯一性竞争。已有成功分片的归属均在这 43 个块之外。[归档标签审计](../results/summary/v27_production_motion_id_audit_summary.json) · [物理成员回接](../results/summary/v27_production_motion_physical_summary.json)
+
+这次回接的分母是已有候选轨迹。此前 27 个定向独立挑战目标中有 19 个具备双巡天实际检测机会，静态关联找回 1 个，有限运动搜索找回 18 个。高速恢复与污染仍须按这些已登记条件解释。[历史挑战统计](../results/summary/v26_motion_challenge_summary.json)

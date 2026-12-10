@@ -1,0 +1,22 @@
+{
+  "origins": 16,
+  "counts": {
+    "rows": 21478702,
+    "old": 18047275,
+    "wide": 20626692,
+    "added": 2595593,
+    "dropped": 16176,
+    "missing_sigma": 386,
+    "reference_rows": 4426943,
+    "reference_bad": 2102,
+    "ref_nsc_bad": 0,
+    "ref_sdss": 406690,
+    "color_domain": 256322,
+    "compatible": 119595,
+    "unique_night_or_run": 1594
+  },
+  "worker_seconds": 818.135383411005,
+  "input_bytes": 5242526078,
+  "registration": "2e7f096a423add20eadc549a9ddb7aa4da4fd47dbd6993291747745ac1cc68be",
+  "unit": "Detection occurrences within registered origins, before cross-origin deduplication."
+}

@@ -41,7 +41,7 @@ def accepted_direction(a,d,frame,cov,stereo=False):
 
 
 @njit(cache=True)
-def mark(tiles,bins,components,frames,covs,group,centers,edges,cuts,radii,times,valid,stereo_flags=None):
+def mark(tiles,bins,components,frames,covs,group,centers,edges,cuts,radii,times,valid,stereo_flags=None, tile_selection=None, identity=None, require_12mas=True):
     rad=np.pi/180
     for k in range(len(group)):
         ix=group[k]
@@ -62,14 +62,22 @@ def mark(tiles,bins,components,frames,covs,group,centers,edges,cuts,radii,times,
                     if edges[k,h,0]*x+edges[k,h,1]*y+edges[k,h,2]*z<cuts[k,h]-1.e-12:
                         inside=False;break
                 stereo=False if stereo_flags is None else stereo_flags[comp]
-                if not inside or not accepted_direction(alpha,delta,frames[comp],covs[ix],stereo):continue
+                if tile_selection is not None and not tile_selection[(i//bins)*360+j//bins]:
+                    continue
+                if not inside or (require_12mas and not accepted_direction(alpha,delta,frames[comp],covs[ix],stereo)):
+                    continue
                 tile=comp*64800+(i//bins)*360+j//bins
                 if tile not in tiles:
-                    arr=np.empty((2,bins,bins));arr[0,:,:]=np.inf;arr[1,:,:]=-np.inf
+                    arr=np.empty((2 if identity is None else 4,bins,bins))
+                    arr[0::2,:,:]=np.inf
+                    arr[1::2,:,:]=-np.inf
                     tiles[tile]=arr
                 values=tiles[tile];u,v=i%bins,j%bins
                 values[0,u,v]=min(values[0,u,v],times[k])
                 values[1,u,v]=max(values[1,u,v],times[k])
+                if identity is not None:
+                    values[2,u,v]=min(values[2,u,v],identity[k])
+                    values[3,u,v]=max(values[3,u,v],identity[k])
 
 
 def models(joint):

@@ -44,10 +44,10 @@ def run(base):
         db.execute("""CREATE TEMP TABLE links AS SELECT DISTINCT member_sha,previous_key FROM targets JOIN old_claim USING(id)""")
         db.execute("""CREATE TEMP TABLE changes AS WITH n AS (SELECT member_sha,count(*) AS old_count FROM links GROUP BY 1),
              m AS (SELECT previous_key,count(*) AS new_count FROM links GROUP BY 1),
-             branch AS (SELECT member_sha,max(new_count) overlaps FROM links JOIN m USING(previous_key) GROUP BY 1)
+             branch AS (SELECT member_sha,max(new_count) AS track_count FROM links JOIN m USING(previous_key) GROUP BY 1)
              SELECT DISTINCT member_sha,CASE WHEN l.previous_key=member_sha THEN 'exact_members'
              WHEN n.old_count>1 THEN 'members_of_multiple_prior_sources'
-             WHEN branch.overlaps>1 THEN 'one_prior_source_in_multiple_trial_tracks'
+             WHEN branch.track_count>1 THEN 'one_prior_source_in_multiple_trial_tracks'
              WHEN n.old_count=1 THEN 'changed_members_one_to_one'
              ELSE 'no_local_closed_prior_members' END category
              FROM (SELECT DISTINCT member_sha FROM targets) t LEFT JOIN n USING(member_sha)

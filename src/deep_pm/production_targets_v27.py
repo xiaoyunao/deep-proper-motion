@@ -27,7 +27,6 @@ from .full_coordinate_catalogue import member_key
 from .held_sky_v26 import calibration
 from .incremental_catalogue_v26 import registry
 from .io import digest, save_json
-from .precision_v03 import calibration_groups
 from .production_archive_restore_v27 import restore_increment
 from .reference_visits_v26 import optional_input, read
 from .selection_ticket_v27 import signature
@@ -70,6 +69,7 @@ EQUIVALENT_SUCCESSFUL_KERNELS=(
     ("d014a378f57d24c783dd762a46bfc175586e0777aaf1f04a8f8c4c5af400904b",
      "5afe0f1cbfc6c9964ad5f91a9159aed2a1ff783a0525d7cf145fdd3c63ecce2c"),
 )
+PREVIOUS_STREAMED_KERNEL="320ae961a9839204531c15f577b52e7a573e6b853770f245086315c21d17d706"
 
 
 @lru_cache(maxsize=1)
@@ -331,6 +331,10 @@ def same_successful_ticket(ticket,written):
     if ticket["sha256"]==written:
         return True
     content=ticket["content"]
+    streamed={**content,"implementation":{**content["implementation"],
+                                         "production_targets_v27.py":PREVIOUS_STREAMED_KERNEL}}
+    if sha256(json.dumps(streamed,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written:
+        return True
     for previous_kernel,previous_metric in EQUIVALENT_SUCCESSFUL_KERNELS:
         previous={**content,"implementation":{**content["implementation"],
                                                "production_targets_v27.py":previous_kernel,
@@ -339,6 +343,17 @@ def same_successful_ticket(ticket,written):
         if sha256(json.dumps(previous,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written:
             return True
     return False
+
+
+def physical_groups(frame,components):
+    group=frame.exposure_id.astype(str).to_numpy(copy=True)
+    early=frame.survey.eq("SDSS").to_numpy()
+    if early.any():
+        group[early]=(frame.loc[early,"exposure_id"].astype(str)+":"+
+                      frame.loc[early,"detector_id"].astype(str)).to_numpy()
+    code, names=pd.factorize(group,sort=True)
+    lookup=np.asarray([components.get(name,(-1,-1)) for name in names],dtype=np.int32).reshape(-1,2)
+    return group,names.tolist(),lookup[code,0],lookup[code,1]
 
 
 def owner_cells(entries,axes):
@@ -410,21 +425,18 @@ def one(task):
     previous=sdss_rows(d.detection_id[d.survey.eq("SDSS")],archive)
     inputs=previous.attrs.get("published_fields",[])
     options["extra"]["native_sdss_inputs"]=inputs
-    frame=d.reset_index(drop=True)
+    frame=d.copy(deep=False)
+    frame.index=pd.RangeIndex(len(frame))
     astro=target_mask(frame,previous)&frame.time_scale.eq("TT").to_numpy()
     good=native_quality(frame,previous)
     photo=photometric_visits(frame,previous)
-    group=np.asarray(calibration_groups(frame),dtype=str)
-    observed=sorted(set(group))
+    group,observed,component,gid=physical_groups(frame,comp_index)
     if small:
         main_groups=main_group_names(base)
         if main_groups.intersection(observed):
             return None
     reference=reference_binding(observed,comp_index,models)
     ticket=signature(entry["source_receipt_sha256"],reference,model_sha,**options)
-    keys=pd.Series(group).map(comp_index)
-    component=np.asarray([x[0] if isinstance(x,tuple) else -1 for x in keys])
-    gid=np.asarray([x[1] if isinstance(x,tuple) else -1 for x in keys])
     ra=frame.ra_deg.to_numpy(float).copy()
     dec=frame.dec_deg.to_numpy(float).copy()
     xy=np.full((len(d),2),np.nan)

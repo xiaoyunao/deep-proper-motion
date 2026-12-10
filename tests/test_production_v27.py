@@ -135,6 +135,7 @@ def test_area_readout_streams_actual_joint_cells(tmp_path,monkeypatch):
 def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     from deep_pm import production_targets_v27 as targets
     from deep_pm.io import digest
+    from deep_pm.precision_v03 import calibration_groups
     source=tmp_path/"raw"
     source.mkdir()
     stages=tmp_path/"v2.7/main-production/origins"
@@ -148,7 +149,7 @@ def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
         magnitude=[24.,21.,22.,21.],magnitude_error=[.1]*4,quality_flags=["0"]*4))
     frame.to_csv(path,index=False)
     entry=dict(core="core",source=str(source),source_receipt_sha256=digest(path),spec={"ra":[9.,11.],"dec":[-1.,1.]})
-    groups=targets.calibration_groups(frame)
+    groups=calibration_groups(frame)
     model=((10.,0.),groups,np.zeros((4,2)),np.zeros((4,48,2)),np.zeros((4,2,2)),"abc")
     monkeypatch.setattr(targets,"registry",lambda root:([entry],np.array([[9.,11.,-1.,1.]])))
     monkeypatch.setattr(targets,"registry_digest",lambda root:"registry")

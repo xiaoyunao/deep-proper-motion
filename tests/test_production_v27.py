@@ -96,6 +96,16 @@ def test_motion_membership_uses_physical_sdss_identity():
     assert visit_key("NSC","NSC:c4d.10.3.42","NSC:other",3)!=visit_key("NSC","NSC:c4d.10.3.42","NSC:exp",3)
 
 
+def test_indexed_epoch_owners_match_unindexed_half_open_boundaries():
+    from deep_pm.production_targets_v27 import indexed_owner,owner_cells,sky_owner
+    entries=[dict(core="west"),dict(core="east"),dict(core="north")]
+    boxes=np.array([[359.7,360.2,-.15,.5],[.2,.7,-.15,.5],[21.8,23.,87.,89.]])
+    buckets=owner_cells(entries,boxes)
+    for ra in [359.6,359.7,0.,360.,.2,.7,21.8,22.,23.]:
+        for dec in [-.15,-.149,.0,.499,.5,87.,88.,89.,90.]:
+            assert indexed_owner(ra,dec,buckets)==sky_owner(ra,dec,entries,boxes)
+
+
 def test_external_opportunity_keeps_disputed_matches_as_failures():
     from deep_pm.production_science_v27 import one_external_identity
     stars=pd.DataFrame(dict(identity=[1,1,2,3,4],ground_id=["a","b","c","c","d"],matched=[True]*5,

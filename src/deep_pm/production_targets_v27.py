@@ -56,9 +56,12 @@ LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(
                   ("related_source",pa.string())])
 
 
-# The predecessor produced identical successful fits. Direct propagation
-# runs only when it would have raised before writing a receipt.
-DIRECT_COVARIANCE_PREDECESSOR="cf3872dcd77c109f9e23f046ec2df51a276b0ea0f54dd8d729befcde8392cdf4"
+# Direct propagation only changed the previous failure path. The owner
+# index keeps the same exact geometry for every successful claim.
+EQUIVALENT_SUCCESSFUL_KERNELS=(
+    "cf3872dcd77c109f9e23f046ec2df51a276b0ea0f54dd8d729befcde8392cdf4",
+    "dd21aee363ee1b0098db64d3121529095439cab3476f05342cf0a6586f091f87",
+)
 
 
 @lru_cache(maxsize=1)
@@ -316,9 +319,31 @@ def same_successful_ticket(ticket,written):
     if ticket["sha256"]==written:
         return True
     content=ticket["content"]
-    previous={**content,"implementation":{**content["implementation"],
-                                         "production_targets_v27.py":DIRECT_COVARIANCE_PREDECESSOR}}
-    return sha256(json.dumps(previous,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written
+    for previous_kernel in EQUIVALENT_SUCCESSFUL_KERNELS:
+        previous={**content,"implementation":{**content["implementation"],
+                                              "production_targets_v27.py":previous_kernel}}
+        if sha256(json.dumps(previous,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written:
+            return True
+    return False
+
+
+def owner_cells(entries,axes):
+    buckets={}
+    for index,(w,e,s,n) in enumerate(axes):
+        for ra in range(int(np.floor(w)),int(np.ceil(e))):
+            for dec in range(int(np.floor(s)),int(np.ceil(n))):
+                buckets.setdefault((ra%360,dec),[]).append(index)
+    return {key:([entries[i] for i in pos],axes[pos]) for key,pos in buckets.items()}
+
+
+@lru_cache(maxsize=1)
+def owner_index(root):
+    return owner_cells(*registry(root))
+
+
+def indexed_owner(ra,dec,buckets):
+    match=buckets.get((int(ra%360)%360,int(np.floor(dec))))
+    return sky_owner(ra,dec,*match) if match else None
 
 
 def process_io():
@@ -334,7 +359,7 @@ def one(task):
     base,index,archive=task[:3]
     small=len(task)>3 and task[3]
     root=base/"v2.4/joint"
-    entries,axes=registry(root)
+    entries,_=registry(root)
     entry=entries[index]
     name=entry["core"]
     source=Path(entry["source"])
@@ -488,7 +513,8 @@ def one(task):
                          sdss_runs=len(set(nights[vi][~ns[vi]])-{""}),
                          nsc_nights=len(set(nights[vi][ns[vi]])-{""}),nsc_seasons=len(set(seasons[vi][ns[vi]])),
                          span_years=float(np.ptp(time[vi])) if len(vi) else None)
-            owner=name if inside(row["ra_deg"],row["dec_deg"],entry["spec"]) else sky_owner(row["ra_deg"],row["dec_deg"],entries,axes)
+            owner=name if inside(row["ra_deg"],row["dec_deg"],entry["spec"]) else indexed_owner(
+                row["ra_deg"],row["dec_deg"],owner_index(root))
             if owner!=name:
                 errors.append(("outside_footprint" if owner is None else "transfer_owner",ix,member_key(all_ids)))
             late=morphology[ix][ns[ix]]
@@ -586,6 +612,7 @@ def run(base,archive,start,stop,workers,benchmark,small=False):
     folder.mkdir(exist_ok=True)
     # Fork shares the large immutable reference draws and group arrays.
     context(base,small)
+    owner_index(base/"v2.4/joint")
     if small:
         main_group_names(base)
     started=monotonic()

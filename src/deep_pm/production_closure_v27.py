@@ -25,7 +25,7 @@ def inputs(base, scope):
 
 
 def create_index(db):
-    db.execute("""CREATE TABLE clones AS
+    db.execute("""CREATE OR REPLACE TABLE clones AS
       SELECT physical_id,count(*) AS copies,
         count(DISTINCT COALESCE(owner,''))>1
         OR count(DISTINCT COALESCE(reference_model_sha,''))>1
@@ -34,7 +34,7 @@ def create_index(db):
         OR greatest(least(max(ra_deg)-min(ra_deg),360-(max(ra_deg)-min(ra_deg))),max(dec_deg)-min(dec_deg))>3e-10
         OR greatest(max(pm_e)-min(pm_e),max(pm_n)-min(pm_n))>1e-5 AS inconsistent
       FROM raw GROUP BY physical_id""")
-    db.execute("""CREATE TABLE picked AS
+    db.execute("""CREATE OR REPLACE TABLE picked AS
       SELECT row_number() OVER (ORDER BY g.physical_id) AS key_id, g.* FROM (
         SELECT r.physical_id,r.origin,r.owner,r.status,r.reference_model_sha,r.ra_deg,r.dec_deg,
                list_count(r.ids) AS size,c.copies,coalesce(c.inconsistent,false) AS inconsistent
@@ -42,7 +42,7 @@ def create_index(db):
         QUALIFY row_number() OVER (PARTITION BY physical_id ORDER BY (r.origin=r.owner) DESC,r.origin)=1) g""")
     if db.sql("SELECT count(*) FROM picked WHERE size<=0").fetchone()[0]:
         raise ValueError("An identity claim lacks physical evidence")
-    db.execute("""CREATE VIEW chosen AS SELECT p.key_id,r.*
+    db.execute("""CREATE OR REPLACE VIEW chosen AS SELECT p.key_id,r.*
           FROM picked p JOIN raw r USING(physical_id,origin)""")
     if db.sql("SELECT count(*) FROM chosen").fetchone()!=db.sql("SELECT count(*) FROM picked").fetchone():
         raise ValueError("Repeated origin candidates for one physical-member set")
@@ -67,8 +67,8 @@ def partitions(db, output):
 
 def conflicts(db, files):
     keys={p.parent for p in files}
-    db.execute("CREATE TABLE claim_overlap(left_id BIGINT,right_id BIGINT,n BIGINT)")
-    db.execute("CREATE TABLE very_dense(key_id BIGINT)")
+    db.execute("CREATE OR REPLACE TABLE claim_overlap(left_id BIGINT,right_id BIGINT,n BIGINT)")
+    db.execute("CREATE OR REPLACE TABLE very_dense(key_id BIGINT)")
     for directory in sorted(keys):
         hit=str(directory/"*.parquet")
         db.execute("""CREATE TEMP TABLE repeated AS SELECT id,count(*) AS n
@@ -81,7 +81,7 @@ def conflicts(db, files):
                       FROM c a JOIN c b ON a.id=b.id AND a.key_id<b.key_id GROUP BY 1,2""")
         db.execute("DROP TABLE c")
         db.execute("DROP TABLE repeated")
-    db.execute("""CREATE TABLE physical_competition AS WITH totals AS
+    db.execute("""CREATE OR REPLACE TABLE physical_competition AS WITH totals AS
       (SELECT left_id,right_id,sum(n) AS n FROM claim_overlap GROUP BY 1,2)
       SELECT left_id,right_id,n,CASE
           WHEN a.reference_model_sha IS DISTINCT FROM b.reference_model_sha THEN 'reference_incompatible'
@@ -92,20 +92,20 @@ def conflicts(db, files):
           WHEN n=b.size AND n<a.size THEN 'right_subset'
           ELSE 'conflicting_members' END AS relation
       FROM totals JOIN picked a ON a.key_id=left_id JOIN picked b ON b.key_id=right_id""")
-    db.execute("""CREATE TABLE unresolved AS
+    db.execute("""CREATE OR REPLACE TABLE unresolved AS
              SELECT key_id FROM very_dense
              UNION SELECT left_id FROM physical_competition WHERE relation NOT IN ('left_subset','right_subset')
              UNION SELECT right_id FROM physical_competition WHERE relation NOT IN ('left_subset','right_subset')""")
-    db.execute("""CREATE TABLE subset_alias AS
+    db.execute("""CREATE OR REPLACE TABLE subset_alias AS
       SELECT left_id AS key_id,right_id AS kept_key FROM physical_competition WHERE relation='left_subset'
       UNION ALL SELECT right_id,left_id FROM physical_competition WHERE relation='right_subset'""")
     # A conflicted larger claim cannot certify its smaller alternatives.
     db.execute("""INSERT INTO unresolved SELECT key_id FROM subset_alias
               SEMI JOIN (SELECT key_id AS kept_key FROM unresolved) USING(kept_key)""")
-    db.execute("""CREATE TABLE accepted_ids AS SELECT p.key_id
+    db.execute("""CREATE OR REPLACE TABLE accepted_ids AS SELECT p.key_id
                 FROM picked p ANTI JOIN unresolved USING(key_id) ANTI JOIN subset_alias USING(key_id)
                 WHERE NOT inconsistent AND owner IS NOT NULL""")
-    db.execute("""CREATE VIEW accepted_unlabelled AS SELECT * FROM chosen SEMI JOIN accepted_ids USING(key_id)""")
+    db.execute("""CREATE OR REPLACE VIEW accepted_unlabelled AS SELECT * FROM chosen SEMI JOIN accepted_ids USING(key_id)""")
 
 
 def source_roles(db, base, root, files):
@@ -116,22 +116,24 @@ def source_roles(db, base, root, files):
     for tag,path in [("full_ref",full),("small_ref",small),("prior_ref",old)]:
         db.execute(f"ATTACH {literal(path)} AS {tag} (READ_ONLY)")
     flagged=base/"v2.7/reference-flags/*.parquet"
-    db.execute("""CREATE TEMP TABLE training AS SELECT detection_id,reference FROM full_ref.active
-               UNION ALL SELECT detection_id,reference FROM small_ref.active""")
-    db.execute("""CREATE TEMP TABLE holdings AS
-                  SELECT detection_id,reference FROM prior_ref.clean
-                  ANTI JOIN (SELECT DISTINCT detection_id FROM read_parquet(?)) b USING(detection_id)
-                  WHERE is_holdout""",[str(flagged)])
-    db.execute("""CREATE TABLE calibration_roles AS WITH physical_members AS
-                 (SELECT key_id,fit_ids,unnest(ids) AS id FROM accepted_unlabelled),
-        roles AS (SELECT m.key_id,t.reference,true AS training,list_contains(m.fit_ids,m.id) AS shared_fit FROM physical_members m
+    db.execute("""CREATE TEMP TABLE physical_members AS
+                 SELECT key_id,id,list_contains(fit_ids,id) AS shared_fit
+                 FROM (SELECT key_id,fit_ids,unnest(ids) AS id FROM accepted_unlabelled) s""")
+    db.execute("""CREATE OR REPLACE TABLE calibration_roles AS WITH
+        training AS (SELECT detection_id,reference FROM full_ref.active
+                     UNION ALL SELECT detection_id,reference FROM small_ref.active),
+        holdings AS (SELECT detection_id,reference FROM prior_ref.clean
+                     ANTI JOIN (SELECT DISTINCT detection_id FROM read_parquet(?)) b USING(detection_id)
+                     WHERE is_holdout),
+        roles AS (SELECT m.key_id,t.reference,true AS training,m.shared_fit FROM physical_members m
                   JOIN training t ON t.detection_id=m.id
           UNION ALL SELECT m.key_id,h.reference,false AS training,false AS shared_fit
                     FROM physical_members m JOIN holdings h ON h.detection_id=m.id)
         SELECT key_id,bool_or(training) AS used_reference,bool_or(NOT training) AS held_reference,
                bool_or(shared_fit) AS direct_fit_training_overlap,
-               count(DISTINCT reference) AS reference_count FROM roles GROUP BY 1""")
-    db.execute("""CREATE VIEW master AS SELECT a.*,
+               count(DISTINCT reference) AS reference_count FROM roles GROUP BY 1""",[str(flagged)])
+    db.execute("DROP TABLE physical_members")
+    db.execute("""CREATE OR REPLACE VIEW master AS SELECT a.*,
                coalesce(r.used_reference,false) AS reference_used,coalesce(r.held_reference,false) AS holdout_reference,
                coalesce(r.reference_count,0) AS reference_count,
                CASE WHEN r.direct_fit_training_overlap THEN 'conditional; shared reference self-inclusion cross covariance omitted'
@@ -169,6 +171,11 @@ def run(base,scope):
         if digest(output/"master.duckdb")!=previous["duckdb_sha"]:
             raise ValueError("Changed completed master database")
         return
+    pending=output/"input_binding.json"
+    if pending.exists() and read(pending)!=binding:
+        raise ValueError("Interrupted identity closure has different physical inputs")
+    if not pending.exists():
+        save_json(pending,binding)
     with duckdb.connect(str(output/"master.duckdb")) as db:
         db.execute("SET threads=32")
         db.execute("SET memory_limit='96GB'")

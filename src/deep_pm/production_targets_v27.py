@@ -44,7 +44,8 @@ SCHEMA=pa.schema([
     ("sdss_runs",pa.int32()),("nsc_nights",pa.int32()),("nsc_seasons",pa.int32()),("span_years",pa.float32()),
     ("maximum_group_leverage",pa.float32()),("dominant_group",pa.string()),("reduced_mahalanobis",pa.float32()),
     ("median_nsc_class_star",pa.float32()),("sdss_native_types",pa.list_(pa.int16())),
-    ("r",pa.float32()),("mag_status",pa.string()),("phot_n",pa.int32()),("phot_only_r_count",pa.int32()),
+    ("has_neighbour_competition",pa.bool_()),("r",pa.float64()),("mag_status",pa.string()),
+    ("phot_n",pa.int32()),("phot_only_r_count",pa.int32()),
     ("magnitude_source",pa.string()),("photometric_system",pa.string()),("magnitude_error_median",pa.float32()),
     ("reference_model_sha",pa.string()),("policy_sha",pa.string()),("adopted_model_sha",pa.string()),
     ("source_checkpoint_sha",pa.string()),("chromatic_support",pa.string()),
@@ -271,7 +272,10 @@ def fit_row(ix,arrays,models):
     leverage=np.linalg.norm(effect,axis=(0,2))
     group_names,index=np.unique(group[ix],return_inverse=True)
     contribution=np.bincount(index,weights=leverage)
-    mode="joint_multi_epoch" if early.any() and (~early).any() and len(ix)>2 else "joint_two_epoch" if early.any() and (~early).any() else "sdss_only" if early.any() else "nsc_only"
+    if early.any() and (~early).any():
+        mode="joint_multi_epoch" if len(np.unique(time[ix]))>2 else "joint_two_epoch"
+    else:
+        mode="sdss_only" if early.any() else "nsc_only"
     return dict(ra_deg=float(state["position_deg"][0]),dec_deg=float(state["position_deg"][1]),reference_epoch=2015.5,
                 pm_e=float(state["pm_icrs_masyr"][0]),pm_n=float(state["pm_icrs_masyr"][1]),
                 cov4=covariance.ravel().tolist(),sdss_var=single[:,early].sum(axis=1).tolist(),
@@ -444,6 +448,7 @@ def one(task):
             row.update(physical_id=member_key(all_ids),fit_member_sha=member_key(ids[vi]),
                origin=name,owner=owner,ids=all_ids,fit_ids=ids[vi].tolist(),groups=group[vi].tolist(),
                lineage=priors,native_flag_words=flags[ix].tolist(),source_flags=source_flags,
+               has_neighbour_competition=track in suspect,
                median_nsc_class_star=float(np.median(late)) if len(late) else None,sdss_native_types=types,
                r=kept.pop("select_mag"),policy_sha=policy_sha,source_checkpoint_sha=ticket["sha256"],
                adopted_model_sha=model_sha,chromatic_support="base",**kept)

@@ -8,8 +8,8 @@ import sys
 
 
 def run(base,archive,workers):
-    d=base/"v2.7/main-production"
     log=base/"v2.7/logs"
+    public=base/"v2.7/public"
     job=os.environ["SLURM_JOB_ID"]
     def invoke(module,*args):
         env=dict(os.environ,TMPDIR=str(Path(os.environ["TMPDIR"])/module))
@@ -17,11 +17,13 @@ def run(base,archive,workers):
         with (log/f"{module}-{job}.log").open("a") as f:
             subprocess.run([sys.executable,"-um","deep_pm."+module,*map(str,args)],check=True,
                            env=env,stdout=f,stderr=subprocess.STDOUT)
-    invoke("production_targets_v27",archive,"--workers",workers,"--benchmark")
+    if not (public/"v27_production_first_partitions_summary.json").is_file():
+        invoke("production_targets_v27",archive,"--workers",workers,"--benchmark")
     invoke("production_closure_v27","ready")
     with ThreadPoolExecutor(max_workers=2) as p:
-        tasks=[p.submit(invoke,"production_science_v27","ready","--workers",12),
-               p.submit(invoke,"production_area_v27","ready","--workers",12)]
+        tasks=[p.submit(invoke,"production_"+name+"_v27","ready","--workers",12)
+               for name in ("science","area")
+               if not (public/f"v27_production_{name}_ready_summary.json").is_file()]
         for future in tasks:
             future.result()
     invoke("production_cost_v27")

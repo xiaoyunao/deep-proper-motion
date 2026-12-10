@@ -8,6 +8,7 @@ import duckdb
 import healpy as hp
 import numpy as np
 import pandas as pd
+import pyarrow as pa
 from scipy.spatial import cKDTree
 
 from . import footprint_qso_v24 as matcher
@@ -20,6 +21,7 @@ from .stripe82_comparison_v24 import binomial, pair
 from .transfer_statistics_v27 import metrics, safe
 
 R_EDGES=[20,21,22,22.5,23,23.5]
+PAIRED_R_EDGES=[20,21,22,23,23.5]
 
 
 def science_stats(e,n):
@@ -57,7 +59,8 @@ def map_stats(frame,seed):
 
 def conditions(frame):
     output=[]
-    for (mag,mode),part in frame.groupby(["bin","mode"],observed=True):
+    bins=pd.cut(frame.r,PAIRED_R_EDGES,right=False)
+    for (mag,mode),part in frame.groupby([bins,"mode"],observed=True):
         complete=part.dropna(subset=["xiao_pm_e","xiao_pm_n","nsc_pm_e","nsc_pm_n","pm_e","pm_n"])
         our=science_stats(part.pm_e,part.pm_n)
         comparison=dict(adopted=science_stats(complete.pm_e,complete.pm_n),
@@ -65,6 +68,30 @@ def conditions(frame):
                         nsc=science_stats(complete.nsc_pm_e,complete.nsc_pm_n))
         output.append(dict(magnitude=str(mag),mode=mode,all_matches=our,strict_three=comparison))
     return output
+
+
+def strict_qso(frame):
+    common=frame.dropna(subset=["xiao_pm_e","xiao_pm_n","nsc_pm_e","nsc_pm_n","pm_e","pm_n"]).copy()
+    common["bin"]=pd.cut(common.r,PAIRED_R_EDGES,right=False)
+    common["cell"]=hp.ang2pix(32,common.ra.to_numpy(),common.dec.to_numpy(),lonlat=True)
+    bins=[]
+    maps=[]
+    for mag,part in common.groupby("bin",observed=True):
+        bins.append(dict(magnitude=str(mag),n=len(part),
+                         adopted=science_stats(part.pm_e,part.pm_n),
+                         xiao=science_stats(part.xiao_pm_e,part.xiao_pm_n),
+                         nsc=science_stats(part.nsc_pm_e,part.nsc_pm_n)))
+        for pix,g in part.groupby("cell"):
+            if len(g)<30:
+                continue
+            a,d=hp.pix2ang(32,int(pix),lonlat=True)
+            p68=float(np.quantile(np.hypot(g.pm_e,g.pm_n),.68))
+            baselines={key:float(np.quantile(np.hypot(g[key+"_pm_e"],g[key+"_pm_n"]),.68))
+                       for key in ("xiao","nsc")}
+            maps.append(dict(pixel=int(pix),mag=str(mag),n=len(g),ra=float(a),dec=float(d),
+                             groups=int(g.dominant_group.nunique()),p68=p68,baselines=baselines,
+                             improvement_pct={k:100*(1-p68/v) if v else None for k,v in baselines.items()}))
+    return dict(magnitude=bins,spatial=maps)
 
 
 def spectra(db,base,workers):
@@ -89,8 +116,8 @@ def spectra(db,base,workers):
 def box_positions(db,ra,dec,halo):
     w,e,s,n=ra[0]-halo,ra[1]+halo,dec[0]-halo,dec[1]+halo
     return db.execute("""SELECT physical_id,ra_deg AS ra,dec_deg AS dec,pm_e,pm_n,
-                       mode,r,pm_e IS NOT NULL AS valid FROM master
-                       WHERE (ra_deg-?+360)%360<? AND dec_deg>=? AND dec_deg<=?""",[w,e-w,s,n]).fetchdf()
+                       mode,r,pm_e IS NOT NULL AS valid FROM stellar_positions
+                       WHERE ((ra_deg-?)%360+360)%360<? AND dec_deg>=? AND dec_deg<=?""",[w,e-w,s,n]).fetchdf()
 
 
 def stars_result(stars, catalogue, shifted, external_columns, magnitude):
@@ -115,12 +142,33 @@ def stars_result(stars, catalogue, shifted, external_columns, magnitude):
     return output
 
 
-def hcoords(db,base,entries):
+def hlc_opportunities(base):
     f=base/"v2.6/closure/all-owners/private_hlc_increment.parquet"
     v=read(base/"v2.6/public/v26_stripe82_all_owners_summary.json")
     if digest(f)!=v["private_pairs"]:
         raise ValueError("Changed HLC opportunity set")
-    stars=pd.read_parquet(f,columns=["identity","r","ra","dec","pm_e","pm_n"])
+    return pd.read_parquet(f,columns=["identity","r","ra","dec","pm_e","pm_n"])
+
+
+def stellar_positions(db,stars,gps_entries):
+    bounds=[(e["spec"]["ra"],e["spec"]["dec"],.018) for e in gps_entries]
+    if len(stars):
+        bounds.append(((0.,360.),(stars.dec.min(),stars.dec.max()),.011))
+    fields=["ra_start","ra_width","dec_start","dec_stop"]
+    windows=pa.Table.from_pylist([
+        dict(zip(fields,(a-h,b-a+2*h,c-h,d+h))) for (a,b),(c,d),h in bounds
+    ],schema=pa.schema([(k,pa.float64()) for k in fields]))
+    db.register("external_footprints",windows)
+    # Scan the wide master only once for both external stellar controls.
+    db.execute("""CREATE TEMP TABLE stellar_positions AS
+      SELECT physical_id,ra_deg,dec_deg,pm_e,pm_n,mode,r FROM master c
+      WHERE EXISTS (SELECT 1 FROM external_footprints w
+                    WHERE c.dec_deg BETWEEN w.dec_start AND w.dec_stop
+                    AND ((c.ra_deg-w.ra_start)%360+360)%360<w.ra_width)""")
+    db.unregister("external_footprints")
+
+
+def hcoords(db,stars,entries):
     eligible=matcher.owns_spectrum(stars,entries)
     out=[]
     for segment in np.unique(np.floor(stars.ra[eligible]).to_numpy(int)):
@@ -137,18 +185,23 @@ def hcoords(db,base,entries):
     return result[result.identity.isin(stars.identity[eligible])].drop_duplicates("identity")
 
 
-def gpscoords(db,base,entries):
-    from .gps_increment_v26 import RADIUS
-    from .footprint_counts_v25 import inside as support_inside, support_mask
+def gps_registration(base,entries):
     folder=base/"v2.6/private_gps1_verified"
     registered={r[0]:r[1:] for r in read(folder/"registration.json")["fields"]}
+    return folder,registered,[e for e in entries if e["core"] in registered and
+                             (folder/(e["core"]+".parquet")).is_file()]
+
+
+def gpscoords(db,base,folder,registered,entries):
+    if not entries:
+        return pd.DataFrame()
+    from .gps_increment_v26 import RADIUS
+    from .footprint_counts_v25 import inside as support_inside, support_mask
     mask,_=support_mask(base/"v2.4/joint")
     out=[]
     for e in entries:
         core=e["core"]
         path=folder/(core+".parquet")
-        if core not in registered or not path.exists():
-            continue
         if digest(path)!=read(path.with_suffix(".json"))["sha256"]:
             raise ValueError("Changed GPS1+ opportunity footprint")
         g=pd.read_parquet(path).rename(columns={"RA_ICRS":"ra","DE_ICRS":"dec"})
@@ -227,13 +280,20 @@ def run(base,scope,workers):
                 query.append(f"approx_quantile({tag}_var[{ind}]/cov4[{diag}],0.5) AS {tag}_{ind}")
         variance=db.sql(f"""SELECT mode, floor(r*2)/2 AS lower_r,count(*) AS n,{','.join(query)}
                        FROM master WHERE pm_e IS NOT NULL GROUP BY ALL""").fetchdf()
-        hlc=hcoords(db,base,entries)
-        gps=gpscoords(db,base,entries)
+        stars=hlc_opportunities(base)
+        folder,registered,gps_entries=gps_registration(base,entries)
+        stellar_positions(db,stars if matcher.owns_spectrum(stars,entries).any() else stars.iloc[:0],gps_entries)
+        hlc=hcoords(db,stars,entries)
+        gps=gpscoords(db,base,folder,registered,gps_entries)
         high_motion=db.sql("""SELECT status,count(*) n FROM master
                        WHERE list_contains(source_flags,'bounded_motion_candidate') GROUP BY 1""").fetchdf().to_dict("records")
+        time_map=db.sql("""SELECT floor(ra_deg)::INT a,floor(dec_deg)::INT d,
+                          count(*) n,approx_quantile(span_years,.5) AS span
+                          FROM master WHERE pm_e IS NOT NULL AND span_years IS NOT NULL
+                          GROUP BY 1,2 ORDER BY 1,2""").fetchall()
     if len(spec):
         qso=dict(known_r=int(spec.r.notna().sum()),unknown_r=int(spec.r.isna().sum()),
-                 strata=conditions(spec),spatial=map_stats(spec,5637434))
+                 strata=conditions(spec),spatial=map_stats(spec,5637434),strict_three=strict_qso(spec))
         m_edges=np.arange(20,23.51,.05)
         y_edges=np.arange(-40,40.1,1.)
         for axis in ["e","n"]:
@@ -252,7 +312,7 @@ def run(base,scope,workers):
         closure=digest(closure/"receipt.json"), qso=qso, held_galaxy=map_stats(galaxies,5637435),
         galaxy_total=len(galaxies),variance=variance.astype(object).where(variance.notna(),None).to_dict("records"),hlc=stellar_stats(hlc,"r"),
         gps=stellar_stats(gps,"rmag"),stellar_density={"HLC":stellar_density(hlc,"r"),"GPS1+":stellar_density(gps,"rmag")},
-        cached_bounded_motion=high_motion,elapsed_seconds=monotonic()-start,origins=len(entries),
+        cached_bounded_motion=high_motion,time_map=time_map,elapsed_seconds=monotonic()-start,origins=len(entries),
         scope="Same adopted physical catalogue. Galaxy roles are direct admitted-reference identities. QSO r is source observed r. "
               "HLC and GPS1+ keep external magnitude and historical footprint, shared SDSS input and shifted controls. "
               "Map intervals resample the real group with maximum fitted slope influence."))

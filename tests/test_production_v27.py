@@ -44,6 +44,24 @@ def test_physical_ownership_quarantines_nonnested_competitors(tmp_path):
         create_index(db)
         conflicts(db,partitions(db,tmp_path))
         assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",)]
+        create_index(db)
+        conflicts(db,partitions(db,tmp_path))
+        assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",)]
+
+
+def test_stellar_readout_stages_seam_and_rejected_motion(tmp_path):
+    duckdb=pytest.importorskip("duckdb")
+    from deep_pm.production_science_v27 import box_positions,stellar_positions
+    frame=pd.DataFrame(dict(physical_id=["west","east","far"],ra_deg=[359.999,.001,100.],
+                            dec_deg=[0.]*3,pm_e=[None,3.,4.],pm_n=[None,4.,5.],mode=["position_only"]*3,r=[22.]*3))
+    with duckdb.connect(str(tmp_path/"master.duckdb")) as db:
+        db.register("fixture",frame)
+        db.execute("CREATE TABLE master AS SELECT * FROM fixture")
+    with duckdb.connect(str(tmp_path/"master.duckdb"),read_only=True) as db:
+        stellar_positions(db,frame.iloc[:0],[dict(spec=dict(ra=[359.99,360.01],dec=[-.01,.01]))])
+        result=box_positions(db,(359.99,360.01),(-.01,.01),.018).set_index("physical_id")
+        assert set(result.index)=={"west","east"}
+        assert not result.loc["west","valid"]
 
 
 def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):

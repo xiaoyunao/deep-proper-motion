@@ -30,6 +30,38 @@ def maps(data,output,stem):
     return [stem]
 
 
+def paired_improvement(data,output):
+    rows=data.get("spatial",[])
+    if not rows:
+        return []
+    fig,axs=plt.subplots(2,2,figsize=(7.2,5.1),layout="constrained",subplot_kw={"projection":"mollweide"})
+    for j,(baseline,label,extent) in enumerate([("xiao","Xiao et al. (2025)",50),("nsc","NSC DR2",80)]):
+        norm=TwoSlopeNorm(vmin=-extent,vcenter=0,vmax=extent)
+        for i,(mag,title) in enumerate([("[21.0, 22.0)","21 ≤ r < 22"),("[22.0, 23.0)","22 ≤ r < 23")]):
+            values=[r for r in rows if r["mag"]==mag and r["improvement_pct"][baseline] is not None]
+            ax=axs[i,j]
+            artist=sky(ax,[r["ra"] for r in values],[r["dec"] for r in values],
+                       [r["improvement_pct"][baseline] for r in values],norm,"RdBu",size=3,paper_labels=True)
+            ax.set_title(f"{label}   {title}",loc="left",fontsize=9)
+        bar(fig,artist,axs[:,j],r"$100\,[1-P_{68}/P_{68,\,\mathrm{ref}}]$ (%)","both")
+    stem="qso_same_object_improvement"
+    save(fig,output,stem)
+    return [stem]
+
+
+def time_baseline(data,output):
+    if not data:
+        return []
+    _,ax=plt.subplots(figsize=(7.2,3.4),layout="constrained",subplot_kw={"projection":"mollweide"})
+    values=np.asarray(data)
+    a,d,_,t=values.T
+    artist=sky(ax,a+.5,d+.5,t,Normalize(5,22),"jet_r",size=3,paper_labels=True)
+    bar(ax.figure,artist,ax,"Median time baseline (yr)","both")
+    stem="finite_motion_baseline"
+    save(ax.figure,output,stem)
+    return [stem]
+
+
 def heat(ax,values,norm,trend=True):
     counts=np.asarray(values["density"])
     px,py=values["x_edges"],values["y_edges"]
@@ -81,18 +113,21 @@ def run(repo,scope):
     out=repo/"figures/v27_production"/scope
     out.mkdir(parents=True,exist_ok=True)
     plt.rcParams.update(STYLE)
-    result=maps(data["held_galaxy"],out,"held_galaxy_zero_scatter")
+    result=time_baseline(data.get("time_map"),out)
+    result.extend(maps(data["held_galaxy"],out,"held_galaxy_zero_scatter"))
     q=data["qso"]
     for magnitude,label in [("[21.0, 22.0)","21_22"),("[22.0, 22.5)","22_22p5"),("[22.5, 23.0)","22p5_23")]:
         result.extend(maps([g for g in q["spatial"] if g["mag"]==magnitude],out,"qso_zero_scatter_"+label))
     if q.get("e_density"):
         result.extend(density_panels(q,out,"qso_magnitude_pm"))
+    result.extend(paired_improvement(q.get("strict_three",{}),out))
     for dataset,g in data["stellar_density"].items():
         result.extend(density_panels(g,out,dataset.lower().replace("+","1")+"_pm",dataset))
     save_json(repo/"results/summary"/f"v27_production_figures_{scope}_summary.json",dict(input=digest(src),scope=scope,
             figures={f.name:digest(f) for s in result for f in [out/(s+".pdf"),out/(s+".png")]},
             caption_scope="Fixed master input, source observed r, independent reference roles, physical influence-group uncertainty. "
-                          "Maps show actual NSIDE16 centres with >=30 sources and >=5 groups. Scatter is 1.4826 MAD. "
+                          "Stationary maps show actual NSIDE16 centres with >=30 sources and >=5 groups. Scatter is 1.4826 MAD. "
+                          "Comparison maps use NSIDE32 centres and at least 30 shared spectra. Positive fractional improvements are blue. "
                           "External differences may share SDSS measurement noise."))
 
 

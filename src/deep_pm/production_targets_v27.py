@@ -77,6 +77,11 @@ def context(base):
     return membership,models,digest(manifest),binding["decision"]
 
 
+@lru_cache(maxsize=1)
+def registry_digest(root):
+    return digest(root/"registration/private_full_coordinate_plan.json")
+
+
 def source_files(base,core):
     prior=base/"v2.4/joint/sources"/core/"private_standard_motion.json.gz"
     proof=prior.with_name("v22_source_core_summary.json")
@@ -254,7 +259,7 @@ def one(task):
     ticket=signature(entry["source_receipt_sha256"],graph_sha,model_sha,
                      dependencies=("production_targets_v27.py","unified_trial_v27.py","boundary_increment_v26.py"),
                      extra=dict(legacy_members=[sha for _,sha in source_receipts],
-                                registry=digest(root/"registration/private_full_coordinate_plan.json"),
+                                registry=registry_digest(root),
                                 covariance="conditional IRLS plus synchronized draws; self inclusion flagged"))
     if marker.exists():
         note=read(marker)

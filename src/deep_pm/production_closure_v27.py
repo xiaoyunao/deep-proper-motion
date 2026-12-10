@@ -31,7 +31,7 @@ def create_index(db):
         OR count(DISTINCT COALESCE(reference_model_sha,''))>1
         OR count(DISTINCT fit_member_sha)>1
         OR count(DISTINCT status)>1
-        OR greatest(max(ra_deg)-min(ra_deg),max(dec_deg)-min(dec_deg))>3e-10
+        OR greatest(least(max(ra_deg)-min(ra_deg),360-(max(ra_deg)-min(ra_deg))),max(dec_deg)-min(dec_deg))>3e-10
         OR greatest(max(pm_e)-min(pm_e),max(pm_n)-min(pm_n))>1e-5 AS inconsistent
       FROM raw GROUP BY physical_id""")
     db.execute("""CREATE TABLE picked AS
@@ -67,7 +67,7 @@ def partitions(db, output):
 
 def conflicts(db, files):
     keys={p.parent for p in files}
-    db.execute("CREATE TABLE overlaps(left_id BIGINT,right_id BIGINT,n BIGINT)")
+    db.execute("CREATE TABLE claim_overlap(left_id BIGINT,right_id BIGINT,n BIGINT)")
     db.execute("CREATE TABLE very_dense(key_id BIGINT)")
     for directory in sorted(keys):
         hit=str(directory/"*.parquet")
@@ -77,12 +77,12 @@ def conflicts(db, files):
                         SEMI JOIN (SELECT id FROM repeated WHERE n>64) USING(id)""",[hit])
         db.execute("""CREATE TEMP TABLE c AS SELECT key_id,id FROM read_parquet(?)
                         SEMI JOIN (SELECT id FROM repeated WHERE n<=64) USING(id)""",[hit])
-        db.execute("""INSERT INTO overlaps SELECT a.key_id,b.key_id,count(*)
+        db.execute("""INSERT INTO claim_overlap SELECT a.key_id,b.key_id,count(*)
                       FROM c a JOIN c b ON a.id=b.id AND a.key_id<b.key_id GROUP BY 1,2""")
         db.execute("DROP TABLE c")
         db.execute("DROP TABLE repeated")
     db.execute("""CREATE TABLE physical_competition AS WITH totals AS
-      (SELECT left_id,right_id,sum(n) AS n FROM overlaps GROUP BY 1,2)
+      (SELECT left_id,right_id,sum(n) AS n FROM claim_overlap GROUP BY 1,2)
       SELECT left_id,right_id,n,CASE
           WHEN a.reference_model_sha IS DISTINCT FROM b.reference_model_sha THEN 'reference_incompatible'
           WHEN a.inconsistent OR b.inconsistent OR a.owner IS NULL OR b.owner IS NULL THEN 'inconsistent_peer'

@@ -95,7 +95,7 @@ def inputs(db,temp,base,survey,kind):
 def candidate(db,temp,k,root):
     left=bucket_files(root,"members",k)
     right=bucket_files(root,"lookup",k)
-    query=f"SELECT DISTINCT member_key,native FROM {left} JOIN {right} USING(lookup_key)"
+    query=f"SELECT DISTINCT m.member_key,p.native FROM {left} AS m JOIN {right} AS p USING(lookup_key)"
     shards(db,query,temp/"data","member_key")
     return {}
 
@@ -206,4 +206,12 @@ def run(base,workers=6):
 
 if __name__=="__main__":
     if not os.getenv("SLURM_JOB_ID"):raise SystemExit("Use Slurm")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion")
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--audit",action="store_true")
+    args=parser.parse_args()
+    base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
+    run(base)
+    if args.audit:
+        from .bounded_mother_audit_v26 import run as audit
+        audit(base)

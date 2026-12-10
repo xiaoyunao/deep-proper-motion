@@ -45,3 +45,22 @@ def test_reference_buckets_preserve_distinct_training_and_withheld_roles(tmp_pat
         dest.mkdir(parents=True)
         counts=ref.by_source(db,dest,0,tmp_path)["counts"]
         assert counts==dict(C0_training_galaxy=1,held_galaxy=1,training_split_unused_in_solution=1,multiple_reference_identities=1)
+
+
+def test_boundary_audit_checks_original_key_and_source_with_multiplicity(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    import pytest
+    from deep_pm.bounded_mother_audit_v26 import lineage
+    root=tmp_path/"v2.6"
+    entries=[dict(core="a"),dict(core="b")]
+    for name in ("incremental","boundary"):
+        (root/name).mkdir(parents=True)
+    for e in entries:
+        name=e["core"]+".parquet"
+        pq.write_table(pa.table(dict(member_key=["old","second"],status=["cross_owner_deferred","finite_candidate"])),root/"incremental"/name)
+        pq.write_table(pa.table(dict(initial_member_key=["old"])),root/"boundary"/name)
+    assert lineage((tmp_path,entries))==2
+    pq.write_table(pa.table(dict(initial_member_key=["someone-else"])),root/"boundary/b.parquet")
+    with pytest.raises(ValueError,match="initial physical"):
+        lineage((tmp_path,entries))

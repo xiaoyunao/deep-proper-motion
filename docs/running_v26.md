@@ -47,3 +47,25 @@ python scripts/v26-submit.py --after "$INCREMENT_JOB" -- ordinary-ledger 8 18 70
 全域成员清单完成后，`catalogue_reference_roles_v26` 将有确切成员证据的地面源及其角色写入 PScratch。生产科学查询可在同一会话中调用 `catalogue_reference_roles_v26.attach_published_roles(db, base)`，直接读取 `ground_with_role`。该视图也为未连到参考成员的有限解提供显式状态。以 8 个普通区作实测读回，155,814 个源中 13,930 个连到实际训练星系，5,769 个连到留出星系，136,115 个缺乏直接参考成员证据。[八区回执](../results/summary/v26_calibration_role_ordinary_summary.json)
 
 光谱验证最终读取 `qso_reference_roles_v26`。对照在原 M0、净新增正式 Matterhorn 以及竞争后的盲目录中分别进行。用地面真实成员键连接到参考角色，排除连到训练星系或同时指向多个参考身份的解，之后重新计算固定谱源的三目录精度和分母。它检验实际成员泄漏，曝光零点的公共误差仍由观测组与星系留出评价。
+
+### 已验收全域地基解的读取
+
+在 NERSC 的项目 Python 环境及 Slurm 分配内，以下查询直接返回逐模式计数。逐源数据、成员与参考证据留在 PScratch。
+
+```python
+import os
+from pathlib import Path
+from deep_pm.mother_catalogue_v26 import open_mother
+
+base = Path(os.environ["PSCRATCH"]) / "deep-proper-motion"
+with open_mother(base, "all-owners") as db:
+    print(db.sql("""
+        SELECT mode, count(*) AS finite_sources,
+               sum(recommended_long_joint::INTEGER) AS long_joint
+        FROM ground GROUP BY mode ORDER BY mode
+    """).fetchall())
+```
+
+`ground` 是冻结 M0 与唯一新增有限解的并集。`original_recommended` 保留原选择，`recommended_long_joint` 是统一长基线条件；单巡天和两次位置的解另有模式。`increment_diagnostics` 保留与其他增量或原来 M0 竞争的状态。成员前缀和天空邻域的签名可通过 `wide-owners/final.json` 与私有目录文件核查。面密度使用相同 0.025° 积分单元归集分子和面积。
+
+`identity_buckets_v26` 读取已核验的逐来源外部编号，先按实际观测编号连接原生行，再按地基成员和原生编号计算双向多重度。`reference_buckets_v26 --evaluate-spectra` 依次按检测和物理源连接冻结参考训练索引，最后在固定光谱匹配中评价直接成员重合。`bounded_mother_audit_v26` 从发布的双向对应独立重算各原生状态，并对全部跨区转交记录双向逐行核验。各分区带签名，重试时重新检查输入和输出校验和。

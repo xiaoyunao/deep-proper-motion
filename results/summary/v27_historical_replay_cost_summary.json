@@ -1,0 +1,27 @@
+{
+  "affected_old_components": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "baseline_finite_solutions": 492746434,
+  "admitted_training_visits_to_remove": 376411,
+  "historical_source_node_hours": 14.866343315972227,
+  "historical_source_input_bytes": 2381992265138,
+  "comparable_reference_draws": 44,
+  "historical_reference_draw_node_hours": 3.6102777777777777,
+  "cumulative_node_hours_charged": 22.793018663194445,
+  "authorized_node_hours": 40.0,
+  "reserve_node_hours": 2.0,
+  "actual_balance": 17.206981336805555,
+  "historical_subtotal_with_reserve": 20.476621093750005,
+  "gap_at_historical_rate": 3.26963975694445,
+  "scope": "Historical work includes 85.86 million research fits and source selection, plus previously distributed draws. Separate from a new-model forecast. Full reference preparation, robust solution, revised membership and full-footprint identity closure are additional work.",
+  "inputs": {
+    "census": "3b7c83b25b27538777228b06f640682803a4603cd6b4ffe584f98e3fd738d903",
+    "parity": "76fc934a8126e45f3901cf32719e40a4faa3207fc9a0e4238804265465c7333d",
+    "fits": "732235eb5da543f57903731a9617a21262e2aa1752e8d308359cc39c49cc15b0",
+    "draws": "d0cd564bf001dd61c4d945be5fa44832c92e3c4ab3d847ae1a2c2b9d7708ddfd"
+  }
+}

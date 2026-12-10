@@ -87,8 +87,7 @@ def run(base,archive,workers):
         tmp=source_file.with_suffix(".part")
         targets.to_parquet(tmp,index=False)
         tmp.replace(source_file)
-    elif not targets.equals(pd.read_parquet(source_file)):
-        # Arrow list columns need comparison by their signed serialized form.
+    else:
         prior=pd.read_parquet(source_file,columns=["member_key","core","graph","mag"])
         if not prior.equals(targets[prior.columns]):
             raise ValueError("Frozen morphology-neutral sample changed")

@@ -15,7 +15,7 @@ from .reference_visits_v26 import read
 from .sdss_colour_cov_v26 import measured_colours, source_colour_draws
 
 
-def input_draws(frame, graph, archive, zenith):
+def input_draws(frame, graph, archive, zenith, *, stored_deltas=False):
     """Physical source multipliers match full_reference_solver's RNG sequence."""
     refs = pd.Index(sorted(frame.reference.unique()))
     ref_id = refs.get_indexer(frame.reference)
@@ -64,7 +64,7 @@ def input_draws(frame, graph, archive, zenith):
         point=data["position"][selected]
     return dict(ref=ref_id,weights=weights,colour=colour,known=known,original_active=active,
                 early=frame.survey.eq("SDSS").to_numpy(),index=indexed,
-                original=samples-point[:,None,:],zenith=zenith,replicates=replicates)
+                original=samples if stored_deltas else samples-point[:,None,:],zenith=zenith,replicates=replicates)
 
 
 def refit_draws(nuisance, color, y, white, typed, enabled, null_weight, alt_weight,

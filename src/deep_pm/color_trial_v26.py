@@ -39,7 +39,7 @@ def design(frame,center):
     return f,v
 
 
-def core_model(base,comp,frame,archive=None):
+def core_model(base,comp,frame,archive=None,*,output=None,strict=False):
     root=base/"v2.4/joint"
     path=root/f"reference/component-{comp:04d}/private_c0_unfiltered.npz"
     center,names,offset,_,gcov,sha=calibration(path)
@@ -52,11 +52,21 @@ def core_model(base,comp,frame,archive=None):
     common=inv@gcov[ids]@inv.transpose(0,2,1)
     ok=(np.diagonal(common,axis1=1,axis2=2)<=144).all(axis=1)
     f,v=design(frame.loc[ok].reset_index(drop=True),center)
+    if output is not None:
+        from .unified_selection_v27 import observing_night
+        from .paired_reference_v27 import test_fold
+        nights=observing_night(f)
+        f["condition"]=nights
+        f["fold"]=nights.map(test_fold)
     j=j[ok]
     xy=project(f.ra_deg,f.dec_deg,center)-offset[ids[ok]]
     c=j@native_covariance(f[["sigma_e","sigma_n"]].to_numpy())@j.transpose(0,2,1)
     # Keep complete held-out observing groups outside the nuisance fit as well.
     train=f.fold.ne(0)&~f.is_holdout
+    if output is not None:
+        train &= ~f.external_origin & f.condition.notna()
+        if strict:
+            train &= f.reference_eligible
     usable=f.kind.notna()&np.isfinite(v).all(axis=1)&np.isfinite(f.refcolor)
     stats=f.loc[train&usable].groupby("kind").agg(refs=("reference","nunique"),groups=("condition","nunique"))
     kinds=stats.index[(stats.refs>=80)&(stats.groups>=4)].tolist()
@@ -83,10 +93,10 @@ def core_model(base,comp,frame,archive=None):
     else:
         from .colour_reference_draws_v26 import input_draws
         directions=np.where(supported.to_numpy()[:,None],v,0.)
-        draw_input=input_draws(training,path,archive,directions[rows])
+        draw_input=input_draws(training,path,archive,directions[rows],stored_deltas=output is not None)
         groups,m0,m1,beta,samples,draw_info=fit(training,xy[rows],c[rows],feat[rows],kinds,draw_input)
         bootstrap=dict(zip(["null_draw_delta","color_draw_delta","beta_draw_delta"],samples))
-    folder=base/"v2.6/private_colour"
+    folder=base/"v2.6/private_colour" if output is None else output
     co=folder/f"component-{comp}.npz"
     np.savez_compressed(co,groups=groups.to_numpy(str),null=m0,color=m1,beta=beta,kinds=np.array(kinds,dtype=str),
                         pivot=[centers[k] for k in kinds],domain=[domain[k] for k in kinds],graph=sha,**bootstrap)
@@ -100,7 +110,10 @@ def core_model(base,comp,frame,archive=None):
     # Predict positions for complete held groups of unseen galaxies using only
     # other groups of that galaxy for its reference position.
     ref=f.loc[f.is_holdout & f.fold.ne(0)].index.to_numpy()
-    test=f.loc[f.is_holdout & f.fold.eq(0) & supported].index.to_numpy()
+    evaluation=f.is_holdout & f.fold.eq(0) & supported
+    if output is not None:
+        evaluation &= f.external_origin
+    test=f.index[evaluation].to_numpy()
     diagnostics=[]
     density={}
     x_edges=np.linspace(-2.5,2.5,51)

@@ -28,8 +28,8 @@ PAIRED_R_EDGES=[20,21,22,23,23.5]
 def science_stats(e,n):
     values=np.column_stack((e,n))
     values=values[np.isfinite(values).all(axis=1)]
-    if not len(values):
-        return dict(n=0)
+    if len(values)<5:
+        return dict(n=len(values))
     a=metrics(values)
     return dict(n=len(values),median=safe(a[:2]),nmad=safe(a[2:4]),radial_p68=float(a[4]),
                 tail=binomial(int((np.linalg.norm(values,axis=1)>20).sum()),len(values)))
@@ -46,14 +46,15 @@ def map_stats(frame,seed):
         a,d=hp.pix2ang(16,int(pix),lonlat=True)
         motion=part[["pm_e","pm_n"]].to_numpy()
         blocks=list(part.groupby("dominant_group").indices.values())
-        interval=None
-        if len(blocks)>=5 and len(part)>=30:
-            chosen=rng.integers(0,len(blocks),size=(160,len(blocks)))
-            med=[np.median(motion[np.concatenate([blocks[k] for k in draw])],axis=0) for draw in chosen]
-            interval=np.quantile(med,[.025,.975],axis=0).tolist()
+        info=dict(pixel=int(pix),mag=str(mag),ra=float(a),dec=float(d),groups=len(blocks))
+        if len(blocks)<5 or len(part)<30:
+            values.append(dict(info,n=len(part),interval=None))
+            continue
+        chosen=rng.integers(0,len(blocks),size=(160,len(blocks)))
+        med=[np.median(motion[np.concatenate([blocks[k] for k in draw])],axis=0) for draw in chosen]
+        interval=np.quantile(med,[.025,.975],axis=0).tolist()
         norm=abs(motion/part[["se_e","se_n"]].to_numpy())
-        values.append(dict(pixel=int(pix),mag=str(mag),ra=float(a),dec=float(d),groups=len(blocks),
-                           interval=interval,cover1=(norm<=1).mean(axis=0).tolist(),cover2=(norm<=2).mean(axis=0).tolist(),
+        values.append(dict(info,interval=interval,cover1=(norm<=1).mean(axis=0).tolist(),cover2=(norm<=2).mean(axis=0).tolist(),
                            **science_stats(*motion.T)))
     return values
 
@@ -315,7 +316,7 @@ def run(base,scope,workers):
         time_map=db.sql("""SELECT floor(ra_deg)::INT a,floor(dec_deg)::INT d,
                           count(*) n,approx_quantile(span_years,.5) AS span
                           FROM master WHERE pm_e IS NOT NULL AND span_years IS NOT NULL
-                          GROUP BY 1,2 ORDER BY 1,2""").fetchall()
+                          GROUP BY 1,2 HAVING count(*)>=30 ORDER BY 1,2""").fetchall()
     if len(spec):
         qso=dict(known_r=int(spec.r.notna().sum()),unknown_r=int(spec.r.isna().sum()),
                  strata=conditions(spec),spatial=map_stats(spec,5637434),strict_three=strict_qso(spec))

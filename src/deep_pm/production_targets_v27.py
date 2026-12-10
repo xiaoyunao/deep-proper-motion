@@ -346,7 +346,7 @@ def one(task):
     astro=target_mask(frame,previous)&frame.time_scale.eq("TT").to_numpy()
     good=native_quality(frame,previous)
     photo=photometric_visits(frame,previous)
-    group=calibration_groups(frame).to_numpy()
+    group=np.asarray(calibration_groups(frame),dtype=str)
     observed=sorted(set(group))
     if small:
         main_groups=main_group_names(base)

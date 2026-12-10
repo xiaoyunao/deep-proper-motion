@@ -73,21 +73,21 @@ def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     stages.mkdir(parents=True)
     path=source/"detections.csv"
     frame=pd.DataFrame(dict(detection_id=["sd","n1","n2","isolated"],survey=["SDSS","NSC","NSC","NSC"],
-        band=["r","g","r","r"],exposure_id=["r1","e1","e2","e3"],group=["g1","g2","g3","g4"],
+        band=["r","g","r","r"],exposure_id=["SDSS:17","NSC:e1","NSC:e2","NSC:e3"],detector_id=[1]*4,
         instrument=["SDSS","DECam","DECam","DECam"],time_scale=["TT"]*4,morphology=[6.,.5,.2,.6],
         ra_deg=[10.,10.00001,10.00002,10.1],dec_deg=[0.]*4,observation_time=[52000,57000,57500,57200],
         sigma_east_mas=[30.,35.,np.nan,100.],sigma_north_mas=[22.,23.,34.,100.],
         magnitude=[24.,21.,22.,21.],magnitude_error=[.1]*4,quality_flags=["0"]*4))
     frame.to_csv(path,index=False)
     entry=dict(core="core",source=str(source),source_receipt_sha256=digest(path),spec={"ra":[9.,11.],"dec":[-1.,1.]})
-    model=((10.,0.),frame.group.to_numpy(),np.zeros((4,2)),np.zeros((4,48,2)),np.zeros((4,2,2)),"abc")
+    groups=targets.calibration_groups(frame)
+    model=((10.,0.),groups,np.zeros((4,2)),np.zeros((4,48,2)),np.zeros((4,2,2)),"abc")
     monkeypatch.setattr(targets,"registry",lambda root:([entry],np.array([[9.,11.,-1.,1.]])))
     monkeypatch.setattr(targets,"registry_digest",lambda root:"registry")
     monkeypatch.setattr(targets,"source_files",lambda base,core:[])
     monkeypatch.setattr(targets,"verify_directory",lambda *args:path)
     monkeypatch.setattr(targets,"raw_errors",lambda *args:0)
-    monkeypatch.setattr(targets,"calibration_groups",lambda f:f.group)
-    monkeypatch.setattr(targets,"context",lambda base,small:({g:(0,i) for i,g in enumerate(frame.group)},[model],"ref","model"))
+    monkeypatch.setattr(targets,"context",lambda base,small:({g:(0,i) for i,g in enumerate(groups)},[model],"ref","model"))
     monkeypatch.setattr(targets,"sdss_rows",lambda ids,arc:pd.DataFrame(dict(flags=[0],flags2=[0],r=[24.],er=[.1]),index=["sd"]))
     monkeypatch.setattr(targets,"historical_members",lambda *a:iter([(np.arange(3),"member")]))
     result=targets.one((tmp_path,0,tmp_path))

@@ -96,15 +96,15 @@ def target_index(base,origins):
         db.execute("SET threads=4")
         db.execute("""CREATE TEMP TABLE selected AS SELECT s.src,s.core,s.slot,s.member_sha256
                    FROM accepted s SEMI JOIN origins USING(core)
-                   ANTI JOIN (SELECT physical_id FROM read_parquet(?) WHERE has_training) r
+                   ANTI JOIN (SELECT physical_id FROM read_parquet(?) WHERE has_training OR reference_count>1) r
                    ON r.physical_id=s.member_sha256""",[str(roles)])
         data=db.execute("""WITH observed AS (
-            SELECT CAST(ours_external AS BIGINT) AS src,reference_r AS mag,'QSO' AS sample,0.0 AS e,0.0 AS n FROM read_parquet(?)
-            UNION ALL SELECT CAST(external AS BIGINT),reference_r,'QSO',0.0,0.0 FROM read_parquet(?)
-            UNION ALL SELECT src,rmag,'GPS1+',pmxRA,pmxDE FROM read_parquet(?))
-            SELECT DISTINCT s.core,s.slot,o.sample,o.mag,o.e,o.n FROM observed o JOIN selected s USING(src)
+            SELECT CAST(ours_external AS BIGINT) AS src,reference_r AS mag,'QSO' AS sample,0.0 AS e,0.0 AS n,0.0 AS external_e,0.0 AS external_n FROM read_parquet(?)
+            UNION ALL SELECT CAST(external AS BIGINT),reference_r,'QSO',0.0,0.0,0.0,0.0 FROM read_parquet(?)
+            UNION ALL SELECT src,rmag,'GPS1+',pmxRA,pmxDE,e_pmxRA,e_pmxDE FROM read_parquet(?))
+            SELECT DISTINCT s.core,s.slot,o.sample,o.mag,o.e,o.n,o.external_e,o.external_n FROM observed o JOIN selected s USING(src)
             WHERE mag>=21 AND mag<23 AND isfinite(e+n)
-            UNION ALL SELECT s.core,s.slot,'HLC',r,pm_e,pm_n FROM read_parquet(?) p JOIN selected s
+            UNION ALL SELECT s.core,s.slot,'HLC',r,pm_e,pm_n,p.se_e,p.se_n FROM read_parquet(?) p JOIN selected s
             ON p.origin_core=s.core AND p.origin_slot=s.slot WHERE r>=21 AND r<23 AND isfinite(pm_e+pm_n)""",
             [str(q),str(mh),str(gps),str(s)]).fetchdf()
     if data.duplicated(["core","slot","sample"]).any():
@@ -174,7 +174,10 @@ def one(task):
                 for tag,motion,err,h_diff,n in outputs:
                     result.append(dict(core=core,slot=slot,external=external,run=early_run,sample=label.sample,mag=label.mag,model=tag,
                         east=motion[0]-label.e,north=motion[1]-label.n,se_e=err[0],se_n=err[1],h_difference=h_diff,
-                        chromatic_visits=n,measured_colors=color is not None))
+                        chromatic_visits=n,measured_colors=color is not None,
+                        external_e=label.external_e,external_n=label.external_n,sdss_runs=obs.loc[early,"exposure_id"].nunique(),
+                        has_decam=bool(obs.kind.isin(["DECam/g","DECam/r","DECam/VR"]).any()),
+                        has_north=bool(obs.kind.str.startswith(("90Prime/","Mosaic3/"),na=False).any())))
     frame=pd.DataFrame(result)
     frame.to_parquet(path,index=False)
     return [path] if len(frame) else []

@@ -25,11 +25,17 @@ def report(base,data,registered):
     rows=[]
     data=data.copy()
     data["bin"]=np.floor(data.mag)
-    for key,f in data.groupby(["external","sample","bin"]):
-        external,sample,mag=key
-        for tag,g in f.groupby("model"):
-            control=f[f.model.eq("C0")]
-            if tag=="C0":
+    data["instrument_stratum"]=np.select([data.has_decam & data.has_north,data.has_decam,data.has_north],["mixed","DECam_grVR","northern"],default="other")
+    data=pd.concat([data,data.assign(instrument_stratum="all")],ignore_index=True)
+    for key,f in data.groupby(["external","sample","bin","instrument_stratum"]):
+        external,sample,mag,instrument=key
+        contrasts=[("C0",m) for m in f.model.unique() if m!="C0"]
+        contrasts.extend([("original/base","original/DCR"),("strict/base","strict/DCR"),
+                          ("original/base","strict/base"),("original/DCR","strict/DCR")])
+        for baseline,tag in contrasts:
+            control=f[f.model.eq(baseline)]
+            g=f[f.model.eq(tag)]
+            if control.empty or g.empty:
                 continue
             joint=g.merge(control,on=["core","slot"],suffixes=("","_0"),validate="one_to_one")
             x=joint[["east_0","north_0"]].to_numpy()
@@ -45,7 +51,12 @@ def report(base,data,registered):
                 intervals=[safe(v) for v in np.nanquantile(draws,[.025,.975],axis=0)]
             complete=joint.measured_colors | joint.chromatic_visits.eq(0)
             std=abs(y[complete]/err[complete])
-            rows.append(dict(external_origin=bool(external),sample=sample,lower_mag=mag,alternative=tag,
+            published=joint[["external_e","external_n"]].to_numpy()
+            valid_ext=np.isfinite(published).all(1)&(published>=0).all(1)&complete.to_numpy()
+            combined=abs(y[valid_ext]/np.hypot(err[valid_ext],published[valid_ext]))
+            rows.append(dict(baseline=baseline,instrument_stratum=instrument,
+                external_error_median=safe(np.median(published[valid_ext],axis=0)) if valid_ext.any() else None,
+                coverage_if_independent=(combined<=1).mean(axis=0).tolist() if valid_ext.any() else None,external_origin=bool(external),sample=sample,lower_mag=mag,alternative=tag,
                 objects=len(joint),runs=len(blocks),color_supported=int(joint.chromatic_visits.gt(0).sum()),
                 measured_color_or_base=int(complete.sum()),base=safe(metrics(x)),alternative_values=safe(metrics(y)),
                 effects=safe(effects(x,y)),paired_interval=intervals,

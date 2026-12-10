@@ -1,0 +1,108 @@
+{
+  "origins": 4,
+  "whole_core": true,
+  "registered_radius_deg": null,
+  "records": [
+    {
+      "input_bytes": 25381332,
+      "output_bytes": 4772636,
+      "rows": 18637,
+      "finite": 11100,
+      "counts": {
+        "joint_two_epoch": 727,
+        "one_time_position": 7537,
+        "joint_multi_epoch": 8212,
+        "nsc_only": 1974,
+        "sdss_only": 187
+      },
+      "unknown_mag": 7604,
+      "target_detections": 74062,
+      "unmapped_groups": 0,
+      "restored_errors": 3,
+      "conflicts": {
+        "unresolved_neighbour_tracks": 150,
+        "known_fainter": 144,
+        "reference_epoch_outside": 42
+      },
+      "output": "602bbfae8ffa8a90e8eb0e52da8a7caf6ec70c60977aef8a928e73c19782214a",
+      "cpu_seconds": 22.444651897,
+      "seconds": 27.07377172500128
+    },
+    {
+      "input_bytes": 56822331,
+      "output_bytes": 9661943,
+      "rows": 39687,
+      "finite": 21372,
+      "counts": {
+        "joint_multi_epoch": 15419,
+        "nsc_only": 4755,
+        "one_time_position": 18315,
+        "joint_two_epoch": 810,
+        "sdss_only": 388
+      },
+      "unknown_mag": 19603,
+      "target_detections": 179972,
+      "unmapped_groups": 0,
+      "restored_errors": 3,
+      "conflicts": {
+        "unresolved_neighbour_tracks": 320,
+        "known_fainter": 272,
+        "reference_epoch_outside": 11
+      },
+      "output": "79b24f4172618403ee0ece5dd9dc62b8f33f4e7213f79b869f23959b78c57889",
+      "cpu_seconds": 41.209075453000004,
+      "seconds": 46.168799330989714
+    },
+    {
+      "input_bytes": 104324046,
+      "output_bytes": 14735426,
+      "rows": 50606,
+      "finite": 33565,
+      "counts": {
+        "nsc_only": 10136,
+        "joint_multi_epoch": 23044,
+        "one_time_position": 17041,
+        "joint_two_epoch": 348,
+        "sdss_only": 37
+      },
+      "unknown_mag": 16644,
+      "target_detections": 334861,
+      "unmapped_groups": 0,
+      "restored_errors": 4,
+      "conflicts": {
+        "known_fainter": 1050,
+        "reference_epoch_outside": 215,
+        "unresolved_neighbour_tracks": 426
+      },
+      "output": "0a83804fcc725109a84cf86396a088cd97681f1438ff78a0f920b320e4d4ef68",
+      "cpu_seconds": 58.866443423,
+      "seconds": 64.22691416100133
+    },
+    {
+      "input_bytes": 536129819,
+      "output_bytes": 37601767,
+      "rows": 100146,
+      "finite": 38013,
+      "counts": {
+        "joint_multi_epoch": 25119,
+        "one_time_position": 62133,
+        "nsc_only": 12166,
+        "joint_two_epoch": 311,
+        "sdss_only": 417
+      },
+      "unknown_mag": 45916,
+      "target_detections": 1601022,
+      "unmapped_groups": 504,
+      "restored_errors": 70,
+      "conflicts": {
+        "unresolved_neighbour_tracks": 4101,
+        "known_fainter": 5413,
+        "reference_epoch_outside": 5771
+      },
+      "output": "d925f8c4b6dbc160b772d06adabc3be802a828a7cd5fcb03ae3e1514cc85fddf",
+      "cpu_seconds": 145.579413855,
+      "seconds": 201.78263017500285
+    }
+  ],
+  "scope": "Registered geometry, frozen C0, trial of target admission and conditional errors. Cross-core closure and training-source cross-covariance are pending."
+}

@@ -1,0 +1,30 @@
+{
+  "trial_sha": "b0a90003b82dfca91e6e308bb3b1302107ca08f21201c6a889fbfc7f04725ab7",
+  "cores": 4,
+  "neighbouring_claim_origins": 36,
+  "categories": [
+    {
+      "category": "one_prior_source_in_multiple_trial_tracks",
+      "sources": 24
+    },
+    {
+      "category": "no_local_closed_prior_members",
+      "sources": 112918
+    },
+    {
+      "category": "changed_members_one_to_one",
+      "sources": 59939
+    },
+    {
+      "category": "exact_members",
+      "sources": 36021
+    },
+    {
+      "category": "members_of_multiple_prior_sources",
+      "sources": 174
+    }
+  ],
+  "prior_identities": 96317,
+  "shared_trial_detections": 0,
+  "scope": "All finite and one-position trials in four preselected cores; prior globally accepted candidates from these physical input neighbourhoods. Overlaps are measured by detection identity."
+}

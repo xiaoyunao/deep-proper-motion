@@ -18,6 +18,15 @@ from .incremental_catalogue_v26 import registry
 from .io import digest,save_json
 from .motion_rescue_v26 import generate
 from .reference_visits_v26 import read
+from .unified_selection_v27 import physical_row
+
+
+def visit_key(survey,detection,exposure,detector):
+    if survey=="SDSS":
+        return ("SDSS",*physical_row(detection))
+    if survey!="NSC":
+        raise ValueError("Unknown bounded-track survey")
+    return ("NSC",str(exposure),int(detector),detection.split("@",1)[0])
 
 
 def matched_members(task):
@@ -44,8 +53,12 @@ def matched_members(task):
         fit=fit_vector_motion(xy[members],time[members],covariance[members],2015.5)
         pos=unproject(fit.coeff[0],center)[0]
         owner=sky_owner(*pos,entries,axes)
-        ids=d.detection_id.iloc[members].tolist()
-        rows.append(dict(owner=owner,ids=ids,key=member_key(ids),parent=digest(prior)))
+        visits=d.iloc[members]
+        ids=visits.detection_id.tolist()
+        keys=[visit_key(x.survey,x.detection_id,x.exposure_id,x.detector_id) for x in visits.itertuples()]
+        if len(set(keys))!=len(keys):
+            raise ValueError("Repeated physical visit in a historical motion candidate")
+        rows.append(dict(owner=owner,ids=ids,visits=keys,key=member_key(ids),parent=digest(prior)))
     return rows,"retrieved"
 
 
@@ -54,15 +67,33 @@ def check_owner(task):
     source=Path(entry["source"])
     if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
         raise ValueError("Changed candidate production input")
-    wanted=set(k for row in rows for k in row["ids"])
-    got=set()
-    for block in pd.read_csv(source/"detections.csv",usecols=["detection_id"],chunksize=200000):
-        got.update(k for k in block.detection_id if k in wanted)
-    return [r for r in rows if set(r["ids"])<=got],sum(not set(r["ids"])<=got for r in rows)
+    wanted={k for row in rows for k in row["visits"]}
+    wanted_late={k[-1] for k in wanted if k[0]=="NSC"}
+    got={}
+    columns=["detection_id","survey","exposure_id","detector_id"]
+    for block in pd.read_csv(source/"detections.csv",usecols=columns,chunksize=200000):
+        eligible=block.survey.eq("SDSS")|block.detection_id.str.partition("@")[0].isin(wanted_late)
+        for row in block.loc[eligible].itertuples():
+            key=visit_key(row.survey,row.detection_id,row.exposure_id,row.detector_id)
+            if key in wanted:
+                if key in got and got[key]!=row.detection_id:
+                    raise ValueError("Competing published identifiers for the same physical visit")
+                got[key]=row.detection_id
+    output=[]
+    renamed=0
+    missing=0
+    for row in rows:
+        if set(row["visits"])<=got.keys():
+            ids=[got[k] for k in row["visits"]]
+            renamed+=sum(a!=b for a,b in zip(ids,row["ids"]))
+            output.append(dict(owner=row["owner"],ids=ids,key=member_key(ids),parent=row["parent"]))
+        else:
+            missing+=1
+    return output,missing,renamed
 
 
 def run(base,workers):
-    stage=base/"v2.7/main-production/motion"
+    stage=base/"v2.7/main-production/motion-physical"
     stage.mkdir(exist_ok=True,parents=True)
     output=stage/"private_candidates.parquet"
     seal=stage/"receipt.json"
@@ -89,14 +120,15 @@ def run(base,workers):
     entries={e["core"]:e for e in registry(base/"v2.4/joint")[0]}
     with ProcessPoolExecutor(max_workers=workers) as pool:
         accepted=list(pool.map(check_owner,[(base,entries[k],list(v.values())) for k,v in fits.items()]))
-    rows=[r for f,_ in accepted for r in f]
+    rows=[r for f,_,_ in accepted for r in f]
     pd.DataFrame(rows,columns=["owner","ids","key","parent"]).to_parquet(output,index=False)
     save_json(seal,dict(output=digest(output),fields=dict(order),scope="Only frozen challenge tracks"))
-    save_json(base/"v2.7/public/v27_production_bounded_motion_summary.json",
+    save_json(base/"v2.7/public/v27_production_motion_physical_summary.json",
               dict(cones=len(tasks),archived_tracks=len(all_rows),unique_ground_memberships=len(rows),
-                   outside=sum(r["owner"] is None for r in all_rows),missing_detection=sum(n for _,n in accepted),
-                   fields=dict(order),scope="Ground-only reconstruction of previously frozen candidates. "
-                           "Retrieval eligibility precedes refitting and whole-catalogue member competition."))
+                   outside=sum(r["owner"] is None for r in all_rows),missing_detection=sum(n for _,n,_ in accepted),
+                   alternate_native_label_joins=sum(n for _,_,n in accepted),fields=dict(order),
+                   scope="Ground-only reconstruction of previously frozen candidates. SDSS joins use run, camcol, field and row; "
+                         "NSC joins use exposure, detector and measurement serial. Membership precedes refitting and competition."))
 
 
 if __name__=="__main__":

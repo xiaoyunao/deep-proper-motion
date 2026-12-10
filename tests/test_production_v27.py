@@ -64,6 +64,14 @@ def test_stellar_readout_stages_seam_and_rejected_motion(tmp_path):
         assert not result.loc["west","valid"]
 
 
+def test_motion_membership_uses_physical_sdss_identity():
+    from deep_pm.production_motion_v27 import visit_key
+    numeric=(301<<48)|(314<<32)|(2<<29)|(41<<16)|302
+    assert visit_key("SDSS","SDSS:"+str(numeric),"ignored",2)==visit_key("SDSS","SDSS:314:2:41:302","ignored",2)
+    assert visit_key("NSC","NSC:c4d.10.3.42@exp","NSC:exp",3)==visit_key("NSC","NSC:c4d.10.3.42","NSC:exp",3)
+    assert visit_key("NSC","NSC:c4d.10.3.42","NSC:other",3)!=visit_key("NSC","NSC:c4d.10.3.42","NSC:exp",3)
+
+
 def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     from deep_pm import production_targets_v27 as targets
     from deep_pm.io import digest

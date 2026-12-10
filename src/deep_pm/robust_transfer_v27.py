@@ -21,7 +21,7 @@ from .reference_visits_v26 import read
 from .sdss_colour_cov_v26 import measured_colours, source_colour_draws
 from .standard_motion import icrs_motion
 from .stream_json import array_items
-from .unified_selection_v27 import sdss_rows,target_mask
+from .unified_selection_v27 import observing_night,sdss_rows,target_mask
 
 
 def transfer(xy,time,cov,groups_draws,center,delta,extra,baseline):
@@ -130,6 +130,12 @@ def one(task):
     sources={i:row for i,row in enumerate(array_items(file)) if i in wanted}
     if len(sources)!=len(wanted):
         raise ValueError("Unknown physical source")
+    frame=fit_sources(base,src,core,sources,labels,archive,external)
+    frame.to_parquet(path,index=False)
+    return [path] if len(frame) else []
+
+
+def fit_sources(base,src,core,sources,labels,archive,external):
     ids={k for row in sources.values() for k in row["detection_ids"]}
     columns=["detection_id","ra_deg","dec_deg","survey","instrument","band","exposure_id","color","observation_time","sigma_east_mas","sigma_north_mas","quality_flags","magnitude","magnitude_error"]
     data=pd.concat([c[c.detection_id.isin(ids)] for c in pd.read_csv(src/"detections.csv",usecols=columns,chunksize=200000)]).set_index("detection_id",verify_integrity=True)
@@ -174,7 +180,7 @@ def one(task):
                 obs=f.iloc[ix].copy()
                 obs["refcolor"]=colors(obs)
                 xy,time,cov,idx=xy[admitted],time[admitted],cov[admitted],idx[admitted]
-                if len(time)<2 or np.ptp(time)<=0 or obs.survey.nunique()<2:
+                if len(time)<2 or np.ptp(time)<=0:
                     continue
                 b=fit_vector_motion(xy,time,cov,2015.5)
             early=obs.survey.eq("SDSS").to_numpy()
@@ -187,7 +193,11 @@ def one(task):
             real_base=icrs_motion(b.coeff[0],b.coeff[1],g["center"],b.cov+np.cov(base_common,rowvar=False))
             color=source_colour_draws(photo.reindex(obs.loc[early,"detection_id"]),np.random.default_rng(hashed(core+str(slot))%2**64))
             dc=np.zeros((48,len(obs))) if color is None else (color[1]-color[0])[:,np.where(early,0,1)]
-            early_run=obs.loc[early,"exposure_id"].iloc[np.argmax(np.linalg.norm(b.influence[[1,3]][:,early],axis=(0,2)))]
+            influence=np.linalg.norm(b.influence[[1,3]],axis=(0,2))
+            if early.any():
+                early_run=obs.loc[early,"exposure_id"].iloc[np.argmax(influence[early])]
+            else:
+                early_run=observing_night(obs).iloc[np.argmax(influence)]
             outputs=[("C0",real_base["pm_icrs_masyr"],real_base["pm_error_masyr"],0.,0)]
             for flavor,m in g["models"].items():
                 for chromatic in (False,True):
@@ -202,9 +212,7 @@ def one(task):
                         external_e=label.external_e,external_n=label.external_n,sdss_runs=obs.loc[early,"exposure_id"].nunique(),
                         has_decam=bool(obs.kind.isin(["DECam/g","DECam/r","DECam/VR"]).any()),
                         has_north=bool(obs.kind.str.startswith(("90Prime/","Mosaic3/"),na=False).any())))
-    frame=pd.DataFrame(result)
-    frame.to_parquet(path,index=False)
-    return [path] if len(frame) else []
+    return pd.DataFrame(result)
 
 
 def run(base,archive,workers):

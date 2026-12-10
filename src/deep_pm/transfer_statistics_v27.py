@@ -21,7 +21,7 @@ def safe(v):
     return [float(x) if np.isfinite(x) else None for x in v]
 
 
-def report(base,data,registered):
+def report(base,data,registered,filename="v27_robust_validation_summary.json"):
     rows=[]
     data=data.copy()
     data["bin"]=np.floor(data.mag)
@@ -65,7 +65,7 @@ def report(base,data,registered):
                 spatial_abs_median_p90=safe(med.abs().quantile(.9)) if len(med) else None,
                 coverage_1sigma=(std<=1).mean(axis=0).tolist() if len(std) else None,
                 coverage_2sigma=(std<=2).mean(axis=0).tolist() if len(std) else None))
-    save_json(base/"v2.7/public/v27_robust_validation_summary.json",dict(registered_pairs=registered,
+    save_json(base/"v2.7/public"/filename,dict(registered_pairs=registered,
         metrics=["median_e","median_n","nmad_e","nmad_n","radial_p68","fraction_above20"],
         effects=["abs_zero_change_e","abs_zero_change_n","relative_nmad_e","relative_nmad_n","relative_p68","relative_tail","absolute_tail_change"],
         statistics=rows,uncertainty="Resampling the dominant real SDSS run. For stellar comparisons, coverage is relative to ground-only errors and includes external noise."))

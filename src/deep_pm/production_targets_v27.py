@@ -77,7 +77,8 @@ EQUIVALENT_SUCCESSFUL_KERNELS=(
 )
 PREVIOUS_STREAMED_KERNELS=("320ae961a9839204531c15f577b52e7a573e6b853770f245086315c21d17d706",
                            "b4faedea0f73c7cc44d407b878d541b255857eb670cfa8995bbe57faf14c345b",
-                           "d0a96018efe884f9e34f402420f2e5253508f8beeff8fdfbf0377b4824b93dd7")
+                           "d0a96018efe884f9e34f402420f2e5253508f8beeff8fdfbf0377b4824b93dd7",
+                           "c49a65ebe9c23be39563308d7afc01cc6c6484ec5dd419b61e00b3df612e6fb1")
 
 
 @lru_cache(maxsize=1)
@@ -403,6 +404,10 @@ def signed_detections(source,manifest):
         frame=pd.read_csv(handle,usecols=DETECTION_COLUMNS,low_memory=False)
     if checked.hash.hexdigest()!=expected:
         raise ValueError("Changed normalized detections")
+    if frame.empty:
+        # CSV headers alone carry no numerical dtype, but a registered empty
+        # observing shard still needs an ordinary zero-row signed receipt.
+        frame=frame.astype({k:float for k in ("ra_deg","dec_deg","observation_time")})
     return frame
 
 

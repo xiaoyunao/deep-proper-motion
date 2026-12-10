@@ -180,3 +180,10 @@ def test_production_origin_checkpoint_and_rank_status(monkeypatch,tmp_path):
     path.write_text(path.read_text()+"\n")
     with pytest.raises(ValueError,match="Unverified input"):
         targets.one((tmp_path,0,tmp_path))
+    frame.iloc[:0].to_csv(path,index=False)
+    save_json(manifest,dict(stages={"normalize":[dict(state="completed",outputs={"detections.csv":digest(path)})]}))
+    entry.update(core="empty",source_receipt_sha256=digest(manifest))
+    monkeypatch.setattr(targets,"historical_members",lambda *a:iter(()))
+    empty=targets.one((tmp_path,0,tmp_path))
+    assert empty["records"]==empty["detections"]==0
+    assert (stages/"empty.json").is_file()

@@ -1,0 +1,79 @@
+{
+  "records": 104050,
+  "same_members": 36021,
+  "max_equal_member_pm_difference": [
+    6.394884621840902e-14,
+    2.842170943040401e-14
+  ],
+  "median_equal_member_pm_difference": [
+    0.0,
+    0.0
+  ],
+  "rows": 209076,
+  "finite": 104050,
+  "total_cpu_seconds": 268.099584628,
+  "compressed_trial_bytes_per_record": 319.3660295777612,
+  "known_ground_states": [
+    {
+      "graph": "925ab313d3f4d505890ac5a3cc9213dda99d6fe379ec8bb400b142167cd6a02a",
+      "mode": "joint_two_epoch",
+      "n": 9373207
+    },
+    {
+      "graph": "04e05dd6d29514f3fe06b710537d141b08e29804991c65c14fca5cad6d164f08",
+      "mode": "nsc_only",
+      "n": 381356
+    },
+    {
+      "graph": "06e3a023d17ee8ec4aa050cb9d084b1aee5e5ed5a0e5b9e87f07cb9aea09af47",
+      "mode": "joint_two_epoch",
+      "n": 19183
+    },
+    {
+      "graph": "47b41593ca4d9751f319823158b829116cabc1cefc8025c67ec3914eaa103a17",
+      "mode": "joint_two_epoch",
+      "n": 9460
+    },
+    {
+      "graph": "06e3a023d17ee8ec4aa050cb9d084b1aee5e5ed5a0e5b9e87f07cb9aea09af47",
+      "mode": "joint_multi_epoch",
+      "n": 284695
+    },
+    {
+      "graph": "47b41593ca4d9751f319823158b829116cabc1cefc8025c67ec3914eaa103a17",
+      "mode": "joint_multi_epoch",
+      "n": 122618
+    },
+    {
+      "graph": "925ab313d3f4d505890ac5a3cc9213dda99d6fe379ec8bb400b142167cd6a02a",
+      "mode": "nsc_only",
+      "n": 248544643
+    },
+    {
+      "graph": "06e3a023d17ee8ec4aa050cb9d084b1aee5e5ed5a0e5b9e87f07cb9aea09af47",
+      "mode": "sdss_only",
+      "n": 191309
+    },
+    {
+      "graph": "925ab313d3f4d505890ac5a3cc9213dda99d6fe379ec8bb400b142167cd6a02a",
+      "mode": "joint_multi_epoch",
+      "n": 227388141
+    },
+    {
+      "graph": "925ab313d3f4d505890ac5a3cc9213dda99d6fe379ec8bb400b142167cd6a02a",
+      "mode": "sdss_only",
+      "n": 5254055
+    },
+    {
+      "graph": "06e3a023d17ee8ec4aa050cb9d084b1aee5e5ed5a0e5b9e87f07cb9aea09af47",
+      "mode": "nsc_only",
+      "n": 727998
+    },
+    {
+      "graph": "47b41593ca4d9751f319823158b829116cabc1cefc8025c67ec3914eaa103a17",
+      "mode": "nsc_only",
+      "n": 449769
+    }
+  ],
+  "scope": "Full-core source policy pilot on unchanged C0; equal physical-member verification and cost measurements. No chromatic or quality-adjusted source count extrapolation."
+}

@@ -1,0 +1,86 @@
+{
+  "registered": 18110,
+  "partitions_with_bad_flags": 16570,
+  "counts": [
+    {
+      "is_holdout": false,
+      "component": 0,
+      "survey": "SDSS",
+      "visits": 376251,
+      "refs": 337881,
+      "groups": 4349
+    },
+    {
+      "is_holdout": true,
+      "component": 0,
+      "survey": "SDSS",
+      "visits": 161585,
+      "refs": 144773,
+      "groups": 4312
+    },
+    {
+      "is_holdout": false,
+      "component": 0,
+      "survey": "NSC",
+      "visits": 6,
+      "refs": 6,
+      "groups": 4
+    },
+    {
+      "is_holdout": true,
+      "component": 1,
+      "survey": "SDSS",
+      "visits": 45,
+      "refs": 42,
+      "groups": 10
+    },
+    {
+      "is_holdout": true,
+      "component": 3,
+      "survey": "SDSS",
+      "visits": 7,
+      "refs": 7,
+      "groups": 3
+    },
+    {
+      "is_holdout": true,
+      "component": 2,
+      "survey": "SDSS",
+      "visits": 16,
+      "refs": 16,
+      "groups": 6
+    },
+    {
+      "is_holdout": false,
+      "component": 1,
+      "survey": "SDSS",
+      "visits": 87,
+      "refs": 80,
+      "groups": 10
+    },
+    {
+      "is_holdout": false,
+      "component": 2,
+      "survey": "SDSS",
+      "visits": 46,
+      "refs": 46,
+      "groups": 9
+    },
+    {
+      "is_holdout": false,
+      "component": 3,
+      "survey": "SDSS",
+      "visits": 21,
+      "refs": 21,
+      "groups": 5
+    },
+    {
+      "is_holdout": true,
+      "component": 0,
+      "survey": "NSC",
+      "visits": 2,
+      "refs": 2,
+      "groups": 2
+    }
+  ]
+}

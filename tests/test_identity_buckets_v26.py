@@ -20,6 +20,11 @@ def test_bidirectional_ownership_and_archive_multiplicity(tmp_path,monkeypatch):
         assert r==dict(rows=7,exact=1,states=dict(increment_exact=1,competing_members=5,frozen_exact=1,published_nsc_only=1,unresolved=2))
         path=tmp_path/"evidence/0/evidence.parquet"
         assert db.execute("SELECT native_per_ground,ground_per_native FROM read_parquet(?) WHERE member_key='d' AND native=3",[str(path)]).fetchone()==(2,1)
+        from deep_pm.bounded_mother_audit_v26 import resolve
+        output=tmp_path/"resolution/0"
+        output.mkdir(parents=True)
+        assert resolve(db,output,0,tmp_path)["counts"]==r["states"]
+
 
 
 def test_reference_buckets_preserve_distinct_training_and_withheld_roles(tmp_path,monkeypatch):

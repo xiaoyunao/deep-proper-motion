@@ -100,11 +100,23 @@ def open_inventory(base, scope="all-owners"):
         for name,path in (("links",source),("nsc",old/"private_alias_closure/private_alias_inventory.duckdb"),
                           ("xiao",old/"private_xiao_linkage/comparison.duckdb")):
             db.execute(f"ATTACH {literal(path)} AS {name} (READ_ONLY)")
+        resolution=identity/"resolution.json"
+        if resolution.is_file() and read(resolution)["identity"]!=digest(identity/"receipt.json"):
+            raise ValueError("Changed native resolution supplement")
         for name, parent, native_key, previous, alias_key, competing, no_solution in [
                 ("nsc","nsc.supported","id","nsc.exact_links","alias","nsc.nsc_links",
                  "CASE WHEN p.official_has_finite_pm THEN 'published_nsc_only' ELSE 'unresolved' END"),
                 ("xiao","xiao.xiao","index_xiao","xiao.accepted_links","index_xiao","xiao.candidate",
                  "'unresolved'")]:
+            if resolution.is_file():
+                files=identity/("compiled-"+name)/"resolution/*/resolution.parquet"
+                db.execute(f"""CREATE TEMP VIEW {name}_input AS SELECT p.*,m.member_sha256 AS previous_ground_key,
+                      s.new_ground_key,CASE WHEN s.state='frozen_exact' THEN m.member_sha256
+                       WHEN s.state='increment_exact' THEN s.new_ground_key END AS physical_id,
+                      coalesce(s.state,{no_solution}) AS solution_state FROM {parent} p
+                      LEFT JOIN read_parquet({literal(files)}) s ON p.{native_key}=s.native
+                      LEFT JOIN m0.accepted m ON m.src=s.v24_source""")
+                continue
             db.execute(f"""CREATE TEMP VIEW {name}_input AS
                 SELECT p.*,m.member_sha256 AS previous_ground_key,e.member_key AS new_ground_key,
                     CASE WHEN a.native IS NOT NULL AND e.native IS NULL THEN NULL

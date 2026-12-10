@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 
-def run(base,archive,workers,small=False,complete=False):
+def run(base,archive,workers,small=False,complete=False,assemble=False):
     log=base/"v2.7/logs"
     public=base/"v2.7/public"
     job=os.environ["SLURM_JOB_ID"]
@@ -21,6 +21,8 @@ def run(base,archive,workers,small=False,complete=False):
         invoke("production_reference_v27","small")
         invoke("production_targets_v27",archive,"--workers",workers,"--small")
         return
+    if assemble and not (base/"v2.7/main-production/adopted_reference.json").is_file():
+        invoke("production_reference_v27","finalize")
     scope="complete" if complete else "ready"
     if not complete and not (public/"v27_production_first_partitions_summary.json").is_file():
         invoke("production_targets_v27",archive,"--workers",workers,"--benchmark")
@@ -46,5 +48,7 @@ if __name__=="__main__":
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--small",action="store_true")
     mode.add_argument("--complete",action="store_true")
+    mode.add_argument("--assemble-reference",action="store_true",
+                      help="Validate and assemble completed draws in the same allocation as the retained benchmark")
     a=p.parse_args()
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.workers,a.small,a.complete)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.workers,a.small,a.complete,a.assemble_reference)

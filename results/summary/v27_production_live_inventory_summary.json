@@ -1,0 +1,33 @@
+{
+  "snapshot_origins": 17415,
+  "registered_origins": 18110,
+  "claim_rows": {
+    "records": 828991530,
+    "detections": 8490523218,
+    "output_bytes": 282133378661,
+    "unknown_r_finite": 81565093
+  },
+  "source_status": {
+    "finite": 475660410,
+    "unresolved_identity": 602580,
+    "r_at_least_23_5": 80554546,
+    "insufficient_time_rank": 250837369,
+    "unusable_r": 248413,
+    "no_associated_r": 315223760,
+    "ambiguous_r_identity": 185040,
+    "no_valid_astrometry": 10353249,
+    "excluded_native_bad": 43092,
+    "no_adopted_reference": 92000155,
+    "numerical_time_rank": 123,
+    "reference_component_ambiguous": 140224
+  },
+  "missing_normalized_csv_GiB": {
+    "under_1": 660,
+    "over_5": 4,
+    "2_to_5": 19,
+    "1_to_2": 12
+  },
+  "seconds": 23.243924306007102,
+  "allocation": "62964401",
+  "scope": "Signed origin claims; counts before global physical identity closure."
+}

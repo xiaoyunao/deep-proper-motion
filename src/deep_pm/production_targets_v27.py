@@ -1,0 +1,470 @@
+"""Generate checkpointed physical-source claims from the adopted reference."""
+import argparse
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+import json
+import os
+from pathlib import Path
+import resource
+from time import monotonic
+
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+from scipy.spatial import cKDTree
+
+from .astrometry import project, unproject, years
+from .boundary_increment_v26 import sky_owner
+from .continuous_reference import verify_directory
+from .coordinate_metric import fit_vector_motion, native_covariance, projected_covariance, reference_covariance
+from .exposure_catalogues import coordinates, inside
+from .full_coordinate_catalogue import member_key
+from .held_sky_v26 import calibration
+from .incremental_catalogue_v26 import registry
+from .io import digest, save_json
+from .precision_v03 import calibration_groups
+from .reference_visits_v26 import optional_input, read
+from .selection_ticket_v27 import signature
+from .standard_motion import icrs_motion
+from .stream_json import array_items
+from .unified_selection_v27 import native_quality, observing_night, photometric_visits, sdss_rows, source_photometry, target_mask
+from .unified_trial_v27 import raw_errors
+
+SCHEMA=pa.schema([
+    ("physical_id",pa.string()),("fit_member_sha",pa.string()),("origin",pa.string()),("owner",pa.string()),
+    ("ids",pa.list_(pa.string())),("fit_ids",pa.list_(pa.string())),("groups",pa.list_(pa.string())),
+    ("lineage",pa.list_(pa.string())),("native_flag_words",pa.list_(pa.string())),
+    ("status",pa.string()),("mode",pa.string()),("source_flags",pa.list_(pa.string())),
+    ("ra_deg",pa.float64()),("dec_deg",pa.float64()),("reference_epoch",pa.float64()),
+    ("pm_e",pa.float64()),("pm_n",pa.float64()),("cov4",pa.list_(pa.float64())),
+    ("sdss_var",pa.list_(pa.float32())),("nsc_var",pa.list_(pa.float32())),
+    ("floor_var",pa.list_(pa.float32())),("shared_reference_var",pa.list_(pa.float32())),
+    ("sdss_runs",pa.int32()),("nsc_nights",pa.int32()),("nsc_seasons",pa.int32()),("span_years",pa.float32()),
+    ("maximum_group_leverage",pa.float32()),("reduced_mahalanobis",pa.float32()),
+    ("median_nsc_class_star",pa.float32()),("sdss_native_types",pa.list_(pa.int16())),
+    ("r",pa.float32()),("mag_status",pa.string()),("phot_n",pa.int32()),("phot_only_r_count",pa.int32()),
+    ("magnitude_source",pa.string()),("photometric_system",pa.string()),("magnitude_error_median",pa.float32()),
+    ("reference_model_sha",pa.string()),("policy_sha",pa.string()),("chromatic_support",pa.string()),
+])
+LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(pa.string())),
+                  ("related_source",pa.string())])
+
+
+@lru_cache(maxsize=1)
+def context(base):
+    work=base/"v2.7/main-production"
+    manifest=work/"adopted_reference.json"
+    binding=read(manifest)
+    policy=read(work/"dcr_decision.json")
+    if binding["decision"]!=digest(work/"dcr_decision.json"):
+        raise ValueError("The source worker requires a single adopted reference/model")
+    if policy["adopted"]!="base":
+        raise ValueError("Base source kernel cannot silently ignore adopted colour terms")
+    membership={}
+    models=[]
+    for i,c in enumerate(binding["components"]):
+        root=base/c["folder"]
+        path=root/"private_c0_unfiltered.npz"
+        if digest(root/"v22_reference_component_summary.json")!=c["solution"]:
+            raise ValueError("Changed adopted reference summary")
+        model=calibration(path)
+        if model[-1]!=c["graph"] or membership.keys() & set(model[1]):
+            raise ValueError("Invalid physical group scope")
+        membership.update({k:(i,j) for j,k in enumerate(model[1])})
+        models.append(model)
+    return membership,models,digest(manifest),binding["decision"]
+
+
+def source_files(base,core):
+    prior=base/"v2.4/joint/sources"/core/"private_standard_motion.json.gz"
+    proof=prior.with_name("v22_source_core_summary.json")
+    inc=base/"v2.6/incremental"/(core+".parquet")
+    more=base/"v2.6/boundary"/(core+".parquet")
+    return [(prior,read(proof)["private_output_sha256"][prior.name]),*
+            [(p,read(p.with_suffix(".json"))["sha256"]) for p in [inc,more]]]
+
+
+def historical_members(source_receipts,detindex):
+    """Read earlier members as association hypotheses, with explicit competing claims."""
+    for p,expected in source_receipts:
+        if digest(p)!=expected:
+            raise ValueError("Changed archived source members")
+        if p.suffix==".gz":
+            for row in array_items(p):
+                keys=row["detection_ids"]
+                ix=detindex.get_indexer(keys)
+                if np.any(ix<0):
+                    raise ValueError("A legacy association references an absent visit")
+                yield ix,member_key(keys)
+        else:
+            for batch in pq.ParquetFile(p).iter_batches(batch_size=16000,columns=["ids","member_key","status"]):
+                data=batch.to_pandas()
+                for row in data[data.status.isin(["finite_candidate","cross_owner_deferred"])].itertuples(index=False):
+                    if row.ids is None:
+                        continue
+                    ix=detindex.get_indexer(row.ids)
+                    if np.any(ix<0):
+                        raise ValueError("An increment association references an absent visit")
+                    yield ix,row.member_key
+
+
+def tie_functions(base,index,d,archive,visited):
+    ids=d.detection_id.to_numpy()
+    used=np.full(len(d),-1,dtype=np.int64)
+    histories=[]
+    members=[]
+    ambiguous=[]
+    for ix,prior in historical_members(visited,d.index):
+        existing=np.unique(used[ix])
+        previous=existing[existing>=0]
+        if len(previous):
+            if len(previous)==1 and set(ix)<=set(members[previous[0]]):
+                if prior not in histories[previous[0]]:
+                    histories[previous[0]].append(prior)
+            else:
+                ambiguous.append(("competing_previous_claim",ix,prior))
+            continue
+        used[ix]=len(members)
+        members.append(ix.tolist())
+        histories.append([prior])
+    return used,members,histories,ambiguous
+
+
+def associate(base,index,d,archive,visited,quality,ra,dec,obs):
+    used,members,histories,ledger=tie_functions(base,index,d,archive,visited)
+    # Search only usable sky coordinates. Unknown errors/times/reference
+    # remain associated as photometry or explicit no-solution members.
+    valid=np.flatnonzero(quality & np.isfinite(ra+dec) & (abs(dec)<=90))
+    if not len(valid):
+        return members,histories,ledger,set()
+    uv=coordinates(ra[valid],dec[valid])
+    tree=cKDTree(uv)
+    old=used[valid]>=0
+    radius=2*np.sin(np.deg2rad(1/3600)/2)
+    tighter=radius*.65
+    suspect=set()
+    candidates=valid[~old]
+    tree_old=cKDTree(uv[old])
+    if old.any() and len(candidates):
+        overlap=tree_old.query_ball_point(uv[~old],tighter)
+        a=valid[old]
+        extra={}
+        for ix,links in zip(candidates,overlap):
+            owners=np.unique(used[a[links]]) if len(links) else []
+            if len(owners)==1:
+                slot=int(owners[0])
+                extra.setdefault(slot,[]).append(ix)
+            elif len(owners)>1:
+                suspect.update(int(x) for x in owners)
+                ledger.append(("ambiguous_supplement",np.r_[ix,a[np.asarray(links,dtype=int)]],None))
+        for slot,proposal in extra.items():
+            visits=set(obs[members[slot]])
+            by_exposure={}
+            for ix in proposal:
+                by_exposure.setdefault(obs[ix],[]).append(ix)
+            for obsid,ix in by_exposure.items():
+                if obsid not in visits and len(ix)==1:
+                    members[slot].append(ix[0])
+                    used[ix[0]]=slot
+                elif len(ix)>1:
+                    suspect.add(slot)
+                    ledger.append(("multiple_supplements_same_exposure",np.asarray(ix),None))
+    # Process the physical detection order rather than the CSV's row order.
+    # Different simultaneous detections retain independent membership.
+    indexes=np.flatnonzero(used[valid]<0)
+    for j in indexes[np.argsort(d.detection_id.to_numpy()[valid[indexes]],kind="stable")]:
+        seed=valid[j]
+        if used[seed]>=0:
+            continue
+        neighborhood=np.asarray(tree.query_ball_point(uv[j],radius),int)
+        available=valid[neighborhood[used[valid[neighborhood]]<0]]
+        slot=len(members)
+        others=set(obs[available])
+        if len(others)!=len(available):
+            # No tie is adjudicated by output row number. Retain the
+            # competing members and leave this unresolved at closure.
+            cluster=available.tolist()
+            used[available]=slot
+            suspect.add(slot)
+            ledger.append(("ambiguous_new_association",available,None))
+            histories.append([])
+            members.append(cluster)
+            continue
+        if len(neighborhood)>len(available):
+            suspect.add(slot)
+        used[available]=slot
+        histories.append([])
+        members.append(available.tolist())
+    remaining=np.flatnonzero(used<0)
+    if len(remaining):
+        ledger.append(("excluded_bad_or_unusable_position",remaining,None))
+    return members,histories,ledger,suspect
+
+
+def fit_row(ix,arrays,models):
+    survey,component,gid,xy,time,cov,without_floor,julian_year,night,group=arrays
+    early=survey[ix]=="SDSS"
+    ref=int(component[ix[0]])
+    model=fit_vector_motion(xy[ix],time[ix],cov[ix],2015.5)
+    center,_,_,draw,_,graph=models[ref]
+    common,_=reference_covariance(model.influence,draw[gid[ix]].transpose(1,0,2))
+    state=icrs_motion(model.coeff[0],model.coeff[1],center,model.cov+common)
+    jac=state["state_jacobian"][[1,3]]
+    effect=np.einsum("ip,pnj->inj",jac,model.influence)
+    # Decompose the conditional Fisher covariance using each IRLS visit's
+    # effective variance; the floor is retained as a distinct contribution.
+    single=np.einsum("ani,nij,anj->an",effect,without_floor[ix],effect)/model.weight
+    floor=np.einsum("ani,nij,anj->an",effect,cov[ix]-without_floor[ix],effect)/model.weight
+    shared=np.diag(jac@common@jac.T)
+    variance=single[:,early].sum(axis=1)+single[:,~early].sum(axis=1)+floor.sum(axis=1)+shared
+    covariance=state["covariance"]
+    if not np.allclose(variance,np.diag(covariance)[[1,3]],rtol=1e-6,atol=1e-7) or np.linalg.eigvalsh(covariance).min()<=0:
+        raise ValueError("Non-closing conditional ICRS covariance")
+    leverage=np.linalg.norm(effect,axis=(0,2))
+    _,index=np.unique(group[ix],return_inverse=True)
+    contribution=np.bincount(index,weights=leverage)
+    mode="joint_multi_epoch" if early.any() and (~early).any() and len(ix)>2 else "joint_two_epoch" if early.any() and (~early).any() else "sdss_only" if early.any() else "nsc_only"
+    return dict(ra_deg=float(state["position_deg"][0]),dec_deg=float(state["position_deg"][1]),reference_epoch=2015.5,
+                pm_e=float(state["pm_icrs_masyr"][0]),pm_n=float(state["pm_icrs_masyr"][1]),
+                cov4=covariance.ravel().tolist(),sdss_var=single[:,early].sum(axis=1).tolist(),
+                nsc_var=single[:,~early].sum(axis=1).tolist(),floor_var=floor.sum(axis=1).tolist(),
+                shared_reference_var=shared.tolist(), sdss_runs=len(set(night[ix][early])),
+                nsc_nights=len(set(night[ix][~early])-{""}),nsc_seasons=len(set(julian_year[ix][~early])),
+                span_years=float(model.span),maximum_group_leverage=float(contribution.max()/contribution.sum()),
+                reduced_mahalanobis=model.chi2/(2*len(ix)-4) if len(ix)>2 else None,
+                reference_model_sha=graph,mode=mode,status="finite")
+
+
+def one(task):
+    base,index,archive=task
+    root=base/"v2.4/joint"
+    entries,axes=registry(root)
+    entry=entries[index]
+    name=entry["core"]
+    source=Path(entry["source"])
+    dest=base/"v2.7/main-production/origins"
+    marker=dest/(name+".json")
+    members=dest/(name+".parquet")
+    ledger=dest/(name+".ledger.parquet")
+    ts=monotonic()
+    comp_index,models,graph_sha,model_sha=context(base)
+    source_receipts=source_files(base,name)
+    ticket=signature(entry["source_receipt_sha256"],graph_sha,model_sha,
+                     dependencies=("production_targets_v27.py","unified_trial_v27.py","boundary_increment_v26.py"),
+                     extra=dict(legacy_members=[sha for _,sha in source_receipts],
+                                registry=digest(root/"registration/private_full_coordinate_plan.json"),
+                                covariance="conditional IRLS plus synchronized draws; self inclusion flagged"))
+    if marker.exists():
+        note=read(marker)
+        if note["ticket"]!=ticket["sha256"] or any(digest(p)!=note[p.name] for p in (members,ledger)):
+            raise ValueError("Changed completed production origin")
+        return note
+    if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
+        raise ValueError("Changed normalized detections")
+    cpu=resource.getrusage(resource.RUSAGE_SELF)
+    d=pd.read_csv(source/"detections.csv",low_memory=False)
+    restored=raw_errors(d,source)
+    d=d.set_index("detection_id",drop=False,verify_integrity=True)
+    previous=sdss_rows(d.detection_id[d.survey.eq("SDSS")],archive)
+    frame=d.reset_index(drop=True)
+    astro=target_mask(frame,previous)&frame.time_scale.eq("TT").to_numpy()
+    good=native_quality(frame,previous)
+    photo=photometric_visits(frame,previous)
+    group=calibration_groups(frame).to_numpy()
+    keys=pd.Series(group).map(comp_index)
+    component=np.asarray([x[0] if isinstance(x,tuple) else -1 for x in keys])
+    gid=np.asarray([x[1] if isinstance(x,tuple) else -1 for x in keys])
+    ra=frame.ra_deg.to_numpy(float).copy()
+    dec=frame.dec_deg.to_numpy(float).copy()
+    xy=np.full((len(d),2),np.nan)
+    cov=np.full((len(d),2,2),np.nan)
+    raw_cov=np.full_like(cov,np.nan)
+    err=frame[["sigma_east_mas","sigma_north_mas"]].to_numpy(float)
+    for i,(center,names,zero,_,__ ,graph) in enumerate(models):
+        ix=np.flatnonzero((component==i)&astro)
+        if len(ix):
+            xy[ix]=project(ra[ix],dec[ix],center)-zero[gid[ix]]
+            cov[ix]=projected_covariance(ra[ix],dec[ix],center,native_covariance(err[ix],50.))
+            raw_cov[ix]=projected_covariance(ra[ix],dec[ix],center,native_covariance(err[ix],0.))
+            ra[ix],dec[ix]=unproject(xy[ix],center).T
+    obs=frame.exposure_id.astype(str).to_numpy()
+    survey=frame.survey.to_numpy(str)
+    ns=(survey=="NSC")
+    time=np.full(len(d),np.nan)
+    time[astro]=years(frame.observation_time.to_numpy()[astro])
+    nights=np.full(len(d),"",dtype=object)
+    nights[astro]=observing_night(frame.loc[astro]).fillna("").to_numpy()
+    seasons=np.floor(time).copy()
+    flags=frame.quality_flags.astype(str).to_numpy()
+    if (~ns).any():
+        native=previous.reindex(frame.detection_id[~ns])
+        flags[~ns]=[f"{x:08x}:{y:08x}" for x,y in zip(native["flags"],native["flags2"])]
+    xyz=coordinates(ra,dec)
+    true_core=inside(ra,dec,entry["spec"])
+    arrays=(survey,component,gid,xy,time,cov,raw_cov,seasons,nights,group)
+    tracks,history,issues,suspect=associate(base,index,d,archive,source_receipts,good,ra,dec,obs)
+    ids=d.detection_id.to_numpy()
+    morphology=frame.morphology.to_numpy(float)
+    counters=Counter()
+    phot_unknown_finite=0
+    started=monotonic()
+    temp=members.with_suffix(".part")
+    errors=[]
+    with pq.ParquetWriter(temp,SCHEMA,compression="zstd") as writer:
+        buffer=[]
+        for track,raw in enumerate(tracks):
+            ix=np.asarray(raw,int)
+            if not true_core[ix].any():
+                continue
+            known=np.isfinite(ra[ix]+dec[ix])
+            vi=ix[astro[ix]&(component[ix]>=0)]
+            priors=history[track]
+            # A shared historical track is stronger evidence than a static
+            # isolated discovery; neither relaxes per-visit bad flags.
+            unresolved=not priors and len(set(obs[ix]))<len(ix)
+            all_ids=ids[ix].tolist()
+            if unresolved:
+                errors.append(("unresolved_identity",ix,None))
+                counters["unresolved_identity"]+=1
+                continue
+            kept=source_photometry(photo,ix,vi)
+            if kept["select_mag"] is not None and kept["select_mag"]>=23.5:
+                errors.append(("r_at_least_23_5",ix,member_key(all_ids)))
+                counters["r_at_least_23_5"]+=1
+                continue
+            unique=np.unique(component[vi])
+            source_flags=[]
+            if track in suspect: source_flags.append("crowded")
+            if len(vi) and (err[vi]>200).any(): source_flags.append("large_native_uncertainty")
+            if len(priors): source_flags.append("prior_membership")
+            if len(unique)>1:
+                source_flags.append("multi_reference_component")
+                status="reference_component_ambiguous"
+            elif not len(vi):
+                status="no_adopted_reference" if astro[ix].any() else "no_valid_astrometry"
+            elif np.ptp(time[vi])<=0:
+                status="insufficient_time_rank"
+            else:
+                status="finite"
+            if status=="finite":
+                try:
+                    row=fit_row(vi,arrays,models)
+                except np.linalg.LinAlgError:
+                    status="numerical_time_rank"
+            if status!="finite":
+                if not known.any():
+                    errors.append((status,ix,None))
+                    counters[status]+=1
+                    continue
+                v=xyz[ix][known].sum(axis=0)
+                v/=np.linalg.norm(v)
+                row=dict(ra_deg=float(np.rad2deg(np.arctan2(v[1],v[0]))%360),
+                         dec_deg=float(np.rad2deg(np.arcsin(v[2]))),mode="position_only",status=status,
+                         reference_epoch=float(np.median(time[vi])) if len(vi) else None,
+                         sdss_runs=len(set(nights[vi][~ns[vi]])-{""}),
+                         nsc_nights=len(set(nights[vi][ns[vi]])-{""}),nsc_seasons=len(set(seasons[vi][ns[vi]])),
+                         span_years=float(np.ptp(time[vi])) if len(vi) else None)
+            owner=name if inside(row["ra_deg"],row["dec_deg"],entry["spec"]) else sky_owner(row["ra_deg"],row["dec_deg"],entries,axes)
+            if owner!=name:
+                errors.append(("outside_footprint" if owner is None else "transfer_owner",ix,member_key(all_ids)))
+            late=morphology[ix][ns[ix]]
+            late=late[np.isfinite(late)&(late>=0)&(late<=1)]
+            types=morphology[ix][~ns[ix]]
+            types=np.unique(types[np.isfinite(types)]).astype(int).tolist()
+            row.update(physical_id=member_key(all_ids),fit_member_sha=member_key(ids[vi]),
+               origin=name,owner=owner,ids=all_ids,fit_ids=ids[vi].tolist(),groups=group[vi].tolist(),
+               lineage=priors,native_flag_words=flags[ix].tolist(),source_flags=source_flags,
+               median_nsc_class_star=float(np.median(late)) if len(late) else None,sdss_native_types=types,
+               r=kept.pop("select_mag"),policy_sha=ticket["sha256"],chromatic_support="base",**kept)
+            counters[status]+=1
+            if row["mag_status"]!="available":
+                counters[row["mag_status"]]+=1
+                phot_unknown_finite+=int(status=="finite")
+            buffer.append(row)
+            if len(buffer)>=4096:
+                writer.write_table(pa.Table.from_pylist(buffer,schema=SCHEMA))
+                buffer.clear()
+        if buffer:
+            writer.write_table(pa.Table.from_pylist(buffer,schema=SCHEMA))
+    temp.replace(members)
+    temp=ledger.with_suffix(".part")
+    with pq.ParquetWriter(temp,LEDGER,compression="zstd") as writer:
+        rows=[]
+        for reason,ix,key in issues+errors:
+            # Keep batches bounded even if an origin has many bad positions.
+            for start in range(0,len(ix),4096):
+                rows.append(dict(origin=name,reason=reason,ids=ids[ix[start:start+4096]].tolist(),
+                                 related_source=key))
+            if len(rows)>=2048:
+                writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
+                rows.clear()
+        if rows:
+            writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
+    temp.replace(ledger)
+    usage=resource.getrusage(resource.RUSAGE_SELF)
+    note=dict(ticket=ticket["sha256"], origin=name,reference=graph_sha,model=model_sha,
+              source_bytes=(source/"detections.csv").stat().st_size, detections=len(d),
+              records=pq.ParquetFile(members).metadata.num_rows, counts=counters,
+              unknown_r_finite=phot_unknown_finite, unresolved_group_visits=int((astro&(component<0)).sum()),
+              restored_errors=restored, seconds=monotonic()-ts,fit_and_write_seconds=monotonic()-started,
+              cpu_seconds=usage.ru_utime+usage.ru_stime-cpu.ru_utime-cpu.ru_stime,
+              peak_rss_mib=usage.ru_maxrss/1024,output_bytes=members.stat().st_size+ledger.stat().st_size,
+              **{p.name:digest(p) for p in (members,ledger)})
+    save_json(marker,note)
+    return note
+
+
+def run(base,archive,start,stop,workers,benchmark):
+    entries,_=registry(base/"v2.4/joint")
+    if benchmark:
+        # Fixed sparse, middle-density, dense, and repeated S82 strata.
+        strata={}
+        for i,e in enumerate(entries):
+            if len(e["spec"]["ra"])!=2:
+                raise ValueError("Unsupported origin geometry")
+            centre=np.mean(e["spec"]["ra"])%360
+            stripe=abs(np.mean(e["spec"]["dec"]))<1.12 and (centre<50 or centre>310)
+            if stripe:
+                tag="S82"
+            else:
+                size=(Path(e["source"])/"detections.csv").stat().st_size
+                tag="sparse" if size<60e6 else "ordinary" if size<200e6 else "dense"
+            strata.setdefault(tag,[]).append(i)
+        from .paired_reference_v27 import hashed
+        registered={k:sorted(ix,key=lambda i:hashed("production-v27:"+entries[i]["core"]))[:8]
+                    for k,ix in strata.items()}
+        ids=sorted(i for v in registered.values() for i in v)
+    else:
+        ids=range(start,stop)
+        registered={"range":[start,stop]}
+    folder=base/"v2.7/main-production/origins"
+    folder.mkdir(exist_ok=True)
+    # Fork shares the large immutable reference draws and group arrays.
+    context(base)
+    started=monotonic()
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        receipts=list(pool.map(one,[(base,i,archive) for i in ids],chunksize=1))
+    stage=base/"v2.7/public"
+    name="v27_production_first_partitions_summary.json" if benchmark else f"v27_production_origins_{start}_{stop}_summary.json"
+    save_json(stage/name,dict(origins=len(receipts),records=sum(r["records"] for r in receipts),
+        detections=sum(r["detections"] for r in receipts), input_bytes=sum(r["source_bytes"] for r in receipts),
+        cpu_seconds=sum(r["cpu_seconds"] for r in receipts), wall_seconds=monotonic()-started,
+        high_rss_mib=max(r["peak_rss_mib"] for r in receipts), output_bytes=sum(r["output_bytes"] for r in receipts),
+        counts=sum((Counter(r["counts"]) for r in receipts),Counter()),
+        strata={k:len(v) for k,v in registered.items()},receipts=[digest(folder/(r["origin"]+".json")) for r in receipts],
+        scope="Persistent production origin claims. Final identity, footprint and public science use the closed owner table."))
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("archive",type=Path)
+    p.add_argument("--start",type=int,default=0)
+    p.add_argument("--stop",type=int,default=18110)
+    p.add_argument("--workers",type=int,default=16)
+    p.add_argument("--benchmark",action="store_true")
+    a=p.parse_args()
+    if not os.getenv("SLURM_JOB_ID"):
+        p.error("Use NERSC Slurm")
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.start,a.stop,a.workers,a.benchmark)

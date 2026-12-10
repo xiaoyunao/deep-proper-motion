@@ -29,7 +29,7 @@ from .reference_visits_v26 import optional_input, read
 from .selection_ticket_v27 import signature
 from .standard_motion import icrs_motion
 from .stream_json import array_items
-from .unified_selection_v27 import native_quality, observing_night, photometric_visits, sdss_rows, source_photometry, target_mask
+from .unified_selection_v27 import archive_stamp, native_quality, observing_night, photometric_visits, sdss_rows, source_photometry, target_mask
 from .unified_trial_v27 import raw_errors
 
 SCHEMA=pa.schema([
@@ -292,6 +292,15 @@ def reference_binding(observed,components,models):
     return {g:models[components[g][0]][-1] if g in components else None for g in observed}
 
 
+def process_io():
+    path=Path("/proc/self/io")
+    keys=("rchar","wchar","read_bytes","write_bytes")
+    if not path.exists():
+        return {}
+    values=dict(line.split(":",1) for line in path.read_text().splitlines())
+    return {k:int(values[k]) for k in keys}
+
+
 def one(task):
     base,index,archive=task[:3]
     small=len(task)>3 and task[3]
@@ -316,16 +325,23 @@ def one(task):
         raise ValueError("Changed normalized detections")
     if marker.exists():
         note=read(marker)
+        inputs=note["native_sdss_inputs"]
+        if any(archive_stamp(archive/name)!=stamp for name,stamp in inputs):
+            raise ValueError("Changed the released SDSS astrometry or photometry input")
+        options["extra"]["native_sdss_inputs"]=inputs
         reference=reference_binding(note["reference_groups"],comp_index,models)
         ticket=signature(entry["source_receipt_sha256"],reference,model_sha,**options)
         if note["ticket"]!=ticket["sha256"] or any(digest(p)!=note[p.name] for p in (members,ledger)):
             raise ValueError("Changed completed production origin")
         return note
     cpu=resource.getrusage(resource.RUSAGE_SELF)
+    io_start=process_io()
     d=pd.read_csv(source/"detections.csv",low_memory=False)
     restored=raw_errors(d,source)
     d=d.set_index("detection_id",drop=False,verify_integrity=True)
     previous=sdss_rows(d.detection_id[d.survey.eq("SDSS")],archive)
+    inputs=previous.attrs.get("published_fields",[])
+    options["extra"]["native_sdss_inputs"]=inputs
     frame=d.reset_index(drop=True)
     astro=target_mask(frame,previous)&frame.time_scale.eq("TT").to_numpy()
     good=native_quality(frame,previous)
@@ -484,13 +500,16 @@ def one(task):
             writer.write_table(pa.Table.from_pylist(rows,schema=LEDGER))
     temp.replace(ledger)
     usage=resource.getrusage(resource.RUSAGE_SELF)
+    io_end=process_io()
     note=dict(ticket=ticket["sha256"], origin=name,reference_groups=observed,reference=reference,model=model_sha,
+              native_sdss_inputs=inputs,
               source_bytes=(source/"detections.csv").stat().st_size, detections=len(d),
               records=pq.ParquetFile(members).metadata.num_rows, counts=counters,
               unknown_r_finite=phot_unknown_finite, unresolved_group_visits=int((astro&(component<0)).sum()),
               restored_errors=restored, seconds=monotonic()-ts,fit_and_write_seconds=monotonic()-started,
               cpu_seconds=usage.ru_utime+usage.ru_stime-cpu.ru_utime-cpu.ru_stime,
               peak_rss_mib=usage.ru_maxrss/1024,output_bytes=members.stat().st_size+ledger.stat().st_size,
+              io={k:io_end[k]-v for k,v in io_start.items()},
               **{p.name:digest(p) for p in (members,ledger)})
     save_json(marker,note)
     return note
@@ -547,6 +566,7 @@ def run(base,archive,start,stop,workers,benchmark,small=False):
         detections=sum(r["detections"] for r in receipts), input_bytes=sum(r["source_bytes"] for r in receipts),
         cpu_seconds=sum(r["cpu_seconds"] for r in receipts), wall_seconds=monotonic()-started,
         high_rss_mib=max([r["peak_rss_mib"] for r in receipts]+[0.]), output_bytes=sum(r["output_bytes"] for r in receipts),
+        io=dict(sum((Counter(r["io"]) for r in receipts),Counter())),
         counts=sum((Counter(r["counts"]) for r in receipts),Counter()),
         strata={k:len(v) for k,v in registered.items()},receipts=[digest(folder/(r["origin"]+".json")) for r in receipts],
         scope="Persistent production origin claims. Final identity, footprint and public science use the closed owner table."))

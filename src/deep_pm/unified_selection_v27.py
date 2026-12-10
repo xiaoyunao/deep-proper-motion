@@ -45,13 +45,22 @@ def sdss_rows(ids,archive):
     keys=pd.DataFrame([physical_row(x) for x in ids],index=pd.Index(ids,name="detection_id"),
                       columns=["run","camcol","field","row"])
     parts=[]
+    inputs=[]
     for (run,camcol,field),g in keys.groupby(["run","camcol","field"]):
         path=photoobj_path(Path(archive),(run,301,camcol,field))
         f=published_field(path)
+        inputs.append((str(path.relative_to(archive)),archive_stamp(path)))
         selected=f.loc[g.row].copy()
         selected.index=g.index
         parts.append(selected)
-    return pd.concat(parts) if parts else pd.DataFrame(index=keys.index)
+    result=pd.concat(parts) if parts else pd.DataFrame(index=keys.index)
+    result.attrs["published_fields"]=inputs
+    return result
+
+
+def archive_stamp(path):
+    stamp=path.stat()
+    return [stamp.st_size,stamp.st_mtime_ns]
 
 
 def native_quality(frame,early):

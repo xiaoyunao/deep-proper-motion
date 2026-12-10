@@ -270,7 +270,9 @@ def run(base,scope,workers):
         db.execute("SET threads=12")
         db.execute("SET memory_limit='52GB'")
         db.execute("SET temp_directory=?",[os.environ["TMPDIR"]])
+        checkpoint=monotonic()
         spec=spectra(db,base,workers)
+        spectral_scan=monotonic()-checkpoint
         galaxies=db.sql("""SELECT ra_deg AS ra,dec_deg AS dec,pm_e,pm_n,
                         sqrt(cov4[6]) AS se_e,sqrt(cov4[16]) AS se_n,dominant_group,'all' AS bin
                   FROM master WHERE holdout_reference AND NOT reference_used AND reference_count=1 AND pm_e IS NOT NULL""").fetchdf()
@@ -280,11 +282,13 @@ def run(base,scope,workers):
                 query.append(f"approx_quantile({tag}_var[{ind}]/cov4[{diag}],0.5) AS {tag}_{ind}")
         variance=db.sql(f"""SELECT mode, floor(r*2)/2 AS lower_r,count(*) AS n,{','.join(query)}
                        FROM master WHERE pm_e IS NOT NULL GROUP BY ALL""").fetchdf()
+        checkpoint=monotonic()
         stars=hlc_opportunities(base)
         folder,registered,gps_entries=gps_registration(base,entries)
         stellar_positions(db,stars if matcher.owns_spectrum(stars,entries).any() else stars.iloc[:0],gps_entries)
         hlc=hcoords(db,stars,entries)
         gps=gpscoords(db,base,folder,registered,gps_entries)
+        stellar_scan=monotonic()-checkpoint
         high_motion=db.sql("""SELECT status,count(*) n FROM master
                        WHERE list_contains(source_flags,'bounded_motion_candidate') GROUP BY 1""").fetchdf().to_dict("records")
         time_map=db.sql("""SELECT floor(ra_deg)::INT a,floor(dec_deg)::INT d,
@@ -313,6 +317,7 @@ def run(base,scope,workers):
         galaxy_total=len(galaxies),variance=variance.astype(object).where(variance.notna(),None).to_dict("records"),hlc=stellar_stats(hlc,"r"),
         gps=stellar_stats(gps,"rmag"),stellar_density={"HLC":stellar_density(hlc,"r"),"GPS1+":stellar_density(gps,"rmag")},
         cached_bounded_motion=high_motion,time_map=time_map,elapsed_seconds=monotonic()-start,origins=len(entries),
+        timings=dict(spectral_scan=spectral_scan,stellar_scan=stellar_scan),
         scope="Same adopted physical catalogue. Galaxy roles are direct admitted-reference identities. QSO r is source observed r. "
               "HLC and GPS1+ keep external magnitude and historical footprint, shared SDSS input and shifted controls. "
               "Map intervals resample the real group with maximum fitted slope influence."))

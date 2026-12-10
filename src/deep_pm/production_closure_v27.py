@@ -177,6 +177,13 @@ def run(base,scope):
         raise ValueError("Interrupted identity closure has different physical inputs")
     if not pending.exists():
         save_json(pending,binding)
+    clock=monotonic()
+    timings=dict(read_input_signatures=clock-t)
+    def measured(stage):
+        nonlocal clock
+        now=monotonic()
+        timings[stage]=now-clock
+        clock=now
     with duckdb.connect(str(output/"master.duckdb")) as db:
         db.execute("SET threads=32")
         db.execute("SET memory_limit='96GB'")
@@ -184,9 +191,13 @@ def run(base,scope):
         db.execute("SET temp_directory=?",[os.environ["TMPDIR"]])
         db.read_parquet(files).create_view("raw",replace=True)
         create_index(db)
-        measured=partitions(db,output)
-        conflicts(db,measured)
-        source_roles(db,base,root,measured)
+        measured("source_and_clone_index")
+        claims=partitions(db,output)
+        measured("partition_physical_members")
+        conflicts(db,claims)
+        measured("resolve_member_competition")
+        source_roles(db,base,root,claims)
+        measured("reference_role_join")
         if db.sql("""SELECT count(*) FROM master WHERE pm_e IS NOT NULL AND
                     (reference_epoch<>2015.5 OR len(cov4)<>16 OR reference_model_sha IS NULL)""").fetchone()[0]:
             raise ValueError("A finite source lacks the adopted covariance or epoch")
@@ -204,8 +215,10 @@ def run(base,scope):
                        actual_reference_training_sources=db.sql("SELECT count(*) FROM master WHERE reference_used").fetchone()[0],
                        conflicting=db.sql("SELECT count(DISTINCT key_id) FROM unresolved").fetchone()[0])
         db.execute("CHECKPOINT")
+        measured("invariants_counts_and_checkpoint")
     summary=dict(summaries,measured_origins=len(present),registered_origins=len(expected),
-                 io_bytes=sum(p.stat().st_size for p in measured),graph=reference,
+                 io_bytes=sum(p.stat().st_size for p in claims),graph=reference,timings=timings,
+                 database_bytes=(output/"master.duckdb").stat().st_size,
                  elapsed_seconds=monotonic()-t,
                  scope="Complete master" if scope=="complete" else "Closed retained production partitions, excluding unprocessed origin claims. Not full-footprint science.")
     save_json(receipt,dict(binding=binding,summary=summary,duckdb_sha=digest(output/"master.duckdb")))

@@ -27,7 +27,8 @@ def run(base,scope="ready"):
     for e in plan:
         size=(Path(e["source"])/"detections.csv").stat().st_size
         g=groups.setdefault(classify(e,size),dict(total=0,retained=0,bytes=0,measured_bytes=0,cpusec=0.,output_bytes=0,
-                                                  retained_sqdeg=0.,sum_wall=0.,peak_rss_mib=0.,source_rows=0))
+                                                  retained_sqdeg=0.,sum_wall=0.,peak_rss_mib=0.,source_rows=0,
+                                                  file_io=dict(rchar=0,read_bytes=0,write_bytes=0)))
         g["total"]+=1
         g["bytes"]+=size
         m=staging/(e["core"]+".json")
@@ -43,6 +44,8 @@ def run(base,scope="ready"):
             g["source_rows"]+=r["records"]
             g["retained_sqdeg"]+=area(e["spec"])
             g["peak_rss_mib"]=max(g["peak_rss_mib"], r["peak_rss_mib"])
+            for k in g["file_io"]:
+                g["file_io"][k]+=r["io"].get(k,0)
     c=read(w/("closure-ready-origins" if scope=="ready" else "closure")/"receipt.json")
     report=base/"v2.7/public"
     fp=report/f"v27_production_area_{scope}_summary.json"

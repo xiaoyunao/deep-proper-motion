@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -53,6 +54,11 @@ SCHEMA=pa.schema([
 ])
 LEDGER=pa.schema([("origin",pa.string()),("reason",pa.string()),("ids",pa.list_(pa.string())),
                   ("related_source",pa.string())])
+
+
+# The predecessor produced identical successful fits. Direct propagation
+# runs only when it would have raised before writing a receipt.
+DIRECT_COVARIANCE_PREDECESSOR="cf3872dcd77c109f9e23f046ec2df51a276b0ea0f54dd8d729befcde8392cdf4"
 
 
 @lru_cache(maxsize=1)
@@ -268,8 +274,22 @@ def fit_row(ix,arrays,models):
     shared=np.diag(jac@common@jac.T)
     variance=single[:,early].sum(axis=1)+single[:,~early].sum(axis=1)+floor.sum(axis=1)+shared
     covariance=state["covariance"]
+    stabilized=False
     if not np.allclose(variance,np.diag(covariance)[[1,3]],rtol=1e-6,atol=1e-7) or np.linalg.eigvalsh(covariance).min()<=0:
-        raise ValueError("Non-closing conditional ICRS covariance")
+        # Propagating the fitted influence avoids cancellation when extrapolating
+        # minutes of data to J2015.5. Test rank in standardized state units.
+        j=state["state_jacobian"]
+        h=np.einsum("ip,pnj->inj",j,model.influence)
+        total=np.einsum("pni,nij,qnj->pq",h,cov[ix]/model.weight[:,None,None],h)+j@common@j.T
+        covariance=(total+total.T)*.5
+        if not np.allclose(variance,np.diag(covariance)[[1,3]],rtol=1e-6,atol=1e-7):
+            raise ValueError("The direct conditional ICRS variance does not close")
+        diag=np.diag(covariance)
+        if not np.isfinite(covariance).all() or (diag<=0).any():
+            raise np.linalg.LinAlgError("The conditional ICRS state has unresolved rank")
+        scale=np.sqrt(diag)
+        np.linalg.cholesky(covariance/scale[:,None]/scale)
+        stabilized=True
     leverage=np.linalg.norm(effect,axis=(0,2))
     group_names,index=np.unique(group[ix],return_inverse=True)
     contribution=np.bincount(index,weights=leverage)
@@ -285,11 +305,20 @@ def fit_row(ix,arrays,models):
                 nsc_nights=len(set(night[ix][~early])-{""}),nsc_seasons=len(set(julian_year[ix][~early])),
                 span_years=float(model.span),dominant_group=str(group_names[contribution.argmax()]),maximum_group_leverage=float(contribution.max()/contribution.sum()),
                 reduced_mahalanobis=model.chi2/(2*len(ix)-4) if len(ix)>2 else None,
-                reference_model_sha=graph,mode=mode,status="finite")
+                reference_model_sha=graph,mode=mode,status="finite",stabilized_covariance=stabilized)
 
 
 def reference_binding(observed,components,models):
     return {g:models[components[g][0]][-1] if g in components else None for g in observed}
+
+
+def same_successful_ticket(ticket,written):
+    if ticket["sha256"]==written:
+        return True
+    content=ticket["content"]
+    previous={**content,"implementation":{**content["implementation"],
+                                         "production_targets_v27.py":DIRECT_COVARIANCE_PREDECESSOR}}
+    return sha256(json.dumps(previous,sort_keys=True,separators=(",",":")).encode()).hexdigest()==written
 
 
 def process_io():
@@ -331,7 +360,7 @@ def one(task):
         options["extra"]["native_sdss_inputs"]=inputs
         reference=reference_binding(note["reference_groups"],comp_index,models)
         ticket=signature(entry["source_receipt_sha256"],reference,model_sha,**options)
-        if note["ticket"]!=ticket["sha256"] or any(digest(p)!=note[p.name] for p in (members,ledger)):
+        if not same_successful_ticket(ticket,note["ticket"]) or any(digest(p)!=note[p.name] for p in (members,ledger)):
             raise ValueError("Changed completed production origin")
         return note
     cpu=resource.getrusage(resource.RUSAGE_SELF)
@@ -442,6 +471,8 @@ def one(task):
             if status=="finite":
                 try:
                     row=fit_row(vi,arrays,models)
+                    if row.pop("stabilized_covariance"):
+                        source_flags.append("stable_covariance_propagation")
                 except np.linalg.LinAlgError:
                     status="numerical_time_rank"
             if status!="finite":

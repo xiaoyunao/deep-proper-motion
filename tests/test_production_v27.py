@@ -30,6 +30,30 @@ def test_adopted_native_variance_budget():
     np.testing.assert_allclose(terms,np.diag(np.reshape(result["cov4"],(4,4)))[[1,3]])
 
 
+def test_direct_covariance_preserves_two_short_visits(monkeypatch):
+    from deep_pm import production_targets_v27 as targets
+    original=targets.icrs_motion
+    def unfavorable_rounding(*args):
+        out=original(*args)
+        out["covariance"][0,0]*=1-1e-9
+        return out
+    monkeypatch.setattr(targets,"icrs_motion",unfavorable_rounding)
+    rng=np.random.default_rng(5)
+    time=np.array([2018.,2018.+5.623e-6])
+    xy=rng.normal(size=(1,2))*1e6+rng.normal(size=(2,2))*12000
+    a=rng.normal(size=(2,2,2))*300
+    raw=a@a.transpose(0,2,1)
+    cov=raw+np.eye(2)*2500
+    group=np.array(["NSC:1","NSC:2"])
+    models=[((10.,-22.),group,np.zeros((2,2)),rng.normal(size=(2,48,2))*20,np.zeros((2,2,2)),"ref")]
+    row=fit_row(np.arange(2),(np.array(["NSC"]*2),np.zeros(2,int),np.arange(2),xy,time,
+                             cov,raw,time,group,group),models)
+    assert row["stabilized_covariance"] and row["status"]=="finite"
+    c=np.array(row["cov4"]).reshape(4,4)
+    scale=np.sqrt(np.diag(c))
+    np.linalg.cholesky(c/scale[:,None]/scale)
+
+
 def test_physical_ownership_quarantines_nonnested_competitors(tmp_path):
     duckdb=pytest.importorskip("duckdb")
     pa=pytest.importorskip("pyarrow")

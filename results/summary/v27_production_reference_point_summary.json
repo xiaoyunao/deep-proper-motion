@@ -1,0 +1,79 @@
+{
+  "numeric": "0f1f2b39c1ddd83d29db741959865b9c6f133f73b5da19a38b99b07731285a14",
+  "robust": "e6a63b124a4e959b91cd31d152c21b90db45209df2727bf03f846c7da3d66287",
+  "draw_zero": "3ac5f7cc909a3a740c4825f7fa4cfc1202938fdb166a29b5199c56be6076310a",
+  "operator": "b6b5449200039b274d81f4932da3dda35920a3fc3edaa985970e8651f6dff36a",
+  "operator_timing": [
+    3.6816613920091186,
+    1.0294260249938816
+  ],
+  "slurm_job": "62952814",
+  "irls": [
+    {
+      "iteration": 0,
+      "robust_objective": 539643805.9088951,
+      "mahalanobis_sum": 219723149071.97495,
+      "iterations": 612,
+      "relative_normal_residual": 9.055880279995832e-11,
+      "elapsed_seconds": 443.1091715569928
+    },
+    {
+      "iteration": 1,
+      "robust_objective": 508927187.38972825,
+      "mahalanobis_sum": 252949087827.78824,
+      "iterations": 631,
+      "relative_normal_residual": 9.430962531357341e-11,
+      "elapsed_seconds": 394.23688762400707
+    },
+    {
+      "iteration": 2,
+      "robust_objective": 507727728.7211673,
+      "mahalanobis_sum": 259068957493.05948,
+      "iterations": 616,
+      "relative_normal_residual": 9.939774991550427e-11,
+      "elapsed_seconds": 383.63189675699687
+    },
+    {
+      "iteration": 3,
+      "robust_objective": 507544056.6496431,
+      "mahalanobis_sum": 259876148351.24405,
+      "iterations": 598,
+      "relative_normal_residual": 8.761971066884977e-11,
+      "elapsed_seconds": 452.17344080499606
+    },
+    {
+      "iteration": 4,
+      "robust_objective": 507479085.3674151,
+      "mahalanobis_sum": 259918723264.8768,
+      "iterations": 488,
+      "relative_normal_residual": 8.506635016163964e-11,
+      "elapsed_seconds": 366.00880170099845
+    },
+    {
+      "iteration": 5,
+      "robust_objective": 507450303.12013835,
+      "mahalanobis_sum": 259919809359.0218,
+      "iterations": 468,
+      "relative_normal_residual": 9.911228677886695e-11,
+      "elapsed_seconds": 297.5084957849904
+    },
+    {
+      "iteration": 6,
+      "robust_objective": 507435353.07438546,
+      "mahalanobis_sum": 259920284983.67798,
+      "iterations": 463,
+      "relative_normal_residual": 9.583468740671069e-11,
+      "elapsed_seconds": 310.979172708001
+    }
+  ],
+  "first_draw": [
+    {
+      "iterations": 618,
+      "relative_normal_residual": 9.003126217874303e-11,
+      "elapsed_seconds": 389.3291466530063
+    }
+  ],
+  "elapsed_seconds": 3431,
+  "billed_node_hours": 0.9530555555555555,
+  "scope": "Complete quality-repaired main physical reference point and first fixed-weight synchronized draw. Ordered operator matched the native vector bitwise."
+}

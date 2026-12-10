@@ -1,0 +1,210 @@
+{
+  "master": 1710303,
+  "finite": 1092866,
+  "modes": [
+    {
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag_status": "available",
+      "n": 412992,
+      "finite": 412992,
+      "faint_tail": 6523
+    },
+    {
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag_status": "available",
+      "n": 53735,
+      "finite": 0,
+      "faint_tail": 1026
+    },
+    {
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag_status": "available",
+      "n": 3482,
+      "finite": 3482,
+      "faint_tail": 12
+    },
+    {
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag_status": "no_associated_r",
+      "n": 337657,
+      "finite": 0,
+      "faint_tail": 0
+    },
+    {
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag_status": "available",
+      "n": 4771,
+      "finite": 0,
+      "faint_tail": 1320
+    },
+    {
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag_status": "ambiguous_r_identity",
+      "n": 37,
+      "finite": 37,
+      "faint_tail": 0
+    },
+    {
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag_status": "no_associated_r",
+      "n": 184022,
+      "finite": 0,
+      "faint_tail": 0
+    },
+    {
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag_status": "available",
+      "n": 264334,
+      "finite": 264334,
+      "faint_tail": 1506
+    },
+    {
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag_status": "no_associated_r",
+      "n": 398604,
+      "finite": 398604,
+      "faint_tail": 0
+    },
+    {
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag_status": "available",
+      "n": 12294,
+      "finite": 12294,
+      "faint_tail": 191
+    },
+    {
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag_status": "unusable_r",
+      "n": 204,
+      "finite": 0,
+      "faint_tail": 0
+    },
+    {
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag_status": "available",
+      "n": 37048,
+      "finite": 0,
+      "faint_tail": 16
+    },
+    {
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag_status": "unusable_r",
+      "n": 1123,
+      "finite": 1123,
+      "faint_tail": 0
+    }
+  ],
+  "owner_count": 792,
+  "ownership": [
+    {
+      "ownership_status": "registered_acquisition_core",
+      "mode": "joint_two_epoch",
+      "n": 12294,
+      "subday_fits": 0,
+      "median_baseline_year": 17.099689131223286
+    },
+    {
+      "ownership_status": "formal_position_outside_registered_footprint",
+      "mode": "nsc_only",
+      "n": 29064,
+      "subday_fits": 28998,
+      "median_baseline_year": 5.622957360174041e-06
+    },
+    {
+      "ownership_status": "transferred_to_registered_core",
+      "mode": "sdss_only",
+      "n": 415,
+      "subday_fits": 0,
+      "median_baseline_year": 0.002743688877671957
+    },
+    {
+      "ownership_status": "transferred_to_registered_core",
+      "mode": "joint_multi_epoch",
+      "n": 9,
+      "subday_fits": 0,
+      "median_baseline_year": 11.041524887084961
+    },
+    {
+      "ownership_status": "registered_acquisition_core",
+      "mode": "nsc_only",
+      "n": 737101,
+      "subday_fits": 41390,
+      "median_baseline_year": 1.102112297070081
+    },
+    {
+      "ownership_status": "registered_acquisition_core",
+      "mode": "position_only",
+      "n": 617430,
+      "subday_fits": 0,
+      "median_baseline_year": 0.0
+    },
+    {
+      "ownership_status": "transferred_to_registered_core",
+      "mode": "nsc_only",
+      "n": 46591,
+      "subday_fits": 46170,
+      "median_baseline_year": 4.8359658483288596e-05
+    },
+    {
+      "ownership_status": "formal_position_outside_registered_footprint",
+      "mode": "sdss_only",
+      "n": 3,
+      "subday_fits": 0,
+      "median_baseline_year": 0.002743686316534877
+    },
+    {
+      "ownership_status": "registered_acquisition_core",
+      "mode": "joint_multi_epoch",
+      "n": 264325,
+      "subday_fits": 0,
+      "median_baseline_year": 16.575543707182806
+    },
+    {
+      "ownership_status": "registered_acquisition_core",
+      "mode": "sdss_only",
+      "n": 3064,
+      "subday_fits": 0,
+      "median_baseline_year": 0.0027436886448413134
+    },
+    {
+      "ownership_status": "formal_position_outside_registered_footprint",
+      "mode": "position_only",
+      "n": 7,
+      "subday_fits": 0,
+      "median_baseline_year": 0.0
+    }
+  ],
+  "candidate_count": 1710370,
+  "outside": 29074,
+  "exact_aliases": 65,
+  "actual_reference_training_sources": 6888,
+  "conflicting": 0,
+  "measured_origins": 33,
+  "registered_origins": 18110,
+  "io_bytes": 74905155,
+  "graph": "8abf2cbfeecd4784bd4e48c8b8365f5ebba057e0c3b564a3a5a656f7b46eaf3a",
+  "timings": {
+    "read_input_signatures": 1.197303599998122,
+    "source_and_clone_index": 4.933238354991772,
+    "partition_physical_members": 1.6743752180045703,
+    "resolve_member_competition": 1.9565008350036805,
+    "reference_role_join": 15.919938556995476,
+    "invariants_counts_and_checkpoint": 2.729979841999011
+  },
+  "database_bytes": 149696512,
+  "elapsed_seconds": 29.330063209999935,
+  "scope": "Closed retained production partitions, excluding unprocessed origin claims. Not full-footprint science."
+}

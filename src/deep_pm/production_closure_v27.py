@@ -1,6 +1,7 @@
 """Close production origins by common-epoch owner and actual physical detection identity."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 from tempfile import mkdtemp
@@ -75,10 +76,16 @@ def partitions(db, output):
 
 def conflicts(db, files):
     keys={p.parent for p in files}
-    db.execute("CREATE OR REPLACE TABLE claim_overlap(left_id BIGINT,right_id BIGINT,n BIGINT)")
-    db.execute("CREATE OR REPLACE TABLE very_dense(key_id BIGINT)")
+    db.execute("CREATE TABLE IF NOT EXISTS claim_overlap(left_id BIGINT,right_id BIGINT,n BIGINT)")
+    db.execute("CREATE TABLE IF NOT EXISTS very_dense(key_id BIGINT)")
+    db.execute("CREATE TABLE IF NOT EXISTS repeated_within_claim(key_id BIGINT)")
+    db.execute("CREATE TABLE IF NOT EXISTS conflict_buckets(bucket VARCHAR PRIMARY KEY)")
+    completed={row[0] for row in db.sql("SELECT bucket FROM conflict_buckets").fetchall()}
     for directory in sorted(keys):
+        if directory.name in completed:
+            continue
         hit=str(directory/"*.parquet")
+        db.execute("BEGIN TRANSACTION")
         db.execute("""CREATE TEMP TABLE repeated AS SELECT id,count(*) AS n
                      FROM read_parquet(?) GROUP BY id HAVING count(*)>1""",[hit])
         db.execute("""INSERT INTO very_dense SELECT key_id FROM read_parquet(?)
@@ -87,8 +94,16 @@ def conflicts(db, files):
                         SEMI JOIN (SELECT id FROM repeated WHERE n<=64) USING(id)""",[hit])
         db.execute("""INSERT INTO claim_overlap SELECT a.key_id,b.key_id,count(*)
                       FROM c a JOIN c b ON a.id=b.id AND a.key_id<b.key_id GROUP BY 1,2""")
+        db.execute("""INSERT INTO repeated_within_claim SELECT key_id FROM c
+                      GROUP BY key_id,id HAVING count(*)>1""")
         db.execute("DROP TABLE c")
         db.execute("DROP TABLE repeated")
+        db.execute("INSERT INTO conflict_buckets VALUES (?)",[directory.name])
+        db.execute("COMMIT")
+        if len(completed)%16==15:
+            print(f"Processed {len(completed)+1}/{len(keys)} detection buckets",flush=True)
+            db.execute("CHECKPOINT")
+        completed.add(directory.name)
     db.execute("""CREATE OR REPLACE TABLE physical_competition AS WITH totals AS
       (SELECT left_id,right_id,sum(n) AS n FROM claim_overlap GROUP BY 1,2)
       SELECT left_id,right_id,n,CASE
@@ -117,13 +132,17 @@ def conflicts(db, files):
 
 
 def verify_unique_members(db,files):
-    # A detection hashes to exactly one partition. This checks the full set
-    # without grouping all member strings in one all-footprint aggregation.
-    for directory in sorted({p.parent for p in files}):
-        if db.execute("""SELECT id FROM read_parquet(?) SEMI JOIN accepted_ids USING(key_id)
-                         GROUP BY id HAVING count(*)>1 LIMIT 1""",
-                      [str(directory/"*.parquet")]).fetchone():
-            raise ValueError("A retained physical detection is duplicated")
+    # Every repeated ID falls in one bucket. Conflict extraction records all
+    # claims for IDs with >64 occurrences and every same- or cross-claim
+    # repetition for other IDs. Unique IDs cannot violate this invariant.
+    if db.sql("SELECT count(*) FROM conflict_buckets").fetchone()[0]!=len({p.parent for p in files}):
+        raise ValueError("The physical-member uniqueness audit lacks detection buckets")
+    if db.sql("""SELECT key_id FROM very_dense SEMI JOIN accepted_ids USING(key_id)
+                 UNION ALL SELECT key_id FROM repeated_within_claim SEMI JOIN accepted_ids USING(key_id)
+                 UNION ALL SELECT left_id FROM claim_overlap
+                   SEMI JOIN accepted_ids l ON l.key_id=left_id
+                   SEMI JOIN accepted_ids r ON r.key_id=right_id LIMIT 1""").fetchone():
+        raise ValueError("A retained physical detection is duplicated")
 
 
 def source_roles(db, base, root, files):
@@ -182,7 +201,7 @@ def run(base,scope):
     signatures={}
     files=[]
     preclosure_status=Counter()
-    for core in sorted(present):
+    def validate_origin(core):
         ticket=origin/(core+".json")
         origin_receipt=read(ticket)
         if (origin_receipt["model"]!=model or
@@ -192,9 +211,13 @@ def run(base,scope):
             p=origin/(core+suffix)
             if digest(p)!=origin_receipt[p.name]:
                 raise ValueError("Origin table or diagnostic member ledger changed")
-        preclosure_status.update(origin_receipt["counts"])
-        signatures[core]=digest(ticket)
-        files.append(str(origin/(core+".parquet")))
+        return core,digest(ticket),origin_receipt["counts"]
+
+    with ThreadPoolExecutor(max_workers=12) as executor:
+        for core,signature,counts in executor.map(validate_origin,sorted(present)):
+            preclosure_status.update(counts)
+            signatures[core]=signature
+            files.append(str(origin/(core+".parquet")))
     binding=dict(reference=reference,registry=digest(plan),inputs=signatures,code=digest(Path(__file__)),scope=scope)
     if receipt.exists():
         previous=read(receipt)
@@ -209,8 +232,8 @@ def run(base,scope):
         save_json(pending,binding)
     timings=dict(read_input_signatures=monotonic()-t)
     with duckdb.connect(str(output/"master.duckdb")) as db:
-        db.execute("SET threads=32")
-        db.execute("SET memory_limit='96GB'")
+        db.execute("SET threads=?",[48 if scope=="complete" else 32])
+        db.execute("SET memory_limit=?",["280GB" if scope=="complete" else "96GB"])
         db.execute("SET enable_progress_bar=false")
         db.execute("SET preserve_insertion_order=false")
         db.execute("SET temp_directory=?",[os.environ["TMPDIR"]])
@@ -227,6 +250,7 @@ def run(base,scope):
             timings[stage]=monotonic()-start
             db.execute("INSERT INTO closure_phases VALUES (?,?)",[stage,timings[stage]])
             db.execute("CHECKPOINT")
+            print(f"{stage}: {timings[stage]:.1f} seconds",flush=True)
             return result
 
         phase("source_and_clone_index",lambda:create_index(db))

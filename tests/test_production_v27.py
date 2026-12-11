@@ -78,6 +78,28 @@ def test_physical_ownership_quarantines_nonnested_competitors(tmp_path):
         assert db.sql("SELECT physical_id FROM accepted_unlabelled ORDER BY physical_id").fetchall()==[("B",),("E",),("F",)]
 
 
+def test_competition_audit_keeps_dense_and_within_claim_repeats(tmp_path):
+    duckdb=pytest.importorskip("duckdb")
+    from deep_pm.production_closure_v27 import conflicts,partitions,verify_unique_members
+    with duckdb.connect() as db:
+        db.execute("""CREATE TABLE chosen AS
+                        SELECT 1::BIGINT key_id,['repeat','repeat'] ids
+                        UNION ALL SELECT i,['dense'] FROM range(2,67) t(i)""")
+        db.execute("""CREATE TABLE picked AS SELECT key_id,list_count(ids) AS size,
+                        'model' AS reference_model_sha,'core' AS owner,false AS inconsistent,
+                        15.0 ra_deg,0.0 dec_deg FROM chosen""")
+        files=partitions(db,tmp_path)
+        conflicts(db,files)
+        assert db.sql("SELECT count(*) FROM accepted_ids").fetchone()==(1,)
+        with pytest.raises(ValueError,match="duplicated"):
+            verify_unique_members(db,files)
+        db.execute("DELETE FROM accepted_ids WHERE key_id=1")
+        verify_unique_members(db,files)
+        db.execute("INSERT INTO accepted_ids VALUES (3)")
+        with pytest.raises(ValueError,match="duplicated"):
+            verify_unique_members(db,files)
+
+
 def test_stellar_readout_stages_seam_and_rejected_motion(tmp_path):
     duckdb=pytest.importorskip("duckdb")
     from deep_pm.production_science_v27 import box_positions,stellar_positions

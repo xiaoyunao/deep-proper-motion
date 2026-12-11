@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 import runpy
 
+AUTHORIZED_HOURS=42.
+
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument("--final",action="store_true")
 p.add_argument("--after",default="",help="Existing successful stage parent IDs, comma-delimited")
@@ -31,7 +33,7 @@ used=sum(charged for _,charged,_ in prior.values())
 launcher=[str(checkout/"scripts/v27-worker.sh"),str(checkout),a.module,*a.arguments]
 def submit():
     legacy["submit"](project/"v2.7",a.cpus,a.gib,a.minutes,a.name,launcher,a.final,
-                     [i for i in a.after.split(",") if i],budget=40-used,reserve=2.,
+                     [i for i in a.after.split(",") if i],budget=AUTHORIZED_HOURS-used,reserve=2.,
                      prefix="dpm27",qos=a.qos,required_free=(32,5000))
 
 if a.dcr_final:

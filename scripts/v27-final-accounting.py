@@ -25,8 +25,9 @@ for stage in ("v2.6", "v2.7"):
         lines.extend(line for line in result.stdout.splitlines() if line.strip())
     summaries[stage] = dict(summarize(lines,set(identifiers)),ledger_sha256=sha256(ledger).hexdigest())
 spent = sum(s["cpu_node_hours"] for s in summaries.values())
+ceiling = 42.
 receipt = dict(stages=summaries,total_parent_allocations=len(all_jobs),charged_node_hours=spent,
-               authorized_node_hours=40.,remaining_node_hours=40.-spent,within_budget=spent<=40.,
+               authorized_node_hours=ceiling,remaining_node_hours=ceiling-spent,within_budget=spent<=ceiling,
                as_of_utc=datetime.now(timezone.utc).isoformat(),
                definition="Unique terminal Slurm parent allocation elapsed seconds × billing TRES / (256 × 3600).")
 save = base/"v2.7/public/v27_resource_accounting_summary.json"

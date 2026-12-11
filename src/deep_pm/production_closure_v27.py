@@ -32,8 +32,8 @@ def inputs(base, scope):
     return w,plan,present,expected
 
 
-def create_index(db):
-    db.execute("""CREATE OR REPLACE TABLE clones AS
+def index_claims(db, source, offset):
+    db.execute(f"""CREATE OR REPLACE TEMP TABLE clone_bucket AS
       SELECT physical_id,count(*) AS copies,
         min(COALESCE(owner,''))<>max(COALESCE(owner,''))
         OR min(COALESCE(reference_model_sha,''))<>max(COALESCE(reference_model_sha,''))
@@ -41,19 +41,66 @@ def create_index(db):
         OR coalesce(min(status)<>max(status),false)
         OR greatest(least(max(ra_deg)-min(ra_deg),360-(max(ra_deg)-min(ra_deg))),max(dec_deg)-min(dec_deg))>3e-10
         OR greatest(max(pm_e)-min(pm_e),max(pm_n)-min(pm_n))>1e-5 AS inconsistent
-      FROM raw GROUP BY physical_id""")
-    db.execute("""CREATE OR REPLACE TABLE picked AS
-      SELECT row_number() OVER (ORDER BY g.physical_id) AS key_id, g.* FROM (
+      FROM {source} GROUP BY physical_id""")
+    db.execute(f"""CREATE OR REPLACE TEMP TABLE pick_bucket AS
+      SELECT ?::BIGINT + row_number() OVER (ORDER BY g.physical_id) AS key_id, g.* FROM (
         SELECT r.physical_id,r.origin,r.owner,r.status,r.reference_model_sha,r.ra_deg,r.dec_deg,
-               list_count(r.ids) AS size,c.copies,coalesce(c.inconsistent,false) AS inconsistent
-        FROM raw r JOIN clones c USING(physical_id)
-        QUALIFY row_number() OVER (PARTITION BY physical_id ORDER BY (r.origin=r.owner) DESC,r.origin)=1) g""")
+               r.size,c.copies,coalesce(c.inconsistent,false) AS inconsistent
+        FROM {source} r JOIN clone_bucket c USING(physical_id)
+        QUALIFY row_number() OVER (PARTITION BY physical_id ORDER BY (r.origin=r.owner) DESC,r.origin)=1) g""",[offset])
+    n=db.sql("SELECT count(*) FROM pick_bucket").fetchone()[0]
+    selected=db.sql(f"SELECT count(*) FROM {source} JOIN pick_bucket USING(physical_id,origin)").fetchone()[0]
+    if n!=selected:
+        raise ValueError("Repeated origin candidates for one physical-member set")
+    return n
+
+
+def create_index(db, output=None):
+    projection="""SELECT physical_id,origin,owner,status,reference_model_sha,fit_member_sha,
+                  ra_deg,dec_deg,pm_e,pm_n,list_count(ids) AS size FROM raw"""
+    if output is None:
+        db.execute(f"CREATE OR REPLACE TEMP VIEW claim_index_input AS {projection}")
+        index_claims(db,"claim_index_input",0)
+        db.execute("CREATE OR REPLACE TABLE picked AS FROM pick_bucket")
+        db.execute("CREATE OR REPLACE TABLE clones AS FROM clone_bucket")
+    else:
+        index_dir=output/"index-spool"
+        index_dir.mkdir(exist_ok=True)
+        marker=index_dir/"partitions.json"
+        if not marker.is_file():
+            path=Path(mkdtemp(prefix="claims-",dir=index_dir))/"parts"
+            db.execute(f"""COPY (SELECT *,left(physical_id,1) AS prefix FROM ({projection}))
+              TO {literal(path)} (FORMAT PARQUET,PARTITION_BY(prefix),COMPRESSION SNAPPY)""")
+            save_json(marker,{str(p.relative_to(index_dir)):digest(p) for p in sorted(path.glob("*/*.parquet"))})
+        manifest=read(marker)
+        paths=[index_dir/p for p in manifest]
+        if not paths or any(digest(index_dir/p)!=sha for p,sha in manifest.items()):
+            raise ValueError("Missing or changed physical identity index partitions")
+        buckets=sorted({p.parent for p in paths})
+        db.execute("CREATE TABLE IF NOT EXISTS identity_index_buckets(prefix VARCHAR PRIMARY KEY,n BIGINT)")
+        done=dict(db.sql("SELECT prefix,n FROM identity_index_buckets").fetchall())
+        offset=0
+        for partition in buckets:
+            if partition.name not in done:
+                db.read_parquet(str(partition/"*.parquet")).create_view("claim_index_input",replace=True)
+                n=index_claims(db,"claim_index_input",offset)
+                db.execute("BEGIN TRANSACTION")
+                db.execute("CREATE TABLE IF NOT EXISTS picked AS FROM pick_bucket LIMIT 0")
+                db.execute("CREATE TABLE IF NOT EXISTS clones AS FROM clone_bucket LIMIT 0")
+                db.execute("INSERT INTO picked FROM pick_bucket")
+                db.execute("INSERT INTO clones FROM clone_bucket")
+                db.execute("INSERT INTO identity_index_buckets VALUES (?,?)",[partition.name,n])
+                db.execute("COMMIT")
+                db.execute("CHECKPOINT")
+                done[partition.name]=n
+                print(f"Indexed {len(done)}/{len(buckets)} physical identity prefixes",flush=True)
+            offset+=done[partition.name]
+    db.execute("DROP TABLE IF EXISTS pick_bucket")
+    db.execute("DROP TABLE IF EXISTS clone_bucket")
     if db.sql("SELECT count(*) FROM picked WHERE size<=0").fetchone()[0]:
         raise ValueError("An identity claim lacks physical evidence")
     db.execute("""CREATE OR REPLACE VIEW chosen AS SELECT p.key_id,r.*
           FROM picked p JOIN raw r USING(physical_id,origin)""")
-    if db.sql("SELECT count(*) FROM chosen").fetchone()!=db.sql("SELECT count(*) FROM picked").fetchone():
-        raise ValueError("Repeated origin candidates for one physical-member set")
 
 
 def partitions(db, output):
@@ -253,7 +300,7 @@ def run(base,scope):
             print(f"{stage}: {timings[stage]:.1f} seconds",flush=True)
             return result
 
-        phase("source_and_clone_index",lambda:create_index(db))
+        phase("source_and_clone_index",lambda:create_index(db,output if scope=="complete" else None))
         claims=phase("partition_physical_members",lambda:partitions(db,output),readback=True)
         phase("resolve_member_competition",lambda:conflicts(db,claims))
         phase("reference_role_join",lambda:source_roles(db,base,root,claims))

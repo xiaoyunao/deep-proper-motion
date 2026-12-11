@@ -12,7 +12,7 @@ The quality-corrected base is frozen. The final candidate consumed 0.957222 bill
 
 The authorized cumulative budget is 42 billed CPU node-hours with at least two reserved for delivery. Audited starting charge at the extension was 37.9819075521. Reconcile active and terminal parents before dispatch. Retain production origins and readout by their signatures, then close the full owner ledger and publish from one adopted table.
 
-**Signed recovery, 2026-12-11.** At allocation, 17,639 registered origins were signed and 471 remained. Slurm 62993874 uses the signed private roster and co-schedules four dense origins with the smaller origins, within the 2-hour extension. Retain valid receipts as each origin finishes. Run complete closure and science only when all registrations match. [Terminal inventory](results/summary/v27_production_terminal_inventory_summary.json) · [Resource ledger](results/summary/v27_resource_accounting_summary.json)
+**Signed recovery, 2026-12-11.** At allocation, 17,639 registered origins were signed and 471 remained. Slurm 62993874 uses the signed private roster and co-schedules four dense origins with the smaller origins, within the 2-hour extension. Retain valid receipts as each origin finishes. Slurm 62993959 depends on successful recovery and runs complete closure and science only when all registrations match. [Terminal inventory](results/summary/v27_production_terminal_inventory_summary.json) · [Resource ledger](results/summary/v27_resource_accounting_summary.json)
 
 ---
 

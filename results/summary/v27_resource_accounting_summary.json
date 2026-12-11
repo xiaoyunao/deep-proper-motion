@@ -32,12 +32,12 @@
       "ledger_sha256": "a92d7d24c6f69d96c72294a815b2ac630d8ec39281ee2590905fa40603365fb1"
     },
     "v2.7": {
-      "parent_count": 68,
-      "billing_seconds": 17209856,
-      "cpu_node_hours": 18.67388888888889,
+      "parent_count": 70,
+      "billing_seconds": 19053568,
+      "cpu_node_hours": 20.674444444444443,
       "by_state": {
         "CANCELLED": {
-          "parents": 19,
+          "parents": 20,
           "billing_seconds": 0,
           "cpu_node_hours": 0.0
         },
@@ -52,22 +52,22 @@
           "cpu_node_hours": 3.5027777777777778
         },
         "TIMEOUT": {
-          "parents": 6,
-          "billing_seconds": 3888128,
-          "cpu_node_hours": 4.2188888888888885
+          "parents": 7,
+          "billing_seconds": 5731840,
+          "cpu_node_hours": 6.219444444444444
         }
       },
       "node_billing_units": 256,
       "authorized_node_hours": 40,
       "within_budget": true,
-      "ledger_sha256": "c26d82834937f4288b6e67b9afb22c07524c287dac2b5f6b9db6d0c3a084baee"
+      "ledger_sha256": "8edfbb035f54f11fe64b39008aa44ae905788f672200e46b17f605d33fb9a908"
     }
   },
-  "total_parent_allocations": 181,
-  "charged_node_hours": 37.981907552083335,
-  "authorized_node_hours": 40.0,
-  "remaining_node_hours": 2.018092447916665,
+  "total_parent_allocations": 183,
+  "charged_node_hours": 39.98246310763889,
+  "authorized_node_hours": 42.0,
+  "remaining_node_hours": 2.0175368923611074,
   "within_budget": true,
-  "as_of_utc": "2026-12-10T17:34:15.440368+00:00",
+  "as_of_utc": "2026-12-11T06:34:59.240282+00:00",
   "definition": "Unique terminal Slurm parent allocation elapsed seconds \u00d7 billing TRES / (256 \u00d7 3600)."
 }

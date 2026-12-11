@@ -13,7 +13,7 @@ from .production_targets_v27 import context, one, owner_index
 from .reference_visits_v26 import read
 
 
-def run(base,archive,cpus,memory):
+def run(base,archive,cpus,memory,scope,dense_fit_workers):
     start=monotonic()
     stage=base/"v2.7"
     root=stage/"main-production"
@@ -35,7 +35,10 @@ def run(base,archive,cpus,memory):
         if (folder/(e["core"]+".json")).exists():
             continue
         gib=size/2**30
-        fit_workers=10 if gib>5 else 1
+        dense=gib>5
+        if (scope=="dense" and not dense) or (scope=="standard" and dense):
+            continue
+        fit_workers=dense_fit_workers if dense else 1
         # The retained 14.31 GiB input used about 104 GiB before packing.
         # Charge the same estimate during both ingest and ordered fitting.
         pending.append((i,ceil(8*gib+1),fit_workers))
@@ -72,7 +75,8 @@ def run(base,archive,cpus,memory):
                     if workers>1 or len(receipts)%50==0:
                         print(f"Recovery origin {i} signed; {len(receipts)} completed",flush=True)
     save_json(stage/"public"/f"v27_production_origins_tail_{job}_summary.json",dict(
-        parent_allocation=job,workers=cpus,fresh_origins=len(receipts),failed_origins=len(failures),
+        parent_allocation=job,workers=cpus,scope=scope,dense_fit_workers=dense_fit_workers,
+        fresh_origins=len(receipts),failed_origins=len(failures),
         fresh_cpu_seconds=sum(r["cpu_seconds"] for r in receipts.values()),
         fresh_input_bytes=sum(r["source_bytes"] for r in receipts.values()),
         wall_seconds=monotonic()-start,signed_checkpoint=digest(frozen)))
@@ -85,7 +89,11 @@ if __name__=="__main__":
     p.add_argument("archive",type=Path)
     p.add_argument("--cpus",type=int,default=96)
     p.add_argument("--memory",type=int,default=425,help="GiB budget for concurrent origin inputs")
+    p.add_argument("--scope",choices=["all","dense","standard"],default="all",
+                   help="Partition the frozen roster at 5 GiB into disjoint allocation scopes")
+    p.add_argument("--dense-fit-workers",type=int,default=10)
     a=p.parse_args()
-    if not os.getenv("SLURM_JOB_ID") or not 1<=a.cpus<int(os.environ["SLURM_CPUS_PER_TASK"]) or a.memory<1:
+    if (not os.getenv("SLURM_JOB_ID") or not 1<=a.cpus<int(os.environ["SLURM_CPUS_PER_TASK"])
+            or a.memory<1 or a.dense_fit_workers<1):
         p.error("Use one Slurm allocation with a bounded worker budget")
-    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.cpus,a.memory)
+    run(Path(os.environ["PSCRATCH"])/"deep-proper-motion",a.archive,a.cpus,a.memory,a.scope,a.dense_fit_workers)

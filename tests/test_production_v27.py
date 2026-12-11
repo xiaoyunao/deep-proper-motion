@@ -135,6 +135,36 @@ def test_science_readout_projection_uses_adopted_physical_sources(tmp_path):
             assert db.sql("SELECT * FROM science_master ORDER BY physical_id").fetchall()==expected
 
 
+def test_release_can_reuse_completed_readout_verification(tmp_path):
+    from deep_pm.io import digest,save_json
+    from deep_pm.production_model_v27 import release
+    root=tmp_path/"v2.7/main-production"
+    closure=root/"closure"
+    public=tmp_path/"v2.7/public"
+    (closure/"science-readback").mkdir(parents=True)
+    public.mkdir()
+    archive=closure/"master.duckdb"
+    archive.write_bytes(b"signed catalogue")
+    receipt=closure/"receipt.json"
+    save_json(receipt,dict(binding=dict(scope="complete"),duckdb_sha=digest(archive),
+                           summary=dict(measured_origins=18110,master=6,database_bytes=archive.stat().st_size)))
+    sha=digest(receipt)
+    save_json(closure/"science-readback/inputs.json",dict(closure=sha))
+    for path in ("adopted_reference.json","dcr_decision.json"):
+        save_json(root/path,{})
+    save_json(public/"v27_production_closure_complete_summary.json",{})
+    save_json(public/"v27_production_science_complete_summary.json",dict(closure=sha,origins=18110))
+    save_json(public/"v27_production_area_complete_summary.json",
+              dict(closure=sha,registered_origins=18110,source_closure_bound=True))
+    release(tmp_path,reuse_readout_verification=True)
+    target=root/"master_catalogue.json"
+    assert target.is_file()
+    release(tmp_path)
+    archive.write_bytes(b"changed catalogue")
+    with pytest.raises(ValueError,match="readout's master verification"):
+        release(tmp_path,reuse_readout_verification=True)
+
+
 def test_stellar_readout_stages_seam_and_rejected_motion(tmp_path):
     duckdb=pytest.importorskip("duckdb")
     from deep_pm.production_science_v27 import box_positions,stellar_positions

@@ -53,7 +53,7 @@ def freeze(base):
     print(choice,charged,reason)
 
 
-def release(base):
+def release(base,reuse_readout_verification=False):
     w=base/"v2.7"
     root=w/"main-production"
     files={k:w/"public"/f"v27_production_{k}_complete_summary.json" for k in ["closure","science","area"]}
@@ -62,11 +62,26 @@ def release(base):
     if c["binding"]["scope"]!="complete" or c["summary"]["measured_origins"]!=18110:
         raise ValueError("All registered physical source claims must enter the complete release")
     area=read(files["area"])
-    if (read(files["science"])["closure"]!=digest(f) or area["closure"]!=digest(f)
-            or area["registered_origins"]!=18110):
+    science=read(files["science"])
+    closure_sha=digest(f)
+    if (science["closure"]!=closure_sha or area["closure"]!=closure_sha
+            or science["origins"]!=18110 or area["registered_origins"]!=18110):
         raise ValueError("A release readout belongs to a different scope")
     database=f.with_name("master.duckdb")
-    if digest(database)!=c["duckdb_sha"]:
+    if reuse_readout_verification:
+        # The full science readout verifies the exact database SHA before opening
+        # it read-only. Recover only a publication step interrupted after that
+        # readout, with the identical closed file and its signed scope.
+        metadata=database.stat()
+        receipt_time=f.stat().st_mtime_ns
+        projection=read(database.parent/"science-readback/inputs.json")
+        if (projection["closure"]!=closure_sha or not area["source_closure_bound"]
+                or metadata.st_size!=c["summary"]["database_bytes"]
+                or max(metadata.st_mtime_ns,metadata.st_ctime_ns)>receipt_time
+                or files["science"].stat().st_mtime_ns<receipt_time
+                or database.with_suffix(".duckdb.wal").exists()):
+            raise ValueError("Cannot reuse the full scientific readout's master verification")
+    elif digest(database)!=c["duckdb_sha"]:
         raise ValueError("Changed closed master")
     target=root/"master_catalogue.json"
     record=dict(database=str(database.relative_to(base)),definition="SELECT * FROM master",
@@ -81,9 +96,13 @@ def release(base):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("command",choices=["freeze","release"])
+    p.add_argument("--reuse-readout-verification",action="store_true",
+                   help="Recover publication metadata from the signed complete readout")
     a=p.parse_args()
+    if a.reuse_readout_verification and a.command!="release":
+        p.error("Readout verification applies only to release")
     base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
     if a.command=="freeze":
         freeze(base)
     else:
-        release(base)
+        release(base,reuse_readout_verification=a.reuse_readout_verification)

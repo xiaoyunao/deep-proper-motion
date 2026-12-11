@@ -35,10 +35,12 @@ def paired_improvement(data,output):
     rows=data.get("spatial",[])
     if not rows:
         return []
-    fig,axs=plt.subplots(2,2,figsize=(7.2,5.1),layout="constrained",subplot_kw={"projection":"mollweide"})
+    bins=[("[21.0, 22.0)","21 ≤ r < 22"),("[22.0, 23.0)","22 ≤ r < 23"),
+          ("[23.0, 23.5)","23 ≤ r < 23.5")]
+    fig,axs=plt.subplots(len(bins),2,figsize=(7.2,6.8),layout="constrained",subplot_kw={"projection":"mollweide"})
     for j,(baseline,label,extent) in enumerate([("xiao","Xiao et al. (2025)",50),("nsc","NSC DR2",80)]):
         norm=TwoSlopeNorm(vmin=-extent,vcenter=0,vmax=extent)
-        for i,(mag,title) in enumerate([("[21.0, 22.0)","21 ≤ r < 22"),("[22.0, 23.0)","22 ≤ r < 23")]):
+        for i,(mag,title) in enumerate(bins):
             values=[r for r in rows if r["mag"]==mag and r["improvement_pct"][baseline] is not None]
             ax=axs[i,j]
             artist=sky(ax,[r["ra"] for r in values],[r["dec"] for r in values],
@@ -123,7 +125,7 @@ def stellar_recovery(data,output):
     cohorts={label:[row for row in data[key] if row["opportunities"]>=30]
              for label,key in (("HLC","hlc"),("GPS1+","gps"))}
     cohorts={label:rows for label,rows in cohorts.items() if len(rows)>=3}
-    if sum(map(len,cohorts.values()))<8:
+    if not cohorts:
         return []
     fig,axs=plt.subplots(3,1,figsize=(4.3,5.7),layout="constrained",sharex=True)
     for (label,rows),color in zip(cohorts.items(),("#214b79","#a54131")):
@@ -142,7 +144,8 @@ def stellar_recovery(data,output):
                                 mfc=color if axis==0 else "white")
                 axs[2].plot(mag,measurement["radial_p68"],"o",color=color,ms=3.1)
     axs[0].legend(frameon=False)
-    axs[0].set_ylim(-.02,1.02)
+    coverage_lower=min(row["recover"]["wilson95"][0] for rows in cohorts.values() for row in rows)
+    axs[0].set_ylim(max(0.,coverage_lower-.02),1.01)
     axs[0].set_ylabel("Recovery fraction")
     axs[1].axhline(0,color=".5",lw=.6,ls="--")
     axs[1].set_ylabel(r"Median $\Delta\mu$ (mas yr$^{-1}$)")
@@ -189,7 +192,8 @@ def run(repo,scope):
     result=time_baseline(data.get("time_map"),out)
     result.extend(maps(data["held_galaxy"],out,"held_galaxy_zero_scatter"))
     q=data["qso"]
-    for magnitude,label in [("[21.0, 22.0)","21_22"),("[22.0, 22.5)","22_22p5"),("[22.5, 23.0)","22p5_23")]:
+    for magnitude,label in [("[21.0, 22.0)","21_22"),("[22.0, 22.5)","22_22p5"),
+                            ("[22.5, 23.0)","22p5_23"),("[23.0, 23.5)","23_23p5")]:
         result.extend(maps([g for g in q["spatial"] if g["mag"]==magnitude],out,"qso_zero_scatter_"+label))
     if q.get("e_density"):
         result.extend(density_panels(q,out,"qso_magnitude_pm"))

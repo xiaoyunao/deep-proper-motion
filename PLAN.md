@@ -1,4 +1,10 @@
-## Current stage after v2.7 review: complete one catalogue
+## Completed milestone: v2.7 unified catalogue
+
+All 18,110 registered origins match the signed source inventory. The sole main table contains 903,202,532 resolved physical sources and 518,854,970 finite-PM rows. The actual joint time-support geometry is 12,821.13 deg². The quality-corrected base is frozen. The spatial galaxy and QSO validation, strict Xiao2025 and NSC controls, HLC/GPS1+ recovery, conditional variance decomposition, and 12 paper figures are complete. The settled cumulative charge is 45.733574 of the approved 45.75 CPU node-hours. [Release receipt](results/summary/v27_production_release_summary.json) · [Scientific evaluation](reports/experiment_A_v2.7_integrated_production.md)
+
+The validated gain is strongest for joint multi-epoch solutions at observed r=21–23. At 23–23.5 the joint subgroup improves relative to Xiao2025, while pooling the NSC-only short-baseline solutions increases P68. External stellar support for the deepest bin is limited. Gaia DR4 and pixel remeasurement remain paused.
+
+## Preserved v2.7 production plan after the scientific review
 
 The user accepts the current galaxy selection. Execute [the integrated task](docs/next_stage_20261210_production.md); [scientific review](reports/review_v27_20261210.md) explains the decisions. This current stage takes precedence over historical trial/stopping arrangements below.
 

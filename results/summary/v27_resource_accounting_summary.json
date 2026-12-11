@@ -32,19 +32,19 @@
       "ledger_sha256": "a92d7d24c6f69d96c72294a815b2ac630d8ec39281ee2590905fa40603365fb1"
     },
     "v2.7": {
-      "parent_count": 70,
-      "billing_seconds": 19053568,
-      "cpu_node_hours": 20.674444444444443,
+      "parent_count": 75,
+      "billing_seconds": 24353792,
+      "cpu_node_hours": 26.425555555555555,
       "by_state": {
         "CANCELLED": {
-          "parents": 20,
-          "billing_seconds": 0,
-          "cpu_node_hours": 0.0
+          "parents": 22,
+          "billing_seconds": 2541824,
+          "cpu_node_hours": 2.7580555555555555
         },
         "COMPLETED": {
-          "parents": 31,
-          "billing_seconds": 10093568,
-          "cpu_node_hours": 10.952222222222222
+          "parents": 33,
+          "billing_seconds": 11912448,
+          "cpu_node_hours": 12.925833333333333
         },
         "FAILED": {
           "parents": 12,
@@ -52,22 +52,22 @@
           "cpu_node_hours": 3.5027777777777778
         },
         "TIMEOUT": {
-          "parents": 7,
-          "billing_seconds": 5731840,
-          "cpu_node_hours": 6.219444444444444
+          "parents": 8,
+          "billing_seconds": 6671360,
+          "cpu_node_hours": 7.238888888888889
         }
       },
       "node_billing_units": 256,
       "authorized_node_hours": 40,
       "within_budget": true,
-      "ledger_sha256": "8edfbb035f54f11fe64b39008aa44ae905788f672200e46b17f605d33fb9a908"
+      "ledger_sha256": "f302c7abcb8b70bb715e0db4775fcc21773579bf7f6325a4b8e8852eac21f0dd"
     }
   },
-  "total_parent_allocations": 183,
-  "charged_node_hours": 39.98246310763889,
-  "authorized_node_hours": 42.0,
-  "remaining_node_hours": 2.0175368923611074,
+  "total_parent_allocations": 188,
+  "charged_node_hours": 45.73357421875,
+  "authorized_node_hours": 45.75,
+  "remaining_node_hours": 0.016425781249999716,
   "within_budget": true,
-  "as_of_utc": "2026-12-11T06:34:59.240282+00:00",
+  "as_of_utc": "2026-12-11T13:01:33.922410+00:00",
   "definition": "Unique terminal Slurm parent allocation elapsed seconds \u00d7 billing TRES / (256 \u00d7 3600)."
 }

@@ -1,8 +1,8 @@
 # deep-proper-motion
 
-SDSS 与 NSC DR2 暗端普通源多历元自行的实验性研究代码。v2.4 已完成实际 SDSS × NSC 共同足迹的盲目录。产出面积为 12,411.59 平方度，共 85,860,706 个自行解。Stripe 82 上已有 356,164 颗与本目录、Xiao2025 地基样本和 NSC DR2 共同匹配的 HLC 恒星。
+SDSS 与 NSC DR2 暗端多历元自行的实验性研究代码。v2.7 统一形态中性科研主表覆盖 18,110 个登记来源块，含 903,202,532 个唯一物理源，其中 518,854,970 个有有限自行解。两巡天联合自行的几何机会面积约为 12,821.13 平方度。主表保留每源星等可用性、观测模式、时基、质量状态和完整条件协方差。
 
-[v2.4 全域科学报告与六组图](reports/experiment_A_v2.4_full_footprint.md) · [面积、精度、样本量与资源总表](reports/v24_science_table.md) · [当前科学证据](PROJECT_CONTEXT.md) · [生产和验收](PLAN.md) · [冻结的实际方法](docs/method_status_v22.md) · [工作记录](WORKLOG.md)
+[v2.7 中文科学报告](reports/experiment_A_v2.7_integrated_production.md) · [论文图](figures/v27_production/complete) · [主表字段和查询](docs/main_table_layout_v27.md) · [发布回执](results/summary/v27_production_release_summary.json) · [工作记录](WORKLOG.md)
 
 ---
 

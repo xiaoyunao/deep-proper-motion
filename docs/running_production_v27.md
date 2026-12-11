@@ -42,3 +42,13 @@
 `production_densepack_v27 ARCHIVE DENSE START STOP` 可将一个极端稠密来源和另一互斥范围放入同一父分配。稠密来源关联后以原顺序拟合可独立的轨迹块；写回和证据顺序与逐源路线相同。计费用父分配一次，合并各成功来源的实际 CPU 用量。
 
 `production_area_v27 registered` 可在稳健点解确认后的抽样阶段预先积分全登记范围。采用完整物理组和投影、已有扫描和 CCD 元数据及固定网格。待全域闭合后核对完全相同的几何票据，绑定实际闭合回执并复用计算。
+
+## 最终发布和复现
+
+唯一主表、全域科学及面积已通过同一闭合回执绑定。末尾重复散列超时后，`production_model_v27 release --reuse-readout-verification` 复用已签科学读回核对的数据库 SHA，检查数据文件元数据未变、无写入日志及完整科学与面积回执。这一步写入发布元数据。所有科学计算均由此前的 Slurm 父分配执行。公开代码与图的复现使用冻结的科学汇总。
+
+```sh
+PYTHONPATH=src python -m deep_pm.paper_production_v27 "$PWD" complete
+```
+
+最终清单为 [发布回执](../results/summary/v27_production_release_summary.json)、[科学汇总](../results/summary/v27_production_science_complete_summary.json)、[图件签名](../results/summary/v27_production_figures_complete_summary.json)和[父分配计费汇总](../results/summary/v27_resource_accounting_summary.json)。

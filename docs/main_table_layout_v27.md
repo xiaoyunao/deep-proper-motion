@@ -2,6 +2,8 @@
 
 每个闭合物理源一行。物理源身份沿用可验证的历史身份及成员证据，新轨迹与旧成员的关系保留 lineage。排序和归属依据 J2015.5 ICRS 坐标，跨核心读取允许共享检测，通过身份归并消除重复。测量成员的真实 ID、备择关联、已知 `r ≥ 23.5` 输入状态及邻源证据保留在 PScratch 账本。
 
+最终版本覆盖 18,110 个登记来源及 903,202,532 个闭合物理源。NERSC 上的只读 DuckDB 文件为 `$PSCRATCH/deep-proper-motion/v2.7/main-production/closure/master.duckdb`，公开发布清单提供数据库、参考及科学汇总的 SHA。数据库视图引用同一 PScratch 目录的原始分片，使用时保留已有目录结构。可在已获批的计算节点用 DuckDB 打开该数据库并查询 `master`，逐源数据保留在 NERSC。[最终发布清单](../results/summary/v27_production_release_summary.json)
+
 | 字段 | 含义 |
 |---|---|
 | `physical_id`, `fit_member_sha`, `origin`, `owner`, `lineage` | 关联检测集与拟合检测集各自的 SHA、计算来源和参考历元的唯一归属。保留可核验的历史成员关系。 |

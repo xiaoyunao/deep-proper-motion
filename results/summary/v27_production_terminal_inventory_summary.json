@@ -1,45 +1,31 @@
 {
-  "snapshot_origins": 17689,
+  "snapshot_origins": 18110,
   "registered_origins": 18110,
-  "remaining_origins": 421,
+  "remaining_origins": 0,
   "claim_rows": {
-    "records": 859598589,
-    "detections": 9106042954,
-    "output_bytes": 297804272235,
-    "unknown_r_finite": 86810612
+    "records": 903287315,
+    "detections": 9857246180,
+    "output_bytes": 318029719612,
+    "unknown_r_finite": 93718951
   },
   "source_status": {
-    "finite": 493294036,
-    "unresolved_identity": 626234,
-    "r_at_least_23_5": 83439470,
-    "insufficient_time_rank": 260919595,
-    "unusable_r": 256055,
-    "no_associated_r": 330533091,
-    "ambiguous_r_identity": 198463,
-    "no_valid_astrometry": 10547506,
-    "excluded_native_bad": 45561,
-    "no_adopted_reference": 94668511,
-    "numerical_time_rank": 126,
-    "reference_component_ambiguous": 168815
+    "finite": 518933975,
+    "unresolved_identity": 670870,
+    "r_at_least_23_5": 89367556,
+    "insufficient_time_rank": 274320842,
+    "unusable_r": 285564,
+    "no_associated_r": 349588504,
+    "ambiguous_r_identity": 216500,
+    "no_valid_astrometry": 10964278,
+    "excluded_native_bad": 48114,
+    "no_adopted_reference": 98873384,
+    "numerical_time_rank": 135,
+    "reference_component_ambiguous": 194701
   },
-  "missing_normalized_csv_GiB": {
-    "over_5": 1,
-    "2_to_5": 4,
-    "at_most_1": 412,
-    "1_to_2": 4
-  },
-  "largest_missing_input_bytes": [
-    27044118564,
-    2603200289,
-    2516709196,
-    2410861888,
-    2337813817,
-    1908626459,
-    1895399795,
-    1822127093
-  ],
-  "charged_node_hours": 39.98246310763889,
+  "missing_normalized_csv_GiB": {},
+  "largest_missing_input_bytes": [],
+  "charged_node_hours": 45.73357421875,
   "reference": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
-  "inventory": "74d567b5bfbff61ea0186657a9c63dcdffa96944c45b744580f5532aad0613f6",
+  "inventory": "ec5026da7ed7a033230f925f55b175bd093240546eb939b33f7e711e4c3f6240",
   "scope": "Signed origin claims after the latest accounted wave. Counts precede global identity closure."
 }

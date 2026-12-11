@@ -2,7 +2,11 @@
 
 科学问题 → 可检验假设 → 最小真实数据实验 → 结果判断 → 调整研究路线。每项改动说明瓶颈、指标、验收和无效时停止/调整；保存正负结果、失败回执、参数、版本与决定。代码跑通/源变多本身不是科学进展。
 
-## Current task: 2026-12-10 after the v2.7 review
+## Current scientific release
+
+The v2.7 morphology-neutral research master and full-footprint evaluation are complete. Use the [signed release](results/summary/v27_production_release_summary.json), [science report](reports/experiment_A_v2.7_integrated_production.md) and [catalogue schema](docs/main_table_layout_v27.md). The adopted model is the quality-corrected base. Preserve the published v2.7 reference and selection policy when reusing this catalogue.
+
+## Historical execution constraints: 2026-12-10 v2.7 review
 
 The user accepts the existing reference-galaxy selection. Keep it and close the Pal 5 colour–colour filtering branch. Verified native bad-measurement removal is the separate data-quality repair. This section and [the current task](docs/current_task.md) supersede conflicting historical colour-purification, trial-only stopping and old-budget statements below.
 

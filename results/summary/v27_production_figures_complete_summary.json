@@ -1,0 +1,31 @@
+{
+  "input": "ef7c6afeb714db5321055d07b34f35db8ecd8565beb8d4287e651d44d3a490a4",
+  "scope": "complete",
+  "figures": {
+    "finite_motion_baseline.pdf": "f6879d022731571c6a89114ed1c901afaf0c615d2f30fa8658a328996f44cf05",
+    "finite_motion_baseline.png": "450e6827c339f3f1b21ee70b14364ffa9922f2f0a030a5ce69e02cca5b9f04dd",
+    "held_galaxy_zero_scatter.pdf": "1bea7970797af91d3507a417ac19eddf62b9eab3606649735f2d740e5094aa11",
+    "held_galaxy_zero_scatter.png": "8c119460bfcf11dce917b1c5cfaf6e0aade96bcbf16bcc9a76b987108464e895",
+    "qso_zero_scatter_21_22.pdf": "ad32ef802e35e4b52f72f4615d2307f550b476d158daedfeb9b3f82dcb4b0ca2",
+    "qso_zero_scatter_21_22.png": "3805745974152481e921c75fcfee5f05049cb5e562539c14ec11862dbab930ab",
+    "qso_zero_scatter_22_22p5.pdf": "723a4218e9cfd112dca94a1985fe9b06d1c457eec36c84756f0c6045660d5d82",
+    "qso_zero_scatter_22_22p5.png": "5d558b79d1032e6e723b485b2dacafa72c3721e1a88c630fdde72f28bef295db",
+    "qso_zero_scatter_22p5_23.pdf": "2818118ae93b0dfec620bf60438db01ace46fe1d7693c1e4430539980b4ef2b3",
+    "qso_zero_scatter_22p5_23.png": "6f96cac4cd6a95b10b764cb4bd99d871fd9900f971765b790597b9437103744d",
+    "qso_zero_scatter_23_23p5.pdf": "4ce384c74296cdb56aebb7d73ad7c4776c71306f1cdbf1c54980e33c0e3d1ec9",
+    "qso_zero_scatter_23_23p5.png": "f154ce49d5822f6485601e421712f2354d0cf2ad4dbd14d13cbae549891e4991",
+    "qso_magnitude_pm.pdf": "3622240c8ca73f80c52a396bd1531dafc5c47ef454d8da3fc415c77c439fcbf8",
+    "qso_magnitude_pm.png": "b1cbfa257b1465293c8202b8ed8592bab9819c9ac344eda9d7cefb7431cb305e",
+    "qso_same_object_improvement.pdf": "f1062231479ce7067206208a20bf47b1290015cd9bcb389cb75e3aed3e08c21c",
+    "qso_same_object_improvement.png": "cbcfda23b63effb2cc719a726fc2424d5f40be4f40c7dd5a361f00d6858ea7ae",
+    "hlc_pm.pdf": "1331110bc015478a5d8cfece41bcb1163d8191787204c3ad1fb16306e495a380",
+    "hlc_pm.png": "fb025dcf2f82fc2faa21073dca2e000994bb5e3c6c9db6daed502429b64f29d6",
+    "gps1_plus_pm.pdf": "7000c280254def12fc0f9c58cd90f6e38829e06f927a56ba0aaeecf1e6cb630c",
+    "gps1_plus_pm.png": "937c16d6423bf8a0fb7bb624f2e7df4da2d68eb8d46a84baf678e01bb8825fac",
+    "stellar_recovery_residuals.pdf": "1f0c271b4feca525990b7b94ac4163cdb27548e284adb31299335e1f9a84a180",
+    "stellar_recovery_residuals.png": "0c408d519d3e2bf1b3d6b15ec695c2fbf360506d251665d0b6db5765c6e130d2",
+    "motion_variance_by_mode.pdf": "62df6f6c3a047111db760a461ca8491e98cffa57835724d0e9cb113c17fbd786",
+    "motion_variance_by_mode.png": "ce8ee55f357f053c44c251034ecf1c9eeb93cb4a98df97c8c96a4b7b0931d9c7"
+  },
+  "caption_scope": "Fixed master input, source observed r, independent reference roles, physical influence-group uncertainty. Stationary maps show actual NSIDE16 centres with >=30 sources and >=5 groups. Scatter is 1.4826 MAD. Comparison maps use NSIDE32 centres and at least 30 shared spectra. Positive fractional improvements are blue. External recovery uses Wilson 95% bands; stellar bias uses filled east and open north symbols. External differences may share SDSS measurement noise. Each variance component is a separate median. Those medians do not have to sum to one."
+}

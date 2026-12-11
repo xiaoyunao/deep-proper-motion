@@ -102,6 +102,39 @@ def test_competition_audit_keeps_dense_and_within_claim_repeats(tmp_path):
             verify_unique_members(db,files)
 
 
+def test_science_readout_projection_uses_adopted_physical_sources(tmp_path):
+    duckdb=pytest.importorskip("duckdb")
+    from deep_pm.production_science_v27 import scientific_readout,science_projection
+    closure=tmp_path/"closure"
+    origins=tmp_path/"origins"
+    closure.mkdir(); origins.mkdir()
+    (closure/"receipt.json").write_text("{}")
+    with duckdb.connect(str(closure/"master.duckdb")) as db:
+        db.execute("""CREATE TABLE picked AS SELECT i AS key_id, md5(i::VARCHAR) AS physical_id,
+                      CASE WHEN i%2=0 THEN 'a' ELSE 'b' END AS origin,(i=4) AS inconsistent
+                      FROM range(1,7) t(i)""")
+        db.execute("CREATE TABLE unresolved AS SELECT 2::BIGINT AS key_id")
+        db.execute("CREATE TABLE subset_alias AS SELECT 3::BIGINT AS key_id")
+        db.execute("""CREATE TABLE calibration_roles AS SELECT 1::BIGINT AS key_id,true AS used_reference,
+                            false AS held_reference,1 AS reference_count""")
+        db.execute("""CREATE TABLE raw AS SELECT physical_id,origin,1.0 AS ra_deg,2.0 AS dec_deg,3.0 AS pm_e,
+                      4.0 AS pm_n,20. AS r,'joint' AS mode,'finite' AS status,16.0 AS span_years,
+                      'g' AS dominant_group,['bounded_motion_candidate'] AS source_flags,
+                      repeat([1.0],16) AS cov4,[0.1,0.2] AS sdss_var,[0.2,0.3] AS nsc_var,
+                      [0.3,0.2] AS floor_var,[0.4,0.3] AS shared_reference_var FROM picked""")
+        db.execute("""CREATE VIEW master AS SELECT r.*,coalesce(used_reference,false) AS reference_used,
+             coalesce(held_reference,false) AS holdout_reference,coalesce(reference_count,0) AS reference_count
+             FROM raw r JOIN picked p USING(physical_id,origin) LEFT JOIN calibration_roles c USING(key_id)
+             WHERE key_id IN (1,5,6)""")
+        for origin in "ab":
+            db.execute(f"COPY (SELECT * FROM raw WHERE origin='{origin}') TO '{origins/(origin+'.parquet')}'")
+    with duckdb.connect(str(closure/"master.duckdb"),read_only=True) as db:
+        expected=db.sql(f"{science_projection('master')} ORDER BY physical_id").fetchall()
+        for _ in range(2):
+            scientific_readout(db,[{"core":origin} for origin in "ab"],closure,{"summary":{"master":3}})
+            assert db.sql("SELECT * FROM science_master ORDER BY physical_id").fetchall()==expected
+
+
 def test_stellar_readout_stages_seam_and_rejected_motion(tmp_path):
     duckdb=pytest.importorskip("duckdb")
     from deep_pm.production_science_v27 import box_positions,stellar_positions

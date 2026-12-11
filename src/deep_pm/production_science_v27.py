@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+from tempfile import mkdtemp
 from time import monotonic
 
 import duckdb
@@ -12,6 +13,7 @@ import pyarrow as pa
 from scipy.spatial import cKDTree
 
 from . import footprint_qso_v24 as matcher
+from .alias_closure_v25 import literal
 from .exposure_catalogues import coordinates, inside
 from .gps1_comparison_v26 import at2010
 from .io import digest, save_json
@@ -23,6 +25,73 @@ from .transfer_statistics_v27 import metrics, safe
 
 R_EDGES=[20,21,22,22.5,23,23.5]
 PAIRED_R_EDGES=[20,21,22,23,23.5]
+VARIANCE_TAGS=("sdss","nsc","floor","shared_reference")
+
+
+def science_projection(source,staged=False):
+    fields=["c.physical_id", "c.ra_deg", "c.dec_deg", "c.pm_e", "c.pm_n", "c.mode", "c.r", "c.status",
+            "c.dominant_group", "c.span_years", "sqrt(c.cov4[6]) AS se_e", "sqrt(c.cov4[16]) AS se_n",
+            "list_contains(c.source_flags,'bounded_motion_candidate') AS bounded_motion"]
+    roles="k" if staged else "c"
+    fields.extend(f"{roles}.{name}" for name in ("reference_used","holdout_reference","reference_count"))
+    fields.extend(f"c.{tag}_var[{i}]/c.cov4[{diag}] AS {tag}_{i}"
+                  for i,diag in ((1,6),(2,16)) for tag in VARIANCE_TAGS)
+    join="JOIN science_keys k USING(physical_id,origin)" if staged else ""
+    return f"SELECT {','.join(fields)} FROM {source} c {join}"
+
+
+def scientific_readout(db,entries,closure,parent):
+    """Build a narrow, receipt-bound projection of the one adopted catalogue."""
+    output=closure/"science-readback"
+    output.mkdir(exist_ok=True)
+    binding=dict(closure=digest(closure/"receipt.json"),code=digest(Path(__file__)))
+    marker=output/"inputs.json"
+    if marker.exists() and read(marker)!=binding:
+        raise ValueError("Scientific readout belongs to a different closure or implementation")
+    if not marker.exists():
+        save_json(marker,binding)
+    key_marker=output/"key_partitions.json"
+    if not key_marker.exists():
+        dest=Path(mkdtemp(prefix="keys-",dir=output))/"parts"
+        db.execute(f"""COPY (SELECT p.physical_id,p.origin,
+              coalesce(r.used_reference,false) AS reference_used,coalesce(r.held_reference,false) AS holdout_reference,
+              coalesce(r.reference_count,0) AS reference_count,hash(p.origin)%32 AS bucket
+              FROM picked p ANTI JOIN unresolved USING(key_id) ANTI JOIN subset_alias USING(key_id)
+              LEFT JOIN calibration_roles r USING(key_id) WHERE NOT p.inconsistent)
+              TO {literal(dest)} (FORMAT PARQUET,PARTITION_BY(bucket),COMPRESSION ZSTD)""")
+        save_json(key_marker,{str(p.relative_to(output)):digest(p) for p in sorted(dest.glob("*/*.parquet"))})
+    keys=read(key_marker)
+    if not keys or any(digest(output/p)!=v for p,v in keys.items()):
+        raise ValueError("Changed readout key partitions")
+    source_dir=closure.parent/"origins"
+    db.register("science_origin_names",pa.table({"origin":[e["core"] for e in entries]}))
+    files={}
+    for origin,bucket in db.sql("SELECT origin,hash(origin)%32 AS bucket FROM science_origin_names").fetchall():
+        files.setdefault(bucket,[]).append(str(source_dir/(origin+".parquet")))
+    db.unregister("science_origin_names")
+    readouts=[]
+    for folder in sorted({(output/p).parent for p in keys}):
+        bucket=int(folder.name.split("=",1)[1])
+        target=output/f"{bucket}.parquet"
+        receipt=target.with_suffix(".json")
+        if receipt.exists():
+            if digest(target)!=read(receipt)["sha256"]:
+                raise ValueError("Changed completed scientific readout partition")
+        else:
+            partial=target.with_suffix(".part")
+            db.execute(f"CREATE OR REPLACE TEMP VIEW science_keys AS FROM read_parquet({literal(folder/'*.parquet')})")
+            origins=",".join(map(literal,files[bucket]))
+            db.execute(f"CREATE OR REPLACE TEMP VIEW science_origin_rows AS FROM read_parquet([{origins}])")
+            projection=science_projection("science_origin_rows",staged=True)
+            db.execute(f"COPY ({projection}) TO {literal(partial)} (FORMAT PARQUET,COMPRESSION ZSTD)")
+            partial.replace(target)
+            save_json(receipt,dict(sha256=digest(target)))
+            print(f"Scientific readout bucket {bucket} signed",flush=True)
+        readouts.append(str(target))
+    paths=",".join(map(literal,readouts))
+    db.execute(f"CREATE OR REPLACE TEMP VIEW science_master AS FROM read_parquet([{paths}])")
+    if db.sql("SELECT count(*) FROM science_master").fetchone()[0]!=parent["summary"]["master"]:
+        raise ValueError("Scientific readout changed the adopted physical source count")
 
 
 def science_stats(e,n):
@@ -101,10 +170,10 @@ def spectra(db,base,workers):
     matcher._TREE=cKDTree(coordinates(sky.ra,sky.dec))
     candidates=[]
     sql="""SELECT physical_id AS external,ra_deg AS ra,dec_deg AS dec,pm_e,pm_n,mode,r,
-              sqrt(cov4[6]) AS se_e,sqrt(cov4[16]) AS se_n,reference_used,reference_count,
+              se_e,se_n,reference_used,reference_count,
               dominant_group,
               pm_e IS NOT NULL AND NOT reference_used AND reference_count<=1 AS valid
-           FROM master"""
+           FROM science_master"""
     for b in db.execute(sql).fetch_record_batch(200000):
         x=matcher.candidates(b.to_pandas(),.5,workers=workers)
         if len(x):
@@ -175,7 +244,7 @@ def hlc_opportunities(base):
     return targets,stars
 
 
-def stellar_positions(db,stars,gps_entries):
+def stellar_positions(db,stars,gps_entries,source="master"):
     bounds=[(e["spec"]["ra"],e["spec"]["dec"],.018) for e in gps_entries]
     if len(stars):
         bounds.append(((0.,360.),(stars.dec.min(),stars.dec.max()),.011))
@@ -185,8 +254,8 @@ def stellar_positions(db,stars,gps_entries):
     ],schema=pa.schema([(k,pa.float64()) for k in fields]))
     db.register("external_footprints",windows)
     # Scan the wide master only once for both external stellar controls.
-    db.execute("""CREATE TEMP TABLE stellar_positions AS
-      SELECT physical_id,ra_deg,dec_deg,pm_e,pm_n,mode,r FROM master c
+    db.execute(f"""CREATE TEMP TABLE stellar_positions AS
+      SELECT physical_id,ra_deg,dec_deg,pm_e,pm_n,mode,r FROM {source} c
       WHERE EXISTS (SELECT 1 FROM external_footprints w
                     WHERE c.dec_deg BETWEEN w.dec_start AND w.dec_stop
                     AND ((c.ra_deg-w.ra_start)%360+360)%360<w.ra_width)""")
@@ -304,34 +373,36 @@ def run(base,scope,workers):
     entries=read(base/"v2.4/joint/registration/private_full_coordinate_plan.json")["cores"]
     entries=[e for e in entries if e["core"] in parent["binding"]["inputs"]]
     with duckdb.connect(str(archive),read_only=True) as db:
-        db.execute("SET threads=12")
-        db.execute("SET memory_limit='52GB'")
+        db.execute("SET threads=?",[32 if scope=="complete" else 12])
+        db.execute("SET memory_limit=?",["175GB" if scope=="complete" else "52GB"])
         db.execute("SET temp_directory=?",[os.environ["TMPDIR"]])
+        if scope=="complete":
+            scientific_readout(db,entries,closure,parent)
+        else:
+            db.execute(f"CREATE TEMP VIEW science_master AS {science_projection('master')}")
         checkpoint=monotonic()
         spec=spectra(db,base,workers)
         spectral_scan=monotonic()-checkpoint
+        print(f"Spectral matching finished in {spectral_scan:.1f} seconds",flush=True)
         galaxies=db.sql("""SELECT ra_deg AS ra,dec_deg AS dec,pm_e,pm_n,
-                        sqrt(cov4[6]) AS se_e,sqrt(cov4[16]) AS se_n,dominant_group,'all' AS bin
-                  FROM master WHERE holdout_reference AND NOT reference_used AND reference_count=1 AND pm_e IS NOT NULL""").fetchdf()
-        query=[]
-        for ind,diag in [(1,6),(2,16)]:
-            for tag in ("sdss","nsc","floor","shared_reference"):
-                query.append(f"approx_quantile({tag}_var[{ind}]/cov4[{diag}],0.5) AS {tag}_{ind}")
+                        se_e,se_n,dominant_group,'all' AS bin
+                  FROM science_master WHERE holdout_reference AND NOT reference_used AND reference_count=1 AND pm_e IS NOT NULL""").fetchdf()
+        query=[f"approx_quantile({tag}_{ind},.5) AS {tag}_{ind}" for ind in (1,2) for tag in VARIANCE_TAGS]
         variance=db.sql(f"""SELECT mode, floor(r*2)/2 AS lower_r,count(*) AS n,{','.join(query)}
-                       FROM master WHERE pm_e IS NOT NULL GROUP BY ALL""").fetchdf()
+                       FROM science_master WHERE pm_e IS NOT NULL GROUP BY ALL""").fetchdf()
         checkpoint=monotonic()
         opportunities,stars=hlc_opportunities(base)
         eligible=opportunities[matcher.owns_spectrum(opportunities,entries)]
         folder,registered,gps_entries=gps_registration(base,entries)
-        stellar_positions(db,stars if len(eligible) else stars.iloc[:0],gps_entries)
+        stellar_positions(db,stars if len(eligible) else stars.iloc[:0],gps_entries,"science_master")
         hlc=hcoords(db,stars,eligible)
         gps=gpscoords(db,base,folder,registered,gps_entries)
         stellar_scan=monotonic()-checkpoint
-        high_motion=db.sql("""SELECT status,count(*) n FROM master
-                       WHERE list_contains(source_flags,'bounded_motion_candidate') GROUP BY 1""").fetchdf().to_dict("records")
+        high_motion=db.sql("""SELECT status,count(*) n FROM science_master
+                       WHERE bounded_motion GROUP BY 1""").fetchdf().to_dict("records")
         time_map=db.sql("""SELECT floor(ra_deg)::INT a,floor(dec_deg)::INT d,
                           count(*) n,approx_quantile(span_years,.5) AS span
-                          FROM master WHERE pm_e IS NOT NULL AND span_years IS NOT NULL
+                          FROM science_master WHERE pm_e IS NOT NULL AND span_years IS NOT NULL
                           GROUP BY 1,2 HAVING count(*)>=30 ORDER BY 1,2""").fetchall()
     if len(spec):
         qso=dict(known_r=int(spec.r.notna().sum()),unknown_r=int(spec.r.isna().sum()),

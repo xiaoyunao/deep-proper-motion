@@ -28,7 +28,7 @@ def run(base,archive,workers,small=False,complete=False,assemble=False,ready_onl
         invoke("production_targets_v27",archive,"--workers",workers,"--benchmark")
     invoke("production_closure_v27",scope)
     with ThreadPoolExecutor(max_workers=2) as p:
-        tasks=[p.submit(invoke,"production_"+name+"_v27",scope,"--workers",12)
+        tasks=[p.submit(invoke,"production_"+name+"_v27",scope,"--workers",24 if complete and name=="science" else 12)
                for name in ("science","area")
                if not (public/f"v27_production_{name}_{scope}_summary.json").is_file()]
         for future in tasks:

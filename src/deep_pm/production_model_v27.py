@@ -91,6 +91,10 @@ def release(base,reuse_readout_verification=False):
     if target.exists() and read(target)!=record:
         raise ValueError("An existing public-version pointer needs a new release")
     save_json(target,record)
+    save_json(w/"public/v27_production_release_summary.json",dict(
+        record,origins=c["summary"]["measured_origins"],database_bytes=c["summary"]["database_bytes"],
+        integrity="Full master SHA verified by the signed scientific readout" if reuse_readout_verification
+        else "Full master SHA verified during publication"))
 
 
 if __name__=="__main__":

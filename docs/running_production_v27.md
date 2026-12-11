@@ -37,7 +37,7 @@
 
 并行正式生产用 `production_targets_v27 ARCHIVE --start START --stop STOP --workers WORKERS --disjoint-benchmark` 组织互不重叠的范围，与固定首批互斥。来源读入时核对原字节 SHA，只产生一次记录。若旧 v2.6 增量文件与原回执不同，按源码票据使用冻结 02fd971 或 7b91de7 在新目录恢复，逐项核对旧 SHA、输入和计数再使用。`production_benchmark_v27 ARCHIVE --ready-only` 闭合一次固定保留范围，可与其他来源生产并行；其回执、聚合与全域版本分别保存。
 
-`production_tail_v27 ARCHIVE --cpus 96 --memory 425` 读取私有终态清单，按输入大小和估算峰值内存打包 471 个待恢复来源。成功来源依原签名保留。62993874 在两小时上限前签出 50 个来源，依赖它的 62993959 未入账。最新补产可用 `--scope dense` 独立排程超过 5 GiB 的来源，`--scope standard` 使用互斥的其余来源。两边都从同一最新签名清单恢复，使用同一采用参考、拟合入口和来源签名。
+`production_tail_v27 ARCHIVE --cpus 96 --memory 425` 读取私有终态清单，按输入大小和估算峰值内存打包 471 个待恢复来源。成功来源依原签名保留。62993874 在两小时上限前签出 50 个来源，依赖它的 62993959 未入账。最新补产可用 `--scope dense` 独立排程超过 5 GiB 的来源，`--scope standard` 使用互斥的其余来源。63000217 与 63000219 从同一最新签名清单并行恢复，使用同一采用参考、拟合入口和来源签名。63000228 以两批成功为依赖，执行全域归属及科学读回。
 
 `production_densepack_v27 ARCHIVE DENSE START STOP` 可将一个极端稠密来源和另一互斥范围放入同一父分配。稠密来源关联后以原顺序拟合可独立的轨迹块；写回和证据顺序与逐源路线相同。计费用父分配一次，合并各成功来源的实际 CPU 用量。
 

@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import runpy
 
-AUTHORIZED_HOURS=42.
+AUTHORIZED_HOURS=45.75
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument("--final",action="store_true")

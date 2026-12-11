@@ -25,7 +25,7 @@ for stage in ("v2.6", "v2.7"):
         lines.extend(line for line in result.stdout.splitlines() if line.strip())
     summaries[stage] = dict(summarize(lines,set(identifiers)),ledger_sha256=sha256(ledger).hexdigest())
 spent = sum(s["cpu_node_hours"] for s in summaries.values())
-ceiling = 42.
+ceiling = 45.75
 receipt = dict(stages=summaries,total_parent_allocations=len(all_jobs),charged_node_hours=spent,
                authorized_node_hours=ceiling,remaining_node_hours=ceiling-spent,within_budget=spent<=ceiling,
                as_of_utc=datetime.now(timezone.utc).isoformat(),

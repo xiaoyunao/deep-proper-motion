@@ -1,0 +1,165 @@
+{
+  "decision": "08b897e291f910b24a338e3e035b4fd1505b901eb6c81ce8cf490085e19000df",
+  "positions": "9cb53b08bd493c6ef3788a21dfcbad283ca608f23f28a338dd7951135764e43d",
+  "pairs": "c6aea7a8724feba9b78eda8540f88ac232d44319852f13e2c90180215499cde4",
+  "figures": {
+    "zenith_components": {
+      "sample": "Final QSO; observed PSF r\u2212i\u22120.3 at APO, g\u2212i\u22120.7 elsewhere. C0 minus other-night mean.",
+      "support": [
+        {
+          "kind": "APO/r",
+          "visits": 449778,
+          "nights": 690
+        },
+        {
+          "kind": "DECam/g",
+          "visits": 715835,
+          "nights": 1241
+        },
+        {
+          "kind": "DECam/r",
+          "visits": 731253,
+          "nights": 1265
+        },
+        {
+          "kind": "DECam/i",
+          "visits": 548596,
+          "nights": 1102
+        }
+      ],
+      "limits": [
+        [
+          -1,
+          1.5
+        ],
+        [
+          -300,
+          300
+        ],
+        [
+          1,
+          300
+        ]
+      ],
+      "summary": "Red median of run or night medians; central 68% cluster bootstrap with 199 draws. N\u226530, groups\u22655."
+    },
+    "motion_response": {
+      "n": 68598,
+      "sample": "Held QSO, 21\u2264r<23.5 with colour and geometry",
+      "limits": [
+        -4,
+        4
+      ],
+      "summary": "Component change and reduction in absolute component; triangles median, bars p16\u201384, \u226530 sources."
+    },
+    "standardized_sky": {
+      "sample": "Paired final QSO, 21\u2264r<23. HEALPix RING NSIDE=8; weighted mean of four medians using global bin weights.",
+      "n": 65904,
+      "pixels": 245,
+      "minimum": 30,
+      "minimum_per_bin": 5,
+      "limits": [
+        -5,
+        5
+      ]
+    },
+    "colour_magnitude_APO_r": {
+      "visits": [
+        52430,
+        742956,
+        449778,
+        24797
+      ],
+      "roles": [
+        "held",
+        "train",
+        "final",
+        "transfer"
+      ],
+      "r": [
+        15,
+        23.5
+      ],
+      "colour": [
+        -1,
+        1.75
+      ],
+      "limits": [
+        -60,
+        60
+      ],
+      "threshold": 20,
+      "definition": "Per-visit median; marginal median trend \u226530 visits. DR3 external epoch prediction; other samples compared to mean on other nights."
+    },
+    "colour_magnitude_DECam_g": {
+      "visits": [
+        65979,
+        1170427,
+        715835,
+        22944
+      ],
+      "roles": [
+        "held",
+        "train",
+        "final",
+        "transfer"
+      ],
+      "r": [
+        15,
+        23.5
+      ],
+      "colour": [
+        -1,
+        1.75
+      ],
+      "limits": [
+        -60,
+        60
+      ],
+      "threshold": 20,
+      "definition": "Per-visit median; marginal median trend \u226530 visits. DR3 external epoch prediction; other samples compared to mean on other nights."
+    },
+    "colour_magnitude_DECam_r": {
+      "visits": [
+        100915,
+        1197600,
+        731253,
+        24533
+      ],
+      "roles": [
+        "held",
+        "train",
+        "final",
+        "transfer"
+      ],
+      "r": [
+        15,
+        23.5
+      ],
+      "colour": [
+        -1,
+        1.75
+      ],
+      "limits": [
+        -60,
+        60
+      ],
+      "threshold": 20,
+      "definition": "Per-visit median; marginal median trend \u226530 visits. DR3 external epoch prediction; other samples compared to mean on other nights."
+    }
+  },
+  "files": {
+    "standardized_sky.pdf": "29a2e1e947d15f2d71cf786dee21506a3c6362698c85bc167701f1d82139f78e",
+    "standardized_sky.png": "051fa8b82c396c75d0b7454784ae3c12e313677dddae093ead6cd13675565cc8",
+    "colour_magnitude_DECam_r.png": "38d23b9b7302f6d3655c207fd8b8a96cce15b5cedb5c681fefcb70fad51e8c0d",
+    "colour_magnitude_APO_r.png": "01a8ec7afe5ef9c54cadc971d11a98cd3f03308511c9619128c6596bd8a5b07d",
+    "colour_magnitude_APO_r.pdf": "bca5ba0eb415fefc8fca4daa35d8eb23c91f21d6f7c55fdb0249b51d61cd41ec",
+    "motion_response.png": "ac34dd53ae8f3d3a9144da999c3a609b56d48c6446b0bac991c358796ed6ba9a",
+    "colour_magnitude_DECam_r.pdf": "bc49c560687156ae942b100994e158a0f1ba9b3f63a23c417ef5d802a86ba1da",
+    "colour_magnitude_DECam_g.pdf": "ef44fc6325ca9d878dd5f008864cbb83d390880136e3c3fe7ed4beec7df324aa",
+    "motion_response.pdf": "6f7df74e0c5b6012517e87f83eb6988ad76f4a1bb93d9372698c81b2f7768cbd",
+    "zenith_components.png": "3004c679075d80549cdfaf25c15941da44cf6b80aa82a4e2397d388b560565de",
+    "colour_magnitude_DECam_g.png": "49d02c79eb82c57a55356a9e948e7f8535f258794830153aa08d1b94da8b8508",
+    "zenith_components.pdf": "42498df540830b657bda72df06f8d1b2052a5ccaf49d460bfb85b71ffa97b958"
+  }
+}

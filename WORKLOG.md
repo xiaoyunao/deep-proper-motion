@@ -1,3 +1,9 @@
+# 2026-12-12 · retain C0 after independent robust refits
+
+- 63078611 reused locked paired outputs. Signed lower-median field improvement 0.0992077, upper difference −0.0067186 mas/yr. All other gates passed. Keep C0, no conditional hours. Ten unknown night labels share a multiplier. Sensitivity in 63078736 gives 0.102289 using even-sample midpoints. No decision change.
+- 63078736/63078737 and 63079186 completed HLC/GPS1+, standardized sky contrasts, partial responses and figures. Verified public SHA exports, reviewed PNGs. Added factual report and linked aggregate evidence. No manuscript edits.
+- Four Slurm workers 63078966/967/972/977 completed controls for 18,110 origins. Next coalesce, verify native identities and sign one master after science readback.
+
 # 2026-12-12 · lock the challenger before independent readout
 
 - 63075197 completed 12/12 coefficient fits. Development field amplitudes (mas/yr) C0 1.5064, DCR 1.4055, static 1.5317, joint 1.5028, spatial 1.5102. Chose DCR, retained full-precision coefficient covariance and signed selection. 63075572 found 270,064 native-supported of 275,079 searchable DR3 holdouts.

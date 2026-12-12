@@ -80,7 +80,9 @@ def run(repo):
     get('v29_archive_and_seasons')
     stems+=['ground_motion_trajectories','held_ground_motion_recovery']
     files={p.name:digest(p) for k in stems for p in (out/(k+'.png'),out/(k+'.pdf'))}
-    for name,h in meta['files'].items():
+    cond=get('v29_conditions')
+    assert cond['decision']==release['decision']
+    for name,h in {**meta['files'],**cond['files']}.items():
         if digest(out/name)!=h:
             raise ValueError('Changed diagnostic panel')
         files[name]=h

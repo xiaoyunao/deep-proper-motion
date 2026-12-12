@@ -1,0 +1,27 @@
+{
+  "proposals": [
+    {
+      "route": "ground",
+      "n": 2872408,
+      "prior": 179910,
+      "extra": 179165,
+      "assigned": 359075,
+      "q": 0.125,
+      "poisson_upper_if_zero": 0.008268712701852476
+    },
+    {
+      "route": "Gaia-assisted",
+      "n": 538084,
+      "prior": 33614,
+      "extra": 101277,
+      "assigned": 134891,
+      "q": 0.25,
+      "poisson_upper_if_zero": 0.008054321952213835
+    }
+  ],
+  "origins": 18110,
+  "input_bytes": 2381992265138,
+  "calibration": "08b897e291f910b24a338e3e035b4fd1505b901eb6c81ce8cf490085e19000df",
+  "cost_sha": "62a3aa52d5d85c242c2d11492620306315035f30d4bcb412685bfc86d230bf4d",
+  "rule": "All input speeds; preserve prior controls; new hash residues 1 ground and 1,2,3 assisted; max of two 97.5% Poisson upper counts divided by q and unique actual offers, gate 0.01."
+}

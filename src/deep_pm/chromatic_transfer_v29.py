@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 from .io import read_summary,digest,save_json
-from .chromatic_pilot_v29 import pm_summary
+from .chromatic_pilot_v29 import pm_summary,strata,amplitude
 
 
 def matched_fields(f,cols):
@@ -95,6 +95,13 @@ def run(b):
     factors['major']=late.groupby(['physical_id','instrument']).size().unstack(fill_value=0).idxmax(axis=1)
     factors['early']=a.loc[early].groupby('physical_id').night.nunique()
     q=q.join(factors,on='physical_id')
+    # Sensitivity only. The signed final endpoint uses inverse weighted
+    # empirical CDF, which chooses the lower middle value at exactly 1/2.
+    # Development used pandas' midpoint median. Never overwrite the endpoint.
+    ss=strata(q)
+    sensitivity=dict(even=int((ss.groupby('stratum').size()%2==0).sum()),
+        total=ss.stratum.nunique(),midpoint=[amplitude(q,k) for k in ('base',v)],
+        frozen_lower=read_summary(root/'pm_endpoint.json')['field'])
     scope=[]
     for k,g in a.loc[a.supported].groupby('kind'):
         scope.append(dict(kind=k,n=len(g),sources=g.physical_id.nunique(),groups=g.night.nunique(),
@@ -113,7 +120,7 @@ def run(b):
             impact.append(dict(variable=name,bin=str(key),c0=pm_summary(base),trial=pm_summary(new),
                delta_abs=np.percentile(np.linalg.norm(new-base,axis=1),[50,95])))
     save_json(root/'transfer.json',dict(locked=digest(root/'decision.json'),choice=v,external=stats,
-       selected_support=scope,conditioned=impact,standardized=sky,columns=cols,sky_sources=len(q),
+       median_sensitivity=sensitivity,selected_support=scope,conditioned=impact,standardized=sky,columns=cols,sky_sources=len(q),
        definition='Final paired QSO 21–23. Each cell versus its complement. Weights=min counts, ≥3 each, sum≥30. '
        'Match on magnitude, g−i, median available NSC FWHM (missing separate), span, log2 visits, u+g share, '
        'single/multiple run and primary NSC instrument. Compare weighted means of within-stratum medians. '

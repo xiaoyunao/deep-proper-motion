@@ -3,8 +3,8 @@
 From f4aaeca on the current branch. [Task](docs/chromatic_calibration_20261212.md) and [protocol](docs/chromatic_protocol_v29.md) override earlier calibration freezes.
 
 1. Verified C0, 48 realizations, 2,570 origins and live master owners. Keep the signed visits and prospective roles.
-2. Development fixed the DCR challenger after 12 fits. Check held positions and free-motion predictions once on final identities. Keep C0 if any required guard fails.
-3. If adopted, update complete components and affected sources once. Preserve the 254,942 adopted amendments.
+2. Development fixed the DCR challenger after 12 fits. Final positions and free-motion endpoints completed. Retain C0 (0.09921 < 0.10 mas/yr).
+3. No adjustment to production calibration or reference graph. Preserve the 254,942 adopted amendments.
 4. Finish probability-weighted high-motion controls, identity closure and external comparisons on one adopted master.
 5. Deliver paper figures, facts, change manifest and budget ledger. Leave manuscript editing to ChatGPT.
 

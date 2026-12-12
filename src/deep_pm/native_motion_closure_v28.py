@@ -109,11 +109,11 @@ def run(b,parts=4):
     db.read_parquet(str(refits/"*.evidence.parquet"),union_by_name=True).create_view("trials")
     db.execute("""CREATE TEMP TABLE members AS SELECT physical_id,unnest(any_value(ids)) AS id
        FROM offers GROUP BY physical_id""")
-    db.execute("""CREATE TEMP TABLE overlaps AS SELECT DISTINCT physical_id FROM members SEMI JOIN
+    db.execute("""CREATE TEMP TABLE overlapping_offers AS SELECT DISTINCT physical_id FROM members SEMI JOIN
         (SELECT id FROM members GROUP BY 1 HAVING count(*)>1) s USING(id)""")
     outcomes=db.sql("SELECT seed,route,trial,physical_id,speed,outcome FROM trials").fetchdf()
     eligible=db.sql("""SELECT t.seed,t.route,t.trial,t.physical_id,t.speed,t.outcome FROM trials t
-        ANTI JOIN overlaps o USING(physical_id) WHERE outcome='eligible_for_global_competition'""").fetchdf()
+        ANTI JOIN overlapping_offers o USING(physical_id) WHERE outcome='eligible_for_global_competition'""").fetchdf()
     original,pre=control_gate(outcomes,eligible)
     prior_ids=set(db.sql("SELECT physical_id FROM prior.rows").fetchdf().physical_id)
     if pre!=prior_ids:
@@ -143,7 +143,7 @@ def run(b,parts=4):
     reasons=db.sql("SELECT reason,count(*) n FROM withheld_native GROUP BY ALL ORDER BY reason").fetchdf().to_dict("records")
     duplicate=db.sql("SELECT count(*) FROM native_differences").fetchone()[0]
     n_geom=db.sql("SELECT count(*) FROM inconsistent_native").fetchone()[0]
-    n_overlap=db.sql("SELECT count(*) FROM overlaps").fetchone()[0]
+    n_overlap=db.sql("SELECT count(*) FROM overlapping_offers").fetchone()[0]
     proposals=db.sql("SELECT count(DISTINCT physical_id) FROM members").fetchone()[0]
     n_shapes=db.sql("SELECT count(*) FROM rows WHERE list_contains(source_flags,'morphology_archive_disagreement')").fetchone()[0]
     db.close()

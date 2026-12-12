@@ -6,7 +6,7 @@ Execute [the integrated task](docs/next_stage_20261212.md). [Scientific rational
 - [x] Review current source modes, QSO/galaxy zero points, faint-star validation, uncertainty contributions, DCR endpoint and HPM lineage/code.
 - [x] Reclaim verified obsolete project storage; preserve current and planned transitive dependencies; measure bytes/inodes reclaimed.
 - [x] Price the complete remaining scientific stage and record the required extension beyond 45.73357421875/45.75 node-hours.
-- [ ] Complete the saved DCR denominator/PM endpoint and one supported colour/magnitude residual investigation.
+- [x] Complete the saved DCR denominator/PM endpoint and one supported colour/magnitude residual investigation.
 - [ ] Recover fast-motion trajectories across eligible coverage; integrate accepted identities and refits into the single master.
 - [ ] Provide useful temporal-information, association and pivot-epoch-position access without shrinking the broad parent.
 - [ ] Deliver updated same-master validation, selected final paper figures, lineage and dependency/resource records.

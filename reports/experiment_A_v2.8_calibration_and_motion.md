@@ -26,6 +26,8 @@
 
 SDSS r 与 DECam g 的星等斜率方向相反。SDSS r 的颜色乘 tan(z) 系数在训练与留出星系之间还出现符号变化。训练与留出星系都是延展源样本，星系上的单次测心响应不能直接确定恒星或 QSO 的位移，更不能直接换算成每年的自行偏差。[实际生产参考系残余统计](../results/summary/v28_galaxy_conditions.json)
 
+额外只检验一个 SDSS r 天顶向线性星等项。分开星系身份与物理扫描后，训练 53 个 run 的斜率为 −5.00 ± 1.78 mas/mag，独立 33 个 run 为 −1.79 ± 0.92 mas/mag。独立侧 95% 区间含零。训练与独立侧的实测星等 95% 分位都只有约 21.94，直接外推到 22–23 等还缺少星系位置证据。本轮停止这条候选修正，继续使用原生产参考及其同步抽样。[预登记的方向检验](../docs/residual_magnitude_test_v28.md) · [独立扫描结果](../results/summary/v28_magnitude_direction.json)
+
 ![独立留出星系在真实天顶方向上的星等残差密度](../figures/v28_production/held_galaxy_magnitude_residual.png)
 
 图 1。每格宽 0.2 mag、高 4 mas，颜色表示实测单曝光数。黑实线为中位数，点线为 16% 与 84% 分位，至少 30 次测量才画趋势。减去同一物理组及形态等级内的中位残差。直方图显示 ±180 mas，趋势统计保留超出图框的值。各面板共享色标。[PDF](../figures/v28_production/held_galaxy_magnitude_residual.pdf) · [分箱与分母](../figures/v28_production/mechanism_manifest.json)

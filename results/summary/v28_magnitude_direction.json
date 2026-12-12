@@ -1,0 +1,123 @@
+{
+  "result": {
+    "train": {
+      "fit": {
+        "rows": 4419,
+        "nights": 53,
+        "groups": 164,
+        "references": 3083,
+        "status": "measured",
+        "condition": 7.52006297494956,
+        "parallel": {
+          "colour_tanz": {
+            "value": 50.60620481530183,
+            "night_se": 18.442244936335324
+          },
+          "colour": {
+            "value": -50.83497439623357,
+            "night_se": 12.877807539786525
+          },
+          "mag": {
+            "value": -4.997843810637535,
+            "night_se": 1.780074597983616
+          },
+          "seeing": {
+            "value": 4.4449813904868565,
+            "night_se": 5.079338470084864
+          }
+        },
+        "perpendicular": {
+          "colour_tanz": {
+            "value": -46.94901653024463,
+            "night_se": 29.881837062771638
+          },
+          "colour": {
+            "value": 18.14345705373207,
+            "night_se": 19.157178601953486
+          },
+          "mag": {
+            "value": -1.7510325317656679,
+            "night_se": 1.7597135952518224
+          },
+          "seeing": {
+            "value": -0.9254569622521086,
+            "night_se": 8.293810360020723
+          }
+        }
+      },
+      "input_groups": 341,
+      "physical_runs": 71,
+      "observed_r_percentiles": [
+        20.054397296905517,
+        21.33176898956299,
+        21.93972778320312
+      ]
+    },
+    "independent": {
+      "fit": {
+        "rows": 4945,
+        "nights": 33,
+        "groups": 129,
+        "references": 2901,
+        "status": "measured",
+        "condition": 7.640575122997488,
+        "parallel": {
+          "colour_tanz": {
+            "value": -34.856713111792,
+            "night_se": 24.201818341985085
+          },
+          "colour": {
+            "value": 16.41214848856031,
+            "night_se": 18.638768394330736
+          },
+          "mag": {
+            "value": -1.7897333888039195,
+            "night_se": 0.9246809772781355
+          },
+          "seeing": {
+            "value": 4.756241260728772,
+            "night_se": 7.489904786165529
+          }
+        },
+        "perpendicular": {
+          "colour_tanz": {
+            "value": -45.92899659567353,
+            "night_se": 20.233079249786158
+          },
+          "colour": {
+            "value": 9.146300463629974,
+            "night_se": 16.401696798641023
+          },
+          "mag": {
+            "value": 0.3936361496058554,
+            "night_se": 1.8994094012053295
+          },
+          "seeing": {
+            "value": 5.6584135949208285,
+            "night_se": 6.643573116693595
+          }
+        }
+      },
+      "input_groups": 297,
+      "physical_runs": 61,
+      "observed_r_percentiles": [
+        20.087651443481445,
+        21.333229064941406,
+        21.94188995361328
+      ]
+    }
+  },
+  "physical_direction_supported": false,
+  "training_gates": [
+    true,
+    -1.0,
+    true
+  ],
+  "independent_gates": [
+    false,
+    -1.0,
+    true
+  ],
+  "source": "19ab0f2e24cd748b8c2e2b3515893e4178bf8975ce15fa640e7789a98bf5f830",
+  "scope": "Preregistered single-band magnitude-only displacement along the actual zenith; measurement direction tested on disjoint physical scans and disjoint galaxy identities."
+}

@@ -97,9 +97,11 @@ def run(b):
     db=duckdb.connect()
     db.execute(f"ATTACH {literal(w/'adoption/amendments.duckdb')} AS amendments (READ_ONLY)")
     lineage,previous=archived(db,w/"motion-lineage",out)
-    new=db.sql("""SELECT r.physical_id,r.ra_deg,r.dec_deg,r.fit_ids,
-               list(DISTINCT m.origin) AS origins FROM amendments.rows r JOIN amendments.member_origins m USING(physical_id)
-               WHERE sqrt(r.pm_e*r.pm_e+r.pm_n*r.pm_n)>=50 GROUP BY ALL ORDER BY md5(r.physical_id) LIMIT 2""").fetchdf()
+    new=db.sql("""WITH sample AS (SELECT physical_id,ra_deg,dec_deg,fit_ids FROM amendments.rows
+               WHERE sqrt(pm_e*pm_e+pm_n*pm_n)>=50 ORDER BY md5(physical_id) LIMIT 2),
+               origins AS (SELECT m.physical_id,list(DISTINCT m.origin ORDER BY m.origin) AS origins
+               FROM amendments.member_origins m SEMI JOIN sample USING(physical_id) GROUP BY m.physical_id)
+               SELECT s.*,o.origins FROM sample s JOIN origins o USING(physical_id) ORDER BY md5(s.physical_id)""").fetchdf()
     examples=[(r,"amended") for r in new.itertuples()]
     old=previous.loc[previous.adopted & previous.speed.ge(50) & previous.motion_significance.ge(5)].drop_duplicates("physical_id").copy()
     aliases={r[0] for r in db.sql("SELECT previous_id FROM amendments.aliases").fetchall()}

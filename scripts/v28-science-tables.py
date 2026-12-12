@@ -38,6 +38,21 @@ def render(folder):
                 raise ValueError("Inconsistent QSO denominator")
             lines.append(f"| {row['magnitude']} | {m['n']:,} | {label} | {axes(m['median'])} | {axes(m['nmad'])} | {m['radial_p68']:.2f} | {interval(m['tail'])} |")
 
+    lines += ["", "## 相同观测模式的三目录比较", "",
+              "每行三套运动使用相同的 QSO。零点和 NMAD 依次为东 / 北分量，单位 mas/yr。", "",
+              "| 源级 r | 模式 | 共同数 | 目录 | 两轴零点 | 两轴 NMAD | 二维 P68 | 尾部 |",
+              "|---|---|---:|---|---:|---:|---:|---:|"]
+    for row in data["qso"]["strata"]:
+        sample = row["strict_three"]
+        counts = {m["n"] for m in sample.values()}
+        if len(counts) != 1:
+            raise ValueError("Mode comparison requires the same spectra")
+        for label, key in (("主表", "adopted"), ("Xiao2025 地基", "xiao"), ("NSC DR2", "nsc")):
+            m = sample[key]
+            cell = (f"{axes(m['median'])} | {axes(m['nmad'])} | {m['radial_p68']:.2f} | {interval(m['tail'])}"
+                    if "median" in m else "样本不足 | — | — | —")
+            lines.append(f"| {row['magnitude']} | {row['mode']} | {m['n']:,} | {label} | {cell} |")
+
     lines += ["", "## 暗恒星外部位置与自行", "",
               "机会分母来自各自外部目录和已登记的实测覆盖。位置回接要求唯一，位移对照沿用同一选择。自行差为主表减外部目录，保留双方的测量误差。HLC 与 GPS1+ 的星等、深度和足迹各异。", "",
               "| 对照 | 外部星等 | 机会数 | 唯一回接数 | 回接率 | 位移对照 | 两轴偏差 | 两轴 NMAD | 二维 P68 | 超过 20 mas/yr |",

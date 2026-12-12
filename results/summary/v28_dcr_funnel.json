@@ -1,0 +1,196 @@
+{
+  "signed_origins": 787,
+  "signed_model_rows": 339024,
+  "parent_sha": "0f5a3c796a3cc818068f6751972352d631275f8200fb8de644114e265870ce59",
+  "reference_sha": "835e8069661436e9bc5453de371e364e5da581590602ee8c5829cd7a7d995cbc",
+  "parent_by_external_r": [
+    {
+      "sample": "GPS1+",
+      "external_r_bin": 20.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 13141,
+      "origins": 149
+    },
+    {
+      "sample": "GPS1+",
+      "external_r_bin": 21.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 13823,
+      "origins": 150
+    },
+    {
+      "sample": "GPS1+",
+      "external_r_bin": 22.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 2625,
+      "origins": 95
+    },
+    {
+      "sample": "HLC",
+      "external_r_bin": 20.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 33797,
+      "origins": 287
+    },
+    {
+      "sample": "HLC",
+      "external_r_bin": 21.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 36407,
+      "origins": 287
+    },
+    {
+      "sample": "HLC",
+      "external_r_bin": 22.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 14520,
+      "origins": 287
+    },
+    {
+      "sample": "HLC",
+      "external_r_bin": 23.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 1,
+      "origins": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r_bin": 20.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 10165,
+      "origins": 434
+    },
+    {
+      "sample": "QSO",
+      "external_r_bin": 21.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 26663,
+      "origins": 436
+    },
+    {
+      "sample": "QSO",
+      "external_r_bin": 22.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 16331,
+      "origins": 427
+    },
+    {
+      "sample": "QSO",
+      "external_r_bin": 23.0,
+      "completed_origin": true,
+      "trial_graph": true,
+      "identities": 1376,
+      "origins": 295
+    }
+  ],
+  "paired_by_source_r": [
+    {
+      "stage": "base",
+      "source_r_min": 21,
+      "rows": 78732,
+      "origins": 784,
+      "run_values": 620
+    },
+    {
+      "stage": "base",
+      "source_r_min": 22,
+      "rows": 34276,
+      "origins": 736,
+      "run_values": 558
+    },
+    {
+      "stage": "candidate",
+      "source_r_min": 21,
+      "rows": 78732,
+      "origins": 784,
+      "run_values": 620
+    },
+    {
+      "stage": "candidate",
+      "source_r_min": 22,
+      "rows": 34276,
+      "origins": 736,
+      "run_values": 558
+    },
+    {
+      "stage": "paired",
+      "source_r_min": 21,
+      "rows": 78732,
+      "origins": 784,
+      "run_values": 620
+    },
+    {
+      "stage": "paired",
+      "source_r_min": 22,
+      "rows": 34276,
+      "origins": 736,
+      "run_values": 558
+    },
+    {
+      "stage": "joint",
+      "source_r_min": 21,
+      "rows": 78651,
+      "origins": 784,
+      "run_values": 555
+    },
+    {
+      "stage": "joint",
+      "source_r_min": 22,
+      "rows": 34240,
+      "origins": 736,
+      "run_values": 526
+    },
+    {
+      "stage": "chromatic",
+      "source_r_min": 21,
+      "rows": 69965,
+      "origins": 780,
+      "run_values": 547
+    },
+    {
+      "stage": "chromatic",
+      "source_r_min": 22,
+      "rows": 26800,
+      "origins": 725,
+      "run_values": 516
+    },
+    {
+      "stage": "QSO",
+      "source_r_min": 21,
+      "rows": 23866,
+      "origins": 437,
+      "run_values": 504
+    },
+    {
+      "stage": "QSO",
+      "source_r_min": 22,
+      "rows": 15245,
+      "origins": 426,
+      "run_values": 490
+    },
+    {
+      "stage": "held_run",
+      "source_r_min": 21,
+      "rows": 5142,
+      "origins": 263,
+      "run_values": 105
+    },
+    {
+      "stage": "held_run",
+      "source_r_min": 22,
+      "rows": 3367,
+      "origins": 258,
+      "run_values": 99
+    }
+  ]
+}

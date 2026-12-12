@@ -1,3 +1,9 @@
+# 2026-12-12 · complete production-derived extraction
+
+- Slurm 63074532 completed all 2,570 origins, 392,199 source claims before final owner check. 63075242 propagated DR3 five-parameter covariance to 144,462 TT positions of 7,200 bright stars. Three checked aggregate JSONs retrieved by scripts/v29-collect.py.
+- Training and reserved final reader use a success dependency. Implemented the control extension, native opportunity and versioned closure/readback in chromatic_*_v29, with optional controls on the existing corridor and route-specific probabilities in control_gate. Existing fits and 1/16 control evidence remain fixed. No control expansion before a calibration decision.
+- Checked with py_compile and local synthetic motion/closure tests. Production-side motion acceptance, verification and paper panels still require real Slurm receipts.
+
 # 2026-12-12 · signed chromatic sample and galaxy projection
 
 - Inventory 63074227 cancelled pending, no charge. Debug 63074462 verified C0, original release and 48 synchronized draws. Sample 63074532 registered 2,570 origins. DR3 bright comparison 63075242 uses the full covariance from the existing FITS mirror.

@@ -83,6 +83,11 @@ def search(entry):
     name=entry["core"]
     src=Path(entry["source"])
     binding=dict(signature,acquisition=entry["source_receipt_sha256"])
+    extra=entry.get("_extra_controls",False)
+    if extra:
+        if "_output_dir" not in entry or folder==base/"v2.8/search":
+            raise ValueError("Use an independent control directory")
+        binding.update(control_extension="frozen-v29",plan=entry["_control_plan"])
     filename=entry.get("_fragment_index",name)
     if "_fragment" in entry:
         binding.update(fragment=entry["_fragment_sha"],index=filename)
@@ -114,6 +119,9 @@ def search(entry):
     if gaia is not None and len(gaia):
         gaia["origin"]=name
         seeds=pd.concat([seeds,gaia[SEEDS]],ignore_index=True)
+    if extra:
+        from .chromatic_motion_v29 import extra_mask
+        seeds=seeds.loc[extra_mask(seeds.physical_id,seeds["mode"])].reset_index(drop=True)
     counts=Counter()
     counts.update({"ground_in_corridor_box":len(local),"gaia_catalog_available":int(gaia is not None)})
     pieces=[]
@@ -168,7 +176,9 @@ def search(entry):
                         # The incoherent control changes direction with epoch.
                         for label,off in [("actual",(0,0)),("shifted",(12000,0)),
                                           ("incoherent",(12000*(-1)**int(yr),12000*(-1)**(int(yr)//2)))]:
-                            sm=np.arange(len(seeds)) if label=="actual" else np.flatnonzero(
+                            if extra and label=="actual":
+                                continue
+                            sm=np.arange(len(seeds)) if extra or label=="actual" else np.flatnonzero(
                                 pd.util.hash_pandas_object(seeds.physical_id,index=False).to_numpy()%16==0)
                             if not len(sm):
                                 continue

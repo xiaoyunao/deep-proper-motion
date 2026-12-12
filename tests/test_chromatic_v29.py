@@ -53,3 +53,34 @@ def test_ragged_weighted_projection():
     for code in (a,b):
         for y in u.T:
             assert np.max(abs(np.bincount(code,y*w)))<3.e-5
+
+def test_actual_inclusion_and_original_holdout():
+    from deep_pm.chromatic_motion_v29 import INCLUSION, extra_mask
+    from deep_pm.motion_adoption_v28 import control_gate
+    seeds=pd.Series(['s'+str(i) for i in range(5000)])
+    rank=pd.util.hash_pandas_object(seeds,index=False).to_numpy()%16
+    for k,n in [('gaia_seed',4),('nsc',2),('gaia_holdout',1)]:
+        np.testing.assert_array_equal(extra_mask(seeds,pd.Series([k]*len(seeds))),(rank>0)&(rank<n))
+    f=pd.DataFrame(dict(route='ground',trial='actual',outcome='eligible_for_global_competition',
+                        speed=350.,physical_id=seeds[:3569],seed=seeds[:3569]))
+    assert not control_gate(f,f)[1]
+    record,accepted=control_gate(f,f,INCLUSION)
+    assert len(accepted)==3569
+    assert abs(record[2]['conditional_false_fraction_upper']-.00827)<.00001
+
+def test_reproduces_motion_and_perturbs_epochs():
+    from deep_pm import chromatic_pilot_v29 as cp
+    f=example().iloc[:9].copy()
+    for k,v in dict(component=0,gi0=0,role='final',sample='QSO',refmag=21.,test_group=False,
+             test_sky=False,span_years=10.,origin='x',reference_model_sha='a',ra_deg=90.,dec_deg=20.,
+             observation_time=51000+np.arange(9)*400,cx=0.,cy=0.,pm_e=0.,pm_n=0.,
+             magnitude_error_median=.1,var_ri=.01,var_gi=.01,cov_ri_gi=.002).items():
+        f[k]=v
+    refs=[((90.,20.),None,None,np.zeros((1,48,2)),None,'a')]
+    variant=dict(terms=[('DECam/g','dcr')],coefficient=[5.])
+    variant.update(reference_shift=np.zeros((48,1)),noise=np.zeros((48,1)))
+    delta=design(f,variant['terms'])@variant['coefficient']
+    cp.FIT=f,None,refs,{'dcr':variant},dict(dcr=delta,colour=delta,mag=delta),design(f,variant['terms']),True
+    result=cp.refit_block([(0,np.arange(9))])[0]
+    assert result['discrepancy']==0 and result['se_e']>0 and result['dcr_linear_error']<.001
+    cp.FIT=None

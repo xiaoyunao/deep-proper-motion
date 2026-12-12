@@ -42,7 +42,7 @@ def conflict_selection(offers):
     return examples,rejected
 
 
-def control_gate(outcomes,ok):
+def control_gate(outcomes,ok,inclusion=None):
     audit=[]
     keep=set()
     for flavor,group in outcomes.groupby(outcomes.route.eq("gaia_seed").map({True:"Gaia-assisted",False:"ground"})):
@@ -55,10 +55,13 @@ def control_gate(outcomes,ok):
             for label in ("shifted","incoherent"):
                 controls=group.loc[group.trial.eq(label)&group.outcome.eq("control_pass")&group.speed.ge(lo)&group.speed.lt(hi)]
                 counts[label]=controls.seed.nunique()
-            upper=16*max(.5*chi2.ppf(.975,2*(k+1)) for k in counts.values())/n if n else None
+            probability=1/16 if inclusion is None else inclusion[flavor]
+            if not 0<probability<=1:
+                raise ValueError("Invalid control sampling probability")
+            upper=(1/probability)*max(.5*chi2.ppf(.975,2*(k+1)) for k in counts.values())/n if n else None
             accepted=upper is not None and upper<=.01
             if accepted: keep.update(candidate.physical_id)
-            audit.append(dict(route=flavor,speed_min=lo,candidates=n,controls=counts,
+            audit.append(dict(route=flavor,speed_min=lo,candidates=n,controls=counts,inclusion=probability,
                   conditional_false_fraction_upper=None if upper is None else min(1.,float(upper)),adopt=accepted))
     return audit,keep
 

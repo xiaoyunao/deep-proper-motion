@@ -1,3 +1,9 @@
+# 2026-12-12 · signed chromatic sample and galaxy projection
+
+- Inventory 63074227 cancelled pending, no charge. Debug 63074462 verified C0, original release and 48 synchronized draws. Sample 63074532 registered 2,570 origins. DR3 bright comparison 63075242 uses the full covariance from the existing FITS mirror.
+- chromatic_visits/model/galaxies/pilot/endpoints/decision/stars_v29 and tests. First galaxy projection (63074804) still moved by 3.09 at iteration limit. Preserved it and solved the normalized group Schur system (63075162). Maximum normalized correction below 1e-6, rank 11 on 481,468 repeat visits from 14,499 galaxies.
+- py_compile and four targeted pytest checks passed. Training 63075197 depends on complete signed sample. Next check production reproduction before independent endpoints and motion controls.
+
 # 2026-12-12 · reopen joint chromatic calibration
 
 - Synced c0f5c88, preserved manuscript. New user task supersedes the colour freeze. Updated AGENTS, PLAN and docs/current_task, archived task and registered protocol.

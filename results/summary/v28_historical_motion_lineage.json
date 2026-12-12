@@ -1,0 +1,72 @@
+{
+  "master": "c289913875f98d817beed7b4027e1857f85e322f5903841426e228f7efb6178b",
+  "candidates": 2515,
+  "unique_requested_detections": 33307,
+  "distinct_adopted": 2207,
+  "speed_bins": [
+    {
+      "speed_lower": 0,
+      "n": 2128,
+      "conditional_mahalanobis_ge5": 167
+    },
+    {
+      "speed_lower": 50,
+      "n": 30,
+      "conditional_mahalanobis_ge5": 23
+    },
+    {
+      "speed_lower": 100,
+      "n": 33,
+      "conditional_mahalanobis_ge5": 30
+    },
+    {
+      "speed_lower": 300,
+      "n": 14,
+      "conditional_mahalanobis_ge5": 14
+    },
+    {
+      "speed_lower": 1000,
+      "n": 0,
+      "conditional_mahalanobis_ge5": 0
+    }
+  ],
+  "nulls": 2,
+  "outcomes": [
+    {
+      "route": "challenge",
+      "outcome": "exact",
+      "n": 301
+    },
+    {
+      "route": "challenge",
+      "outcome": "exact_null",
+      "n": 2
+    },
+    {
+      "route": "challenge",
+      "outcome": "merged",
+      "n": 16
+    },
+    {
+      "route": "challenge",
+      "outcome": "unowned",
+      "n": 245
+    },
+    {
+      "route": "ordinary",
+      "outcome": "exact",
+      "n": 955
+    },
+    {
+      "route": "ordinary",
+      "outcome": "merged",
+      "n": 933
+    },
+    {
+      "route": "ordinary",
+      "outcome": "unowned",
+      "n": 63
+    }
+  ],
+  "scope": "Actual detection overlap with signed master. Measured speed and conditional two-axis significance refer to distinct adopted sources."
+}

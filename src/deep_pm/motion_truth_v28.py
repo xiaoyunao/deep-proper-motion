@@ -39,6 +39,14 @@ def run(b):
     density={(int(a),int(d)):n/(180/np.pi*(np.sin(np.deg2rad(d+1))-np.sin(np.deg2rad(d)))) for a,d,n,_ in sky}
     opp["density"]=[density.get((int(np.floor(a))%360,int(np.floor(d))),np.nan) for a,d in zip(opp.ra_deg,opp.dec_deg)]
     eligible=(opp.years>=3)&opp.surveys.eq(2)
+    columns=b/"v2.7/main-production/closure/science-readback"
+    files=[columns/("%d.parquet"%i) for i in range(32)]
+    for part in files:
+        if digest(part)!=read_summary(part.with_suffix(".json"))["sha256"]:
+            raise ValueError("Changed ground validation source")
+    db.read_parquet([str(p) for p in files]).create_view("all_ground_states")
+    db.execute("""CREATE TEMP TABLE ground_states AS SELECT physical_id,pm_e,pm_n FROM all_ground_states
+        SEMI JOIN (SELECT DISTINCT o.physical_id FROM e.owners o SEMI JOIN ground_hits h USING(id)) k USING(physical_id)""")
     results=[]
     all_matches=[]
     for stage in ("old","adopted"):
@@ -56,7 +64,7 @@ def run(b):
                SELECT b.seed,b.ground_id,b.hits,b.surveys,b.years,b.second,
                  CASE WHEN n.physical_id IS NOT NULL THEN n.pm_e ELSE p.pm_e END AS measured_e,
                  CASE WHEN n.physical_id IS NOT NULL THEN n.pm_n ELSE p.pm_n END AS measured_n
-               FROM best b LEFT JOIN old.picked p ON p.key_id=b.old_key AND p.physical_id=b.ground_id
+               FROM best b LEFT JOIN ground_states p ON p.physical_id=b.ground_id
                LEFT JOIN new.rows n ON n.physical_id=b.ground_id WHERE b.rank=1"""
         if stage=="old":
             sql=sql.replace("CASE WHEN n.physical_id IS NOT NULL THEN n.pm_e ELSE p.pm_e END","p.pm_e").replace(

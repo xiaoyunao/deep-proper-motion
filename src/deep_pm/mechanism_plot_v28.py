@@ -36,7 +36,7 @@ def run(source,out):
         fig.colorbar(pc,ax=axes.ravel().tolist(),label="Held galaxy visits per bin",aspect=35,shrink=.82,pad=.02)
         save(fig,out,"held_galaxy_magnitude_residual")
     save_json(out/"mechanism_manifest.json",dict(source_sha=digest(source),minimum_quantile_count=30,
-        pixels_per_bin=[float(xe[1]-xe[0]),float(ye[1]-ye[0])],panels=[{k:r[k] for k in ("kind","visits","plotted","references","groups")} for r in rows],
+        bin_widths=dict(observed_magnitude_mag=float(xe[1]-xe[0]),zenith_residual_mas=float(ye[1]-ye[0])),panels=[{k:r[k] for k in ("kind","visits","plotted","references","groups")} for r in rows],
         products={k:digest(out/k) for k in ("held_galaxy_magnitude_residual.pdf","held_galaxy_magnitude_residual.png")}))
 
 

@@ -1,10 +1,6 @@
 {
   "source_sha": "ff09215e8df13f3c357cde7e86fb72d68b96b04b83a3cd588cd8cf95665cc903",
   "minimum_quantile_count": 30,
-  "pixels_per_bin": [
-    0.1999999999999993,
-    4.0
-  ],
   "panels": [
     {
       "kind": "APO/r",
@@ -38,5 +34,9 @@
   "products": {
     "held_galaxy_magnitude_residual.pdf": "3189e1f0c4c14b18bec29db13e0882dcc30705c9cb4d56880b60197d7c9b3562",
     "held_galaxy_magnitude_residual.png": "5cc28411bea9f7c3b34da379d9cc3628d16b9d1beddf90290f0b988d29f40c2a"
+  },
+  "bin_widths": {
+    "observed_magnitude_mag": 0.1999999999999993,
+    "zenith_residual_mas": 4.0
   }
 }

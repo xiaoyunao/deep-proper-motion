@@ -1,5 +1,7 @@
 # Current task — 2026-12-12
 
+**2026-12-12 execution status.** Verified cleanup recovered 617.17 GiB. The current master, 18,110 signed origins, independent validation pairs, four reference components and saved DCR/HPM files remain available. The 188-parent ledger reconciles to 45.73357421875 billed CPU node-hours. A single extension of up to 48.0 hours has been requested, including 24.0 conditional on independent calibration adoption. [Storage evidence and complete resource plan](../reports/v28_storage_and_resource_plan.md).
+
 ## Completed science anchor
 
 The completed v2.7 science release is b0ea1fc5f9ba93094310e4bc66386bb797c091de on experiment-a-v2.7-unified-main. It contains 903,202,532 master rows, 518,854,970 finite PMs, complete evaluation over the registered footprint, and 12 paper figure groups. The adopted model is the quality-corrected achromatic base with the user's accepted reference-galaxy selection.

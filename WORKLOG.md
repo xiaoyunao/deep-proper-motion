@@ -1,3 +1,9 @@
+## 2026-12-12 · 全域运动与颜色阶段：存储清理和计费核对
+
+- 从 fb403b7 快进，核对发布指针、归属签名、DuckDB 视图、参考及抽样、外部验证和 DCR/HPM 实际路径。用 `squeue`、`sacct -X`、`lfs quota` 和文件元数据核实终态及用量。14 个经验证的单链接旧文件已删除，回收 617.17 GiB，受保护元数据前后相同。
+- 消费端 HPM 文件有 564 行、成员字段和匹配回执；旧 label-only 文件为零行。已准备只读 DCR 分母审计，通过合成样本丢失暗档及配对不一致的回归。源级真实端点待计算。
+- 188 个父分配实际 45.733574/45.75 小时。本轮清理新增零计费。常规 24 小时、独立验证通过时另 24 小时已一次核价并请求授权。等待授权后提交 DCR 与运动先导，保留成功分片直至最终交付。[资源和清理记录](reports/v28_storage_and_resource_plan.md)
+
 ## 2026-12-12 — Scientific review and integrated next-stage handoff
 
 Reviewed the completed v2.7 science head b0ea1fc5f9ba93094310e4bc66386bb797c091de: final release/closure/science/area/resource receipts, production and final-DCR implementation, target policy, method/schema, existing motion evidence and paper figures. Added a systematic scientific review, implemented correction/sample inventory, complete execution task and assistant-owned paper plan.

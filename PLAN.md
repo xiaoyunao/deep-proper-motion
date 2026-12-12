@@ -4,12 +4,14 @@ Execute [the integrated task](docs/next_stage_20261212.md). [Scientific rational
 
 - [x] Complete and independently read back the v2.7 registered-footprint main catalogue and scientific figures.
 - [x] Review current source modes, QSO/galaxy zero points, faint-star validation, uncertainty contributions, DCR endpoint and HPM lineage/code.
-- [ ] Reclaim verified obsolete project storage; preserve current and planned transitive dependencies; measure bytes/inodes reclaimed.
-- [ ] Price the complete remaining scientific stage and record the required extension beyond 45.73357421875/45.75 node-hours.
+- [x] Reclaim verified obsolete project storage; preserve current and planned transitive dependencies; measure bytes/inodes reclaimed.
+- [x] Price the complete remaining scientific stage and record the required extension beyond 45.73357421875/45.75 node-hours.
 - [ ] Complete the saved DCR denominator/PM endpoint and one supported colour/magnitude residual investigation.
 - [ ] Recover fast-motion trajectories across eligible coverage; integrate accepted identities and refits into the single master.
 - [ ] Provide useful temporal-information, association and pivot-epoch-position access without shrinking the broad parent.
 - [ ] Deliver updated same-master validation, selected final paper figures, lineage and dependency/resource records.
+
+Storage and billing milestone: 617.17 GiB reclaimed. The +48.0 node-hour extension is pending, with 24.0 conditional on adopting changed calibration. See [the priced stage and verified preflight](reports/v28_storage_and_resource_plan.md).
 
 Manuscript preparation can begin now under the assistant's [paper plan](docs/paper_plan_20261212.md). Codex is responsible for processing, plots and factual evidence.
 

@@ -1,0 +1,80 @@
+{
+  "science_anchor": "b0ea1fc",
+  "task_anchor": "fb403b7",
+  "stage": "pre-allocation storage and resource reconciliation",
+  "deleted": {
+    "regular_files": 14,
+    "allocated_bytes": 662686519296,
+    "logical_bytes": 662686260720,
+    "by_purpose": [
+      [
+        "Cancelled 63006528 DuckDB spill",
+        10,
+        655067435008
+      ],
+      [
+        "Superseded temporary stellar-position projection",
+        1,
+        5534662656
+      ],
+      [
+        "Superseded 439-origin index",
+        1,
+        2082488320
+      ],
+      [
+        "Abandoned unsealed index and WAL",
+        2,
+        1933312
+      ]
+    ]
+  },
+  "private_receipts": {
+    "protected_manifest_sha256": "41876f97f7dfe8b594049e7810c030c1d648c5f655d40a8615d1bde85a17ccd5",
+    "deletion_plan_sha256": "53ec43c1af29d827b4265c35f60c95597a0fee6857211056840c43a5cb07b6d8"
+  },
+  "pscratch_quota": {
+    "unit": "KiB",
+    "soft_limit": 21474836480,
+    "before": 20719899324,
+    "settled_snapshot_after": 20072746176,
+    "inodes_soft_limit": 10000000,
+    "inodes_before": 8646497,
+    "inodes_after": 8646490,
+    "scope": "Account-wide Lustre samples include unrelated work and audit receipts. Deletion accounting uses file st_blocks."
+  },
+  "catalogue": {
+    "signed_origin_names": 18110,
+    "source_ledger_receipt_files": 54330,
+    "reference_components": 4,
+    "synchronized_draws_per_component": 48,
+    "registered_dcr_origins": 787,
+    "signed_dcr_origins": 771,
+    "ground_motion_consumer_parquet_rows": 564,
+    "ground_motion_consumer_parquet_sha256": "d8d54f529700c9f86ebd2dd99e86534695a1a7da753e689251d0a7f7116ac568",
+    "legacy_label_only_rows": 0,
+    "producer_named_directory_present": false,
+    "integrity": "Same pre/post metadata and reference/receipt bindings. No new all-row or all-byte master read."
+  },
+  "settled": {
+    "parents": 188,
+    "v26_billing_seconds": 17794270,
+    "v27_billing_seconds": 24353792,
+    "billing_units_per_node": 256,
+    "charged_node_hours": 45.73357421875,
+    "ceiling": 45.75,
+    "new_charge": 0
+  },
+  "requested_not_authorized": {
+    "dcr_and_transfer": 3,
+    "hpm_search_and_controls": 12,
+    "competition_refits": 4,
+    "final_closure_science_release": 5,
+    "only_if_calibration_changes": {
+      "reference_with_draws": 6,
+      "affected_source_replay": 18
+    },
+    "extension": 48,
+    "cumulative_ceiling_if_approved": 93.75
+  }
+}

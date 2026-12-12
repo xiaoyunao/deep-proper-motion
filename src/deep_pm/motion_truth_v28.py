@@ -77,7 +77,8 @@ def run(b):
         f["recovered"]=f.opportunity & f.hits.ge(.8*f.possible_hits) & f.hits.gt(f.second.fillna(0)) & f.surveys_found.eq(2)&f.years_found.ge(3)&(f.pm_difference<=np.maximum(10.,.15*f.speed))
         f["stage"]=stage
         f["density_bin"]=pd.cut(f.density,[0,30000,60000,100000,np.inf],right=False)
-        all_matches.append(f)
+        all_matches.append(f.copy())
+        all_matches[-1]["density_bin"]=f["density_bin"].astype("string")
         f["speed_bin"]=pd.cut(f.speed,[50,100,300,1000,2000.0001],right=False)
         f["G_bin"]=pd.cut(f.phot_g_mean_mag,[-100,16,18,20],right=False)
         f["span_bin"]=pd.cut(f.span,[0,5,10,15,20,np.inf],right=False)

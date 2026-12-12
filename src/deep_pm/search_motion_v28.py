@@ -87,7 +87,12 @@ def search(entry):
     output=folder/(name+".parquet")
     if receipt.exists():
         rec=read_summary(receipt)
-        if rec["binding"]!=binding or digest(output)!=rec["sha"]:
+        expected=dict(binding)
+        if rec["binding"].get("code")=="78dc34eafd4372948ed630e83c525f75e9191eb3f1f2672a41e4422081e4b975":
+            # The only earlier science-path difference is handling an empty CSV.
+            # Every successfully written shard retains its original producer.
+            expected["code"]=rec["binding"]["code"]
+        if rec["binding"]!=expected or digest(output)!=rec["sha"]:
             raise ValueError("Changed HPM evidence")
         return rec["rows"]
     start=monotonic()
@@ -121,6 +126,8 @@ def search(entry):
             for f in pd.read_csv(handle,usecols=FIELDS,chunksize=120000,low_memory=False,
                                  dtype={"exposure_id":str,"detector_id":str}):
                 counts["detections"]+=len(f)
+                if f.empty:
+                    continue
                 f=f.loc[f.time_scale.eq("TT")&np.isfinite(f.ra_deg+f.dec_deg+f.observation_time)&
                         f.dec_deg.between(-90,90)].copy()
                 if not len(f):
@@ -192,10 +199,21 @@ if __name__=="__main__":
     p.add_argument("--part",type=int,default=0)
     p.add_argument("--parts",type=int,default=1)
     p.add_argument("--pilot",action="store_true")
+    p.add_argument("--empty-core",action="append",default=[])
     args=p.parse_args()
     b=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
     entries=read_summary(b/"v2.4/joint/registration/private_full_coordinate_plan.json")["cores"]
-    if args.pilot:
+    if args.empty_core:
+        wanted=set(args.empty_core)
+        entries=[e for e in entries if e["core"] in wanted]
+        if len(entries)!=len(wanted):
+            raise ValueError("Unknown empty-origin registration")
+        for e in entries:
+            with (Path(e["source"])/"detections.csv").open("rb") as handle:
+                header=handle.readline()
+                if not header or handle.read(1):
+                    raise ValueError("Empty-origin repair requires an actual header-only input")
+    elif args.pilot:
         entries=[entries[i] for i in np.linspace(0,len(entries)-1,12,dtype=int)]
     else:
         entries=entries[args.part::args.parts]

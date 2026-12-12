@@ -1,6 +1,6 @@
 # Current task — 2026-12-12
 
-**2026-12-12 execution status.** Verified cleanup recovered 617.17 GiB. The current master, 18,110 signed origins, independent validation pairs, four reference components and saved DCR/HPM files remain available. The 188-parent ledger reconciles to 45.73357421875 billed CPU node-hours. A single extension of up to 48.0 hours has been requested, including 24.0 conditional on independent calibration adoption. [Storage evidence and complete resource plan](../reports/v28_storage_and_resource_plan.md).
+**2026-12-12 execution status.** Verified cleanup recovered 617.17 GiB. The current master, 18,110 signed origins, independent validation pairs, four reference components and saved DCR/HPM files remain available. The 188-parent ledger reconciles to 45.73357421875 billed CPU node-hours. A single extension of up to 48.0 hours was approved, including 24.0 conditional on independent calibration adoption. [Storage evidence and complete resource plan](../reports/v28_storage_and_resource_plan.md).
 
 ## Completed science anchor
 

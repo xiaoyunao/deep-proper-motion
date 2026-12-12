@@ -1,6 +1,6 @@
 ## 2026-12-12 · Completed catalogue reviewed; motion and chromatic closure next
 
-**2026-12-12 execution status.** Verified cleanup recovered 617.17 GiB. The current master, 18,110 signed origins, independent validation pairs, four reference components and saved DCR/HPM files remain available. The 188-parent ledger reconciles to 45.73357421875 billed CPU node-hours. A single extension of up to 48.0 hours has been requested, including 24.0 conditional on independent calibration adoption. [Storage evidence and complete resource plan](reports/v28_storage_and_resource_plan.md).
+**2026-12-12 execution status.** Verified cleanup recovered 617.17 GiB. The current master, 18,110 signed origins, independent validation pairs, four reference components and saved DCR/HPM files remain available. The 188-parent ledger reconciles to 45.73357421875 billed CPU node-hours. A single extension of up to 48.0 hours was approved, including 24.0 conditional on independent calibration adoption. [Storage evidence and complete resource plan](reports/v28_storage_and_resource_plan.md).
 
 Science anchor b0ea1fc5f9ba93094310e4bc66386bb797c091de delivers 903,202,532 main rows and 518,854,970 finite PMs over all 18,110 registered origins. Joint multi-epoch strict-QSO P68 improves over Xiao2025 by 8.5%, 14.5% and 10.3% at source r=21–22, 22–23 and 23–23.5. The faint joint QSO north zero point remains approximately −0.6 to −0.7 mas/yr. Full supported held-galaxy maps and mode-dependent variance results are complete.
 

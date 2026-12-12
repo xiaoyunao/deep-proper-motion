@@ -11,7 +11,7 @@ Execute [the integrated task](docs/next_stage_20261212.md). [Scientific rational
 - [ ] Provide useful temporal-information, association and pivot-epoch-position access without shrinking the broad parent.
 - [ ] Deliver updated same-master validation, selected final paper figures, lineage and dependency/resource records.
 
-Storage and billing milestone: 617.17 GiB reclaimed. The +48.0 node-hour extension is pending, with 24.0 conditional on adopting changed calibration. See [the priced stage and verified preflight](reports/v28_storage_and_resource_plan.md).
+Storage and billing milestone: 617.17 GiB reclaimed. The +48.0 node-hour extension was approved, with 24.0 conditional on adopting changed calibration. See [the priced stage and verified preflight](reports/v28_storage_and_resource_plan.md).
 
 Manuscript preparation can begin now under the assistant's [paper plan](docs/paper_plan_20261212.md). Codex is responsible for processing, plots and factual evidence.
 

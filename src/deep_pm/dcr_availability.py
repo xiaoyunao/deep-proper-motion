@@ -39,8 +39,9 @@ def fit_funnel(rows):
     return records
 
 
-def run(base, output):
-    folder = base / "v2.7/main-production/dcr"
+def run(base, output, folder=None):
+    if folder is None:
+        folder = base / "v2.7/main-production/dcr"
     parent = folder / "private_fresh_parent.parquet"
     seal = read_summary(parent.with_suffix(".json"))
     if digest(parent) != seal["sha"]:

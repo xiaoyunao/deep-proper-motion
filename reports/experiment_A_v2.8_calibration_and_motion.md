@@ -26,6 +26,10 @@
 
 SDSS r 与 DECam g 的星等斜率方向相反。SDSS r 的颜色乘 tan(z) 系数在训练与留出星系之间还出现符号变化。训练与留出星系都是延展源样本，星系上的单次测心响应不能直接确定恒星或 QSO 的位移，更不能直接换算成每年的自行偏差。[实际生产参考系残余统计](../results/summary/v28_galaxy_conditions.json)
 
+![独立留出星系在真实天顶方向上的星等残差密度](../figures/v28_production/held_galaxy_magnitude_residual.png)
+
+图 1。每格宽 0.2 mag、高 4 mas，颜色表示实测单曝光数。黑实线为中位数，点线为 16% 与 84% 分位，至少 30 次测量才画趋势。减去同一物理组及形态等级内的中位残差。直方图显示 ±180 mas，趋势统计保留超出图框的值。各面板共享色标。[PDF](../figures/v28_production/held_galaxy_magnitude_residual.pdf) · [分箱与分母](../figures/v28_production/mechanism_manifest.json)
+
 ## 高自行范围与当前产物
 
 18,110 个来源块的原主表成员产生 2,872,408 个地基轨迹提案。每个提案有至少 0.8 年时基及速度、显著性和独立观测要求。12 个实际分块完成了缓冲邻区、同历元预测和负对照检索。成员竞争、原生坏标志、独立年预测和唯一归属共同决定可收入的源。提案数只用于说明本阶段的检索分母。[运动验收定义](../docs/motion_acceptance_v28.md)

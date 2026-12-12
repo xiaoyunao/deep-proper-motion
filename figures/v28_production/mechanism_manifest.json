@@ -1,0 +1,42 @@
+{
+  "source_sha": "ff09215e8df13f3c357cde7e86fb72d68b96b04b83a3cd588cd8cf95665cc903",
+  "minimum_quantile_count": 30,
+  "pixels_per_bin": [
+    0.1999999999999993,
+    4.0
+  ],
+  "panels": [
+    {
+      "kind": "APO/r",
+      "visits": 8877,
+      "plotted": 8122,
+      "references": 4183,
+      "groups": 295
+    },
+    {
+      "kind": "DECam/g",
+      "visits": 6955,
+      "plotted": 6661,
+      "references": 2857,
+      "groups": 457
+    },
+    {
+      "kind": "DECam/r",
+      "visits": 13608,
+      "plotted": 13222,
+      "references": 4485,
+      "groups": 767
+    },
+    {
+      "kind": "DECam/i",
+      "visits": 11426,
+      "plotted": 11043,
+      "references": 2568,
+      "groups": 629
+    }
+  ],
+  "products": {
+    "held_galaxy_magnitude_residual.pdf": "3189e1f0c4c14b18bec29db13e0882dcc30705c9cb4d56880b60197d7c9b3562",
+    "held_galaxy_magnitude_residual.png": "5cc28411bea9f7c3b34da379d9cc3628d16b9d1beddf90290f0b988d29f40c2a"
+  }
+}

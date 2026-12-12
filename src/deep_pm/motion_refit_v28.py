@@ -123,7 +123,7 @@ def assess(base,f,sdss,context,policy,seal):
           lineage=["motion:"+str(seed),"route:"+route]+["previous:"+str(v) for v in aliases],
           native_flag_words=flags.tolist(),source_flags=tags,
           has_neighbour_competition=bool(shared.any()),bands=sorted(set(f.band.iloc[vi])),
-          instruments=sorted(set(f.instrument.iloc[vi])),nsc_span_years=float(np.ptp(t[late])),
+          instruments=sorted(set(f.instrument.where(~f.survey.eq("SDSS"),"APO").fillna("unknown").iloc[vi])),nsc_span_years=float(np.ptp(t[late])),
           r=mag,reference_epoch=2015.5,policy_sha=policy,adopted_model_sha=context[3],
           source_checkpoint_sha=seal,chromatic_support="base",**phot)
     return dict(record,outcome="eligible_for_global_competition",physical_id=key),state

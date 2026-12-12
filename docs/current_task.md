@@ -1,3 +1,7 @@
+# Active task · v2.9
+
+Follow [the user task](chromatic_calibration_20261212.md) and [registered comparisons](chromatic_protocol_v29.md). The remaining v2.8 scope below applies except where superseded by this task.
+
 # Current task — v2.8 publication completion
 
 ## Completed scientific result

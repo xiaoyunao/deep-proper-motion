@@ -1,3 +1,7 @@
+## Active priority 2026-12-12 · production C0 chromatic calibration
+
+User [integrated task](docs/chromatic_calibration_20261212.md) supersedes the earlier freeze on chromatic calibration and all older priority headings. Keep accepted references, master selection and adopted motion identities. Complete paired selection and independent evaluation before any global update or expanded motion controls. Preserve the paper draft unchanged.
+
 # 科研与执行约束
 
 科学问题 → 可检验假设 → 最小真实数据实验 → 结果判断 → 调整研究路线。每项改动说明瓶颈、指标、验收和无效时停止/调整；保存正负结果、失败回执、参数、版本与决定。代码跑通/源变多本身不是科学进展。

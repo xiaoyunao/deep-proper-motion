@@ -1,3 +1,13 @@
+# v2.9 · one adopted calibration and master
+
+From f4aaeca on the current branch. [Task](docs/chromatic_calibration_20261212.md) and [protocol](docs/chromatic_protocol_v29.md) override earlier calibration freezes.
+
+1. Verify C0, inventory support and extract shared member data.
+2. Fit and select using development only. Check held positions and free-motion predictions once on final identities. Keep C0 if any required guard fails.
+3. If adopted, update complete components and affected sources once. Preserve the 254,942 adopted amendments.
+4. Finish probability-weighted high-motion controls, identity closure and external comparisons on one adopted master.
+5. Deliver paper figures, facts, change manifest and budget ledger. Leave manuscript editing to ChatGPT.
+
 # Current plan — publication completion
 
 The current science anchor is **f4aaecac9132249feac98791d3d1bb8593521cc4**. The unified motion catalogue, 254,942 adopted amendments, full DCR endpoint and same-master science readout are complete. Adopted calibration remains C0.

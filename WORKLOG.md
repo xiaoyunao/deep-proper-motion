@@ -1,3 +1,8 @@
+# 2026-12-12 · reopen joint chromatic calibration
+
+- Synced c0f5c88, preserved manuscript. New user task supersedes the colour freeze. Updated AGENTS, PLAN and docs/current_task, archived task and registered protocol.
+- Checked parent sacct, ledger and quota. 81 allocations, 8.161352/24 regular hours used before inventory. Added chromatic_inventory_v29 and submitted 63074227 for signed C0 and support checks. Next verify receipt before extraction.
+
 # 2026-12-12 — v2.8 scientific review and assistant manuscript draft
 
 Reviewed science commit f4aaecac9132249feac98791d3d1bb8593521cc4, its implemented source/reference method, control/adoption logic, same-master aggregates, actual scientific figures and resource/cleanup receipts.

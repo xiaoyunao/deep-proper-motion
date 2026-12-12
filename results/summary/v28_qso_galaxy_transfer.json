@@ -1,0 +1,115 @@
+{
+  "frame": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "selected_origins": 64,
+  "registered_origins": 1017,
+  "held_visits": 47079,
+  "matched_visits": 48,
+  "rows": [
+    {
+      "kind": "APO/r",
+      "z": "all",
+      "visits": 46,
+      "qsos": 40,
+      "nights": 19,
+      "groups": 26,
+      "median_mas": [
+        49.09109761442291,
+        0.01927653976628818
+      ],
+      "across_night_p16_p84": [
+        [
+          -7.441298209631494,
+          -23.29036189034314
+        ],
+        [
+          96.78690639383436,
+          36.49964340808998
+        ]
+      ]
+    },
+    {
+      "kind": "APO/r",
+      "z": "z<1",
+      "visits": 0,
+      "qsos": 0,
+      "nights": 0,
+      "groups": 0,
+      "median_mas": null,
+      "across_night_p16_p84": null
+    },
+    {
+      "kind": "APO/r",
+      "z": "1<=z<2",
+      "visits": 2,
+      "qsos": 2,
+      "nights": 2,
+      "groups": 2,
+      "median_mas": [
+        -31.974539797140935,
+        -10.490906032504757
+      ],
+      "across_night_p16_p84": null
+    },
+    {
+      "kind": "APO/r",
+      "z": "z>=2",
+      "visits": 0,
+      "qsos": 0,
+      "nights": 0,
+      "groups": 0,
+      "median_mas": null,
+      "across_night_p16_p84": null
+    },
+    {
+      "kind": "DECam/z",
+      "z": "all",
+      "visits": 2,
+      "qsos": 2,
+      "nights": 2,
+      "groups": 2,
+      "median_mas": [
+        22.11278840019257,
+        36.24998245789898
+      ],
+      "across_night_p16_p84": null
+    },
+    {
+      "kind": "DECam/z",
+      "z": "z<1",
+      "visits": 0,
+      "qsos": 0,
+      "nights": 0,
+      "groups": 0,
+      "median_mas": null,
+      "across_night_p16_p84": null
+    },
+    {
+      "kind": "DECam/z",
+      "z": "1<=z<2",
+      "visits": 0,
+      "qsos": 0,
+      "nights": 0,
+      "groups": 0,
+      "median_mas": null,
+      "across_night_p16_p84": null
+    },
+    {
+      "kind": "DECam/z",
+      "z": "z>=2",
+      "visits": 0,
+      "qsos": 0,
+      "nights": 0,
+      "groups": 0,
+      "median_mas": null,
+      "across_night_p16_p84": null
+    }
+  ],
+  "support": {
+    "radius_deg": 0.2,
+    "observed_colour_mag": 0.5,
+    "band_mag": 0.5,
+    "seeing_arcsec": 0.5,
+    "min_distinct_galaxies": 3
+  },
+  "scope": "Diagnostic with no fit or model choice. Independent QSO centroids are relative to the source median on other physical nights; galaxy comparators have the same survey/filter and physical group. Redshift available only on securely keyed incremental spectra. Across-night range describes variation, not uncertainty in the mean."
+}

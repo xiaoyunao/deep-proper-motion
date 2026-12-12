@@ -21,6 +21,7 @@ def collect(repo,host,scratch):
         "adoption/science/control_rates.json":"results/summary/v28_motion_control_rates.json",
         "motion-evidence/evidence_summary.json":"results/summary/v28_motion_search.json",
         "gaia-opportunity/summary.json":"results/summary/v28_gaia_opportunity.json",
+        "residuals/redshift_transfer.json":"results/summary/v28_redshift_transfer.json",
         "residuals/qso_galaxy_transfer.json":"results/summary/v28_qso_galaxy_transfer.json",
         "adoption/science/ground_motion_trajectories.png":"figures/v28_production/ground_motion_trajectories.png",
         "adoption/science/ground_motion_trajectories.pdf":"figures/v28_production/ground_motion_trajectories.pdf",

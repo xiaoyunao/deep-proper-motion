@@ -29,8 +29,17 @@ def run(base, archive, workers):
     tasks = []
     for core, rows in frame.groupby("core"):
         marker = prior / "fits" / (core + ".json")
-        if marker.exists():
-            notes = read_summary(marker)
+        notes = read_summary(marker) if marker.exists() else None
+        if notes is not None and notes["rows"] and not marker.with_suffix(".parquet").is_file():
+            # Never follow a dangling v2.8 link when regenerating an old product.
+            for p in (marker, marker.with_suffix(".parquet")):
+                link = out / "fits" / p.name
+                if link.is_symlink():
+                    if Path(os.readlink(str(link))) != p:
+                        raise ValueError("Unexpected dependency in repair directory")
+                    link.unlink()
+            tasks.append((base, entries[core], rows, archive, out))
+        elif notes is not None:
             for p in ([marker, marker.with_suffix(".parquet")] if notes["rows"] else [marker]):
                 link = out / "fits" / p.name
                 if not link.is_symlink():
@@ -42,6 +51,10 @@ def run(base, archive, workers):
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for result in pool.map(final_dcr_v27.one, tasks, chunksize=1):
             print("Registered origin complete", result is not None, flush=True)
+    for marker in (prior / "fits").glob("*.json"):
+        restored = read_summary(out / "fits" / marker.name)
+        if restored != read_summary(marker):
+            raise ValueError("Recomputed shard differs from historical receipt: " + marker.stem)
     dcr_availability.run(base, out / "availability.json", folder=out)
     marks = sorted((out / "fits").glob("*.json"))
     if {p.stem for p in marks} != set(frame.core):

@@ -54,6 +54,7 @@ def run(base, output, folder=None):
     if markers.keys() - by_core:
         raise ValueError("Unregistered signed fit origin")
     blocks = []
+    unavailable = {}
     for core, path in sorted(markers.items()):
         receipt = read_summary(path)
         if receipt["rows"] == 0:
@@ -61,6 +62,9 @@ def run(base, output, folder=None):
                 raise ValueError("Unexpected nonempty checksum for zero rows")
             continue
         fits = path.with_suffix(".parquet")
+        if not fits.is_file():
+            unavailable[core] = receipt
+            continue
         if digest(fits) != receipt["sha256"]:
             raise ValueError("Signed fit file changed")
         frame = pd.read_parquet(fits, columns=COLUMNS)
@@ -71,14 +75,14 @@ def run(base, output, folder=None):
     if rows.duplicated(KEY + ["model"]).any():
         raise ValueError("Duplicate model fit for an endpoint key")
     trial_graph = read_summary(folder / "reference.json")["result"]["graph"]
-    labels["completed_origin"] = labels.core.isin(markers)
+    labels["completed_origin"] = labels.core.isin(markers.keys() - unavailable.keys())
     labels["trial_graph"] = labels.graph.eq(trial_graph)
     labels["external_r_bin"] = np.floor(labels.external_r)
     groups = ["sample", "external_r_bin", "completed_origin", "trial_graph"]
     support = labels.groupby(groups, dropna=False).agg(
         identities=("physical_id", "count"), origins=("core", "nunique")).reset_index()
     save_json(output, dict(parent_sha=seal["sha"], reference_sha=digest(folder / "reference.json"),
-                          signed_origins=len(markers), missing_origins=sorted(by_core - markers.keys()),
+                          signed_origins=len(markers), missing_signed_files=unavailable, missing_origins=sorted(by_core - markers.keys()),
                           parent_by_external_r=support.to_dict("records"),
                           signed_model_rows=len(rows), paired_by_source_r=fit_funnel(rows),
                           scope="Availability only. External r precedes refitting. Source r is available "

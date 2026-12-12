@@ -1,3 +1,17 @@
+## 2026-12-12 — Scientific review and integrated next-stage handoff
+
+Reviewed the completed v2.7 science head b0ea1fc5f9ba93094310e4bc66386bb797c091de: final release/closure/science/area/resource receipts, production and final-DCR implementation, target policy, method/schema, existing motion evidence and paper figures. Added a systematic scientific review, implemented correction/sample inventory, complete execution task and assistant-owned paper plan.
+
+Key conclusions: the complete broad master and full-footprint evaluation are delivered; faint joint QSO P68 improves by approximately 8.5–14.5% over Xiao2025, while source-class declination zero points persist. Production subtracts achromatic group offsets; added DCR/colour/magnitude terms remain outside the adopted base. The saved final DCR experiment needs a denominator trace before its PM efficacy can be interpreted. Existing bounded-motion provenance requires trajectory-to-master verification and systematic footprint extension.
+
+Updated current instructions for the user's new HPM inclusion and obsolete-project-output cleanup authorization. Protected the distinction between old directory names and live release dependencies. Recorded the effectively exhausted 45.73357421875/45.75 node-hour allowance and a single priced extension for the integrated next stage.
+
+This handoff changes documentation only. It runs no NERSC science jobs and deletes no NERSC files. Storage recovery and motion/calibration processing are assigned to the authorized Codex stage.
+
+[Review](reports/review_20261212.md) · [Task](docs/next_stage_20261212.md) · [Method/samples](docs/current_method_and_samples.md) · [Paper plan](docs/paper_plan_20261212.md)
+
+---
+
 ## 2026-12-11 · v2.7 全域科学图与主表发布
 
 - 63013763 从 32 个私有签名科学投影分区完成全域 QSO、留出星系、HLC/GPS1+ 和方差读出。科学汇总在末尾重复数据库散列的 Slurm 时限前保存。发布元数据复用该作业已核实的完整数据库 SHA，检查科学和面积回执绑定与数据库元数据。唯一主表 903,202,532 源、518,854,970 有限自行，18,110 来源全部齐备。

@@ -1,3 +1,17 @@
+## 2026-12-12 · Completed catalogue reviewed; motion and chromatic closure next
+
+Science anchor b0ea1fc5f9ba93094310e4bc66386bb797c091de delivers 903,202,532 main rows and 518,854,970 finite PMs over all 18,110 registered origins. Joint multi-epoch strict-QSO P68 improves over Xiao2025 by 8.5%, 14.5% and 10.3% at source r=21–22, 22–23 and 23–23.5. The faint joint QSO north zero point remains approximately −0.6 to −0.7 mas/yr. Full supported held-galaxy maps and mode-dependent variance results are complete.
+
+The adopted correction is quality-repaired achromatic group offsets; no added residual DCR, generic colour or magnitude term is applied. The final SDSS-inclusive DCR candidate has 771/787 origin receipts and an empty faint endpoint after selection, requiring a saved-data denominator trace. The 2,205 finite bounded-motion labels are provenance counts; systematic HPM recovery and main-table integration are now explicitly requested.
+
+The user authorizes cleanup of verified obsolete products of this project. Protect actual dependencies: master.duckdb reads current origin Parquets, and some active reference/runtime/source inputs remain in legacy directories. Inspect terminal job spill first. Recorded billing is 45.73357421875/45.75 node-hours; prepare one priced complete-stage extension.
+
+[Scientific review](reports/review_20261212.md) · [Current method/sample inventory](docs/current_method_and_samples.md) · [Complete task](docs/next_stage_20261212.md) · [Assistant's paper plan](docs/paper_plan_20261212.md)
+
+This section and docs/current_task.md govern the active stage. Existing galaxy selection is retained. The assistant writes the paper; Codex processes data and plots. Gaia DR4 and PSF/pixel remeasurement stay outside scope.
+
+---
+
 ## 2026-12-11 · v2.7 唯一主表与全域科学验收
 
 从 18,110 个登记来源得到 903,202,532 个唯一物理源、518,854,970 个有限自行和 384,347,562 个仅位置记录。主表中 93,709,044 个有限解缺少可用的观测 r。两巡天联合几何机会为 12,821.13 deg²。基础校准保留原参考星系选择并修复原生坏测量，完成四个完整参考分量及 48 份同步抽样。严格同源 QSO 的 21–22 和 22–23 等 P68 相对 Xiao2025 分别改善 8.2% 和 10.7%；23–23.5 等整体退化 24.0%，联合多历元子集仍有约 10% 收益。13,583,759 个留出星系、HLC/GPS1+ 外部暗星、空间零点和完整条件误差分层已验收。最终核时 45.733574／45.75。主表和逐源验证均在 NERSC PScratch。[全域报告](reports/experiment_A_v2.7_integrated_production.md) · [论文图](figures/v27_production/complete) · [发布清单](results/summary/v27_production_release_summary.json)

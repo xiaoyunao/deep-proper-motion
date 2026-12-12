@@ -1,3 +1,22 @@
+## Active stage — 2026-12-12: motion inclusion, residual calibration and storage
+
+Execute [the integrated task](docs/next_stage_20261212.md). [Scientific rationale](reports/review_20261212.md) and [sample/correction inventory](docs/current_method_and_samples.md) describe the completed science anchor b0ea1fc5f9ba93094310e4bc66386bb797c091de.
+
+- [x] Complete and independently read back the v2.7 registered-footprint main catalogue and scientific figures.
+- [x] Review current source modes, QSO/galaxy zero points, faint-star validation, uncertainty contributions, DCR endpoint and HPM lineage/code.
+- [ ] Reclaim verified obsolete project storage; preserve current and planned transitive dependencies; measure bytes/inodes reclaimed.
+- [ ] Price the complete remaining scientific stage and record the required extension beyond 45.73357421875/45.75 node-hours.
+- [ ] Complete the saved DCR denominator/PM endpoint and one supported colour/magnitude residual investigation.
+- [ ] Recover fast-motion trajectories across eligible coverage; integrate accepted identities and refits into the single master.
+- [ ] Provide useful temporal-information, association and pivot-epoch-position access without shrinking the broad parent.
+- [ ] Deliver updated same-master validation, selected final paper figures, lineage and dependency/resource records.
+
+Manuscript preparation can begin now under the assistant's [paper plan](docs/paper_plan_20261212.md). Codex is responsible for processing, plots and factual evidence.
+
+The latest user explicitly authorizes systematic HPM inclusion and deletion of obsolete project outputs. Active dependencies and other projects remain protected. Existing reference-galaxy classification is fixed; Gaia DR4, PSF/pixel work and the closed colour–colour cut stay outside this stage.
+
+---
+
 ## Completed milestone: v2.7 unified catalogue
 
 All 18,110 registered origins match the signed source inventory. The sole main table contains 903,202,532 resolved physical sources and 518,854,970 finite-PM rows. The actual joint time-support geometry is 12,821.13 deg². The quality-corrected base is frozen. The spatial galaxy and QSO validation, strict Xiao2025 and NSC controls, HLC/GPS1+ recovery, conditional variance decomposition, and 12 paper figures are complete. The settled cumulative charge is 45.733574 of the approved 45.75 CPU node-hours. [Release receipt](results/summary/v27_production_release_summary.json) · [Scientific evaluation](reports/experiment_A_v2.7_integrated_production.md)

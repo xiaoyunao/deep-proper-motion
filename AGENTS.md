@@ -2,6 +2,19 @@
 
 科学问题 → 可检验假设 → 最小真实数据实验 → 结果判断 → 调整研究路线。每项改动说明瓶颈、指标、验收和无效时停止/调整；保存正负结果、失败回执、参数、版本与决定。代码跑通/源变多本身不是科学进展。
 
+## Current priorities — 2026-12-12 scientific review
+
+The completed science anchor is b0ea1fc5f9ba93094310e4bc66386bb797c091de. Execute [the current task](docs/current_task.md) and [complete integrated prompt](docs/next_stage_20261212.md); use [the review](reports/review_20261212.md) and [implemented method/sample inventory](docs/current_method_and_samples.md). This section takes precedence over historical task, stopping, HPM-pause and obsolete-product read-only statements.
+
+- The user now requires systematic high-motion recovery across eligible project coverage and inclusion of accepted sources in the sole main master. Refit affected memberships, preserve aliases/competition, and reuse unchanged solutions. Count actual speed separately from bounded-motion provenance.
+- The user authorizes deletion of verified obsolete outputs in this project. Inspect live consumers, protect the complete dependency closure, delete exact eligible paths, and report reclaimed bytes/inodes. Preserve other projects, unique inputs, current origin Parquets, adopted reference/draws, useful validation and partial DCR/HPM evidence. The master database has external Parquet dependencies; old version directories can contain active inputs.
+- Complete the saved SDSS/APO r + DECam g/r DCR endpoint by tracing its missing faint-bin denominator. Keep production's base decision separate from the unresolved candidate PM efficacy. Reuse checkpoints and preserve original/amended protocol lineage.
+- Diagnose supported residual colour and magnitude terms from existing data, with physical geometry, per-band photometry, observing-group holdout and independent source-class transfer. Keep the accepted reference-galaxy selection; the Pal 5 colour–colour route is closed.
+- Preserve one morphology-neutral source parent: known observed r<23.5, unknown-r status retained, native fatal flags and valid astrometry; large finite errors propagate. Time support, morphology, association confidence, reference role and calibration support are fields.
+- The settled recorded charge is 45.73357421875 of 45.75 billed CPU node-hours. Reconcile live billing, perform authorized cleanup/preparation, and request one priced extension for the complete remaining science stage before fresh scientific allocations. The old nominal balances and DCR micro-cap belong to completed historical stages.
+- Codex delivers data processing, factual evidence and paper figures. The assistant writes the manuscript; follow [the paper plan](docs/paper_plan_20261212.md). Gaia DR4 and full PSF/pixel remeasurement remain outside the current scope.
+- Work through the complete authorized stage; preserve successful fits/reference components, update only affected scientific summaries, and avoid unrelated microtasks or sparse process-report plots.
+
 ## Current scientific release
 
 The v2.7 morphology-neutral research master and full-footprint evaluation are complete. Use the [signed release](results/summary/v27_production_release_summary.json), [science report](reports/experiment_A_v2.7_integrated_production.md) and [catalogue schema](docs/main_table_layout_v27.md). The adopted model is the quality-corrected base. Preserve the published v2.7 reference and selection policy when reusing this catalogue.
@@ -27,7 +40,7 @@ The user accepts the existing reference-galaxy selection. Keep it and close the 
 - 真实科学计算全部NERSC Slurm；个人PScratch为工作根，原始/逐检测/逐源/像素/参考/私人验证不进本地或GitHub，不追加Home备份或HPSS前置。
 - 本地和公开仓库只允许代码、科研文档、审核去标识聚合和图。真实绝对路径写不提交配置；同步明确允许列表。
 - 新会话先git状态/分支/fetch/历史，再WORKLOG和PLAN；阶段后更新PROJECT_CONTEXT、PLAN、WORKLOG和有意义git提交。WORKLOG逆时间，历史保留。
-- 旧项目/旧产物只读；恢复以真实输入/实现/参考/支持/规则SHA为键，已成功阶段不重跑。worker受实际CPU/RSS约束，数值库单线程，step不重复计费。
+- 其他项目与唯一输入保留；本项目旧产物按上方2026-12-12用户授权和真实依赖清理。恢复以真实输入/实现/参考/支持/规则SHA为键，已成功阶段不重跑。worker受实际CPU/RSS约束，数值库单线程，step不重复计费。
 
 ## 数学与数据约定
 

@@ -116,3 +116,15 @@
 - 当前DECam VR仅152留出测量、5夜和1个满足数量阈值的中位点，放入支持/系数表。DCR主图使用有足够真实二维分布及观测组支持的SDSS r、DECam g/r，区分位置单位mas与自行单位mas/yr。
 - 对新入口的23<=r<23.5与r缺测给出实际样本支持；有限解数量、联合长时基精度和全域零点各使用相应分母。模式分层属于同一主表的科学读出。
 - 工序、预算、少量计数、系数和通过/失败状态继续用表格文字。执行以docs/current_task.md为入口。
+
+
+## 10. 2026-12-12 completed master and paper preparation
+
+- The completed v2.7 figures use one adopted master. Preserve those scientific inputs and use the same parent when adding HPM or accepted calibration updates.
+- Select approximately six to eight coherent main-paper figure groups. Reuse completed full-footprint maps and density panels. Sparse coefficients, stage counters and resource totals belong in tables.
+- Show joint multi-epoch and single-survey precision as observational strata of the same master. State the mode and actual source-r definition. Keep the weak deepest all-mode result visible alongside the better-supported joint result.
+- Colour/magnitude panels should show genuine position-residual density, observed colour×tan(z), per-band magnitude, and paired trends under matched conditions. Separate the physical model and independent PM transfer. Draw sparse coefficient/CI evidence as a table.
+- HPM figures should show useful real time–position trajectories and supported recovery/false-association distributions versus speed, magnitude or time baseline. Preserve provenance and the actual detection-opportunity denominator.
+- Use existing paired-star tables for finer magnitude bins only where support is sufficient. Keep HLC/GPS1+ difference scatter labelled with shared-input/external-error context.
+- Maintain RA=270° centring, decreasing RA, Mollweide-style scatter, white background, purple Galactic plane, shared colour limits and full units. Check final journal-size rendering once.
+- The assistant writes paper text and final narrative. Codex provides figure files, reusable table data, factual caption inputs and compact provenance.

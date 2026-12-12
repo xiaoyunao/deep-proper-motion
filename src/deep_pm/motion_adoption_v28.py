@@ -14,6 +14,7 @@ from scipy.stats import chi2
 from .alias_closure_v25 import literal
 from .io import read_summary,save_json,digest
 from .production_targets_v27 import SCHEMA
+from .motion_metadata_v28 import complete as metadata
 
 
 def conflict_selection(offers):
@@ -26,6 +27,11 @@ def conflict_selection(offers):
         if key in examples:
             if set(row["ids"])!=set(examples[key]["ids"]):
                 raise ValueError("Physical hash collision")
+            previous=examples[key]
+            if "lineage" in row and "lineage" in previous:
+                previous["lineage"]=sorted(set(previous["lineage"])|set(row["lineage"]))
+                if np.hypot(previous["pm_e"]-row["pm_e"],previous["pm_n"]-row["pm_n"])>1e-4:
+                    raise ValueError("Equivalent members produce incompatible motions")
             continue
         examples[key]=row
         for identity in row["ids"]:
@@ -105,6 +111,10 @@ def run(b,parts=64,pilot=False):
     db.execute("""CREATE OR REPLACE TABLE member_origins AS SELECT DISTINCT m.physical_id,m.id,e.origin
                FROM adopted_members m JOIN evidence.edges e ON m.id=e.detection_id WHERE e.trial='actual'""")
     if selected:
+        metadata(db,b,selected)
+        db.unregister("kept")
+        db.register("kept",pa.Table.from_pylist(selected,schema=SCHEMA))
+        db.execute("CREATE OR REPLACE TABLE rows AS FROM kept")
         for tag,path in [("large",b/"v2.7/main-production/graph/reference.duckdb"),
               ("small",b/"v2.7/reference-cost/graph/reference.duckdb"),("legacy",b/"v2.4/joint/graph/reference.duckdb")]:
             db.execute(f"ATTACH {literal(path)} AS {tag} (READ_ONLY)")

@@ -2,7 +2,7 @@
 
 From f4aaeca on the current branch. [Task](docs/chromatic_calibration_20261212.md) and [protocol](docs/chromatic_protocol_v29.md) override earlier calibration freezes.
 
-1. Verify C0, inventory support and extract shared member data.
+1. Verified C0, 48 realizations, 2,570 origins and live master owners. Keep the signed visits and prospective roles.
 2. Fit and select using development only. Check held positions and free-motion predictions once on final identities. Keep C0 if any required guard fails.
 3. If adopted, update complete components and affected sources once. Preserve the 254,942 adopted amendments.
 4. Finish probability-weighted high-motion controls, identity closure and external comparisons on one adopted master.

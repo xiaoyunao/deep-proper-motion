@@ -15,8 +15,8 @@ def collect(repo,host,root,part):
         'inventory':['inventory','galaxies_cg','dr3'],
         'training':['pilot','selection']+['fit_'+v+'_all' for v in ('static','dcr','joint','space')],
         'final':['paired','pm_endpoint','decision','power'],
-        'panels':['panels'],
-        'release':['opportunities','release','adopted/v2.8/adoption/assessment']+
+        'panels':['panels','transfer'],
+        'release':['storage','opportunities','release','adopted/v2.8/adoption/assessment']+
            ['adopted/v2.8/adoption/science/'+n for n in ('held_motion','native','external','archive_and_seasons',
               'stationary_motion','faint_motion','control_rates','readback')]}
     figures={'panels':['zenith_components','motion_response','standardized_sky',

@@ -125,7 +125,8 @@ def sky_change(data,v,dest):
     centers=f.groupby(['pixel','bin'])[cols].median()
     prop=f.bin.value_counts(normalize=True)
     use=count.index[(count.min(axis=1)>=5)&(count.sum(axis=1)>=30)]
-    x=centers.loc[centers.index.get_level_values(0).isin(use)].mul(prop,axis=0,level='bin').groupby('pixel').sum()
+    centers=centers.loc[centers.index.get_level_values(0).isin(use)]
+    x=centers.mul(prop.reindex(centers.index.get_level_values('bin')).to_numpy(),axis=0).groupby('pixel').sum()
     ra,dec=hp.pix2ang(8,x.index.to_numpy(int),lonlat=True)
     fig,axes=plt.subplots(2,2,figsize=(7.4,5),subplot_kw=dict(projection='mollweide'),layout='constrained')
     for i in range(2):
@@ -133,7 +134,7 @@ def sky_change(data,v,dest):
             ax=axes[i,j]
             im=sky(ax,ra,dec,x.iloc[:,i*2+j].to_numpy(),Normalize(-5,5),'jet',size=5,label_lat=-.65,paper_labels=True)
             ax.set_title(('C0' if i==0 else 'Trial')+'  '+('East' if j==0 else 'North'),fontsize=9,loc='left')
-            bar(fig,im,ax,'Weighted median field (mas/yr)','both')
+            bar(fig,im,ax,'Mean of bin medians (mas/yr)','both')
     save(fig,dest,'standardized_sky')
     return dict(sample='Paired final QSO, 21≤r<23. HEALPix RING NSIDE=8; weighted mean of four medians using global bin weights.',
        n=int(count.loc[use].to_numpy().sum()),pixels=len(use),minimum=30,minimum_per_bin=5,limits=[-5,5])

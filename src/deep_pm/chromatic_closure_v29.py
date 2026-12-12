@@ -90,6 +90,12 @@ def run(b):
     assert db.sql('SELECT count(*) FROM observations').fetchone()[0]==len(origin)
     changes=measurement_check(db)
     db.execute("""CREATE TEMP TABLE nk AS SELECT DISTINCT native_label,detection_id FROM observations""")
+    # A newly accepted trajectory must also be disjoint from old amendments
+    # whose physical observation is archived with a different detection ID.
+    db.read_parquet(str(old/'native/*.parquet')).create_view('old_visits')
+    db.execute('''CREATE TEMP TABLE used_native AS SELECT DISTINCT o.native_label,o.detection_id FROM old_visits o
+                  SEMI JOIN prior.adopted_members m ON o.detection_id=m.id''')
+    assert not db.sql('SELECT count(*) FROM prior.adopted_members m ANTI JOIN used_native u ON m.id=u.detection_id').fetchone()[0]
     num,k=native_keys()
     db.execute(f"""CREATE TEMP TABLE competing AS WITH ids AS (
        SELECT DISTINCT t.detection_id,t.exposure_id,t.detector_id,t.survey,{num} AS k FROM e.edges t
@@ -97,6 +103,7 @@ def run(b):
        SELECT DISTINCT n.detection_id FROM nk n JOIN old USING(native_label) WHERE old.detection_id<>n.detection_id
        UNION SELECT n.detection_id FROM nk n SEMI JOIN
          (SELECT native_label FROM nk GROUP BY 1 HAVING count(*)>1) q USING(native_label)
+       UNION SELECT n.detection_id FROM nk n JOIN used_native u USING(native_label)
        UNION SELECT detection_id FROM inconsistent_native""")
     db.execute("""CREATE TEMP TABLE rejected AS SELECT DISTINCT physical_id FROM members SEMI JOIN fast USING(physical_id)
         SEMI JOIN competing ON id=detection_id""")

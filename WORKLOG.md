@@ -1,3 +1,9 @@
+# 2026-12-12 · ownership and independent transfer
+
+- 63075197 signed the 13,563,765-visit intake before final ownership filtering. Of 392,199 claims, 392,144 live identities remain. Training/development/final QSO counts 186,770/75,038/111,978, plus 18,358 HLC or GPS1+ stars. DCR-only training has rank 11/11.
+- Added chromatic_transfer_v29 for external PM differences and common-support sky comparisons, chromatic_atlas_v29, old-native collision guard, duplicate-range checks and aggregate allowlist. Two post-decision jobs 63076469/63076475 depend on 63075798. No tuning on those outputs.
+- py_compile and targeted pytest (chromatic, v28 corridor, update and native closure) passed 14 tests. sacct via v29-account recorded 1.1064 new hours mid-run. Await held comparison before launching controls.
+
 # 2026-12-12 · complete production-derived extraction
 
 - Slurm 63074532 completed all 2,570 origins, 392,199 source claims before final owner check. 63075242 propagated DR3 five-parameter covariance to 144,462 TT positions of 7,200 bright stars. Three checked aggregate JSONs retrieved by scripts/v29-collect.py.

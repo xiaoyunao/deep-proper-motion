@@ -84,3 +84,25 @@ def test_reproduces_motion_and_perturbs_epochs():
     result=cp.refit_block([(0,np.arange(9))])[0]
     assert result['discrepancy']==0 and result['se_e']>0 and result['dcr_linear_error']<.001
     cp.FIT=None
+
+
+def test_shared_support_skips_unmatched_sky_bins():
+    from deep_pm.chromatic_transfer_v29 import matched_fields
+    f=pd.DataFrame(dict(cell=np.repeat([1,2],60),refmag=21.,obs_gi=.5,seeing=1.4,
+        span_years=12.,visits=8,blue=.4,early=1,major='DECam',run='x',night='n',
+        pm=np.repeat([1.,5.],60)))
+    f.loc[:19,'obs_gi']=1.
+    result=matched_fields(f,['pm'])
+    assert len(result)==2 and result[0]['mass']==40
+    np.testing.assert_allclose(result[0]['sky']['standardized'],[1.])
+    assert result[0]['other']['n']==60
+
+
+def test_shared_astrometric_inputs_affect_error_interpretation_only():
+    from deep_pm.chromatic_verify_v29 import uncertainty
+    f=pd.DataFrame(dict(matched=[True,True,False],shifted=False,speed=20.,dm_e=[5.,-5.,np.nan],
+       dm_n=[6.,-6.,np.nan],error_e=4.,error_n=4.,master_e=4.,master_n=4.))
+    res=uncertainty(f)
+    assert res['vector']['n']==3 and res['errors']==2
+    assert res['rho_sensitivity'][0]['axes_1sigma'][0]==1
+    assert res['rho_sensitivity'][-1]['axes_1sigma'][0]==0

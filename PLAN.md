@@ -1,5 +1,7 @@
 ## Active stage — 2026-12-12: motion inclusion, residual calibration and storage
 
+本轮校准已冻结为 C0。运动走廊的全域归属已签收，44,875,799 个不同检测中有 43,973,115 个回接已有物理源。当前依赖顺序为按提案分区、真实测量重拟合、同源冲突与负对照验收、合并至单一主表、独立科学统计及图件。已有源的原始校准及拟合按实际依赖复用。
+
 Execute [the integrated task](docs/next_stage_20261212.md). [Scientific rationale](reports/review_20261212.md) and [sample/correction inventory](docs/current_method_and_samples.md) describe the completed science anchor b0ea1fc5f9ba93094310e4bc66386bb797c091de.
 
 - [x] Complete and independently read back the v2.7 registered-footprint main catalogue and scientific figures.

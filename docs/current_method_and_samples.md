@@ -1,5 +1,7 @@
 # Adopted method and sample hierarchy — review of 2026-12-12
 
+本轮已补齐 787 个旧试验来源，并按原规则得到 5,142 和 3,367 个留出 QSO 的配对值。SDSS/APO r 与 DECam g/r 的物理 DCR 候选未通过最暗档的绝对北向零点上界。独立 SDSS 扫描也未确认增加经验星等项。采用校准保持 C0。[配对端点与源类传递检验](../reports/experiment_A_v2.8_calibration_and_motion.md)
+
 Science snapshot: b0ea1fc5f9ba93094310e4bc66386bb797c091de, branch experiment-a-v2.7-unified-main. This inventory describes the implemented, released model. Proposed work is in [the next-stage task](next_stage_20261212.md).
 
 ## 1. Scientific measurement

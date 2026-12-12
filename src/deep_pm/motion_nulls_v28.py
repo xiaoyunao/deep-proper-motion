@@ -25,6 +25,26 @@ def speed_counts(db, sample):
     }) for mode,magnitude,n,*counts in rows]
 
 
+def amendment_counts(db):
+    rows = db.sql("""WITH antecedents AS (
+            SELECT adopted_id,count(DISTINCT previous_id) AS n FROM changed.aliases GROUP BY 1
+        ), classified AS (
+            SELECT CASE coalesce(a.n,0) WHEN 0 THEN 'new' WHEN 1 THEN 'replacement' ELSE 'merge' END AS identity,
+                   coalesce(a.n,0) AS previous,
+                   list_contains(s.lineage,'route:gaia_seed') AS assisted,
+                   len(list_filter(s.lineage,x -> starts_with(x,'route:') AND x<>'route:gaia_seed'))>0 AS ground,
+                   sqrt(s.pm_e*s.pm_e+s.pm_n*s.pm_n) AS speed,
+                   CASE WHEN s.r IS NULL THEN 'unknown' WHEN s.r<21 THEN '<21' WHEN s.r<22 THEN '21-22'
+                     WHEN s.r<23 THEN '22-23' ELSE '23-23.5' END AS magnitude
+            FROM changed.rows s LEFT JOIN antecedents a ON a.adopted_id=s.physical_id
+        ) SELECT identity,assisted,ground,magnitude,
+               CASE WHEN speed<100 THEN '50-100' WHEN speed<300 THEN '100-300'
+                    WHEN speed<1000 THEN '300-1000' ELSE '1000-2000' END AS speed_bin,
+               count(*) AS sources,sum(previous) AS previous FROM classified GROUP BY ALL ORDER BY ALL""").fetchall()
+    return [dict(identity=i,gaia_assisted=a,ground_seed=g,magnitude=m,speed_bin=s,
+                 sources=n,previous_sources=int(o)) for i,a,g,m,s,n,o in rows]
+
+
 def run(base):
     science = base / "v2.8/adoption/science"
     parent = base / "v2.7/main-production/closure"
@@ -50,13 +70,17 @@ def run(base):
             WHERE o.holdout_reference AND NOT o.reference_used AND o.reference_count=1
             UNION ALL SELECT mode,r,pm_e,pm_n FROM changed.additions
             WHERE holdout_reference AND NOT reference_used AND reference_count=1""")
+        updates = amendment_counts(db)
         q = speed_counts(db,"qso")
         g = speed_counts(db,"galaxy")
+    assessment = read_summary(science.parent/"assessment.json")
+    if (sum(v["sources"] for v in updates),sum(v["previous_sources"] for v in updates)) != (assessment["adopted"],assessment["replaced"]):
+        raise ValueError("Changed identity ledger does not close")
     source = read_summary(base / receipt["stats_source"]) if same else receipt
     if sum(row["finite"] for row in g) != source["galaxy_total"]:
         raise ValueError("Held-galaxy denominators disagree")
     save_json(science/"stationary_motion.json",dict(readback=digest(science/"readback.json"),
-        qso=q, held_galaxies=g, thresholds_mas_yr=[50,100,300,1000,2000],
+        qso=q, held_galaxies=g, amendment_lineage=updates, thresholds_mas_yr=[50,100,300,1000,2000],
         scope="All finite matched spectra and single-identity held galaxies; rates measure apparent high motions. They combine noisy ground fits, blends and association errors, and do not identify the fraction of misassociated moving stars. Intervals are conditional object-count Wilson intervals."))
 
 

@@ -1,0 +1,768 @@
+{
+  "reference": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "input_sha": "eb3e298b6221f8277e0250550c06b4986a8a57456ce708046560b9d9ed4493fd",
+  "rows": [
+    {
+      "kind": "90Prime/g",
+      "independent_identity": false,
+      "available_visits": 484,
+      "rows": 0,
+      "nights": 0,
+      "status": "insufficient_independent_support"
+    },
+    {
+      "kind": "90Prime/g",
+      "independent_identity": true,
+      "available_visits": 508,
+      "rows": 0,
+      "nights": 0,
+      "status": "insufficient_independent_support"
+    },
+    {
+      "kind": "90Prime/r",
+      "independent_identity": false,
+      "available_visits": 1223,
+      "rows": 66,
+      "nights": 6,
+      "groups": 7,
+      "references": 66,
+      "status": "measured",
+      "condition": 5.989368502039828,
+      "parallel": {
+        "colour_tanz": {
+          "value": -99.52904959759093,
+          "night_se": 80.72510512899713
+        },
+        "colour": {
+          "value": 44.21855103888471,
+          "night_se": 33.545533013150184
+        },
+        "mag": {
+          "value": 1.7857111920394628,
+          "night_se": 6.15887499517835
+        },
+        "seeing": {
+          "value": -2.1882932759372333,
+          "night_se": 11.815933749593146
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -10.993236571816267,
+          "night_se": 97.58643065951769
+        },
+        "colour": {
+          "value": 28.368785517349263,
+          "night_se": 36.73925959693419
+        },
+        "mag": {
+          "value": 5.864029355886974,
+          "night_se": 5.849838519258088
+        },
+        "seeing": {
+          "value": -22.23569108522435,
+          "night_se": 9.039650350847733
+        }
+      }
+    },
+    {
+      "kind": "90Prime/r",
+      "independent_identity": true,
+      "available_visits": 1246,
+      "rows": 35,
+      "nights": 3,
+      "status": "insufficient_independent_support"
+    },
+    {
+      "kind": "APO/r",
+      "independent_identity": false,
+      "available_visits": 11439,
+      "rows": 10221,
+      "nights": 90,
+      "groups": 306,
+      "references": 4711,
+      "status": "measured",
+      "condition": 7.819686390243984,
+      "parallel": {
+        "colour_tanz": {
+          "value": 29.347170534576733,
+          "night_se": 17.266109431689053
+        },
+        "colour": {
+          "value": -40.10761781345385,
+          "night_se": 12.670001618333046
+        },
+        "mag": {
+          "value": -4.346373739724992,
+          "night_se": 0.989873648834533
+        },
+        "seeing": {
+          "value": -1.0446013083478107,
+          "night_se": 4.36473040977572
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -15.983868706260042,
+          "night_se": 18.461563273735848
+        },
+        "colour": {
+          "value": -8.801573314981527,
+          "night_se": 12.242818036775514
+        },
+        "mag": {
+          "value": -1.8823627723012724,
+          "night_se": 1.0953498945820814
+        },
+        "seeing": {
+          "value": -5.015769490719423,
+          "night_se": 6.696853222218167
+        }
+      }
+    },
+    {
+      "kind": "APO/r",
+      "independent_identity": true,
+      "available_visits": 10197,
+      "rows": 8875,
+      "nights": 84,
+      "groups": 295,
+      "references": 4181,
+      "status": "measured",
+      "condition": 7.356853878760874,
+      "parallel": {
+        "colour_tanz": {
+          "value": -28.03419000763489,
+          "night_se": 14.830135436183811
+        },
+        "colour": {
+          "value": 5.025597977043894,
+          "night_se": 11.28124075926473
+        },
+        "mag": {
+          "value": -1.967709713572134,
+          "night_se": 0.8748355646326964
+        },
+        "seeing": {
+          "value": 4.436968533375806,
+          "night_se": 4.9020774149893604
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -30.784553940166845,
+          "night_se": 20.15303744183149
+        },
+        "colour": {
+          "value": 3.9640050213098017,
+          "night_se": 14.234022840628858
+        },
+        "mag": {
+          "value": -2.3061835316222257,
+          "night_se": 1.4679903825150908
+        },
+        "seeing": {
+          "value": 1.8107657648104387,
+          "night_se": 4.8206681921694905
+        }
+      }
+    },
+    {
+      "kind": "DECam/VR",
+      "independent_identity": false,
+      "available_visits": 767,
+      "rows": 296,
+      "nights": 6,
+      "groups": 24,
+      "references": 157,
+      "status": "measured",
+      "condition": 9.110773596892274,
+      "parallel": {
+        "colour_tanz": {
+          "value": -8.80156038149962,
+          "night_se": 12.083534992889348
+        },
+        "colour": {
+          "value": -2.58592697054204,
+          "night_se": 11.960162664324352
+        },
+        "mag": {
+          "value": 0.9887246574536761,
+          "night_se": 5.268960811314002
+        },
+        "seeing": {
+          "value": 0.1546978684619793,
+          "night_se": 4.154441909974233
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": 4.275108818464904,
+          "night_se": 21.79179162285866
+        },
+        "colour": {
+          "value": 0.12694072900663148,
+          "night_se": 16.84886074304947
+        },
+        "mag": {
+          "value": 0.08559422168580828,
+          "night_se": 5.085520721186111
+        },
+        "seeing": {
+          "value": -5.428152516514424,
+          "night_se": 2.630121979609082
+        }
+      }
+    },
+    {
+      "kind": "DECam/VR",
+      "independent_identity": true,
+      "available_visits": 859,
+      "rows": 251,
+      "nights": 8,
+      "groups": 23,
+      "references": 122,
+      "status": "measured",
+      "condition": 7.46935750972995,
+      "parallel": {
+        "colour_tanz": {
+          "value": -94.61637115286162,
+          "night_se": 15.804446616506013
+        },
+        "colour": {
+          "value": 61.538102257270324,
+          "night_se": 15.087727201535458
+        },
+        "mag": {
+          "value": -4.826929150209315,
+          "night_se": 5.5598325819483785
+        },
+        "seeing": {
+          "value": -8.331212855013954,
+          "night_se": 12.141568200996138
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": 20.565990192575562,
+          "night_se": 12.644255937825026
+        },
+        "colour": {
+          "value": -9.612872921315827,
+          "night_se": 10.762497754569464
+        },
+        "mag": {
+          "value": 4.047145532307661,
+          "night_se": 2.7417731071167846
+        },
+        "seeing": {
+          "value": 14.774778842269585,
+          "night_se": 8.167696762635885
+        }
+      }
+    },
+    {
+      "kind": "DECam/Y",
+      "independent_identity": false,
+      "available_visits": 5080,
+      "rows": 1840,
+      "nights": 59,
+      "groups": 145,
+      "references": 1062,
+      "status": "measured",
+      "condition": 7.523822548196119,
+      "parallel": {
+        "colour_tanz": {
+          "value": 1.289799968119006,
+          "night_se": 14.803189618170844
+        },
+        "colour": {
+          "value": 3.55305845143336,
+          "night_se": 11.228604819458585
+        },
+        "mag": {
+          "value": -4.198098513829026,
+          "night_se": 4.075952633219694
+        },
+        "seeing": {
+          "value": -2.6322120063899144,
+          "night_se": 4.513743404595663
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -15.38229523218051,
+          "night_se": 12.652221639580935
+        },
+        "colour": {
+          "value": 9.757510324798835,
+          "night_se": 11.182937308133608
+        },
+        "mag": {
+          "value": 3.388354467342578,
+          "night_se": 2.785628840210457
+        },
+        "seeing": {
+          "value": 0.1628256304844034,
+          "night_se": 4.314700127219565
+        }
+      }
+    },
+    {
+      "kind": "DECam/Y",
+      "independent_identity": true,
+      "available_visits": 4792,
+      "rows": 1702,
+      "nights": 62,
+      "groups": 146,
+      "references": 879,
+      "status": "measured",
+      "condition": 6.912427883201825,
+      "parallel": {
+        "colour_tanz": {
+          "value": 3.762443807624991,
+          "night_se": 11.693122862574757
+        },
+        "colour": {
+          "value": 1.9569285850020492,
+          "night_se": 10.62937540920902
+        },
+        "mag": {
+          "value": 2.167347851237847,
+          "night_se": 4.799584041527764
+        },
+        "seeing": {
+          "value": -1.3939936786403957,
+          "night_se": 5.054072920388331
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": 2.977247901522006,
+          "night_se": 13.114922659273754
+        },
+        "colour": {
+          "value": 2.820092779758877,
+          "night_se": 10.185657320469339
+        },
+        "mag": {
+          "value": -1.5442452931072599,
+          "night_se": 3.438403256257171
+        },
+        "seeing": {
+          "value": 5.053211228612247,
+          "night_se": 4.229316593031708
+        }
+      }
+    },
+    {
+      "kind": "DECam/g",
+      "independent_identity": false,
+      "available_visits": 17111,
+      "rows": 8285,
+      "nights": 114,
+      "groups": 500,
+      "references": 3297,
+      "status": "measured",
+      "condition": 6.392330627299565,
+      "parallel": {
+        "colour_tanz": {
+          "value": -4.997035049381581,
+          "night_se": 5.474231784116741
+        },
+        "colour": {
+          "value": -16.31508600342981,
+          "night_se": 5.437108296480079
+        },
+        "mag": {
+          "value": 2.5881590172937075,
+          "night_se": 0.8118862175987958
+        },
+        "seeing": {
+          "value": 1.8671302246841075,
+          "night_se": 1.006373101016364
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -2.370780940124569,
+          "night_se": 4.886677788184366
+        },
+        "colour": {
+          "value": 6.994243876788998,
+          "night_se": 4.732256991788937
+        },
+        "mag": {
+          "value": -4.189190096740182,
+          "night_se": 1.87999259486865
+        },
+        "seeing": {
+          "value": -2.4607331617141694,
+          "night_se": 1.7794060288980356
+        }
+      }
+    },
+    {
+      "kind": "DECam/g",
+      "independent_identity": true,
+      "available_visits": 15499,
+      "rows": 6333,
+      "nights": 108,
+      "groups": 429,
+      "references": 2634,
+      "status": "measured",
+      "condition": 6.2500429181505455,
+      "parallel": {
+        "colour_tanz": {
+          "value": -14.118253453002085,
+          "night_se": 5.24829935742197
+        },
+        "colour": {
+          "value": -10.907308423909722,
+          "night_se": 4.348343916353008
+        },
+        "mag": {
+          "value": 6.2108779291130025,
+          "night_se": 1.00457578212201
+        },
+        "seeing": {
+          "value": 2.089400994620435,
+          "night_se": 1.0580346412881134
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": 3.052654601121454,
+          "night_se": 5.5295408149709475
+        },
+        "colour": {
+          "value": -1.7709279735931387,
+          "night_se": 4.879526722161453
+        },
+        "mag": {
+          "value": -0.3480568686697167,
+          "night_se": 1.0437077066472382
+        },
+        "seeing": {
+          "value": 1.4404783161617845,
+          "night_se": 1.5059150796358567
+        }
+      }
+    },
+    {
+      "kind": "DECam/i",
+      "independent_identity": false,
+      "available_visits": 19517,
+      "rows": 12841,
+      "nights": 151,
+      "groups": 635,
+      "references": 2995,
+      "status": "measured",
+      "condition": 5.557941473372928,
+      "parallel": {
+        "colour_tanz": {
+          "value": -1.6518130269272557,
+          "night_se": 2.6830904827668336
+        },
+        "colour": {
+          "value": 3.252922072779912,
+          "night_se": 2.4074296795718886
+        },
+        "mag": {
+          "value": -0.9938040732294483,
+          "night_se": 0.6060732849716653
+        },
+        "seeing": {
+          "value": 0.3925978251492929,
+          "night_se": 0.8406120074608396
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -1.9318046594404696,
+          "night_se": 1.6755886752672244
+        },
+        "colour": {
+          "value": 0.9573595829179234,
+          "night_se": 1.6002362477656822
+        },
+        "mag": {
+          "value": -0.2313943932687788,
+          "night_se": 0.4345475038767211
+        },
+        "seeing": {
+          "value": 2.7562358542721443,
+          "night_se": 1.0265903881392169
+        }
+      }
+    },
+    {
+      "kind": "DECam/i",
+      "independent_identity": true,
+      "available_visits": 18121,
+      "rows": 11133,
+      "nights": 147,
+      "groups": 620,
+      "references": 2527,
+      "status": "measured",
+      "condition": 5.716479795264346,
+      "parallel": {
+        "colour_tanz": {
+          "value": -2.150084488341816,
+          "night_se": 2.0276237691833825
+        },
+        "colour": {
+          "value": 3.3588994043539806,
+          "night_se": 1.9179679917184724
+        },
+        "mag": {
+          "value": -0.5338338792632843,
+          "night_se": 0.5075659524951978
+        },
+        "seeing": {
+          "value": 2.722021527800814,
+          "night_se": 1.009030262682531
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -4.053732890601961,
+          "night_se": 2.0556535825496107
+        },
+        "colour": {
+          "value": 4.361875242566269,
+          "night_se": 2.2157615388044856
+        },
+        "mag": {
+          "value": -0.8930577973870055,
+          "night_se": 0.6906281121065622
+        },
+        "seeing": {
+          "value": -0.497752054351918,
+          "night_se": 0.8289962919502246
+        }
+      }
+    },
+    {
+      "kind": "DECam/r",
+      "independent_identity": false,
+      "available_visits": 24094,
+      "rows": 15246,
+      "nights": 161,
+      "groups": 814,
+      "references": 4927,
+      "status": "measured",
+      "condition": 5.933903231382842,
+      "parallel": {
+        "colour_tanz": {
+          "value": -5.451906426591192,
+          "night_se": 1.840310474283315
+        },
+        "colour": {
+          "value": -1.4208050018910798,
+          "night_se": 1.6579906408119485
+        },
+        "mag": {
+          "value": -0.5377420052475189,
+          "night_se": 0.4397947820323447
+        },
+        "seeing": {
+          "value": -2.938816324524976,
+          "night_se": 0.5147677101782911
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": 3.864762438821325,
+          "night_se": 2.9554104439056403
+        },
+        "colour": {
+          "value": -3.6447540191816103,
+          "night_se": 2.2787527472318136
+        },
+        "mag": {
+          "value": -0.7546952134789239,
+          "night_se": 0.8499338479473886
+        },
+        "seeing": {
+          "value": -0.9080515842208223,
+          "night_se": 0.5166957505232602
+        }
+      }
+    },
+    {
+      "kind": "DECam/r",
+      "independent_identity": true,
+      "available_visits": 22276,
+      "rows": 13172,
+      "nights": 162,
+      "groups": 755,
+      "references": 4328,
+      "status": "measured",
+      "condition": 6.017048559808036,
+      "parallel": {
+        "colour_tanz": {
+          "value": -4.822658635020996,
+          "night_se": 2.2105617268917297
+        },
+        "colour": {
+          "value": -0.6395557007587797,
+          "night_se": 2.06443764655781
+        },
+        "mag": {
+          "value": -3.067542775857208,
+          "night_se": 0.8534879687583429
+        },
+        "seeing": {
+          "value": -0.9999056070829956,
+          "night_se": 1.2108306594829066
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": 2.874607038999402,
+          "night_se": 2.0839314484590283
+        },
+        "colour": {
+          "value": -2.1847937216202116,
+          "night_se": 2.036398637855271
+        },
+        "mag": {
+          "value": 0.6989631288052679,
+          "night_se": 0.6893139059364243
+        },
+        "seeing": {
+          "value": 1.2371154535636106,
+          "night_se": 1.9321896499699613
+        }
+      }
+    },
+    {
+      "kind": "DECam/u",
+      "independent_identity": false,
+      "available_visits": 705,
+      "rows": 168,
+      "nights": 2,
+      "status": "insufficient_independent_support"
+    },
+    {
+      "kind": "DECam/u",
+      "independent_identity": true,
+      "available_visits": 794,
+      "rows": 8,
+      "nights": 1,
+      "status": "insufficient_independent_support"
+    },
+    {
+      "kind": "DECam/z",
+      "independent_identity": false,
+      "available_visits": 23301,
+      "rows": 13526,
+      "nights": 161,
+      "groups": 781,
+      "references": 4559,
+      "status": "measured",
+      "condition": 5.235677797806584,
+      "parallel": {
+        "colour_tanz": {
+          "value": 1.9712908806647178,
+          "night_se": 2.3324235536385167
+        },
+        "colour": {
+          "value": 1.5421291397459915,
+          "night_se": 2.0725501625109284
+        },
+        "mag": {
+          "value": -0.9905100096346321,
+          "night_se": 0.44169760380659695
+        },
+        "seeing": {
+          "value": 0.10959484741628106,
+          "night_se": 0.7007768633836241
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": 0.6243458901976592,
+          "night_se": 1.9446382592990585
+        },
+        "colour": {
+          "value": -0.4239482153716493,
+          "night_se": 1.7123759765562787
+        },
+        "mag": {
+          "value": 0.12820147048755076,
+          "night_se": 0.48871383261595375
+        },
+        "seeing": {
+          "value": -0.4695533158785479,
+          "night_se": 0.7078353410584017
+        }
+      }
+    },
+    {
+      "kind": "DECam/z",
+      "independent_identity": true,
+      "available_visits": 21560,
+      "rows": 11682,
+      "nights": 164,
+      "groups": 770,
+      "references": 3896,
+      "status": "measured",
+      "condition": 5.146716273579467,
+      "parallel": {
+        "colour_tanz": {
+          "value": 4.602359732045902,
+          "night_se": 1.9990630940307068
+        },
+        "colour": {
+          "value": 0.3280923919320789,
+          "night_se": 2.070580324150345
+        },
+        "mag": {
+          "value": 0.21155594497167074,
+          "night_se": 0.5354459034822019
+        },
+        "seeing": {
+          "value": 0.8558121526996981,
+          "night_se": 0.7624099437019042
+        }
+      },
+      "perpendicular": {
+        "colour_tanz": {
+          "value": -2.486002990904814,
+          "night_se": 1.9806448889733652
+        },
+        "colour": {
+          "value": 1.5712143421748623,
+          "night_se": 1.7927805715777445
+        },
+        "mag": {
+          "value": -0.48618298986142017,
+          "night_se": 0.5370747230820547
+        },
+        "seeing": {
+          "value": -1.0127725355334274,
+          "night_se": 0.6454214998933921
+        }
+      }
+    },
+    {
+      "kind": "Mosaic3/z",
+      "independent_identity": false,
+      "available_visits": 1116,
+      "rows": 8,
+      "nights": 1,
+      "status": "insufficient_independent_support"
+    },
+    {
+      "kind": "Mosaic3/z",
+      "independent_identity": true,
+      "available_visits": 1130,
+      "rows": 27,
+      "nights": 3,
+      "status": "insufficient_independent_support"
+    }
+  ],
+  "scope": "Repeat-galaxy centroids on the adopted frame. Other physical nights predict held visits. Coefficients in native east/north zenith basis, conditioned within group and morphology. Single-band magnitude is observed. Held identities and training identities separate; positional evidence alone does not change the PM model."
+}

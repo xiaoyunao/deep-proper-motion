@@ -18,6 +18,7 @@ def collect(repo,host,scratch):
         "adoption/science/held_motion.json":"results/summary/v28_held_motion.json",
         "adoption/science/archive_and_seasons.json":"results/summary/v28_archive_and_seasons.json",
         "adoption/science/faint_motion.json":"results/summary/v28_faint_motion.json",
+        "adoption/science/stationary_motion.json":"results/summary/v28_stationary_motion.json",
         "adoption/science/control_rates.json":"results/summary/v28_motion_control_rates.json",
         "motion-evidence/evidence_summary.json":"results/summary/v28_motion_search.json",
         "gaia-opportunity/summary.json":"results/summary/v28_gaia_opportunity.json",
@@ -50,6 +51,9 @@ def collect(repo,host,scratch):
                 raise ValueError("Changed release readback: "+remote)
             if local.suffix==".json":
                 json.loads(local.read_text())
+        stationary=json.loads((stage/"v28_stationary_motion.json").read_text())
+        if stationary["readback"] != h(stage/"v28_master_readback.json"):
+            raise ValueError("Stationary controls differ from adopted scientific readback")
         examples=json.loads((stage/"v28_archive_and_seasons.json").read_text())
         for name,expected in examples["figures"].items():
             if Path(name).name!=name or h(stage/name)!=expected:

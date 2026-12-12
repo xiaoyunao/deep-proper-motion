@@ -20,7 +20,8 @@ def submit(work, cpus, gib, minutes, name, launcher_args, final, after, *,
         fcntl.flock(lock, fcntl.LOCK_EX)
         usage = OPS["accounts"](work) if ledger.exists() and ledger.stat().st_size else {}
         committed = sum(value[2] for value in usage.values())
-        bound = min(256, max(2*cpus, 2*gib))*minutes/15360
+        units = min(256, max(2*cpus, 2*gib)) if qos == "shared" else 256
+        bound = units*minutes/15360
         if committed + bound > budget - (0 if final else reserve):
             raise ValueError(f"Budget: {committed:.4f} committed plus {bound:.4f} CPU-node-hours")
         if required_free is None:

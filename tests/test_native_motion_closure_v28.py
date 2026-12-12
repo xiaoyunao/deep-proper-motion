@@ -82,16 +82,17 @@ def test_one_master_resolves_nested_read_only_parent(tmp_path):
     adopted.mkdir(parents=True)
     save_json(production / 'master_catalogue.json', {})
     with duckdb.connect(str(parent / 'master.duckdb')) as db:
-        db.sql("create table candidates as select unnest(['kept','replaced']) physical_id")
+        db.sql("create table candidates as select unnest(['kept','replaced']) physical_id,unnest([1,2]) as key_id")
         db.sql('create view accepted_unlabelled as from candidates')
         db.sql('create view master as from accepted_unlabelled')
     with duckdb.connect(str(adopted / 'amendments.duckdb')) as db:
         db.sql("create table aliases as select 'replaced' previous_id")
-        db.sql("create table additions as select 'adopted' physical_id")
+        db.sql("create table additions as select 'adopted' physical_id,-1 AS key_id")
         db.sql('create table member_origins(id varchar)')
     save_json(adopted / 'release.json', dict(parent_manifest=digest(production / 'master_catalogue.json'),
         amendment_database=digest(adopted / 'amendments.duckdb')))
     with open_master(tmp_path) as db:
         db.values([1]).create_view('science_projection')
         assert db.sql('from science_projection').fetchall() == [(1,)]
-        assert db.sql('from master order by physical_id').fetchall() == [('adopted',), ('kept',)]
+        assert db.sql('select physical_id from master order by physical_id').fetchall() == [('adopted',), ('kept',)]
+        assert db.sql('select physical_id from master where key_id between -16 and -1').fetchall() == [('adopted',)]

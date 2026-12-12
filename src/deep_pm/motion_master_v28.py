@@ -25,8 +25,8 @@ def open_master(base, *, staged=False):
     # The frozen parent views resolve their nested, unqualified names in this catalogue.
     db.execute("SET search_path='memory.main,parent_cat.main'")
     db.execute("""CREATE TEMP VIEW master AS SELECT p.* FROM parent_cat.master p
-               ANTI JOIN changed.aliases a ON a.previous_id=p.physical_id
-               UNION ALL BY NAME SELECT * FROM changed.additions""")
+               ANTI JOIN changed.aliases a ON a.previous_id=p.physical_id WHERE p.key_id>=0
+               UNION ALL BY NAME SELECT * FROM changed.additions WHERE key_id<0""")
     db.execute("CREATE TEMP VIEW motion_aliases AS FROM changed.aliases")
     db.execute("CREATE TEMP VIEW motion_member_origins AS FROM changed.member_origins")
     return db

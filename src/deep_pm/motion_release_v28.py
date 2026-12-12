@@ -42,11 +42,24 @@ def run(b):
         total=old+evidence["adopted"]-evidence["replaced"]
         if not validation.get("all_scientific_rows_identical") and total!=validation["master_rows"]:
             raise ValueError("Main source counts do not match science denominator")
-        ids=db.sql("FROM changed.additions SELECT physical_id ORDER BY physical_id LIMIT 16").fetchall()
+        # Parent keys were enumerated nonnegatively. The adopted delta has a disjoint
+        # negative key space. This allows a bounded through-master probe without
+        # materialising unneeded wide parent rows or their covariance arrays.
+        if db.sql("SELECT min(key_id) FROM parent_cat.picked").fetchone()[0]<0:
+            raise ValueError("Historical key namespace changed")
+        if db.sql("SELECT count(*) FROM changed.additions WHERE key_id>=0 OR key_id IS NULL").fetchone()[0]:
+            raise ValueError("Invalid adopted key namespace")
+        ids=db.sql("SELECT physical_id FROM changed.additions WHERE key_id BETWEEN -16 AND -1 ORDER BY key_id").fetchall()
         if ids:
-            db.execute("CREATE TEMP TABLE probe(id VARCHAR PRIMARY KEY)")
-            db.executemany("INSERT INTO probe VALUES (?)",ids)
-            rows=db.sql("""SELECT m.physical_id,m.cov4,m.pmra,m.pmdec FROM master m SEMI JOIN probe ON probe.id=m.physical_id""").fetchall()
+            db.execute("""CREATE TEMP TABLE possible_duplicates AS SELECT p.key_id FROM parent_cat.picked p
+                SEMI JOIN changed.additions n USING(physical_id) ANTI JOIN changed.aliases a ON a.previous_id=p.physical_id""")
+            if db.sql("SELECT count(*) FROM possible_duplicates").fetchone()[0]:
+                overlap=db.sql("""SELECT count(*) FROM parent_cat.accepted_ids SEMI JOIN possible_duplicates USING(key_id)""").fetchone()[0]
+                if overlap:
+                    raise ValueError("Adopted identity also remains in the historical master")
+            rows=db.sql("""SELECT physical_id,cov4,pmra,pmdec FROM master WHERE key_id BETWEEN -16 AND -1""").fetchall()
+            if {r[0] for r in rows} != {t[0] for t in ids}:
+                raise ValueError("Adopted main keys and expected physical identities differ")
             if len(rows)!=len(ids) or len(set(x[0] for x in rows))!=len(ids):
                 raise ValueError("New main entry does not return a unique source")
             for _,cov,e,n in rows:

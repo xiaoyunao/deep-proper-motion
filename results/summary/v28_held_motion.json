@@ -1,0 +1,552 @@
+{
+  "parent": 402911,
+  "supported": 275079,
+  "results": [
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "parent": 334947,
+      "eligible": 231245,
+      "recovery": {
+        "n": 231245,
+        "k": 159725,
+        "rate": 0.6907176371381003,
+        "wilson95": [
+          0.6888306603870977,
+          0.6925982775637416
+        ]
+      },
+      "conditional_median_pm_difference": 3.4041942158028493
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "parent": 64981,
+      "eligible": 42252,
+      "recovery": {
+        "n": 42252,
+        "k": 3066,
+        "rate": 0.07256461232604373,
+        "wilson95": [
+          0.07012968175667587,
+          0.0750772587985185
+        ]
+      },
+      "conditional_median_pm_difference": 4.921781263075449
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "parent": 2904,
+      "eligible": 1557,
+      "recovery": {
+        "n": 1557,
+        "k": 1,
+        "rate": 0.0006422607578676942,
+        "wilson95": [
+          0.00011338379257449095,
+          0.0036291223970725244
+        ]
+      },
+      "conditional_median_pm_difference": 4.826912327743399
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "parent": 79,
+      "eligible": 25,
+      "recovery": {
+        "n": 25,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3877787807814457e-17,
+          0.13319225093904846
+        ]
+      },
+      "conditional_median_pm_difference": null
+    },
+    {
+      "stage": "old",
+      "dimension": "G_bin",
+      "bin": "[-100, 16)",
+      "parent": 116493,
+      "eligible": 44718,
+      "recovery": {
+        "n": 44718,
+        "k": 23069,
+        "rate": 0.5158772753700971,
+        "wilson95": [
+          0.5112442245521194,
+          0.5205075985767991
+        ]
+      },
+      "conditional_median_pm_difference": 3.497696250931149
+    },
+    {
+      "stage": "old",
+      "dimension": "G_bin",
+      "bin": "[16, 18)",
+      "parent": 125544,
+      "eligible": 99731,
+      "recovery": {
+        "n": 99731,
+        "k": 57790,
+        "rate": 0.5794587440214176,
+        "wilson95": [
+          0.5763920245567417,
+          0.5825193425059297
+        ]
+      },
+      "conditional_median_pm_difference": 3.2682377204277593
+    },
+    {
+      "stage": "old",
+      "dimension": "G_bin",
+      "bin": "[18, 20)",
+      "parent": 160874,
+      "eligible": 130630,
+      "recovery": {
+        "n": 130630,
+        "k": 81933,
+        "rate": 0.6272142693102656,
+        "wilson95": [
+          0.624588373836012,
+          0.6298326829808533
+        ]
+      },
+      "conditional_median_pm_difference": 3.5145741132207435
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[0.0, 5.0)",
+      "parent": 50207,
+      "eligible": 3,
+      "recovery": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "conditional_median_pm_difference": null
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "parent": 47782,
+      "eligible": 34980,
+      "recovery": {
+        "n": 34980,
+        "k": 27443,
+        "rate": 0.7845340194396798,
+        "wilson95": [
+          0.7801943262000195,
+          0.7888112252180903
+        ]
+      },
+      "conditional_median_pm_difference": 4.89507015318183
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "parent": 129247,
+      "eligible": 121070,
+      "recovery": {
+        "n": 121070,
+        "k": 82134,
+        "rate": 0.6784009250846618,
+        "wilson95": [
+          0.67576424233517,
+          0.6810262871425983
+        ]
+      },
+      "conditional_median_pm_difference": 3.635513379022228
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "parent": 116022,
+      "eligible": 112975,
+      "recovery": {
+        "n": 112975,
+        "k": 51406,
+        "rate": 0.45502102235007746,
+        "wilson95": [
+          0.45211882861216035,
+          0.45792627480037307
+        ]
+      },
+      "conditional_median_pm_difference": 2.6690699190019664
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "parent": 6075,
+      "eligible": 6051,
+      "recovery": {
+        "n": 6051,
+        "k": 1809,
+        "rate": 0.2989588497768964,
+        "wilson95": [
+          0.28755450275842065,
+          0.3106182955638863
+        ]
+      },
+      "conditional_median_pm_difference": 2.197638940368059
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "parent": 194611,
+      "eligible": 130558,
+      "recovery": {
+        "n": 130558,
+        "k": 75165,
+        "rate": 0.57572113543406,
+        "wilson95": [
+          0.5730380613646143,
+          0.5783997536897644
+        ]
+      },
+      "conditional_median_pm_difference": 3.483415637308234
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "parent": 184141,
+      "eligible": 133795,
+      "recovery": {
+        "n": 133795,
+        "k": 81329,
+        "rate": 0.607862775141074,
+        "wilson95": [
+          0.6052436404429069,
+          0.6104757162070023
+        ]
+      },
+      "conditional_median_pm_difference": 3.383102291364333
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "parent": 19953,
+      "eligible": 9679,
+      "recovery": {
+        "n": 9679,
+        "k": 5556,
+        "rate": 0.5740262423804112,
+        "wilson95": [
+          0.5641475617847782,
+          0.5838461863411495
+        ]
+      },
+      "conditional_median_pm_difference": 3.245253826079835
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "parent": 3576,
+      "eligible": 1047,
+      "recovery": {
+        "n": 1047,
+        "k": 742,
+        "rate": 0.708691499522445,
+        "wilson95": [
+          0.6804463694654502,
+          0.7354108431824241
+        ]
+      },
+      "conditional_median_pm_difference": 3.3592658647516704
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "parent": 334947,
+      "eligible": 231245,
+      "recovery": {
+        "n": 231245,
+        "k": 192158,
+        "rate": 0.8309714804644425,
+        "wilson95": [
+          0.8294384720375634,
+          0.8324934928292007
+        ]
+      },
+      "conditional_median_pm_difference": 3.261979037172745
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "parent": 64981,
+      "eligible": 42252,
+      "recovery": {
+        "n": 42252,
+        "k": 26254,
+        "rate": 0.6213670358799583,
+        "wilson95": [
+          0.6167312417652517,
+          0.625980763153517
+        ]
+      },
+      "conditional_median_pm_difference": 3.3653209423341544
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "parent": 2904,
+      "eligible": 1557,
+      "recovery": {
+        "n": 1557,
+        "k": 28,
+        "rate": 0.01798330122029544,
+        "wilson95": [
+          0.012471037385594129,
+          0.02586819206177575
+        ]
+      },
+      "conditional_median_pm_difference": 4.897352672175907
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "parent": 79,
+      "eligible": 25,
+      "recovery": {
+        "n": 25,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3877787807814457e-17,
+          0.13319225093904846
+        ]
+      },
+      "conditional_median_pm_difference": null
+    },
+    {
+      "stage": "adopted",
+      "dimension": "G_bin",
+      "bin": "[-100, 16)",
+      "parent": 116493,
+      "eligible": 44718,
+      "recovery": {
+        "n": 44718,
+        "k": 31636,
+        "rate": 0.7074556107160428,
+        "wilson95": [
+          0.7032214316373117,
+          0.7116541502880053
+        ]
+      },
+      "conditional_median_pm_difference": 3.3237487232261573
+    },
+    {
+      "stage": "adopted",
+      "dimension": "G_bin",
+      "bin": "[16, 18)",
+      "parent": 125544,
+      "eligible": 99731,
+      "recovery": {
+        "n": 99731,
+        "k": 79959,
+        "rate": 0.8017466986192858,
+        "wilson95": [
+          0.7992607428249328,
+          0.804209409828295
+        ]
+      },
+      "conditional_median_pm_difference": 3.124975466396095
+    },
+    {
+      "stage": "adopted",
+      "dimension": "G_bin",
+      "bin": "[18, 20)",
+      "parent": 160874,
+      "eligible": 130630,
+      "recovery": {
+        "n": 130630,
+        "k": 106845,
+        "rate": 0.8179208451351144,
+        "wilson95": [
+          0.81581878009499,
+          0.8200042124194172
+        ]
+      },
+      "conditional_median_pm_difference": 3.376953051451456
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[0.0, 5.0)",
+      "parent": 50207,
+      "eligible": 3,
+      "recovery": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "conditional_median_pm_difference": null
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "parent": 47782,
+      "eligible": 34980,
+      "recovery": {
+        "n": 34980,
+        "k": 29284,
+        "rate": 0.8371640937678674,
+        "wilson95": [
+          0.8332579294263238,
+          0.8409962123826973
+        ]
+      },
+      "conditional_median_pm_difference": 4.92582785567504
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "parent": 129247,
+      "eligible": 121070,
+      "recovery": {
+        "n": 121070,
+        "k": 99100,
+        "rate": 0.8185347319732387,
+        "wilson95": [
+          0.8163537097790055,
+          0.8206955410802999
+        ]
+      },
+      "conditional_median_pm_difference": 3.637041790715924
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "parent": 116022,
+      "eligible": 112975,
+      "recovery": {
+        "n": 112975,
+        "k": 84882,
+        "rate": 0.7513343660101792,
+        "wilson95": [
+          0.7488053792175609,
+          0.753846261273007
+        ]
+      },
+      "conditional_median_pm_difference": 2.637835808657271
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "parent": 6075,
+      "eligible": 6051,
+      "recovery": {
+        "n": 6051,
+        "k": 5174,
+        "rate": 0.8550652784663691,
+        "wilson95": [
+          0.8459700289041002,
+          0.8637099898419115
+        ]
+      },
+      "conditional_median_pm_difference": 2.1684565366995283
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "parent": 194611,
+      "eligible": 130558,
+      "recovery": {
+        "n": 130558,
+        "k": 93073,
+        "rate": 0.7128862268110725,
+        "wilson95": [
+          0.7104259409020928,
+          0.7153339854201206
+        ]
+      },
+      "conditional_median_pm_difference": 3.4254248209109375
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "parent": 184141,
+      "eligible": 133795,
+      "recovery": {
+        "n": 133795,
+        "k": 116566,
+        "rate": 0.8712283717627715,
+        "wilson95": [
+          0.8694229564721127,
+          0.8730124705982555
+        ]
+      },
+      "conditional_median_pm_difference": 3.177085943935955
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "parent": 19953,
+      "eligible": 9679,
+      "recovery": {
+        "n": 9679,
+        "k": 7988,
+        "rate": 0.8252918689947308,
+        "wilson95": [
+          0.817598490473463,
+          0.8327271424288165
+        ]
+      },
+      "conditional_median_pm_difference": 2.996427835675852
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "parent": 3576,
+      "eligible": 1047,
+      "recovery": {
+        "n": 1047,
+        "k": 813,
+        "rate": 0.7765042979942693,
+        "wilson95": [
+          0.7502856795626243,
+          0.80070133673742
+        ]
+      },
+      "conditional_median_pm_difference": 3.3552727517709715
+    }
+  ],
+  "input_sha": "6b871a88468cdfbfa8ea4a29cc10d31a6b49792207027147c3a95402f98f2a17",
+  "scope": "Held G<20 DR3 references. Measured multiple-season ground visits define the conditional opportunity. At least 80% of unambiguous detections in one ground source, both surveys, three years, and PM vector within max(10 mas/yr,15% of truth speed). DR2 provides upstream WCS ancestry."
+}

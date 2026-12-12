@@ -71,3 +71,27 @@ def test_native_conflicts_revert_affected_rows(tmp_path,monkeypatch):
     with duckdb.connect(str(dbpath),read_only=True) as db:
         assert db.sql("select physical_id from rows where physical_id in ('s0','s2')").fetchall()==[]
         assert db.sql("select median_nsc_class_star,source_flags from additions where physical_id='s1'").fetchone()==(None,["morphology_archive_disagreement"])
+
+def test_one_master_resolves_nested_read_only_parent(tmp_path):
+    from deep_pm.motion_master_v28 import open_master
+
+    production = tmp_path / 'v2.7/main-production'
+    parent = production / 'closure'
+    parent.mkdir(parents=True)
+    adopted = tmp_path / 'v2.8/adoption'
+    adopted.mkdir(parents=True)
+    save_json(production / 'master_catalogue.json', {})
+    with duckdb.connect(str(parent / 'master.duckdb')) as db:
+        db.sql("create table candidates as select unnest(['kept','replaced']) physical_id")
+        db.sql('create view accepted_unlabelled as from candidates')
+        db.sql('create view master as from accepted_unlabelled')
+    with duckdb.connect(str(adopted / 'amendments.duckdb')) as db:
+        db.sql("create table aliases as select 'replaced' previous_id")
+        db.sql("create table additions as select 'adopted' physical_id")
+        db.sql('create table member_origins(id varchar)')
+    save_json(adopted / 'release.json', dict(parent_manifest=digest(production / 'master_catalogue.json'),
+        amendment_database=digest(adopted / 'amendments.duckdb')))
+    with open_master(tmp_path) as db:
+        db.values([1]).create_view('science_projection')
+        assert db.sql('from science_projection').fetchall() == [(1,)]
+        assert db.sql('from master order by physical_id').fetchall() == [('adopted',), ('kept',)]

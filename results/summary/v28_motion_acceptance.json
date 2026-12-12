@@ -1,0 +1,212 @@
+{
+  "inputs": "883d164d750ad3bdc39627d026f67987fa9b153e84362caff1af8c1011bc9cba",
+  "routes": [
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 50,
+      "candidates": 86210,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.0006846313799538681,
+      "adopt": true
+    },
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 100,
+      "candidates": 50457,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.0011697499111287426,
+      "adopt": true
+    },
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 300,
+      "candidates": 1832,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.032217287808855334,
+      "adopt": false
+    },
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 1000,
+      "candidates": 25,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 1.0,
+      "adopt": false
+    },
+    {
+      "route": "ground",
+      "speed_min": 50,
+      "candidates": 122765,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.00048077278756830503,
+      "adopt": true
+    },
+    {
+      "route": "ground",
+      "speed_min": 100,
+      "candidates": 71316,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.000827613316308023,
+      "adopt": true
+    },
+    {
+      "route": "ground",
+      "speed_min": 300,
+      "candidates": 3569,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.01653742540370495,
+      "adopt": false
+    },
+    {
+      "route": "ground",
+      "speed_min": 1000,
+      "candidates": 14,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 1.0,
+      "adopt": false
+    }
+  ],
+  "unique_proposed": 259050,
+  "overlapping_offers": 232,
+  "frozen_precheck_routes": [
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 50,
+      "candidates": 86210,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.0006846313799538681,
+      "adopt": true
+    },
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 100,
+      "candidates": 50457,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.0011697499111287426,
+      "adopt": true
+    },
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 300,
+      "candidates": 1832,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.032217287808855334,
+      "adopt": false
+    },
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 1000,
+      "candidates": 25,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 1.0,
+      "adopt": false
+    },
+    {
+      "route": "ground",
+      "speed_min": 50,
+      "candidates": 122765,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.00048077278756830503,
+      "adopt": true
+    },
+    {
+      "route": "ground",
+      "speed_min": 100,
+      "candidates": 71316,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.000827613316308023,
+      "adopt": true
+    },
+    {
+      "route": "ground",
+      "speed_min": 300,
+      "candidates": 3569,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 0.01653742540370495,
+      "adopt": false
+    },
+    {
+      "route": "ground",
+      "speed_min": 1000,
+      "candidates": 14,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "conditional_false_fraction_upper": 1.0,
+      "adopt": false
+    }
+  ],
+  "preliminary_sources": 254942,
+  "withdrawn_due_to_native": 0,
+  "additional_withdrawn_at_control_gate": 0,
+  "native_withdrawal_reasons": [],
+  "cross_origin_ids": 12824,
+  "physical_or_input_conflicts": 0,
+  "field_disagreement": {
+    "different_survey": 0,
+    "different_native_label": 0,
+    "different_exposure_id": 0,
+    "different_detector_id": 0,
+    "different_time_scale": 0,
+    "different_band": 0,
+    "different_instrument": 0,
+    "different_quality_flags": 0,
+    "different_sigma_east_mas": 0,
+    "different_sigma_north_mas": 0,
+    "different_magnitude": 0,
+    "different_magnitude_error": 0,
+    "different_morphology": 0,
+    "position": 0,
+    "epoch": 0
+  },
+  "accepted_with_morphology_disagreement": 0,
+  "adopted": 254942,
+  "replaced": 530066,
+  "scope": "Frozen competition, fixed 1:16 null trials and 1% upper sensitivity; native contradictions revert to the prior master. Morphology-only disagreement is a source flag."
+}

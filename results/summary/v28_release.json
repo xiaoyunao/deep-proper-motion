@@ -1,0 +1,25 @@
+{
+  "parent_manifest": "c23ec9bea892d9073a03fce46eff4510056d8244f2231f112d533e4de3e91240",
+  "amendment_database": "79a0dbcece061a43e5bfde804cd89418f91c68f3a4c840030abe02f415bed203",
+  "input_sha": "883d164d750ad3bdc39627d026f67987fa9b153e84362caff1af8c1011bc9cba",
+  "assessment": "97f41140df4f5fd562f290e04e71cc67b386b44803a212c3c3db98c4fa90539b",
+  "pilot": false,
+  "master_rows": 902927408,
+  "science_digests": {
+    "v2.8/adoption/science/stationary_motion.json": "6ff84179781cc36a72d765031b017161344f6747d995fbab45e3513ee4d865a8",
+    "v2.8/adoption/science/faint_motion.json": "dbc783a0b8a0c3076893d05992883969609a1f3dfe79c1d6b34d5d4c96882cad",
+    "v2.8/adoption/science/control_rates.json": "7aa8aba71eccbdd3cb57d86118c89cc69d46db776a8b46c1d24636ccee67af0f",
+    "v2.8/adoption/assessment.json": "97f41140df4f5fd562f290e04e71cc67b386b44803a212c3c3db98c4fa90539b",
+    "v2.8/adoption/science/archive_and_seasons.json": "c874d087313a9b6992e268fd349302dfd62464eec0557444babf3bc726d8e48b",
+    "v2.8/adoption/science/readback.json": "ff3aa40a8a7e0c4dda07d4443e96ff02ab89d47acccb9dd4cf4ae8955826711c",
+    "v2.8/adoption/science/held_motion.json": "f79c1e1b1284fbbc01eadd568ffa4a07fd0d3da7745c87f8c23d204ab0c87a5f",
+    "v2.8/motion-lineage/summary.json": "d6291022752ab62a299877a99ef4c7264ffed1396149b98532a544b635493c2a",
+    "v2.8/residuals/magnitude_direction.json": "b7fb419f0d4ecbc27b523ab7fbad4d21875cb6295af202cfc28f6364e88d596d",
+    "v2.8/dcr-registered/registered_endpoint.json": "5c01f1c39a9bd3cac0a2438c8cba6edc59ffc8f6e6bae5d006ed1ee41e8881f5",
+    "v2.8/motion-evidence/evidence_summary.json": "eea7ab8238b8376a4268595a660dbf59199bd3ae1028318e01649a94a73d642c",
+    "v2.8/dcr-registered/private_restored_capsules.json": "090e2797cc5812c2b3f2781c6465be74a9e0227dddb1c449656f55c1dd7a5bb0"
+  },
+  "adopted_calibration": "quality-repaired C0",
+  "query": "deep_pm.motion_master_v28.open_master",
+  "version": "v2.8"
+}

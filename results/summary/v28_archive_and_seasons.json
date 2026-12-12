@@ -1,0 +1,131 @@
+{
+  "staged": "73e91d52e0790d4ed01b9a6b4e4f020d11300d3be3609ac821638c940e33f274",
+  "archive": [
+    {
+      "route": "challenge",
+      "outcome": "exact",
+      "final": "exact",
+      "n": 301
+    },
+    {
+      "route": "challenge",
+      "outcome": "exact_null",
+      "final": "exact_null",
+      "n": 2
+    },
+    {
+      "route": "challenge",
+      "outcome": "merged",
+      "final": "merged",
+      "n": 16
+    },
+    {
+      "route": "challenge",
+      "outcome": "unowned",
+      "final": "exact",
+      "n": 1
+    },
+    {
+      "route": "challenge",
+      "outcome": "unowned",
+      "final": "merged",
+      "n": 3
+    },
+    {
+      "route": "challenge",
+      "outcome": "unowned",
+      "final": "unowned",
+      "n": 241
+    },
+    {
+      "route": "ordinary",
+      "outcome": "exact",
+      "final": "exact",
+      "n": 955
+    },
+    {
+      "route": "ordinary",
+      "outcome": "merged",
+      "final": "merged",
+      "n": 933
+    },
+    {
+      "route": "ordinary",
+      "outcome": "unowned",
+      "final": "unowned",
+      "n": 63
+    }
+  ],
+  "examples": [
+    {
+      "group": "amended",
+      "visits": 18,
+      "years": 6,
+      "span_years": 16.6684200125012,
+      "pm_change_per_mas_parallax": [
+        0.010212361706227885,
+        -0.0036151446197672534
+      ],
+      "identifiable_parallax_se_mas": 21.329388879223583,
+      "diagnostic_parallax_mas": 28.750805023475127,
+      "max_leave_year_shift_masyr": 10.893742416563612
+    },
+    {
+      "group": "amended",
+      "visits": 11,
+      "years": 5,
+      "span_years": 17.242588786243687,
+      "pm_change_per_mas_parallax": [
+        -0.052391338715696005,
+        0.009716946308303056
+      ],
+      "identifiable_parallax_se_mas": 45.21616446199511,
+      "diagnostic_parallax_mas": -16.70398130976831,
+      "max_leave_year_shift_masyr": 1.603734483480018
+    },
+    {
+      "group": "retained",
+      "visits": 11,
+      "years": 4,
+      "span_years": 9.790543180640725,
+      "pm_change_per_mas_parallax": [
+        0.134424958985281,
+        0.06184242560142043
+      ],
+      "identifiable_parallax_se_mas": 34.40585038385922,
+      "diagnostic_parallax_mas": 10.343215580147827,
+      "max_leave_year_shift_masyr": 13.03338931976376
+    },
+    {
+      "group": "retained",
+      "visits": 9,
+      "years": 5,
+      "span_years": 9.059123323145513,
+      "pm_change_per_mas_parallax": [
+        0.007394632398023189,
+        0.006381047222189143
+      ],
+      "identifiable_parallax_se_mas": 39.37679362688187,
+      "diagnostic_parallax_mas": 12.315087516971511,
+      "max_leave_year_shift_masyr": 5.013181707903679
+    },
+    {
+      "group": "retained",
+      "visits": 97,
+      "years": 12,
+      "span_years": 19.961442381563756,
+      "pm_change_per_mas_parallax": [
+        0.0036191840144640533,
+        0.0016287709472672027
+      ],
+      "identifiable_parallax_se_mas": 10.082089284516126,
+      "diagnostic_parallax_mas": 4.476460114720261,
+      "max_leave_year_shift_masyr": 0.8684628757092616
+    }
+  ],
+  "figures": {
+    "ground_motion_trajectories.pdf": "b7ea6783d4a413851997b5e26b8af3aac717eec3046779065e022f2234f5cf33",
+    "ground_motion_trajectories.png": "221990d1d1233eb8e986c72c2726078ab03c870ce9c181b6527bc3d484f43496"
+  },
+  "scope": "Deterministic subset by speed and member hash. Position error bars are independent W0; seasonal/parallax estimates condition on the fitted reference and robust weights. No parallax from Gaia."
+}

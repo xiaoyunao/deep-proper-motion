@@ -1,0 +1,661 @@
+{
+  "historical_billed_hours": 45.73357421875,
+  "historical_parent_allocations": 188,
+  "regular_stage_cap": 24,
+  "conditional_cap": 24,
+  "conditional_used": 0,
+  "stage_hours": 8.161351996527777,
+  "cumulative_hours": 53.89492621527778,
+  "queued_or_running_remaining_upper": 0.0,
+  "allocations": [
+    {
+      "job": "63053230",
+      "work": "availability",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63053234",
+      "work": "registered",
+      "state": "FAILED",
+      "seconds": 254,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.07055555555555555
+    },
+    {
+      "job": "63053294",
+      "work": "lineage",
+      "state": "COMPLETED",
+      "seconds": 439,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.12194444444444444
+    },
+    {
+      "job": "63053357",
+      "work": "ground-seeds",
+      "state": "COMPLETED",
+      "seconds": 201,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.05583333333333333
+    },
+    {
+      "job": "63053498",
+      "work": "dcr-restore",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63053499",
+      "work": "dcr-funnel",
+      "state": "COMPLETED",
+      "seconds": 26,
+      "allocated_billing_units": 8,
+      "billed_hours": 0.00022569444444444443
+    },
+    {
+      "job": "63053575",
+      "work": "corridor-pilot",
+      "state": "COMPLETED",
+      "seconds": 51,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.014166666666666666
+    },
+    {
+      "job": "63053752",
+      "work": "scan-0",
+      "state": "CANCELLED",
+      "seconds": 1581,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.43916666666666665
+    },
+    {
+      "job": "63053753",
+      "work": "scan-1",
+      "state": "CANCELLED",
+      "seconds": 1458,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.405
+    },
+    {
+      "job": "63053757",
+      "work": "scan-2",
+      "state": "CANCELLED",
+      "seconds": 786,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.21833333333333332
+    },
+    {
+      "job": "63053758",
+      "work": "scan-3",
+      "state": "FAILED",
+      "seconds": 738,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.205
+    },
+    {
+      "job": "63053823",
+      "work": "dcr-rescue",
+      "state": "COMPLETED",
+      "seconds": 11,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.0030555555555555557
+    },
+    {
+      "job": "63053941",
+      "work": "repair-inputs",
+      "state": "COMPLETED",
+      "seconds": 1276,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.35444444444444445
+    },
+    {
+      "job": "63053947",
+      "work": "dcr-complete",
+      "state": "COMPLETED",
+      "seconds": 31,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.008611111111111111
+    },
+    {
+      "job": "63053966",
+      "work": "conditions",
+      "state": "COMPLETED",
+      "seconds": 36,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.01
+    },
+    {
+      "job": "63054029",
+      "work": "owners-pilot",
+      "state": "COMPLETED",
+      "seconds": 471,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.13083333333333333
+    },
+    {
+      "job": "63054314",
+      "work": "magnitude-figure",
+      "state": "COMPLETED",
+      "seconds": 9,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.0025
+    },
+    {
+      "job": "63054317",
+      "work": "owner-fit-test",
+      "state": "FAILED",
+      "seconds": 66,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.018333333333333333
+    },
+    {
+      "job": "63054319",
+      "work": "owners-all",
+      "state": "COMPLETED",
+      "seconds": 821,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.22805555555555557
+    },
+    {
+      "job": "63054441",
+      "work": "mag-direction",
+      "state": "COMPLETED",
+      "seconds": 21,
+      "allocated_billing_units": 6,
+      "billed_hours": 0.00013671875
+    },
+    {
+      "job": "63054572",
+      "work": "owner-fit-fixed",
+      "state": "COMPLETED",
+      "seconds": 50,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.013888888888888888
+    },
+    {
+      "job": "63054647",
+      "work": "fit-inputs",
+      "state": "COMPLETED",
+      "seconds": 71,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.01972222222222222
+    },
+    {
+      "job": "63054686",
+      "work": "accept-pilot",
+      "state": "COMPLETED",
+      "seconds": 42,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.011666666666666667
+    },
+    {
+      "job": "63054690",
+      "work": "refit-0",
+      "state": "COMPLETED",
+      "seconds": 1762,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.48944444444444446
+    },
+    {
+      "job": "63054693",
+      "work": "refit-1",
+      "state": "FAILED",
+      "seconds": 1609,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.4469444444444444
+    },
+    {
+      "job": "63054709",
+      "work": "refit-2",
+      "state": "COMPLETED",
+      "seconds": 1675,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.4652777777777778
+    },
+    {
+      "job": "63054713",
+      "work": "refit-3",
+      "state": "COMPLETED",
+      "seconds": 1687,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.4686111111111111
+    },
+    {
+      "job": "63054789",
+      "work": "hpm-denominator",
+      "state": "COMPLETED",
+      "seconds": 144,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04
+    },
+    {
+      "job": "63054888",
+      "work": "adopt-physical",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63054991",
+      "work": "master-science",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63054992",
+      "work": "held-motion",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63055104",
+      "work": "held-motion-v2",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63055110",
+      "work": "archive-tracks",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63055115",
+      "work": "verify-release",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63055194",
+      "work": "control-rates",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63055317",
+      "work": "transfer-diagnosis",
+      "state": "COMPLETED",
+      "seconds": 309,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.08583333333333333
+    },
+    {
+      "job": "63055433",
+      "work": "faint-motion",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63055576",
+      "work": "uqso-redshift",
+      "state": "COMPLETED",
+      "seconds": 73,
+      "allocated_billing_units": 24,
+      "billed_hours": 0.0019010416666666668
+    },
+    {
+      "job": "63055950",
+      "work": "empty-origins",
+      "state": "COMPLETED",
+      "seconds": 33,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.009166666666666667
+    },
+    {
+      "job": "63056047",
+      "work": "dense-tail",
+      "state": "COMPLETED",
+      "seconds": 791,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.21972222222222224
+    },
+    {
+      "job": "63057510",
+      "work": "null-motion",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63057668",
+      "work": "dcr-native-flow",
+      "state": "COMPLETED",
+      "seconds": 974,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.27055555555555555
+    },
+    {
+      "job": "63057790",
+      "work": "null-motion-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63059840",
+      "work": "refit-recovery",
+      "state": "COMPLETED",
+      "seconds": 663,
+      "allocated_billing_units": 8,
+      "billed_hours": 0.0057552083333333335
+    },
+    {
+      "job": "63059846",
+      "work": "adopt-global",
+      "state": "FAILED",
+      "seconds": 6869,
+      "allocated_billing_units": 256,
+      "billed_hours": 1.9080555555555556
+    },
+    {
+      "job": "63059850",
+      "work": "science-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63059854",
+      "work": "held-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63059859",
+      "work": "archive-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63059873",
+      "work": "release-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63059874",
+      "work": "controls-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63059878",
+      "work": "faint-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63059880",
+      "work": "stationary-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066397",
+      "work": "native-0",
+      "state": "COMPLETED",
+      "seconds": 377,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.10472222222222222
+    },
+    {
+      "job": "63066399",
+      "work": "native-1",
+      "state": "COMPLETED",
+      "seconds": 375,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.10416666666666667
+    },
+    {
+      "job": "63066400",
+      "work": "native-2",
+      "state": "COMPLETED",
+      "seconds": 464,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.1288888888888889
+    },
+    {
+      "job": "63066409",
+      "work": "native-3",
+      "state": "COMPLETED",
+      "seconds": 372,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.10333333333333333
+    },
+    {
+      "job": "63066504",
+      "work": "native-closure",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066509",
+      "work": "science-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066510",
+      "work": "held-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066511",
+      "work": "archive-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066512",
+      "work": "release-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066515",
+      "work": "controls-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066516",
+      "work": "faint-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066519",
+      "work": "stationary-final",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066615",
+      "work": "native-certify",
+      "state": "COMPLETED",
+      "seconds": 261,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.0725
+    },
+    {
+      "job": "63066618",
+      "work": "science-delivery",
+      "state": "FAILED",
+      "seconds": 203,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.05638888888888889
+    },
+    {
+      "job": "63066635",
+      "work": "held-delivery",
+      "state": "FAILED",
+      "seconds": 245,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.06805555555555555
+    },
+    {
+      "job": "63066636",
+      "work": "archive-delivery",
+      "state": "FAILED",
+      "seconds": 101,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.028055555555555556
+    },
+    {
+      "job": "63066640",
+      "work": "release-delivery",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066644",
+      "work": "controls-delivery",
+      "state": "COMPLETED",
+      "seconds": 154,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.042777777777777776
+    },
+    {
+      "job": "63066645",
+      "work": "faint-delivery",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066647",
+      "work": "stationary-delivery",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63066903",
+      "work": "archive-read",
+      "state": "COMPLETED",
+      "seconds": 114,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.03166666666666667
+    },
+    {
+      "job": "63066910",
+      "work": "release-read",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63067020",
+      "work": "science-read",
+      "state": "COMPLETED",
+      "seconds": 1663,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.46194444444444444
+    },
+    {
+      "job": "63067024",
+      "work": "held-read",
+      "state": "COMPLETED",
+      "seconds": 225,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.0625
+    },
+    {
+      "job": "63067035",
+      "work": "release-checked",
+      "state": "CANCELLED",
+      "seconds": 389,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.10805555555555556
+    },
+    {
+      "job": "63067039",
+      "work": "faint-checked",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63067040",
+      "work": "stationary-checked",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63067476",
+      "work": "stationary-time",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63068286",
+      "work": "deliver-master",
+      "state": "COMPLETED",
+      "seconds": 164,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04555555555555556
+    }
+  ],
+  "method": "Unique parent allocations, elapsed seconds \u00d7 Slurm AllocTRES billing / (256 \u00d7 3600). Conditional budget closed after independent calibration decision."
+}

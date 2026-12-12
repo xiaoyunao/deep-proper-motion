@@ -1,0 +1,2154 @@
+{
+  "readback": "ff3aa40a8a7e0c4dda07d4443e96ff02ab89d47acccb9dd4cf4ae8955826711c",
+  "rows": [
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 325574,
+      "position_match": {
+        "n": 325574,
+        "k": 325253,
+        "rate": 0.9990140490333995,
+        "wilson95": [
+          0.9989001967397987,
+          0.9991161256980957
+        ]
+      },
+      "shifted_position_match": {
+        "n": 325574,
+        "k": 1818,
+        "rate": 0.005583983979064668,
+        "wilson95": [
+          0.005333788301000482,
+          0.005845846782614581
+        ]
+      },
+      "motion_consistent": {
+        "n": 325574,
+        "k": 247756,
+        "rate": 0.760982142308661,
+        "wilson95": [
+          0.7595141088382367,
+          0.7624440171772093
+        ]
+      },
+      "matched_median_vector_difference": [
+        -1.0262543456941469,
+        0.7896523333339429
+      ],
+      "matched_radial_p68": 8.839395496335127
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 3262,
+      "position_match": {
+        "n": 3262,
+        "k": 1680,
+        "rate": 0.5150214592274678,
+        "wilson95": [
+          0.49786324241811514,
+          0.5321443379361951
+        ]
+      },
+      "shifted_position_match": {
+        "n": 3262,
+        "k": 11,
+        "rate": 0.003372164316370325,
+        "wilson95": [
+          0.0018840339564555508,
+          0.006028615554101389
+        ]
+      },
+      "motion_consistent": {
+        "n": 3262,
+        "k": 1082,
+        "rate": 0.33169834457388103,
+        "wilson95": [
+          0.31574747876123976,
+          0.3480451413506711
+        ]
+      },
+      "matched_median_vector_difference": [
+        -2.9126027893798145,
+        3.396690567052058
+      ],
+      "matched_radial_p68": 10.569484042725009
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 313,
+      "position_match": {
+        "n": 313,
+        "k": 7,
+        "rate": 0.022364217252396165,
+        "wilson95": [
+          0.010874553367893267,
+          0.04543581361217705
+        ]
+      },
+      "shifted_position_match": {
+        "n": 313,
+        "k": 1,
+        "rate": 0.003194888178913738,
+        "wilson95": [
+          0.0005641990162301574,
+          0.017872336538291147
+        ]
+      },
+      "motion_consistent": {
+        "n": 313,
+        "k": 6,
+        "rate": 0.019169329073482427,
+        "wilson95": [
+          0.008814359865432508,
+          0.041183701877046314
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.37880172926602995,
+        5.37368035796662
+      ],
+      "matched_radial_p68": 10.149355291104452
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 3,
+      "position_match": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "shifted_position_match": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "motion_consistent": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "matched_median_vector_difference": null,
+      "matched_radial_p68": null
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 283574,
+      "position_match": {
+        "n": 283574,
+        "k": 283261,
+        "rate": 0.9988962316714508,
+        "wilson95": [
+          0.9987670754769069,
+          0.9990118713703482
+        ]
+      },
+      "shifted_position_match": {
+        "n": 283574,
+        "k": 1556,
+        "rate": 0.005487103895279539,
+        "wilson95": [
+          0.005221833062549147,
+          0.005765772466824191
+        ]
+      },
+      "motion_consistent": {
+        "n": 283574,
+        "k": 146884,
+        "rate": 0.5179741443150642,
+        "wilson95": [
+          0.5161348185641732,
+          0.5198129830960645
+        ]
+      },
+      "matched_median_vector_difference": [
+        -1.0231582660758658,
+        0.9538641775852148
+      ],
+      "matched_radial_p68": 12.811160947164637
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 2712,
+      "position_match": {
+        "n": 2712,
+        "k": 1761,
+        "rate": 0.6493362831858407,
+        "wilson95": [
+          0.6311774593061256,
+          0.6670726455993824
+        ]
+      },
+      "shifted_position_match": {
+        "n": 2712,
+        "k": 11,
+        "rate": 0.004056047197640118,
+        "wilson95": [
+          0.0022663662882780084,
+          0.007248717420590373
+        ]
+      },
+      "motion_consistent": {
+        "n": 2712,
+        "k": 394,
+        "rate": 0.14528023598820058,
+        "wilson95": [
+          0.13251957679377932,
+          0.15904437155412507
+        ]
+      },
+      "matched_median_vector_difference": [
+        -5.148878820475716,
+        8.245568642990868
+      ],
+      "matched_radial_p68": 33.051239467598506
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 131,
+      "position_match": {
+        "n": 131,
+        "k": 11,
+        "rate": 0.08396946564885496,
+        "wilson95": [
+          0.04753307496909216,
+          0.14411020037589567
+        ]
+      },
+      "shifted_position_match": {
+        "n": 131,
+        "k": 2,
+        "rate": 0.015267175572519083,
+        "wilson95": [
+          0.004196844256021768,
+          0.05395632976978977
+        ]
+      },
+      "motion_consistent": {
+        "n": 131,
+        "k": 9,
+        "rate": 0.06870229007633588,
+        "wilson95": [
+          0.0365625456507617,
+          0.1254162627344092
+        ]
+      },
+      "matched_median_vector_difference": [
+        -3.2531878398765457,
+        1.722633667102734
+      ],
+      "matched_radial_p68": 9.880014824810821
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "matched_median_vector_difference": null,
+      "matched_radial_p68": null
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 48440,
+      "position_match": {
+        "n": 48440,
+        "k": 48354,
+        "rate": 0.99822460776218,
+        "wilson95": [
+          0.9978081457615541,
+          0.9985620541745891
+        ]
+      },
+      "shifted_position_match": {
+        "n": 48440,
+        "k": 272,
+        "rate": 0.005615194054500413,
+        "wilson95": [
+          0.004987834880676906,
+          0.0063209598458185655
+        ]
+      },
+      "motion_consistent": {
+        "n": 48440,
+        "k": 12247,
+        "rate": 0.2528282411230388,
+        "wilson95": [
+          0.248977427437946,
+          0.2567182548428429
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.963233581638379,
+        1.1185473011527869
+      ],
+      "matched_radial_p68": 20.82164883887883
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 2160,
+      "position_match": {
+        "n": 2160,
+        "k": 1673,
+        "rate": 0.774537037037037,
+        "wilson95": [
+          0.7564355552405584,
+          0.791663749893551
+        ]
+      },
+      "shifted_position_match": {
+        "n": 2160,
+        "k": 12,
+        "rate": 0.005555555555555556,
+        "wilson95": [
+          0.0031808849564346213,
+          0.009685796522100262
+        ]
+      },
+      "motion_consistent": {
+        "n": 2160,
+        "k": 53,
+        "rate": 0.024537037037037038,
+        "wilson95": [
+          0.018808138952823114,
+          0.03195410999704142
+        ]
+      },
+      "matched_median_vector_difference": [
+        -5.750670040473668,
+        19.286201375479102
+      ],
+      "matched_radial_p68": 50.82681860568439
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 45,
+      "position_match": {
+        "n": 45,
+        "k": 7,
+        "rate": 0.15555555555555556,
+        "wilson95": [
+          0.07745423484758268,
+          0.2878390887239627
+        ]
+      },
+      "shifted_position_match": {
+        "n": 45,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.07865159873288836
+        ]
+      },
+      "motion_consistent": {
+        "n": 45,
+        "k": 4,
+        "rate": 0.08888888888888889,
+        "wilson95": [
+          0.035111116726370226,
+          0.20733575334289356
+        ]
+      },
+      "matched_median_vector_difference": [
+        1.6227978704247192,
+        6.882884217711535
+      ],
+      "matched_radial_p68": 23.900150883493673
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[23.0, 23.5)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "matched_median_vector_difference": [
+        -8.03589783414803,
+        -4.910648087891666
+      ],
+      "matched_radial_p68": 9.417543132047713
+    },
+    {
+      "dataset": "HLC",
+      "stage": "old",
+      "magnitude": "[23.0, 23.5)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "matched_median_vector_difference": [
+        7.459629391117176,
+        14.406616027728845
+      ],
+      "matched_radial_p68": 16.223336772169677
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 325574,
+      "position_match": {
+        "n": 325574,
+        "k": 325274,
+        "rate": 0.9990785504985041,
+        "wilson95": [
+          0.9989682744557757,
+          0.9991770493902359
+        ]
+      },
+      "shifted_position_match": {
+        "n": 325574,
+        "k": 1822,
+        "rate": 0.005596269972417945,
+        "wilson95": [
+          0.005345794375722696,
+          0.005858412404676627
+        ]
+      },
+      "motion_consistent": {
+        "n": 325574,
+        "k": 247768,
+        "rate": 0.7610190002887208,
+        "wilson95": [
+          0.7595510438646693,
+          0.7624807972411294
+        ]
+      },
+      "matched_median_vector_difference": [
+        -1.0261806436351821,
+        0.7893090393034343
+      ],
+      "matched_radial_p68": 8.839507032555579,
+      "consistent_amended_ground": 10,
+      "consistent_amended_assisted": 5
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 3262,
+      "position_match": {
+        "n": 3262,
+        "k": 3057,
+        "rate": 0.937155119558553,
+        "wilson95": [
+          0.9283018282090282,
+          0.9449800000613086
+        ]
+      },
+      "shifted_position_match": {
+        "n": 3262,
+        "k": 11,
+        "rate": 0.003372164316370325,
+        "wilson95": [
+          0.0018840339564555508,
+          0.006028615554101389
+        ]
+      },
+      "motion_consistent": {
+        "n": 3262,
+        "k": 2261,
+        "rate": 0.6931330472103004,
+        "wilson95": [
+          0.6770868858458773,
+          0.708724861566684
+        ]
+      },
+      "matched_median_vector_difference": [
+        -2.243117196699032,
+        2.182499338261117
+      ],
+      "matched_radial_p68": 9.575897874552698,
+      "consistent_amended_ground": 1180,
+      "consistent_amended_assisted": 363
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 313,
+      "position_match": {
+        "n": 313,
+        "k": 289,
+        "rate": 0.9233226837060703,
+        "wilson95": [
+          0.88844610870706,
+          0.9479343352738142
+        ]
+      },
+      "shifted_position_match": {
+        "n": 313,
+        "k": 1,
+        "rate": 0.003194888178913738,
+        "wilson95": [
+          0.0005641990162301574,
+          0.017872336538291147
+        ]
+      },
+      "motion_consistent": {
+        "n": 313,
+        "k": 287,
+        "rate": 0.9169329073482428,
+        "wilson95": [
+          0.8810717715283127,
+          0.9426840619773784
+        ]
+      },
+      "matched_median_vector_difference": [
+        -1.4737450115579769,
+        1.8119190092251927
+      ],
+      "matched_radial_p68": 9.227787521216944,
+      "consistent_amended_ground": 284,
+      "consistent_amended_assisted": 77
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 3,
+      "position_match": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "shifted_position_match": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "motion_consistent": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "matched_median_vector_difference": null,
+      "matched_radial_p68": null,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 283574,
+      "position_match": {
+        "n": 283574,
+        "k": 283288,
+        "rate": 0.9989914449138496,
+        "wilson95": [
+          0.9988676631449463,
+          0.9991017076075129
+        ]
+      },
+      "shifted_position_match": {
+        "n": 283574,
+        "k": 1556,
+        "rate": 0.005487103895279539,
+        "wilson95": [
+          0.005221833062549147,
+          0.005765772466824191
+        ]
+      },
+      "motion_consistent": {
+        "n": 283574,
+        "k": 146890,
+        "rate": 0.517995302813375,
+        "wilson95": [
+          0.5161559795787508,
+          0.5198341385048656
+        ]
+      },
+      "matched_median_vector_difference": [
+        -1.0229287245706615,
+        0.953265154568879
+      ],
+      "matched_radial_p68": 12.81191723321662,
+      "consistent_amended_ground": 6,
+      "consistent_amended_assisted": 1
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 2712,
+      "position_match": {
+        "n": 2712,
+        "k": 2419,
+        "rate": 0.8919616519174042,
+        "wilson95": [
+          0.8797190516698673,
+          0.9030954212055774
+        ]
+      },
+      "shifted_position_match": {
+        "n": 2712,
+        "k": 11,
+        "rate": 0.004056047197640118,
+        "wilson95": [
+          0.0022663662882780084,
+          0.007248717420590373
+        ]
+      },
+      "motion_consistent": {
+        "n": 2712,
+        "k": 827,
+        "rate": 0.3049410029498525,
+        "wilson95": [
+          0.287900022282191,
+          0.32253379131036763
+        ]
+      },
+      "matched_median_vector_difference": [
+        -3.577013216869375,
+        5.907923439981772
+      ],
+      "matched_radial_p68": 23.266934070027986,
+      "consistent_amended_ground": 436,
+      "consistent_amended_assisted": 29
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 131,
+      "position_match": {
+        "n": 131,
+        "k": 117,
+        "rate": 0.8931297709923665,
+        "wilson95": [
+          0.8285947262262152,
+          0.9352652979890717
+        ]
+      },
+      "shifted_position_match": {
+        "n": 131,
+        "k": 2,
+        "rate": 0.015267175572519083,
+        "wilson95": [
+          0.004196844256021768,
+          0.05395632976978977
+        ]
+      },
+      "motion_consistent": {
+        "n": 131,
+        "k": 97,
+        "rate": 0.7404580152671756,
+        "wilson95": [
+          0.659298288754975,
+          0.8079170658621422
+        ]
+      },
+      "matched_median_vector_difference": [
+        -1.3948741849015036,
+        2.353770318835572
+      ],
+      "matched_radial_p68": 12.418303687223554,
+      "consistent_amended_ground": 94,
+      "consistent_amended_assisted": 10
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "matched_median_vector_difference": null,
+      "matched_radial_p68": null,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 48440,
+      "position_match": {
+        "n": 48440,
+        "k": 48357,
+        "rate": 0.9982865400495459,
+        "wilson95": [
+          0.9978766208897735,
+          0.9986174337989929
+        ]
+      },
+      "shifted_position_match": {
+        "n": 48440,
+        "k": 272,
+        "rate": 0.005615194054500413,
+        "wilson95": [
+          0.004987834880676906,
+          0.0063209598458185655
+        ]
+      },
+      "motion_consistent": {
+        "n": 48440,
+        "k": 12249,
+        "rate": 0.25286952931461604,
+        "wilson95": [
+          0.24901850330918654,
+          0.2567597488066845
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.9632135829686925,
+        1.1167453833108185
+      ],
+      "matched_radial_p68": 20.821718423469562,
+      "consistent_amended_ground": 2,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 2160,
+      "position_match": {
+        "n": 2160,
+        "k": 1686,
+        "rate": 0.7805555555555556,
+        "wilson95": [
+          0.7626122583428576,
+          0.7975027145260636
+        ]
+      },
+      "shifted_position_match": {
+        "n": 2160,
+        "k": 12,
+        "rate": 0.005555555555555556,
+        "wilson95": [
+          0.0031808849564346213,
+          0.009685796522100262
+        ]
+      },
+      "motion_consistent": {
+        "n": 2160,
+        "k": 59,
+        "rate": 0.027314814814814816,
+        "wilson95": [
+          0.02123504651167728,
+          0.03507289523886964
+        ]
+      },
+      "matched_median_vector_difference": [
+        -5.67164833689917,
+        18.890797511263134
+      ],
+      "matched_radial_p68": 50.774778271626076,
+      "consistent_amended_ground": 6,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 45,
+      "position_match": {
+        "n": 45,
+        "k": 10,
+        "rate": 0.2222222222222222,
+        "wilson95": [
+          0.12544685532626396,
+          0.36269292174756296
+        ]
+      },
+      "shifted_position_match": {
+        "n": 45,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.07865159873288836
+        ]
+      },
+      "motion_consistent": {
+        "n": 45,
+        "k": 5,
+        "rate": 0.1111111111111111,
+        "wilson95": [
+          0.04840471794567186,
+          0.2349909699576858
+        ]
+      },
+      "matched_median_vector_difference": [
+        -5.883261371521915,
+        3.691499746865718
+      ],
+      "matched_radial_p68": 20.845338439006944,
+      "consistent_amended_ground": 1,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[23.0, 23.5)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "matched_median_vector_difference": [
+        -8.03589783414803,
+        -4.910648087891666
+      ],
+      "matched_radial_p68": 9.417543132047713,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "HLC",
+      "stage": "adopted",
+      "magnitude": "[23.0, 23.5)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "matched_median_vector_difference": [
+        7.459629391117176,
+        14.406616027728845
+      ],
+      "matched_radial_p68": 16.223336772169677,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 66276,
+      "position_match": {
+        "n": 66276,
+        "k": 65749,
+        "rate": 0.9920484036453618,
+        "wilson95": [
+          0.9913431219794253,
+          0.9926966488537936
+        ]
+      },
+      "shifted_position_match": {
+        "n": 66276,
+        "k": 311,
+        "rate": 0.004692498038505643,
+        "wilson95": [
+          0.004200132686697728,
+          0.005242277630616112
+        ]
+      },
+      "motion_consistent": {
+        "n": 66276,
+        "k": 41248,
+        "rate": 0.6223670710362725,
+        "wilson95": [
+          0.6186692138585822,
+          0.6260507438690989
+        ]
+      },
+      "matched_median_vector_difference": [
+        0.054405494193835224,
+        -0.01485357715651281
+      ],
+      "matched_radial_p68": 11.36710473911553
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 1805,
+      "position_match": {
+        "n": 1805,
+        "k": 1682,
+        "rate": 0.9318559556786704,
+        "wilson95": [
+          0.919289878345903,
+          0.9425877574179397
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1805,
+        "k": 3,
+        "rate": 0.0016620498614958448,
+        "wilson95": [
+          0.0005654043698892189,
+          0.004875348202815764
+        ]
+      },
+      "motion_consistent": {
+        "n": 1805,
+        "k": 271,
+        "rate": 0.15013850415512464,
+        "wilson95": [
+          0.13440330455861974,
+          0.16735971406246217
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.029611440188418214,
+        -0.027013436558676496
+      ],
+      "matched_radial_p68": 66.63620510280931
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 477,
+      "position_match": {
+        "n": 477,
+        "k": 360,
+        "rate": 0.7547169811320755,
+        "wilson95": [
+          0.7141714545811632,
+          0.7911926223767157
+        ]
+      },
+      "shifted_position_match": {
+        "n": 477,
+        "k": 1,
+        "rate": 0.0020964360587002098,
+        "wilson95": [
+          0.0003701683495514413,
+          0.011778240889162739
+        ]
+      },
+      "motion_consistent": {
+        "n": 477,
+        "k": 18,
+        "rate": 0.03773584905660377,
+        "wilson95": [
+          0.024000892066356548,
+          0.058856894195270716
+        ]
+      },
+      "matched_median_vector_difference": [
+        3.8173060117984563,
+        2.405317716771914
+      ],
+      "matched_radial_p68": 149.61659001091863
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 17,
+      "position_match": {
+        "n": 17,
+        "k": 11,
+        "rate": 0.6470588235294118,
+        "wilson95": [
+          0.41300363485218694,
+          0.8269027960275627
+        ]
+      },
+      "shifted_position_match": {
+        "n": 17,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.1843181350088518
+        ]
+      },
+      "motion_consistent": {
+        "n": 17,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.1843181350088518
+        ]
+      },
+      "matched_median_vector_difference": [
+        54.10949615613266,
+        19.168263472075772
+      ],
+      "matched_radial_p68": 440.64391506104135
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 118125,
+      "position_match": {
+        "n": 118125,
+        "k": 117145,
+        "rate": 0.9917037037037038,
+        "wilson95": [
+          0.9911702135586701,
+          0.9922052141982739
+        ]
+      },
+      "shifted_position_match": {
+        "n": 118125,
+        "k": 560,
+        "rate": 0.004740740740740741,
+        "wilson95": [
+          0.004364808231506746,
+          0.005148884148287408
+        ]
+      },
+      "motion_consistent": {
+        "n": 118125,
+        "k": 41712,
+        "rate": 0.35311746031746033,
+        "wilson95": [
+          0.35039675621655514,
+          0.3558477174321884
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.03181863167769117,
+        0.2431690327910223
+      ],
+      "matched_radial_p68": 23.33510030104123
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 20614,
+      "position_match": {
+        "n": 20614,
+        "k": 20209,
+        "rate": 0.9803531580479286,
+        "wilson95": [
+          0.9783671799158178,
+          0.9821601400538233
+        ]
+      },
+      "shifted_position_match": {
+        "n": 20614,
+        "k": 102,
+        "rate": 0.004948093528669836,
+        "wilson95": [
+          0.00407811356381366,
+          0.006002546879512027
+        ]
+      },
+      "motion_consistent": {
+        "n": 20614,
+        "k": 181,
+        "rate": 0.008780440477345493,
+        "wilson95": [
+          0.00759526454986545,
+          0.010148661726383047
+        ]
+      },
+      "matched_median_vector_difference": [
+        1.1286697110328419,
+        2.5738580135723517
+      ],
+      "matched_radial_p68": 74.90734273949583
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 6277,
+      "position_match": {
+        "n": 6277,
+        "k": 6063,
+        "rate": 0.9659072805480325,
+        "wilson95": [
+          0.9611254433233128,
+          0.9701192057174263
+        ]
+      },
+      "shifted_position_match": {
+        "n": 6277,
+        "k": 23,
+        "rate": 0.003664170782220806,
+        "wilson95": [
+          0.002442940995433399,
+          0.005492533757029543
+        ]
+      },
+      "motion_consistent": {
+        "n": 6277,
+        "k": 13,
+        "rate": 0.0020710530508204557,
+        "wilson95": [
+          0.0012107723228379046,
+          0.003540415717227229
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.44355319205904786,
+        4.371794169373292
+      ],
+      "matched_radial_p68": 144.75150695793354
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 121,
+      "position_match": {
+        "n": 121,
+        "k": 102,
+        "rate": 0.8429752066115702,
+        "wilson95": [
+          0.7677344176119717,
+          0.8971088226389315
+        ]
+      },
+      "shifted_position_match": {
+        "n": 121,
+        "k": 1,
+        "rate": 0.008264462809917356,
+        "wilson95": [
+          0.0014603733854198359,
+          0.04533064360424888
+        ]
+      },
+      "motion_consistent": {
+        "n": 121,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03077069794747827
+        ]
+      },
+      "matched_median_vector_difference": [
+        -49.856267287911585,
+        18.584259619955194
+      ],
+      "matched_radial_p68": 392.2571466796249
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[1000.0, 2000.0)",
+      "opportunities": 2,
+      "position_match": {
+        "n": 2,
+        "k": 1,
+        "rate": 0.5,
+        "wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "shifted_position_match": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      },
+      "motion_consistent": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      },
+      "matched_median_vector_difference": [
+        -808.6276050219669,
+        1796.1037609479736
+      ],
+      "matched_radial_p68": 1969.737881976944
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[2000.0, inf)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "matched_median_vector_difference": [
+        176.59600426677176,
+        2054.9956331994567
+      ],
+      "matched_radial_p68": 2062.569562752206
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 12034,
+      "position_match": {
+        "n": 12034,
+        "k": 11797,
+        "rate": 0.9803058002326741,
+        "wilson95": [
+          0.9776656739726584,
+          0.9826393806789331
+        ]
+      },
+      "shifted_position_match": {
+        "n": 12034,
+        "k": 66,
+        "rate": 0.005484460694698354,
+        "wilson95": [
+          0.0043135546755822774,
+          0.006970981616524864
+        ]
+      },
+      "motion_consistent": {
+        "n": 12034,
+        "k": 2527,
+        "rate": 0.20998836629549608,
+        "wilson95": [
+          0.20280440107108866,
+          0.21735742579153172
+        ]
+      },
+      "matched_median_vector_difference": [
+        0.0878116185906942,
+        0.48497231264417096
+      ],
+      "matched_radial_p68": 30.46822670187586
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 3429,
+      "position_match": {
+        "n": 3429,
+        "k": 3302,
+        "rate": 0.9629629629629629,
+        "wilson95": [
+          0.9561062022232739,
+          0.9687835831298567
+        ]
+      },
+      "shifted_position_match": {
+        "n": 3429,
+        "k": 16,
+        "rate": 0.004666083406240887,
+        "wilson95": [
+          0.002874237550744101,
+          0.007566518088756646
+        ]
+      },
+      "motion_consistent": {
+        "n": 3429,
+        "k": 9,
+        "rate": 0.0026246719160104987,
+        "wilson95": [
+          0.001381483397099459,
+          0.004981018070765434
+        ]
+      },
+      "matched_median_vector_difference": [
+        3.5091812600217995,
+        4.433846434447074
+      ],
+      "matched_radial_p68": 76.41201250542444
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 943,
+      "position_match": {
+        "n": 943,
+        "k": 910,
+        "rate": 0.9650053022269353,
+        "wilson95": [
+          0.9512625452805122,
+          0.9749748853156482
+        ]
+      },
+      "shifted_position_match": {
+        "n": 943,
+        "k": 7,
+        "rate": 0.007423117709437964,
+        "wilson95": [
+          0.0036003299668791178,
+          0.015242802275044407
+        ]
+      },
+      "motion_consistent": {
+        "n": 943,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0040571299290999814
+        ]
+      },
+      "matched_median_vector_difference": [
+        -2.445576984265336,
+        2.5034520566057874
+      ],
+      "matched_radial_p68": 142.10990260267616
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "old",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 9,
+      "position_match": {
+        "n": 9,
+        "k": 8,
+        "rate": 0.8888888888888888,
+        "wilson95": [
+          0.5650002944233439,
+          0.9801091123614551
+        ]
+      },
+      "shifted_position_match": {
+        "n": 9,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.2991450484195441
+        ]
+      },
+      "motion_consistent": {
+        "n": 9,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.2991450484195441
+        ]
+      },
+      "matched_median_vector_difference": [
+        247.11991407811564,
+        -88.98319291104238
+      ],
+      "matched_radial_p68": 356.4586670199236
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 66276,
+      "position_match": {
+        "n": 66276,
+        "k": 65749,
+        "rate": 0.9920484036453618,
+        "wilson95": [
+          0.9913431219794253,
+          0.9926966488537936
+        ]
+      },
+      "shifted_position_match": {
+        "n": 66276,
+        "k": 311,
+        "rate": 0.004692498038505643,
+        "wilson95": [
+          0.004200132686697728,
+          0.005242277630616112
+        ]
+      },
+      "motion_consistent": {
+        "n": 66276,
+        "k": 41248,
+        "rate": 0.6223670710362725,
+        "wilson95": [
+          0.6186692138585822,
+          0.6260507438690989
+        ]
+      },
+      "matched_median_vector_difference": [
+        0.054405494193835224,
+        -0.01485357715651281
+      ],
+      "matched_radial_p68": 11.36710473911553,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 1805,
+      "position_match": {
+        "n": 1805,
+        "k": 1712,
+        "rate": 0.9484764542936288,
+        "wilson95": [
+          0.9372921792508907,
+          0.957755859428815
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1805,
+        "k": 3,
+        "rate": 0.0016620498614958448,
+        "wilson95": [
+          0.0005654043698892189,
+          0.004875348202815764
+        ]
+      },
+      "motion_consistent": {
+        "n": 1805,
+        "k": 307,
+        "rate": 0.1700831024930748,
+        "wilson95": [
+          0.15345564737754233,
+          0.18811185474257533
+        ]
+      },
+      "matched_median_vector_difference": [
+        0.06091757711952894,
+        0.060997875971825266
+      ],
+      "matched_radial_p68": 66.38334997637747,
+      "consistent_amended_ground": 36,
+      "consistent_amended_assisted": 24
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 477,
+      "position_match": {
+        "n": 477,
+        "k": 367,
+        "rate": 0.7693920335429769,
+        "wilson95": [
+          0.7295289817072104,
+          0.8049507210836326
+        ]
+      },
+      "shifted_position_match": {
+        "n": 477,
+        "k": 1,
+        "rate": 0.0020964360587002098,
+        "wilson95": [
+          0.0003701683495514413,
+          0.011778240889162739
+        ]
+      },
+      "motion_consistent": {
+        "n": 477,
+        "k": 28,
+        "rate": 0.05870020964360587,
+        "wilson95": [
+          0.040921787574001146,
+          0.083529749877575
+        ]
+      },
+      "matched_median_vector_difference": [
+        2.403531282417532,
+        2.0025045895471614
+      ],
+      "matched_radial_p68": 149.0999753168358,
+      "consistent_amended_ground": 20,
+      "consistent_amended_assisted": 9
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[20.0, 21.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 17,
+      "position_match": {
+        "n": 17,
+        "k": 11,
+        "rate": 0.6470588235294118,
+        "wilson95": [
+          0.41300363485218694,
+          0.8269027960275627
+        ]
+      },
+      "shifted_position_match": {
+        "n": 17,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.1843181350088518
+        ]
+      },
+      "motion_consistent": {
+        "n": 17,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.1843181350088518
+        ]
+      },
+      "matched_median_vector_difference": [
+        54.10949615613266,
+        19.168263472075772
+      ],
+      "matched_radial_p68": 440.64391506104135,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 118125,
+      "position_match": {
+        "n": 118125,
+        "k": 117145,
+        "rate": 0.9917037037037038,
+        "wilson95": [
+          0.9911702135586701,
+          0.9922052141982739
+        ]
+      },
+      "shifted_position_match": {
+        "n": 118125,
+        "k": 562,
+        "rate": 0.004757671957671958,
+        "wilson95": [
+          0.004381043990960925,
+          0.0051665097215154296
+        ]
+      },
+      "motion_consistent": {
+        "n": 118125,
+        "k": 41711,
+        "rate": 0.3531089947089947,
+        "wilson95": [
+          0.3503883057196661,
+          0.3558392372627363
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.03181863167769117,
+        0.2431690327910223
+      ],
+      "matched_radial_p68": 23.33510030104123,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 1
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 20614,
+      "position_match": {
+        "n": 20614,
+        "k": 20243,
+        "rate": 0.9820025225574852,
+        "wilson95": [
+          0.9800958641306287,
+          0.9837295702481187
+        ]
+      },
+      "shifted_position_match": {
+        "n": 20614,
+        "k": 102,
+        "rate": 0.004948093528669836,
+        "wilson95": [
+          0.00407811356381366,
+          0.006002546879512027
+        ]
+      },
+      "motion_consistent": {
+        "n": 20614,
+        "k": 210,
+        "rate": 0.010187251382555544,
+        "wilson95": [
+          0.008904811531193135,
+          0.011652212329292847
+        ]
+      },
+      "matched_median_vector_difference": [
+        1.119125370565191,
+        2.5563323625730967
+      ],
+      "matched_radial_p68": 74.87304739813119,
+      "consistent_amended_ground": 31,
+      "consistent_amended_assisted": 3
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 6277,
+      "position_match": {
+        "n": 6277,
+        "k": 6070,
+        "rate": 0.9670224629600127,
+        "wilson95": [
+          0.9623112160803288,
+          0.9711624336590886
+        ]
+      },
+      "shifted_position_match": {
+        "n": 6277,
+        "k": 23,
+        "rate": 0.003664170782220806,
+        "wilson95": [
+          0.002442940995433399,
+          0.005492533757029543
+        ]
+      },
+      "motion_consistent": {
+        "n": 6277,
+        "k": 21,
+        "rate": 0.003345547235940736,
+        "wilson95": [
+          0.0021893041382976134,
+          0.005109313271685767
+        ]
+      },
+      "matched_median_vector_difference": [
+        -0.3350697426201914,
+        4.388759050111676
+      ],
+      "matched_radial_p68": 144.67513738627056,
+      "consistent_amended_ground": 13,
+      "consistent_amended_assisted": 3
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 121,
+      "position_match": {
+        "n": 121,
+        "k": 102,
+        "rate": 0.8429752066115702,
+        "wilson95": [
+          0.7677344176119717,
+          0.8971088226389315
+        ]
+      },
+      "shifted_position_match": {
+        "n": 121,
+        "k": 1,
+        "rate": 0.008264462809917356,
+        "wilson95": [
+          0.0014603733854198359,
+          0.04533064360424888
+        ]
+      },
+      "motion_consistent": {
+        "n": 121,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.03077069794747827
+        ]
+      },
+      "matched_median_vector_difference": [
+        -49.856267287911585,
+        18.584259619955194
+      ],
+      "matched_radial_p68": 392.2571466796249,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[1000.0, 2000.0)",
+      "opportunities": 2,
+      "position_match": {
+        "n": 2,
+        "k": 1,
+        "rate": 0.5,
+        "wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "shifted_position_match": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      },
+      "motion_consistent": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      },
+      "matched_median_vector_difference": [
+        -808.6276050219669,
+        1796.1037609479736
+      ],
+      "matched_radial_p68": 1969.737881976944,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[21.0, 22.0)",
+      "reference_speed": "[2000.0, inf)",
+      "opportunities": 1,
+      "position_match": {
+        "n": 1,
+        "k": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "shifted_position_match": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "motion_consistent": {
+        "n": 1,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "matched_median_vector_difference": [
+        176.59600426677176,
+        2054.9956331994567
+      ],
+      "matched_radial_p68": 2062.569562752206,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[0.0, 50.0)",
+      "opportunities": 12034,
+      "position_match": {
+        "n": 12034,
+        "k": 11797,
+        "rate": 0.9803058002326741,
+        "wilson95": [
+          0.9776656739726584,
+          0.9826393806789331
+        ]
+      },
+      "shifted_position_match": {
+        "n": 12034,
+        "k": 66,
+        "rate": 0.005484460694698354,
+        "wilson95": [
+          0.0043135546755822774,
+          0.006970981616524864
+        ]
+      },
+      "motion_consistent": {
+        "n": 12034,
+        "k": 2527,
+        "rate": 0.20998836629549608,
+        "wilson95": [
+          0.20280440107108866,
+          0.21735742579153172
+        ]
+      },
+      "matched_median_vector_difference": [
+        0.0878116185906942,
+        0.48497231264417096
+      ],
+      "matched_radial_p68": 30.46822670187586,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[50.0, 100.0)",
+      "opportunities": 3429,
+      "position_match": {
+        "n": 3429,
+        "k": 3303,
+        "rate": 0.963254593175853,
+        "wilson95": [
+          0.956421367186482,
+          0.969051025905454
+        ]
+      },
+      "shifted_position_match": {
+        "n": 3429,
+        "k": 16,
+        "rate": 0.004666083406240887,
+        "wilson95": [
+          0.002874237550744101,
+          0.007566518088756646
+        ]
+      },
+      "motion_consistent": {
+        "n": 3429,
+        "k": 11,
+        "rate": 0.0032079323417906094,
+        "wilson95": [
+          0.0017922306023216202,
+          0.005735486343153516
+        ]
+      },
+      "matched_median_vector_difference": [
+        3.507638373486941,
+        4.399681971485213
+      ],
+      "matched_radial_p68": 76.40471695674896,
+      "consistent_amended_ground": 3,
+      "consistent_amended_assisted": 1
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[100.0, 300.0)",
+      "opportunities": 943,
+      "position_match": {
+        "n": 943,
+        "k": 910,
+        "rate": 0.9650053022269353,
+        "wilson95": [
+          0.9512625452805122,
+          0.9749748853156482
+        ]
+      },
+      "shifted_position_match": {
+        "n": 943,
+        "k": 7,
+        "rate": 0.007423117709437964,
+        "wilson95": [
+          0.0036003299668791178,
+          0.015242802275044407
+        ]
+      },
+      "motion_consistent": {
+        "n": 943,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0040571299290999814
+        ]
+      },
+      "matched_median_vector_difference": [
+        -2.445576984265336,
+        2.5034520566057874
+      ],
+      "matched_radial_p68": 142.10990260267616,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    },
+    {
+      "dataset": "GPS1+",
+      "stage": "adopted",
+      "magnitude": "[22.0, 23.0)",
+      "reference_speed": "[300.0, 1000.0)",
+      "opportunities": 9,
+      "position_match": {
+        "n": 9,
+        "k": 8,
+        "rate": 0.8888888888888888,
+        "wilson95": [
+          0.5650002944233439,
+          0.9801091123614551
+        ]
+      },
+      "shifted_position_match": {
+        "n": 9,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.2991450484195441
+        ]
+      },
+      "motion_consistent": {
+        "n": 9,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.2991450484195441
+        ]
+      },
+      "matched_median_vector_difference": [
+        247.11991407811564,
+        -88.98319291104238
+      ],
+      "matched_radial_p68": 356.4586670199236,
+      "consistent_amended_ground": 0,
+      "consistent_amended_assisted": 0
+    }
+  ],
+  "scope": "External source observed r. Speed is the external PM vector norm. Unique matching follows the existing HLC/GPS1+ coordinate/epoch rules. Combined errors and shared SDSS visits limit absolute ground validation. Unknown external speeds are outside the motion-bin denominator. Ground and assisted labels can coexist."
+}

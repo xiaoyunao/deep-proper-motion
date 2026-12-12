@@ -4,10 +4,34 @@ from pathlib import Path
 import re
 
 import matplotlib.pyplot as plt
+from matplotlib.colors import Normalize
 import numpy as np
 from . import paper_production_v27 as paper
 from .io import digest,read_summary,save_json
 from .paper_figures_v25 import STYLE,save
+
+
+def coverage_time(data,geometry,out):
+    cells=np.asarray(geometry["cells"])
+    index=geometry["columns"].index("joint_multi_epoch")
+    valid=cells[:,index]>0
+    ra,dec=cells[valid,:2].T
+    area=np.rad2deg(1.)*(np.sin(np.deg2rad(dec+1))-np.sin(np.deg2rad(dec)))
+    if not np.isclose(cells[:,index].sum(), geometry["areas_sqdeg"]["joint_multi_epoch"]):
+        raise ValueError("Sky cells do not integrate to the adopted joint opportunity")
+    values=np.asarray(data)
+    fig,axs=plt.subplots(1,2,figsize=(7.25,2.65),subplot_kw={"projection":"mollweide"},layout="constrained")
+    for ax,x,y,v,norm,cmap,title,unit,extend in (
+        (axs[0],ra,dec,100*cells[valid,index]/area,Normalize(0,100),"viridis",
+         "Joint multi-epoch opportunity","Cell area with support (%)","neither"),
+        (axs[1],values[:,0],values[:,1],values[:,3],Normalize(0,22),"viridis",
+         "Finite fits at J2015.5","Median time baseline (yr)","max")):
+        image=paper.sky(ax,x+.5,y+.5,v,norm,cmap,size=2,label_lat=-.65,paper_labels=True)
+        ax.set_title(title,loc="left",fontsize=9)
+        paper.bar(fig,image,ax,unit,extend)
+    stem="finite_motion_baseline"
+    save(fig,out,stem)
+    return [stem]
 
 
 def recovery(data,out):
@@ -64,7 +88,7 @@ def run(repo):
             reused[str(path.relative_to(repo))]=sha
     else:
         q=new["qso"]
-        stems+=paper.time_baseline(new["time_map"],out)
+        stems+=coverage_time(new["time_map"],read_summary(summaries/"v27_production_area_complete_summary.json"),out)
         stems+=paper.maps(new["held_galaxy"],out,"held_galaxy_zero_scatter")
         for key,name in (("[21.0, 22.0)","21_22"),("[22.0, 22.5)","22_22p5"),
                          ("[22.5, 23.0)","22p5_23"),("[23.0, 23.5)","23_23p5")):
@@ -79,7 +103,7 @@ def run(repo):
     recovery(read_summary(held),out)
     stems+=["held_ground_motion_recovery","ground_motion_trajectories","held_galaxy_magnitude_residual"]
     files={str(p.relative_to(repo)):digest(p) for stem in stems for p in [out/(stem+".pdf"),out/(stem+".png")]}
-    save_json(out/"figure_sources.json",dict(master_readback=digest(readback),held=digest(held),
+    save_json(out/"figure_sources.json",dict(geometry=digest(summaries/"v27_production_area_complete_summary.json"),master_readback=digest(readback),held=digest(held),
         archive=digest(summaries/"v28_archive_and_seasons.json"),products=files,identical_parent_figures=reused))
 
 

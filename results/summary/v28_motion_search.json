@@ -1,0 +1,129 @@
+{
+  "origins": 18110,
+  "signed_shards": 18110,
+  "native_requested": 44875799,
+  "owned": 43973115,
+  "inputs": "18752583272953931625ec8ed2d8935a3a62f9df28060fc5f60d00d37ce98529",
+  "tracks": [
+    {
+      "route": "gaia_holdout",
+      "trial": "actual",
+      "tracks": 352130,
+      "visits": 6416052.0,
+      "three_year": 297084,
+      "changed": 122877
+    },
+    {
+      "route": "gaia_holdout",
+      "trial": "incoherent",
+      "tracks": 583,
+      "visits": 1347.0,
+      "three_year": 7,
+      "changed": 7
+    },
+    {
+      "route": "gaia_holdout",
+      "trial": "shifted",
+      "tracks": 313,
+      "visits": 1328.0,
+      "three_year": 50,
+      "changed": 44
+    },
+    {
+      "route": "gaia_seed",
+      "trial": "actual",
+      "tracks": 470382,
+      "visits": 8605468.0,
+      "three_year": 397357,
+      "changed": 164544
+    },
+    {
+      "route": "gaia_seed",
+      "trial": "incoherent",
+      "tracks": 731,
+      "visits": 1817.0,
+      "three_year": 12,
+      "changed": 12
+    },
+    {
+      "route": "gaia_seed",
+      "trial": "shifted",
+      "tracks": 403,
+      "visits": 1485.0,
+      "three_year": 67,
+      "changed": 57
+    },
+    {
+      "route": "joint_multi_epoch",
+      "trial": "actual",
+      "tracks": 1345638,
+      "visits": 24276530.0,
+      "three_year": 1282818,
+      "changed": 429169
+    },
+    {
+      "route": "joint_multi_epoch",
+      "trial": "incoherent",
+      "tracks": 1762,
+      "visits": 4339.0,
+      "three_year": 19,
+      "changed": 19
+    },
+    {
+      "route": "joint_multi_epoch",
+      "trial": "shifted",
+      "tracks": 1168,
+      "visits": 4440.0,
+      "three_year": 236,
+      "changed": 208
+    },
+    {
+      "route": "nsc_only",
+      "trial": "actual",
+      "tracks": 1473361,
+      "visits": 19838526.0,
+      "three_year": 961957,
+      "changed": 659703
+    },
+    {
+      "route": "nsc_only",
+      "trial": "incoherent",
+      "tracks": 31951,
+      "visits": 598144.0,
+      "three_year": 3537,
+      "changed": 3537
+    },
+    {
+      "route": "nsc_only",
+      "trial": "shifted",
+      "tracks": 29340,
+      "visits": 565430.0,
+      "three_year": 4535,
+      "changed": 4456
+    },
+    {
+      "route": "sdss_only",
+      "trial": "actual",
+      "tracks": 53409,
+      "visits": 1545270.0,
+      "three_year": 39089,
+      "changed": 37790
+    },
+    {
+      "route": "sdss_only",
+      "trial": "incoherent",
+      "tracks": 404,
+      "visits": 3225.0,
+      "three_year": 36,
+      "changed": 36
+    },
+    {
+      "route": "sdss_only",
+      "trial": "shifted",
+      "tracks": 270,
+      "visits": 1903.0,
+      "three_year": 61,
+      "changed": 58
+    }
+  ]
+}

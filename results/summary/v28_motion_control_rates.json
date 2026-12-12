@@ -1,0 +1,1595 @@
+{
+  "staged": "73e91d52e0790d4ed01b9a6b4e4f020d11300d3be3609ac821638c940e33f274",
+  "ground": 2872408,
+  "assisted": 538084,
+  "strata": [
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "rate": {
+        "n": 574323,
+        "k": 399,
+        "rate": 0.0006947310137326905,
+        "wilson95": [
+          0.0006298451529904708,
+          0.0007662962092763078
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "rate": {
+        "n": 1470728,
+        "k": 142198,
+        "rate": 0.09668545101473557,
+        "wilson95": [
+          0.09620888448884937,
+          0.097164124404957
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "rate": {
+        "n": 816155,
+        "k": 82625,
+        "rate": 0.10123689740306682,
+        "wilson95": [
+          0.1005843572970859,
+          0.1018931912686348
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "rate": {
+        "n": 11202,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          2.710505431213761e-20,
+          0.0003428085998548833
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "rate": {
+        "n": 447474,
+        "k": 86558,
+        "rate": 0.19343693711813423,
+        "wilson95": [
+          0.19228225191454248,
+          0.19459688581981635
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "rate": {
+        "n": 86792,
+        "k": 49853,
+        "rate": 0.5743962577196055,
+        "wilson95": [
+          0.5711036356274596,
+          0.5776822944695127
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "rate": {
+        "n": 3730,
+        "k": 29,
+        "rate": 0.007774798927613941,
+        "wilson95": [
+          0.005418843397571168,
+          0.011143578843095229
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "rate": {
+        "n": 88,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0418270666648922
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[22.0, 23.0)",
+      "rate": {
+        "n": 581932,
+        "k": 10910,
+        "rate": 0.018747894943051766,
+        "wilson95": [
+          0.018402577903993356,
+          0.019099565638345938
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[18.0, 20.0)",
+      "rate": {
+        "n": 488438,
+        "k": 77384,
+        "rate": 0.15843157166313843,
+        "wilson95": [
+          0.15741023729841705,
+          0.1594582787086604
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[-inf, 18.0)",
+      "rate": {
+        "n": 369464,
+        "k": 78219,
+        "rate": 0.21170939523201177,
+        "wilson95": [
+          0.2103951246900895,
+          0.2130296606474377
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[20.0, 21.0)",
+      "rate": {
+        "n": 325104,
+        "k": 31542,
+        "rate": 0.09702126088882326,
+        "wilson95": [
+          0.09600857652370143,
+          0.09804346840924621
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[23.0, 23.5)",
+      "rate": {
+        "n": 188204,
+        "k": 1142,
+        "rate": 0.006067883785679369,
+        "wilson95": [
+          0.005726966655551651,
+          0.006428963942702762
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[21.0, 22.0)",
+      "rate": {
+        "n": 384079,
+        "k": 23738,
+        "rate": 0.061804993243577494,
+        "wilson95": [
+          0.06104782109475958,
+          0.06257093073097444
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 535187,
+        "k": 2287,
+        "rate": 0.0042732727065493,
+        "wilson95": [
+          0.00410203383582778,
+          0.004451627968889274
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "mag_bin",
+      "bin": "[18.0, 20.0)",
+      "rate": {
+        "n": 215665,
+        "k": 59023,
+        "rate": 0.2736790856188997,
+        "wilson95": [
+          0.2718014597910461,
+          0.2755647738304242
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "mag_bin",
+      "bin": "[-inf, 18.0)",
+      "rate": {
+        "n": 322419,
+        "k": 77417,
+        "rate": 0.24011302063464002,
+        "wilson95": [
+          0.23864170621286837,
+          0.24159052782566307
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[2.0, 5.0)",
+      "rate": {
+        "n": 1123173,
+        "k": 79814,
+        "rate": 0.07106118113594255,
+        "wilson95": [
+          0.07058749257467126,
+          0.07153780378692876
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "rate": {
+        "n": 355158,
+        "k": 26658,
+        "rate": 0.07505955096041762,
+        "wilson95": [
+          0.07419758260284269,
+          0.07593071169761041
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "rate": {
+        "n": 714484,
+        "k": 52528,
+        "rate": 0.07351879118356744,
+        "wilson95": [
+          0.0729159226924054,
+          0.0741262456450047
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[0.0, 2.0)",
+      "rate": {
+        "n": 199809,
+        "k": 3999,
+        "rate": 0.020014113478371846,
+        "wilson95": [
+          0.0194092068165517,
+          0.020637475871106238
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "rate": {
+        "n": 471683,
+        "k": 62177,
+        "rate": 0.1318194634956104,
+        "wilson95": [
+          0.1308570379749896,
+          0.13278788600510283
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "rate": {
+        "n": 8101,
+        "k": 46,
+        "rate": 0.005678311319590174,
+        "wilson95": [
+          0.00426004207065152,
+          0.007565168737930993
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "span_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 538084,
+        "k": 136440,
+        "rate": 0.2535663576690628,
+        "wilson95": [
+          0.25240569606059,
+          0.25473053790262296
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "rate": {
+        "n": 1146541,
+        "k": 151440,
+        "rate": 0.13208424295337018,
+        "wilson95": [
+          0.13146572395204326,
+          0.13270522733272522
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "rate": {
+        "n": 691500,
+        "k": 62640,
+        "rate": 0.09058568329718004,
+        "wilson95": [
+          0.08991146372651714,
+          0.09126445164441922
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "rate": {
+        "n": 174368,
+        "k": 10766,
+        "rate": 0.06174298036336943,
+        "wilson95": [
+          0.06062289014867408,
+          0.0628823804193755
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "rate": {
+        "n": 859999,
+        "k": 376,
+        "rate": 0.0004372098107090822,
+        "wilson95": [
+          0.0003952026610667789,
+          0.0004836798523195282
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "rate": {
+        "n": 259926,
+        "k": 67049,
+        "rate": 0.2579541869609043,
+        "wilson95": [
+          0.2562758351390069,
+          0.2596396930904277
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "rate": {
+        "n": 245993,
+        "k": 64566,
+        "rate": 0.262470883317818,
+        "wilson95": [
+          0.2607359333354258,
+          0.264213251755789
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "rate": {
+        "n": 26514,
+        "k": 4641,
+        "rate": 0.17503960171984612,
+        "wilson95": [
+          0.17051277596484746,
+          0.1796605770676982
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "rate": {
+        "n": 4845,
+        "k": 184,
+        "rate": 0.037977296181630545,
+        "wilson95": [
+          0.032950874272960666,
+          0.043735786237307096
+        ]
+      }
+    },
+    {
+      "trial": "actual",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 806,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.004743470192657372
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "rate": {
+        "n": 36264,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0001059191467199889
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "rate": {
+        "n": 91885,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          4.1805498466488406e-05
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "rate": {
+        "n": 51058,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          7.523149794337335e-05
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "rate": {
+        "n": 703,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0054346823785680004
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "rate": {
+        "n": 27930,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00013751989057276992
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "rate": {
+        "n": 5438,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.421010862427522e-20,
+          0.0007059115650029633
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "rate": {
+        "n": 244,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.015499661916827669
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "rate": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[22.0, 23.0)",
+      "rate": {
+        "n": 36567,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00010504157595114852
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 33545,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00011450347176397429
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[21.0, 22.0)",
+      "rate": {
+        "n": 23966,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00016026217058187934
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[20.0, 21.0)",
+      "rate": {
+        "n": 20323,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3552527156068805e-20,
+          0.00018898454186679113
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[18.0, 20.0)",
+      "rate": {
+        "n": 30835,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00012456560100753623
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[-inf, 18.0)",
+      "rate": {
+        "n": 22927,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0001675236745059109
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[23.0, 23.5)",
+      "rate": {
+        "n": 11747,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0003269092544696498
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "mag_bin",
+      "bin": "[-inf, 18.0)",
+      "rate": {
+        "n": 20369,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0001885578321737204
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "mag_bin",
+      "bin": "[18.0, 20.0)",
+      "rate": {
+        "n": 13245,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          2.710505431213761e-20,
+          0.00028994677252603047
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[2.0, 5.0)",
+      "rate": {
+        "n": 70643,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          5.437552113257988e-05
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "rate": {
+        "n": 44701,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          8.592936906470493e-05
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[0.0, 2.0)",
+      "rate": {
+        "n": 12508,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0003070258549340828
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "rate": {
+        "n": 22182,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3552527156068805e-20,
+          0.00017314911529609032
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "rate": {
+        "n": 29409,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00013060481851344903
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "rate": {
+        "n": 467,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.008158709792284944
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "span_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 33614,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00011426845549853701
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "rate": {
+        "n": 71654,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          5.360835244948984e-05
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "rate": {
+        "n": 53834,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          7.135239297497407e-05
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "rate": {
+        "n": 43463,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          8.83767647192267e-05
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "rate": {
+        "n": 10959,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00035040722198926725
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "rate": {
+        "n": 15504,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00024771073594572667
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "rate": {
+        "n": 16098,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00023857263968958965
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "rate": {
+        "n": 1660,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.002308788977657098
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "rate": {
+        "n": 299,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.012684719046240528
+        ]
+      }
+    },
+    {
+      "trial": "shifted",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 53,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.06758198857654187
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "rate": {
+        "n": 36264,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0001059191467199889
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "rate": {
+        "n": 91885,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          4.1805498466488406e-05
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "rate": {
+        "n": 51058,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          7.523149794337335e-05
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "rate": {
+        "n": 703,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0054346823785680004
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "rate": {
+        "n": 27930,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00013751989057276992
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "rate": {
+        "n": 5438,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.421010862427522e-20,
+          0.0007059115650029633
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "rate": {
+        "n": 244,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.015499661916827669
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "rate": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[22.0, 23.0)",
+      "rate": {
+        "n": 36567,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00010504157595114852
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 33545,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00011450347176397429
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[21.0, 22.0)",
+      "rate": {
+        "n": 23966,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00016026217058187934
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[20.0, 21.0)",
+      "rate": {
+        "n": 20323,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3552527156068805e-20,
+          0.00018898454186679113
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[18.0, 20.0)",
+      "rate": {
+        "n": 30835,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00012456560100753623
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[-inf, 18.0)",
+      "rate": {
+        "n": 22927,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0001675236745059109
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "mag_bin",
+      "bin": "[23.0, 23.5)",
+      "rate": {
+        "n": 11747,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0003269092544696498
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "mag_bin",
+      "bin": "[-inf, 18.0)",
+      "rate": {
+        "n": 20369,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0001885578321737204
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "mag_bin",
+      "bin": "[18.0, 20.0)",
+      "rate": {
+        "n": 13245,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          2.710505431213761e-20,
+          0.00028994677252603047
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[2.0, 5.0)",
+      "rate": {
+        "n": 70643,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          5.437552113257988e-05
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "rate": {
+        "n": 44701,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          8.592936906470493e-05
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[0.0, 2.0)",
+      "rate": {
+        "n": 12508,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0003070258549340828
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "rate": {
+        "n": 22182,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3552527156068805e-20,
+          0.00017314911529609032
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "rate": {
+        "n": 29409,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00013060481851344903
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "rate": {
+        "n": 467,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.008158709792284944
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "span_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 33614,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00011426845549853701
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "rate": {
+        "n": 71654,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          5.360835244948984e-05
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "rate": {
+        "n": 53834,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          7.135239297497407e-05
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "rate": {
+        "n": 43463,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          8.83767647192267e-05
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "ground",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "rate": {
+        "n": 10959,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00035040722198926725
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "rate": {
+        "n": 15504,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00024771073594572667
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "rate": {
+        "n": 16098,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00023857263968958965
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "rate": {
+        "n": 1660,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.002308788977657098
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "rate": {
+        "n": 299,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.012684719046240528
+        ]
+      }
+    },
+    {
+      "trial": "incoherent",
+      "route": "Gaia-assisted",
+      "dimension": "density_bin",
+      "bin": "unavailable",
+      "rate": {
+        "n": 53,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.06758198857654187
+        ]
+      }
+    }
+  ],
+  "refit_dispositions": [
+    {
+      "trial": "actual",
+      "outcome": "competing_same_exposure",
+      "proposals": 6904
+    },
+    {
+      "trial": "actual",
+      "outcome": "control_pass",
+      "proposals": 103444
+    },
+    {
+      "trial": "actual",
+      "outcome": "eligible_for_global_competition",
+      "proposals": 368672
+    },
+    {
+      "trial": "actual",
+      "outcome": "independent_time_support",
+      "proposals": 3669
+    },
+    {
+      "trial": "actual",
+      "outcome": "insufficient_valid_visits",
+      "proposals": 3300
+    },
+    {
+      "trial": "actual",
+      "outcome": "no_independent_seed_year",
+      "proposals": 40968
+    },
+    {
+      "trial": "actual",
+      "outcome": "partial_existing_ownership",
+      "proposals": 322816
+    },
+    {
+      "trial": "actual",
+      "outcome": "prediction_failed",
+      "proposals": 4708
+    },
+    {
+      "trial": "actual",
+      "outcome": "reference_support",
+      "proposals": 4
+    },
+    {
+      "trial": "actual",
+      "outcome": "source_magnitude",
+      "proposals": 299
+    },
+    {
+      "trial": "actual",
+      "outcome": "unchanged_membership",
+      "proposals": 160572
+    },
+    {
+      "trial": "actual",
+      "outcome": "unconfirmed_speed",
+      "proposals": 3237
+    },
+    {
+      "trial": "incoherent",
+      "outcome": "competing_same_exposure",
+      "proposals": 4
+    },
+    {
+      "trial": "incoherent",
+      "outcome": "insufficient_valid_visits",
+      "proposals": 5
+    },
+    {
+      "trial": "incoherent",
+      "outcome": "partial_existing_ownership",
+      "proposals": 332
+    },
+    {
+      "trial": "shifted",
+      "outcome": "competing_same_exposure",
+      "proposals": 18
+    },
+    {
+      "trial": "shifted",
+      "outcome": "insufficient_valid_visits",
+      "proposals": 4
+    },
+    {
+      "trial": "shifted",
+      "outcome": "partial_existing_ownership",
+      "proposals": 393
+    },
+    {
+      "trial": "shifted",
+      "outcome": "source_magnitude",
+      "proposals": 2
+    },
+    {
+      "trial": "shifted",
+      "outcome": "unconfirmed_speed",
+      "proposals": 19
+    }
+  ],
+  "scope": "All frozen proposals, including zero hits. Rates per ground or assisted seed, not confirmed stars; actual counts distinct proposals pointing to adopted membership. Randomized controls use the same 1/16 hash sample as search. Input r for ground, G for Gaia; input ground-tracklet time span only. Density of finite parent PM per square degree in supported cells."
+}

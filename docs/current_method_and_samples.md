@@ -2,7 +2,7 @@
 
 本轮已补齐 787 个旧试验来源，并按原规则得到 5,142 和 3,367 个留出 QSO 的配对值。SDSS/APO r 与 DECam g/r 的物理 DCR 候选未通过最暗档的绝对北向零点上界。独立 SDSS 扫描也未确认增加经验星等项。采用校准保持 C0。[配对端点与源类传递检验](../reports/experiment_A_v2.8_calibration_and_motion.md)
 
-Science snapshot: b0ea1fc5f9ba93094310e4bc66386bb797c091de, branch experiment-a-v2.7-unified-main. This inventory describes the implemented, released model. Proposed work is in [the next-stage task](next_stage_20261212.md).
+The signed v2.8 release integrates accepted motion memberships with the complete b0ea1fc parent on branch experiment-a-v2.7-unified-main. Query the single master via [the adopted entry point](motion_acceptance_v28.md). Reproduction requires the [release receipt](../results/summary/v28_release.json) and its private dependencies.
 
 ## 1. Scientific measurement
 
@@ -28,7 +28,7 @@ Sources: [production kernel](https://github.com/xiaoyunao/deep-proper-motion/blo
 | Shared calibration uncertainty | 48 synchronized reference-object draws per component | Propagates common reference modes into source-state covariance |
 | Reference gauge | Adopted NSC-group median convention and component conventions retained | Frame definition |
 | Source identity | Physical detection membership, aliases, boundary competition, and unique ownership | Association/identity control |
-| Residual physical DCR | Candidate tested; base remains adopted | Separate scientific test remains incomplete at its PM endpoint |
+| Residual physical DCR | Candidate tested; base remains adopted | 8,509 independent QSO; faint north zero-point upper bound +0.273 mas/yr exceeds the +0.10 limit |
 | Generic colour-dependent position | No added term in adopted base | Residual may survive the group mean subtraction |
 | Magnitude-dependent position | No added term in adopted base | Residual diagnostic required |
 | Additional detector-position surface | No added high-order field model | Uses survey WCS and adopted group translations |
@@ -55,14 +55,14 @@ The source-selection policy is morphology-neutral.
 - Require an adopted finite reference solution for a calibrated PM. Retain sources without sufficient information as position/status rows.
 - At least two distinct times and a full-rank fit are required for a finite linear motion.
 - Morphology, large valid positional errors, reference SE, photometric S/N, crowding, baseline, reference-training role, and historical quality are diagnostic columns rather than parent-sample cuts.
-- The ordinary association uses a 1.0 arcsec static radius. The existing bounded-motion route supplements association. A 0.7 arcsec shared-epoch neighbour diagnostic does not by itself exclude every close pair.
+- The ordinary association uses a 1.0 arcsec static radius. Ground-only and independently labelled DR3-assisted proposals supplement the ordinary association. Accepted motion amendments have three-year support, held-year recovery and globally compatible detections. A 0.7 arcsec shared-epoch neighbour diagnostic does not by itself exclude every close pair.
 - The parent inherits the detection and footprint limits of its input surveys and saved inputs.
 
-Current master: 903,202,532 rows; 518,854,970 finite PM; 384,347,562 position/null-PM rows. Unknown r: 350,078,267 rows, including 93,709,044 finite PM, all in the NSC-only category. These numbers describe the current association and ownership solution. Systematic motion-aware association can merge previously separated tracks.
+The adopted master contains 902,927,408 rows, with 518,650,953 finite PMs and 384,276,455 position/null-PM rows. Its 350,052,263 unknown-r rows include 93,690,302 finite NSC-only PMs.
 
-The finite-PM modes are 263,217,964 joint multi-epoch, 8,098,106 joint two-epoch, 241,978,087 NSC-only, and 5,560,813 SDSS-only. Subday finite slopes number 24,385,895. Preserve these in the parent with information/quality columns; precision statements must state the observing mode and time support.
+Finite modes are 263,366,746 joint multi-epoch, 8,092,187 joint two-epoch, 241,717,020 NSC-only and 5,475,000 SDSS-only. There are 24,378,148 finite subday fits and 5,674,424 formal reference-epoch positions outside the footprint. The observation-epoch access path, diagnostics and sample limits are in [the membership protocol](motion_acceptance_v28.md).
 
-Source: [complete closure](https://github.com/xiaoyunao/deep-proper-motion/blob/b0ea1fc5f9ba93094310e4bc66386bb797c091de/results/summary/v27_production_closure_complete_summary.json).
+Prior parent provenance follows. Source: [complete closure](https://github.com/xiaoyunao/deep-proper-motion/blob/b0ea1fc5f9ba93094310e4bc66386bb797c091de/results/summary/v27_production_closure_complete_summary.json).
 
 ## 4. Galaxy sample defining the reference frame
 
@@ -99,11 +99,7 @@ Its calibration subset is much narrower than the full reference graph: main-comp
 
 The ≤12 mas condition belongs to this experiment's calibration support. It is not a universal full-target cut or the definition of all C0 reference galaxies.
 
-Final held-position slope point estimates improve for APO r and DECam g. All three group-resampled 95% intervals for the change in absolute slope cross zero. The PM experiment has 771/787 origin receipts and 74,670 model-fit records. The endpoint code selects paired base/DCR fits, joint multi-epoch mode, chromatic visits, QSO identity, held SDSS-run hash, and both r=21–22 and 22–23 bins. At least one endpoint bin is empty; the public receipt reports missing_faint_bin. The saved public partial readout does not identify the stage at which support disappears.
-
-The scientifically useful next step is a denominator trace and completion of this saved experiment. The production decision is base; the final independent PM efficacy of this candidate remains unresolved.
-
-Sources: [final DCR evidence](https://github.com/xiaoyunao/deep-proper-motion/blob/b0ea1fc5f9ba93094310e4bc66386bb797c091de/results/summary/v27_final_dcr_summary.json), [endpoint implementation](https://github.com/xiaoyunao/deep-proper-motion/blob/b0ea1fc5f9ba93094310e4bc66386bb797c091de/src/deep_pm/final_dcr_v27.py).
+Held-position slope point estimates improve for APO r and DECam g. All three group-resampled 95% intervals for the change in absolute position slope cross zero. The recovered signed experiment contains all 787 origins. Two independent source-r bins contribute 5,142 and 3,367 QSO. Their mean change in absolute north PM zero point is −0.293 mas/yr. The faint-bin upper bound is +0.273 mas/yr. This exceeds the registered +0.10 tolerance. The separate APO r magnitude test also lacks independent support; see the [scientific decision](../reports/experiment_A_v2.8_calibration_and_motion.md).
 
 ## 6. Evaluation populations
 
@@ -116,7 +112,7 @@ Sources: [final DCR evidence](https://github.com/xiaoyunao/deep-proper-motion/bl
 | Motion challenges and suitable Gaia DR3 controls | Association recovery | Real detections/epoch opportunity; keep seeded and independent validation roles separate |
 | Training-reference source rows | Released objects with a role flag | Excluded from independent zero-point validation |
 
-There are 13,583,759 held galaxies with finite PM and 2,753,185 reliable spectral QSO matches, including 24,313 without source r. Supported galaxy maps have 1,261 NSIDE=16 cells, each with ≥30 objects and ≥5 dominant observing groups. Group-resampled map intervals and the synchronized source covariance answer related but different questions.
+There are 13,583,730 held galaxies with finite PM and 2,753,187 reliable spectral QSO matches, including 24,312 without source r. Supported galaxy maps have 1,261 NSIDE=16 cells, each with ≥30 objects and ≥5 dominant observing groups. Group-resampled map intervals and the synchronized source covariance answer related but different questions.
 
 HLC/GPS1+ differences include external errors and shared-data covariance. Their opportunity-conditioned recovery fractions describe the adopted parent and matching protocol. Every comparison must state its magnitude definition, observing mode, and denominator.
 

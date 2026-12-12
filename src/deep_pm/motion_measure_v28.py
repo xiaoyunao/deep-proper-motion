@@ -30,16 +30,29 @@ def run_bucket(task):
             raise ValueError("Changed refit dependencies")
         return r["trials"]
     core=context(b)
-    conn=duckdb.connect(str(stage/"evidence.duckdb"),read_only=True)
-    conn.execute("SET threads=1")
-    conn.execute("SET memory_limit='5GB'")
-    data=conn.execute("""WITH selected AS (
-        SELECT seed,trial FROM trajectory_inventory WHERE hash(seed)%?=? AND years>=3 AND surveys>=2
-        AND (trial<>'actual' OR route='gaia_holdout' OR prior_sources<>1 OR unowned>0 OR visits<>prior_size))
-        SELECT e.*,o.physical_id AS previous_id,o.size AS previous_members FROM edges e
-        SEMI JOIN selected s USING(seed,trial) LEFT JOIN owners o ON o.id=e.detection_id
-        ORDER BY seed,trial,chi2_pred,detection_id""",[parts,i]).fetchdf()
-    conn.close()
+    partition=stage/"fit-inputs/manifest.json"
+    if partition.is_file():
+        manifest=read_summary(partition)
+        if manifest["binding"]["parts"]!=parts:
+            raise ValueError("Wrong source partition scheme")
+        where=stage/"fit-inputs"
+        shards=[where/k for k,v in manifest["files"].items() if Path(k).parent.name=="bucket=%d"%i]
+        for p in shards:
+            if digest(p)!=manifest["files"][str(p.relative_to(where))]:
+                raise ValueError("Changed partition input")
+        data=(pd.concat([pq.ParquetFile(p).read().to_pandas() for p in shards],ignore_index=True) if shards else
+              pd.DataFrame(columns=["survey","detection_id","seed","trial"]))
+    else:
+        conn=duckdb.connect(str(stage/"evidence.duckdb"),read_only=True)
+        conn.execute("SET threads=1")
+        conn.execute("SET memory_limit='5GB'")
+        data=conn.execute("""WITH selected AS (
+            SELECT seed,trial FROM trajectory_inventory WHERE hash(seed)%?=? AND years>=3 AND surveys>=2
+            AND (trial<>'actual' OR route='gaia_holdout' OR prior_sources<>1 OR unowned>0 OR visits<>prior_size))
+            SELECT e.*,o.physical_id AS previous_id,o.size AS previous_members FROM edges e
+            SEMI JOIN selected s USING(seed,trial) LEFT JOIN owners o ON o.id=e.detection_id
+            ORDER BY seed,trial,chi2_pred,detection_id""",[parts,i]).fetchdf()
+        conn.close()
     archive=Path(archive)
     # Read each field's published native flag words once per bucket.
     labels=data.loc[data.survey.eq("SDSS"),"detection_id"].drop_duplicates()
@@ -69,14 +82,18 @@ if __name__=="__main__":
     p.add_argument("--pilot",action="store_true")
     p.add_argument("--workers",type=int,default=8)
     p.add_argument("--parts",type=int,default=64)
+    p.add_argument("--part",type=int,default=0)
+    p.add_argument("--jobs",type=int,default=1)
     a=p.parse_args()
     b=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
     stage=b/"v2.8"/("motion-evidence-pilot" if a.pilot else "motion-evidence")
     policy=digest(Path(__file__).parents[2]/"configs/target_selection_v27.toml")
     seed=":".join(digest(q) for q in (stage/"evidence_summary.json",Path(__file__),Path(__file__).with_name("motion_refit_v28.py")))
-    seal=sha256(seed.encode()).hexdigest()
+    split=stage/"fit-inputs/manifest.json"
+    if not a.pilot and not split.is_file(): raise ValueError("Full refit requires signed spatial partitions")
+    seal=sha256((seed+(digest(split) if split.is_file() else "")).encode()).hexdigest()
     context(b)
     with ProcessPoolExecutor(max_workers=a.workers) as pool:
-        for i,n in enumerate(pool.map(run_bucket,[(b,stage,i,a.parts,policy,a.archive,seal) for i in range(a.parts)])):
+        for i,n in enumerate(pool.map(run_bucket,[(b,stage,i,a.parts,policy,a.archive,seal) for i in range(a.part,a.parts,a.jobs)])):
             if i%16==0: print("Fitted bucket",i,"hypotheses",n,flush=True)
 

@@ -72,7 +72,9 @@ def assess(base,f,sdss,context,policy,seal):
     if mag is not None and mag>=23.5:
         return fail("source_magnitude")
     ra,dec=f.ra_deg.to_numpy(),f.dec_deg.to_numpy()
-    xy=project(ra,dec,m[0])-m[2][gi]
+    # Group indices belong to their own component. Rejected visits need no offset.
+    xy=project(ra,dec,m[0])
+    xy[vi]-=m[2][gi[vi]]
     t=years(f.observation_time)
     yy=np.floor(t).astype(int)
     survey=f.survey.to_numpy()

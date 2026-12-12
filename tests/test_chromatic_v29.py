@@ -106,3 +106,19 @@ def test_shared_astrometric_inputs_affect_error_interpretation_only():
     assert res['vector']['n']==3 and res['errors']==2
     assert res['rho_sensitivity'][0]['axes_1sigma'][0]==1
     assert res['rho_sensitivity'][-1]['axes_1sigma'][0]==0
+
+
+def test_unknown_group_kept_without_counting_an_extra_night(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    # Production uses Linux fork for read-only arrays. macOS defaults to spawn.
+    monkeypatch.setattr('deep_pm.chromatic_endpoints_v29.ProcessPoolExecutor', ThreadPoolExecutor)
+    from deep_pm.chromatic_endpoints_v29 import endpoint
+    i=np.arange(1200)
+    x=np.sin(i)
+    y=np.cos(i)
+    f=pd.DataFrame(dict(physical_id=i,run=i%63,night=i%67,cell=i%20,
+          refmag=21.4+(i//20)%2,obs_gi=.4,ok=True,basee=x,basen=y,dcre=x,dcrn=y))
+    f.loc[:1,'night']=np.nan
+    ans=endpoint(f,'dcr',2,draws=4)
+    assert ans['field_n']==len(f) and ans['unlabelled_block']==dict(run=0,night=2)
+    assert ans['by_mag']['21']['nights']==67 and not ans['passed']

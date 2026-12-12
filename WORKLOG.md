@@ -1,3 +1,9 @@
+# 2026-12-12 · lock the challenger before independent readout
+
+- 63075197 completed 12/12 coefficient fits. Development field amplitudes (mas/yr) C0 1.5064, DCR 1.4055, static 1.5317, joint 1.5028, spatial 1.5102. Chose DCR, retained full-precision coefficient covariance and signed selection. 63075572 found 270,064 native-supported of 275,079 searchable DR3 holdouts.
+- 63075798 failed before reading the paired data because NumPy starred subscripts require newer Python. Replaced by concatenate for Python 3.8. 63078346 reproduced 130,336 production PMs within 6.7e-13 mas/yr and checkpointed them. resample preflight rejected missing block labels, no comparison emitted.
+- Documented common multiplier for unlabelled groups before 63078611 reused the same fits. Local py_compile and pytest tests/test_chromatic_v29.py (9 passed; thread executor in synthetic block test for macOS). No change to model or thresholds. Next complete paired validation.
+
 # 2026-12-12 · ownership and independent transfer
 
 - 63075197 signed the 13,563,765-visit intake before final ownership filtering. Of 392,199 claims, 392,144 live identities remain. Training/development/final QSO counts 186,770/75,038/111,978, plus 18,358 HLC or GPS1+ stars. DCR-only training has rank 11/11.

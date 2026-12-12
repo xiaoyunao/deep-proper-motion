@@ -38,7 +38,7 @@ def resample(arg):
         w=rng.exponential(1,group.max()+1)[group]
         old,mo=field(a,w,cells)
         new,mn=field(b,w,cells)
-        values.append((np.r_[new-old,*[delta(a[i],b[i],w[i]) for i in mask]],np.stack([mo,mn])))
+        values.append((np.concatenate([np.atleast_1d(new-old)]+[delta(a[i],b[i],w[i]) for i in mask]),np.stack([mo,mn])))
     return values
 
 def endpoint(f,label,workers,draws=499):
@@ -67,7 +67,14 @@ def endpoint(f,label,workers,draws=499):
         return dict(**d,passed=False,reason='insufficient independent support')
     unit=np.ones(len(f))
     old,new=field(a,unit,cells)[0],field(b,unit,cells)[0]
+    # Unknown site on a dominant exposure cannot define a local night.
+    # Keep every object, give missing labels a single common multiplier
+    # per blocking scheme. They never increase the observed support count.
+    d['unlabelled_block']={k:int(f[k].isna().sum()) for k in ('run','night')}
     ids={k:pd.factorize(f[k])[0] for k in ['run','night','cell','physical_id']}
+    for k in d['unlabelled_block']:
+        idx=ids[k]
+        idx[idx<0]=idx.max()+1
     SHARED=a,b,cells,primary,ids
     assert all(np.min(v)>=0 for v in ids.values())
     schemes=list(ids)

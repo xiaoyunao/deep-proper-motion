@@ -21,3 +21,7 @@ Primary field amplitude = square root of equal-cell mean of squared E,N median n
 Require amplitude reduction ≥0.10 mas/yr and upper difference <0. In each primary magnitude bin require upper increases of each absolute median ≤0.10 mas/yr, each NMAD and radial P68 ≤5% relative and absolute fraction above 20 mas/yr ≤0.002. Insufficient support or inconclusive results keep C0. Report 23–23.5 separately. No iterating on final outcomes.
 
 Only after the calibration decision expand fixed motion controls to 2/16 ground and 4/16 assisted, over all input speeds. Retain original 1% gate on fitted speeds. Preserve lower-speed acceptances and alias uniqueness. External PM-difference error summaries must label shared inputs.
+
+### Availability note before any final bootstrap readout
+
+The production C0 membership passed reproduction. The first endpoint attempt failed during block coding, before resampling or emitting any final comparison. A dominant NSC exposure can lack a usable site for the local-night label. Keep the complete fixed sample. Within each of the run and night schemes, assign all unknown labels one shared multiplier and report their counts. They do not increase the number of identified groups toward the support threshold. Sky and physical identity remain mandatory. Fit, comparison cohorts, choice, weights and limits stay fixed.

@@ -1,0 +1,111 @@
+{
+  "sha": "569176f9f22823cc27b8ad6daad202af62e409b9ffe179012bb4db33eaa690e0",
+  "design": "d831d1fb834322c185d19d0321ceb78194ba4b70b619d153c7823ad1099c6ad9",
+  "support": [
+    {
+      "kind": "90Prime/g",
+      "sources": 41149,
+      "groups": 5307,
+      "nights": 167,
+      "visits": 97721,
+      "z_std": 0.12098377794165177,
+      "fit": true
+    },
+    {
+      "kind": "90Prime/r",
+      "sources": 39770,
+      "groups": 5883,
+      "nights": 157,
+      "visits": 105830,
+      "z_std": 0.10822756903738813,
+      "fit": true
+    },
+    {
+      "kind": "APO/r",
+      "sources": 185838,
+      "groups": 3945,
+      "nights": 692,
+      "visits": 742958,
+      "z_std": 0.12614956778753633,
+      "fit": true
+    },
+    {
+      "kind": "DECam/VR",
+      "sources": 10367,
+      "groups": 2445,
+      "nights": 99,
+      "visits": 92635,
+      "z_std": 0.20427940218554747,
+      "fit": true
+    },
+    {
+      "kind": "DECam/Y",
+      "sources": 27609,
+      "groups": 4654,
+      "nights": 790,
+      "visits": 226218,
+      "z_std": 0.228290901848409,
+      "fit": true
+    },
+    {
+      "kind": "DECam/g",
+      "sources": 144860,
+      "groups": 17040,
+      "nights": 1240,
+      "visits": 1170427,
+      "z_std": 0.24907215550381595,
+      "fit": true
+    },
+    {
+      "kind": "DECam/i",
+      "sources": 73065,
+      "groups": 10921,
+      "nights": 1102,
+      "visits": 890979,
+      "z_std": 0.23900977695189057,
+      "fit": true
+    },
+    {
+      "kind": "DECam/r",
+      "sources": 144642,
+      "groups": 16126,
+      "nights": 1271,
+      "visits": 1197600,
+      "z_std": 0.26183960090156916,
+      "fit": true
+    },
+    {
+      "kind": "DECam/u",
+      "sources": 8806,
+      "groups": 1226,
+      "nights": 220,
+      "visits": 77383,
+      "z_std": 0.13674304908692272,
+      "fit": true
+    },
+    {
+      "kind": "DECam/z",
+      "sources": 139771,
+      "groups": 17471,
+      "nights": 1183,
+      "visits": 1126388,
+      "z_std": 0.29463327085315993,
+      "fit": true
+    },
+    {
+      "kind": "Mosaic3/z",
+      "sources": 47557,
+      "groups": 10467,
+      "nights": 254,
+      "visits": 128202,
+      "z_std": 0.1323780501575118,
+      "fit": true
+    }
+  ],
+  "roles": {
+    "dev": 75038,
+    "final": 111978,
+    "train": 186770,
+    "transfer": 18358
+  }
+}

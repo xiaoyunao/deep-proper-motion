@@ -45,6 +45,23 @@ def amendment_counts(db):
                  sources=n,previous_sources=int(o)) for i,a,g,m,s,n,o in rows]
 
 
+def temporal_limits(db, parent, summary):
+    previous = summary["ownership"]
+    subday = sum(row["subday_fits"] for row in previous)
+    outside = sum(row["n"] for row in previous if row["ownership_status"] == "formal_position_outside_registered_footprint")
+    db.execute(f"ATTACH {literal(parent/'master.duckdb')} AS prior (READ_ONLY)")
+    lost = db.sql("""SELECT count(*),count(*) FILTER(WHERE a.pm_e IS NOT NULL AND a.span_years<1/365.25)
+        FROM old_science a SEMI JOIN changed.aliases k ON k.previous_id=a.physical_id""").fetchone()
+    removed = db.sql("""SELECT count(*),count(*) FILTER(WHERE p.owner IS NULL) FROM prior.picked p
+        SEMI JOIN changed.aliases k ON k.previous_id=p.physical_id""").fetchone()
+    if removed[0]!=lost[0] or lost[0]!=db.sql("FROM changed.aliases SELECT count(*)").fetchone()[0]:
+        raise ValueError("Temporal inventory does not cover all replaced identities")
+    add = db.sql("""SELECT count(*) FILTER(WHERE pm_e IS NOT NULL AND span_years<1/365.25),
+        count(*) FILTER(WHERE owner IS NULL) FROM changed.rows""").fetchone()
+    return dict(old_subday_finite=subday,subday_finite=subday-lost[1]+add[0],old_formally_outside=outside,
+                formally_outside=outside-removed[1]+add[1],replaced=lost[0])
+
+
 def run(base):
     science = base / "v2.8/adoption/science"
     parent = base / "v2.7/main-production/closure"
@@ -70,6 +87,7 @@ def run(base):
             WHERE o.holdout_reference AND NOT o.reference_used AND o.reference_count=1
             UNION ALL SELECT mode,r,pm_e,pm_n FROM changed.additions
             WHERE holdout_reference AND NOT reference_used AND reference_count=1""")
+        temporal = temporal_limits(db,parent,read_summary(parent/"receipt.json")["summary"])
         updates = amendment_counts(db)
         q = speed_counts(db,"qso")
         g = speed_counts(db,"galaxy")
@@ -80,7 +98,7 @@ def run(base):
     if sum(row["finite"] for row in g) != source["galaxy_total"]:
         raise ValueError("Held-galaxy denominators disagree")
     save_json(science/"stationary_motion.json",dict(readback=digest(science/"readback.json"),
-        qso=q, held_galaxies=g, amendment_lineage=updates, thresholds_mas_yr=[50,100,300,1000,2000],
+        qso=q, held_galaxies=g, amendment_lineage=updates, temporal=temporal, thresholds_mas_yr=[50,100,300,1000,2000],
         scope="All finite matched spectra and single-identity held galaxies; rates measure apparent high motions. They combine noisy ground fits, blends and association errors, and do not identify the fraction of misassociated moving stars. Intervals are conditional object-count Wilson intervals."))
 
 

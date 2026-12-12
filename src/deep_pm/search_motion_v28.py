@@ -77,18 +77,21 @@ def initialize(base):
 
 def search(entry):
     base=Path(os.environ["PSCRATCH"])/"deep-proper-motion"
-    folder=base/"v2.8/search"
+    folder=Path(entry.get("_output_dir",base/"v2.8/search"))
     folder.mkdir(parents=True,exist_ok=True)
     data,tree,groups,models,signature=SHARED
     name=entry["core"]
     src=Path(entry["source"])
     binding=dict(signature,acquisition=entry["source_receipt_sha256"])
-    receipt=folder/(name+".json")
-    output=folder/(name+".parquet")
+    filename=entry.get("_fragment_index",name)
+    if "_fragment" in entry:
+        binding.update(fragment=entry["_fragment_sha"],index=filename)
+    receipt=folder/(filename+".json")
+    output=folder/(filename+".parquet")
     if receipt.exists():
         rec=read_summary(receipt)
         expected=dict(binding)
-        if rec["binding"].get("code")=="78dc34eafd4372948ed630e83c525f75e9191eb3f1f2672a41e4422081e4b975":
+        if rec["binding"].get("code") in ("78dc34eafd4372948ed630e83c525f75e9191eb3f1f2672a41e4422081e4b975","c37360651e2c6cf91c0e9e89dc2bb96406b321cf9d0b58ae9c689c287ac396d3"):
             # The only earlier science-path difference is handling an empty CSV.
             # Every successfully written shard retains its original producer.
             expected["code"]=rec["binding"]["code"]
@@ -114,6 +117,7 @@ def search(entry):
     counts=Counter()
     counts.update({"ground_in_corridor_box":len(local),"gaia_catalog_available":int(gaia is not None)})
     pieces=[]
+    catalog=Path(entry.get("_fragment",src/"detections.csv"))
     if len(seeds):
         vec=coordinates(seeds.ra_deg,seeds.dec_deg)
         local_tree=cKDTree(vec)
@@ -121,7 +125,7 @@ def search(entry):
         # Each retained early/late measurement is tested at its own TT time.
         # This is an upper bound for the prefilter, including measured offsets.
         maxzero=2*max(np.linalg.norm(m[2],axis=1).max() for m in models)
-        checked=CheckedInput(src/"detections.csv")
+        checked=CheckedInput(catalog)
         with BufferedReader(checked,buffer_size=1024**2) as handle:
             for f in pd.read_csv(handle,usecols=FIELDS,chunksize=120000,low_memory=False,
                                  dtype={"exposure_id":str,"detector_id":str}):
@@ -180,14 +184,14 @@ def search(entry):
                             rows["trial"]=label
                             rows["chi2_pred"]=hits[:,2]
                             pieces.append(rows)
-        if checked.hash.hexdigest()!=outputs["detections.csv"]:
+        if checked.hash.hexdigest()!=entry.get("_fragment_sha",outputs["detections.csv"]):
             raise ValueError("Normalized acquisition SHA changed")
     frame=(pd.concat(pieces,ignore_index=True) if pieces else pd.DataFrame(columns=FIELDS+["seed","route","trial","chi2_pred"]))
     part=output.with_suffix(".part")
     frame.to_parquet(part,index=False,compression="zstd")
     part.replace(output)
     save_json(receipt,dict(binding=binding,sha=digest(output),rows=len(frame),counts=dict(counts),
-              input_bytes=(src/"detections.csv").stat().st_size,elapsed=monotonic()-start))
+              input_bytes=catalog.stat().st_size,elapsed=monotonic()-start))
     return len(frame)
 
 

@@ -210,13 +210,13 @@ def one(task):
         for part in ("incremental","boundary"):
             if not wanted:
                 break
-            path=base/"v2.6"/part/(core+".parquet")
-            if digest(path)!=read(path.with_suffix(".json"))["sha256"]:
+            capsule=base/"v2.6"/part/(core+".parquet")
+            if digest(capsule)!=read(capsule.with_suffix(".json"))["sha256"]:
                 raise ValueError("Changed increment source capsule")
-            file=ParquetFile(path)
+            file=ParquetFile(capsule)
             if not file.metadata.num_rows or types.is_null(file.schema_arrow.field("member_key").type):
                 continue
-            table=pd.read_parquet(path,filters=[("member_key","in",list(wanted))],
+            table=pd.read_parquet(capsule,filters=[("member_key","in",list(wanted))],
                                   columns=["member_key","ids","groups","graph","pm_e","pm_n"])
             for r in table.itertuples(index=False):
                 if r.member_key not in wanted:

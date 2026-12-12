@@ -5,7 +5,7 @@ From f4aaeca on the current branch. [Task](docs/chromatic_calibration_20261212.m
 1. Verified C0, 48 realizations, 2,570 origins and live master owners. Keep the signed visits and prospective roles.
 2. Development fixed the DCR challenger after 12 fits. Final positions and free-motion endpoints completed. Retain C0 (0.09921 < 0.10 mas/yr).
 3. No adjustment to production calibration or reference graph. Preserve the 254,942 adopted amendments.
-4. Finish probability-weighted high-motion controls, identity closure and external comparisons on one adopted master.
+4. Motion controls and identity closure completed. Verify the 902,921,192-row master, aliases, external error comparisons and signed release.
 5. Deliver paper figures, facts, change manifest and budget ledger. Leave manuscript editing to ChatGPT.
 
 # Current plan — publication completion

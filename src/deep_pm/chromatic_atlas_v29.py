@@ -17,7 +17,7 @@ def held(data,out):
     fig,axes=plt.subplots(2,2,figsize=(7.6,5.7),layout='constrained',sharey=True)
     for ax,(dim,title,edges) in zip(axes.flat,bins):
         for stage,key,label,col,lin,off in [
-              ('old','opportunity','Before motion search','#99412c','--',-.065),
+              ('v28','opportunity','v2.8, searchable','#99412c','--',-.065),
               ('adopted','opportunity','Adopted, searchable','#254e87','-',0.),
               ('adopted','native','Adopted, native support','#158160',':',.065)]:
             points=[]
@@ -75,7 +75,13 @@ def run(repo):
         stems+=paper.density_panels(m,out,title.lower().replace('+','_plus')+'_pm',title)
     stems+=paper.stellar_recovery(new,out)
     stems+=paper.variance_panels(new['variance'],out)
-    held(get('v29_native'),out)
+    data=get('v29_native')
+    prev=get('v28_held_motion')
+    for r in prev['results']:
+        if r['stage']=='adopted':
+            data['rows'].append(dict(r,stage='v28',condition='opportunity',
+                                     dimension='mag_bin' if r['dimension']=='G_bin' else r['dimension']))
+    held(data,out)
     assert inputs['v29_native']==release['native_opportunities']
     get('v29_archive_and_seasons')
     stems+=['ground_motion_trajectories','held_ground_motion_recovery']

@@ -1,3 +1,9 @@
+# 2026-12-13 · independent ownership and same-master readout
+
+- 63078994 coalesced 18,110 origins and 821 testable expanded control trials. 63079069 verified 3,247 native origins. 3,843 new physical trajectories across routes, 10,059 additional previous IDs. Both control gates passed. 63079402 verified and removed 2,699 exact CSV copies (76,727,808,000 allocated bytes).
+- 63079388 held and archive checks completed. 63079384 full readback 902,921,192 rows. 63080325 final errors and publication checks depend on these successful jobs. First submission including an already terminal dependency was rejected before allocation, removed that dependency after checking its receipt.
+- Added explicit pilot applicability metadata and signed release checks in chromatic_stage_v29, updated held comparison in chromatic_atlas_v29. scripts/v29-facts.py checks v2.8 and v2.9 digests and constructs the numerical changes table. py_compile, pytest tests/test_chromatic_v29.py (10 passed). Next check delivery and exported files.
+
 # 2026-12-12 · retain C0 after independent robust refits
 
 - 63078611 reused locked paired outputs. Signed lower-median field improvement 0.0992077, upper difference −0.0067186 mas/yr. All other gates passed. Keep C0, no conditional hours. Ten unknown night labels share a multiplier. Sensitivity in 63078736 gives 0.102289 using even-sample midpoints. No decision change.

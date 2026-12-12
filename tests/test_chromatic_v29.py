@@ -122,3 +122,18 @@ def test_unknown_group_kept_without_counting_an_extra_night(monkeypatch):
     ans=endpoint(f,'dcr',2,draws=4)
     assert ans['field_n']==len(f) and ans['unlabelled_block']==dict(run=0,night=2)
     assert ans['by_mag']['21']['nights']==67 and not ans['passed']
+
+
+def test_support_only_on_unchanged_pilot(tmp_path,monkeypatch):
+    from deep_pm.chromatic_stage_v29 import checked_master
+    from deep_pm.io import digest
+    import duckdb
+    db=duckdb.connect()
+    db.execute("CREATE TEMP VIEW master AS SELECT range AS physical_id FROM range(5)")
+    monkeypatch.setattr("deep_pm.motion_master_v28.open_master", lambda _: db)
+    path=tmp_path/'private_trial_support.parquet'
+    pd.DataFrame(dict(physical_id=[0,1,2,3],tested_visits=3,model_visits=[0,0,1,3],
+                      observed_colours=[False,True,True,True])).to_parquet(path)
+    with checked_master(tmp_path,{'trial_support':digest(path)}) as conn:
+        got=conn.sql('SELECT trial_colour_support FROM master ORDER BY physical_id').fetchdf()
+        assert got.iloc[:,0].tolist()==['missing_colour','outside_domain','partial','supported','not_tested']

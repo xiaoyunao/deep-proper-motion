@@ -30,7 +30,7 @@ The Introduction, Data and adopted-method prose can be drafted from the audited 
 
 1. **Broad population:** report finite motions, informative observational support and null-status reasons separately. The master includes extended objects and unknown-r sources.
 2. **Precision improvement:** use strict common identities and observing-mode strata. P68 is a radial percentile including zero-point contribution; per-axis NMAD and tails complement it.
-3. **Absolute frame:** show held-galaxy spatial residuals and QSO transfer. The current faint QSO north offset is approximately −0.6 to −0.7 mas/yr and is material to halo applications.
+3. **Absolute frame:** show held-galaxy spatial residuals and QSO transfer. The current faint QSO north offset is approximately −0.6 to −0.7 mas/yr and is material to halo applications. On the matched joint QSO in 21–22 and 22–23, Xiao2025 has +0.326 and +0.314 mas/yr, compared with −0.715 and −0.613 here. The measured gain in scatter must accompany this absolute-accuracy comparison.
 4. **Completeness:** report association/retention conditional on actual detection and time opportunity. Provide HPM recovery versus speed and support.
 5. **Error model:** describe native position uncertainty, fixed floor, robust fit and common reference propagation. State the training-member self-inclusion approximation.
 6. **Scientific limits:** explain weak single-survey baselines, missing usable early astrometry, sparse deepest stellar truth, and remaining chromatic/morphological transfer uncertainty.

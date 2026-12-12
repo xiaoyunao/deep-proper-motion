@@ -163,7 +163,7 @@ After adopted calibration and HPM membership are fixed, update affected summarie
 - total/finite/null counts, modes, known/unknown r and unchanged/add/merge/replace counts;
 - HPM opportunity, recovery, spurious-association and speed distributions;
 - whole-footprint held-galaxy/QSO zero points, scatter, tails and conditional error coverage;
-- strict same-object Xiao2025/NSC comparison by mode and source r;
+- strict same-object Xiao2025/NSC comparison by mode and source r, including absolute component zero points alongside NMAD, radial P68 and tails;
 - HLC/GPS1+ recovery and residuals with the same opportunity and quality denominators;
 - mode-dependent error budget, retaining actual SDSS/NSC/floor/reference contributions;
 - remaining class/sky/colour/magnitude zero-point structure and evidence for the adopted correction.

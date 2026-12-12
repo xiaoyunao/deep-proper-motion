@@ -1,4 +1,4 @@
-# Adopted method and sample hierarchy — review of 2026-12-12
+# Adopted method and sample hierarchy — v2.8 review, 12 December 2026
 
 本轮已补齐 787 个旧试验来源，并按原规则得到 5,142 和 3,367 个留出 QSO 的配对值。SDSS/APO r 与 DECam g/r 的物理 DCR 候选未通过最暗档的绝对北向零点上界。独立 SDSS 扫描也未确认增加经验星等项。采用校准保持 C0。[配对端点与源类传递检验](../reports/experiment_A_v2.8_calibration_and_motion.md)
 
@@ -30,7 +30,7 @@ Sources: [production kernel](https://github.com/xiaoyunao/deep-proper-motion/blo
 | Source identity | Physical detection membership, aliases, boundary competition, and unique ownership | Association/identity control |
 | Residual physical DCR | Candidate tested; base remains adopted | 8,509 independent QSO; faint north zero-point upper bound +0.273 mas/yr exceeds the +0.10 limit |
 | Generic colour-dependent position | No added term in adopted base | Residual may survive the group mean subtraction |
-| Magnitude-dependent position | No added term in adopted base | Residual diagnostic required |
+| Magnitude-dependent position | No added term in adopted base | Production-frame residuals measured; the specific SDSS r zenith-directed candidate lacks independent support |
 | Additional detector-position surface | No added high-order field model | Uses survey WCS and adopted group translations |
 | Seeing, blending, morphology-dependent centroid | Quality/diagnostic treatment; no explicit new correction | Class-dependent residuals remain possible |
 | Parallax or acceleration | No term in the four-parameter source fit | Relevant to a subset of nearby/fast sources |
@@ -120,4 +120,17 @@ HLC/GPS1+ differences include external errors and shared-data covariance. Their 
 
 The 87.5 GB master DuckDB contains persistent views over origin Parquet inputs. Its database checksum alone does not make the release self-contained. The source Parquets, reference solutions, physical-membership/closure evidence, validation pairs, and manifests form its dependency closure. Some active inputs and runtime files remain in v2.4 and v2.6 directories.
 
-Cleanup must follow actual dependencies and current user authorization, as specified in [the next-stage task](next_stage_20261212.md).
+Cleanup must follow actual dependencies and current user authorization, as specified in [the current publication-completion task](next_stage_v28_publication.md).
+
+
+## 8. Publication-review clarifications
+
+The complete scientific interpretation is in [the v2.8 review](../reports/review_v28_20261212.md). The assistant-authored manuscript is [here](../paper/manuscript.md).
+
+- The DCR experiment's r=22–23 north-zero upper bound +0.273 mas/yr exceeds the +0.10 criterion. Its median improves and its scatter/tail guards pass. Keep trial-frame and final production-frame medians separate.
+- The extra magnitude model is SDSS r displacement parallel to the zenith. Production-frame galaxy diagnostics show other conditional magnitude dependences; that specific non-adoption result does not remove their scientific relevance.
+- The residual diagnostic uses mixed native morphology semantics: SDSS TYPE and NSC CLASS_STAR. A survey-aware label is required before morphology-conditioned interpretation. The C0 reference/source catalogue is separate from that diagnostic label.
+- The bright HPM denominator currently describes searchable detections. Give its native-fit-eligible subset separately while retaining the original old/new comparison.
+- Faint external fixed-vector agreement currently excludes external PM uncertainties from its statistic. Rejoin retained HLC/GPS1+ errors/modes for error-aware interpretation, retaining shared-SDSS covariance qualifications.
+- One main master remains. HPM restrictions govern proposed association amendments; they do not impose a new global speed, three-year or morphology cut on every source.
+- Ordinary matches retain any finite rank-supported slope. Observed-epoch access is available through the membership/epoch API. The full master stores the standard reference epoch; no population-wide stable-pivot-coordinate column is claimed.

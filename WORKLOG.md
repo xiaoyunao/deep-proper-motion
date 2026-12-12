@@ -1,3 +1,19 @@
+# 2026-12-12 — v2.8 scientific review and assistant manuscript draft
+
+Reviewed science commit f4aaecac9132249feac98791d3d1bb8593521cc4, its implemented source/reference method, control/adoption logic, same-master aggregates, actual scientific figures and resource/cleanup receipts.
+
+Findings: the single master includes 254,942 adopted motion updates and 518,650,953 finite PMs. The saved DCR endpoint is complete; C0 remains adopted because the faint-bin north-zero upper bound exceeds the registered limit, despite a positive median response. The SDSS zenith-magnitude result is specific to that tested form. Joint-QSO precision improves by 8.5–14.5% relative to Xiao2025, alongside residual north offsets and deepest-bin NSC-only limits.
+
+The review identifies a tractable control-exposure limit for 300–1,000 mas/yr, external-star uncertainty interpretation, searchable versus native-fit-eligible opportunity semantics, a mixed survey-morphology diagnostic label, and two publication-figure refinements. These define one bounded final processing stage using the remaining recorded regular authorization.
+
+Created the full assistant-authored manuscript draft (about 4,700 words), verified primary reference metadata, and an evidence/figure/editorial record. Codex is explicitly limited to processing, validation, factual tables and figures. Updated active task and project context to supersede completed historical requests.
+
+Deliverables: reports/review_v28_20261212.md; docs/next_stage_v28_publication.md; paper/manuscript.md; paper/references.bib; paper/README.md.
+
+This is a documentation and manuscript change. No NERSC jobs, source measurements, calibration fits, catalogue amendments or deletions were executed by this review. The reported 8.161352 regular node-hours and 919.45 GiB cleanup are from the completed Codex release receipts.
+
+---
+
 ## 2026-12-12 · 采用主表与科学验收签发
 
 - 63068286 复核全部变更身份在原窄索引的重叠，并从正式主表逐项核对固定键的状态与协方差。校验通过，签发一张表：902,927,408 行、518,650,953 个有限解。

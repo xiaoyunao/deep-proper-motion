@@ -1,3 +1,19 @@
+# Current plan — publication completion
+
+The current science anchor is **f4aaecac9132249feac98791d3d1bb8593521cc4**. The unified motion catalogue, 254,942 adopted amendments, full DCR endpoint and same-master science readout are complete. Adopted calibration remains C0.
+
+The current authorized work is [one bounded publication-completion stage](docs/next_stage_v28_publication.md): control power for saved faster-motion candidates, exact recovery denominators, external uncertainty interpretation, small diagnostic-label correction, scientific figure refinement and final access/schema description. See [the review](reports/review_v28_20261212.md) for the evidence and limits.
+
+The assistant has written [the first manuscript draft](paper/manuscript.md). Codex supplies processing and figures; manuscript prose stays with the assistant.
+
+Regular stage usage is 8.161351996527777/24 node-hours; reconcile live usage and use the remaining approved balance. Conditional calibration allowance remains tied to its original condition. Verified cleanup is 919.45 GiB; preserve active dependencies.
+
+The records below describe earlier states and plans. Follow [current_task.md](docs/current_task.md) and AGENTS.md for current execution.
+
+---
+
+## Historical record
+
 # 已完成阶段与使用范围
 
 2026-12-12 全域运动成员已签发。采用原生坏测量修复后的 C0、每个 SDSS 物理 run 的 r 位置、全部合格 NSC 波段与 J2015.5 四参数地基自行。18,110 个来源共 902,927,408 个唯一主表身份，518,650,953 个有限自行。254,942 个运动解替换 530,066 个旧身份；其中 249,264 个为归并。独立亮端 100–300 mas/yr 档从 3,066/42,252 恢复至 26,254/42,252。21–22 等 HLC 同速度档从 9/131 升至 97/131。最暗档的外部恒星精度仍缺足够独立样本。

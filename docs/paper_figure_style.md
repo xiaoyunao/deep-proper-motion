@@ -128,3 +128,15 @@
 - Use existing paired-star tables for finer magnitude bins only where support is sufficient. Keep HLC/GPS1+ difference scatter labelled with shared-input/external-error context.
 - Maintain RA=270° centring, decreasing RA, Mollweide-style scatter, white background, purple Galactic plane, shared colour limits and full units. Check final journal-size rendering once.
 - The assistant writes paper text and final narrative. Codex provides figure files, reusable table data, factual caption inputs and compact provenance.
+
+
+## 2026-12-12 v2.8 publication refinement
+
+The current catalogue and figure evidence are documented in [the systematic review](../reports/review_v28_20261212.md). The assistant writes final scientific captions and manuscript prose; Codex provides figures and exact source metadata.
+
+- Main-paper footprint and baseline panels must follow actual observing support. Replace the all-parent formal J2015.5 baseline map with supported joint-multi-epoch baselines inside actual coverage. Weak short-baseline extrapolations can occupy unobserved sky; keep that full-parent map as a separate diagnostic.
+- Draw HPM recovery from the retained held-source distribution using supported continuous speed/magnitude bins or a compact recovery heatmap with opportunity counts and intervals. Put a few rare high-speed limits in a table.
+- Distinguish marginal, group-centred magnitude residuals from multivariable conditional coefficients. A line over a density panel must represent the statistic actually displayed.
+- Keep held-galaxy and QSO zero-point maps together in the scientific argument, with identical physical scales for comparable panels and explicit magnitude/source-class populations.
+- External stellar comparisons must state external uncertainties and shared-input assumptions. Positional recovery, fixed-vector tolerance and normalized-residual agreement have separate meanings.
+- Refresh only figure inputs affected by an accepted catalogue amendment. Reuse valid same-master QSO, galaxy, stellar and trajectory panels. Supply a numerical/figure change manifest for the assistant's manuscript.

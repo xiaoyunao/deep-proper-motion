@@ -1,8 +1,18 @@
 # deep-proper-motion
 
-SDSS 与 NSC DR2 暗端多历元自行的实验性研究代码。v2.7 统一形态中性科研主表覆盖 18,110 个登记来源块，含 903,202,532 个唯一物理源，其中 518,854,970 个有有限自行解。两巡天联合自行的几何机会面积约为 12,821.13 平方度。主表保留每源星等可用性、观测模式、时基、质量状态和完整条件协方差。
+Galaxy-referenced multi-epoch proper motions from SDSS and NSC DR2.
 
-[v2.7 中文科学报告](reports/experiment_A_v2.7_integrated_production.md) · [论文图](figures/v27_production/complete) · [主表字段和查询](docs/main_table_layout_v27.md) · [发布回执](results/summary/v27_production_release_summary.json) · [工作记录](WORKLOG.md)
+The completed **v2.8** science release covers all **18,110 registered acquisition regions** and provides one morphology-neutral main catalogue: **902,927,408 source records**, including **518,650,953 finite proper motions**. It incorporates **254,942 motion-aware association updates**, primarily mergers of fragmented tracks. Joint motion opportunity covers **12,821.13 deg²**, including **12,779.81 deg²** with multi-epoch support.
+
+The adopted calibration is the quality-repaired **C0 galaxy reference**. On identical joint multi-epoch QSO, radial P68 improves by 8.5%, 14.5% and 10.3% relative to Xiao2025 at r=21–22, 22–23 and 23–23.5. Residual frame offsets, observing-mode dependence and temporal support remain part of the scientific characterization.
+
+[Scientific report](reports/experiment_A_v2.8_calibration_and_motion.md) · [Same-master tables](reports/v28_same_master_science_tables.md) · [Systematic review](reports/review_v28_20261212.md) · [Scientific figures](figures/v28_production) · [Catalogue access](docs/motion_acceptance_v28.md) · [Release receipt](results/summary/v28_release.json)
+
+**Paper preparation:** [assistant-authored manuscript draft](paper/manuscript.md) · [evidence and figure record](paper/README.md) · [references](paper/references.bib).
+
+**Current processing task:** [bounded publication completion](docs/current_task.md) · [complete Codex prompt](docs/next_stage_v28_publication.md). The assistant writes the paper; Codex supplies processing, validation, factual tables and figures.
+
+Code, approved aggregates, documentation and figures are public here. Per-source, per-detection and private validation inputs remain on the project computing system.
 
 ---
 

@@ -69,7 +69,14 @@ def run(b):
         else:
             if db.sql("DESCRIBE master").fetchdf().column_name.tolist().count("pmra")!=1:
                 raise ValueError("Missing ICRS fields")
-    links=[out/"assessment.json",out/"science/archive_and_seasons.json",out/"science/readback.json",out/"science/held_motion.json",
+    supplemental = [out/"science"/name for name in ("stationary_motion.json","faint_motion.json","control_rates.json")]
+    readback_sha=digest(out/"science/readback.json")
+    for path in supplemental[:2]:
+        if read_summary(path)["readback"]!=readback_sha:
+            raise ValueError("Conditional controls differ from the same-master science readback")
+    if read_summary(supplemental[2])["staged"]!=digest(out/"staged.json"):
+        raise ValueError("Motion controls differ from the adopted solution")
+    links=supplemental+[out/"assessment.json",out/"science/archive_and_seasons.json",out/"science/readback.json",out/"science/held_motion.json",
            w/"motion-lineage/summary.json",w/"residuals/magnitude_direction.json",w/"dcr-registered/registered_endpoint.json",
            w/"motion-evidence/evidence_summary.json",w/"dcr-registered/private_restored_capsules.json"]
     save_json(out/"release.json",dict(manifest,master_rows=total,science_digests={str(p.relative_to(b)):digest(p) for p in links},

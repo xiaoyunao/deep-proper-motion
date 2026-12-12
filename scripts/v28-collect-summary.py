@@ -12,6 +12,7 @@ def collect(repo,host,scratch):
     if not re.fullmatch(r"[a-zA-Z0-9_.@-]+",host) or not re.fullmatch(r"/[a-zA-Z0-9_./-]+",scratch) or ".." in Path(scratch).parts:
         raise ValueError("Use an explicit host and a clean absolute project directory")
     outputs={
+        "dcr-registered/gate_replay_summary.json":"results/summary/v28_dcr_native_gates.json",
         "adoption/release.json":"results/summary/v28_release.json",
         "adoption/assessment.json":"results/summary/v28_motion_acceptance.json",
         "adoption/science/readback.json":"results/summary/v28_master_readback.json",

@@ -172,28 +172,8 @@ def read_fresh_reference(task):
     return g
 
 
-def one(task):
-    base,entry,rows,archive,folder=task
-    core=entry["core"]
-    path=folder/"fits"/(core+".parquet")
-    marker=path.with_suffix(".json")
-    if marker.exists():
-        previous=read(marker)
-        if previous["rows"] and digest(path)!=previous["sha256"]:
-            raise ValueError("Changed completed DCR fit shard")
-        return path if previous["rows"] else None
-    if path.exists() and ParquetFile(path).metadata.num_rows>0:
-        # The original worker wrote these complete Parquet files after fitting
-        # the same frozen parent and reference model. An incomplete write has
-        # no usable footer and failed before it could become an atomic result.
-        saved=pd.read_parquet(path,columns=["core","sample","model"])
-        if set(saved.core)!={core} or not set(saved["sample"])<=set(rows["sample"]):
-            raise ValueError("Existing DCR result belongs to a different parent")
-        save_json(marker,dict(rows=len(saved),sha256=digest(path)))
-        return path
-    source=Path(entry["source"])
-    if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
-        raise ValueError("Changed normalized target input")
+def registered_members(base,core,rows):
+    """Resolve the signed validation identities in historical slot order."""
     science=base/"v2.4/joint/sources"/core/"private_standard_motion.json.gz"
     old=rows.slot.notna()
     wanted=set(rows.slot[old])
@@ -233,6 +213,32 @@ def one(task):
     for r in labels.itertuples(index=False):
         if member_key(records[r.slot]["detection_ids"])!=r.physical_id:
             raise ValueError("Wrong physical validation identity")
+    return records,labels
+
+
+def one(task):
+    base,entry,rows,archive,folder=task
+    core=entry["core"]
+    path=folder/"fits"/(core+".parquet")
+    marker=path.with_suffix(".json")
+    if marker.exists():
+        previous=read(marker)
+        if previous["rows"] and digest(path)!=previous["sha256"]:
+            raise ValueError("Changed completed DCR fit shard")
+        return path if previous["rows"] else None
+    if path.exists() and ParquetFile(path).metadata.num_rows>0:
+        # The original worker wrote these complete Parquet files after fitting
+        # the same frozen parent and reference model. An incomplete write has
+        # no usable footer and failed before it could become an atomic result.
+        saved=pd.read_parquet(path,columns=["core","sample","model"])
+        if set(saved.core)!={core} or not set(saved["sample"])<=set(rows["sample"]):
+            raise ValueError("Existing DCR result belongs to a different parent")
+        save_json(marker,dict(rows=len(saved),sha256=digest(path)))
+        return path
+    source=Path(entry["source"])
+    if digest(verify_directory(source,("detections.csv",)))!=entry["source_receipt_sha256"]:
+        raise ValueError("Changed normalized target input")
+    records,labels=registered_members(base,core,rows)
     fits=fit_sources(base,source,core,records,labels,archive,True,
                      models=trial_models(base,folder),unified=True)
     if not len(fits):

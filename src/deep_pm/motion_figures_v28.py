@@ -11,7 +11,7 @@ from .io import digest,read_summary,save_json
 from .paper_figures_v25 import STYLE,save
 
 
-def coverage_time(data,geometry,out):
+def coverage_time(data,geometry,out,*,joint_cells=False):
     cells=np.asarray(geometry["cells"])
     index=geometry["columns"].index("joint_multi_epoch")
     valid=cells[:,index]>0
@@ -20,12 +20,15 @@ def coverage_time(data,geometry,out):
     if not np.isclose(cells[:,index].sum(), geometry["areas_sqdeg"]["joint_multi_epoch"]):
         raise ValueError("Sky cells do not integrate to the adopted joint opportunity")
     values=np.asarray(data)
+    if joint_cells:
+        supported=set(zip(ra,dec))
+        values=values[[tuple(r[:2]) in supported for r in values]]
     fig,axs=plt.subplots(1,2,figsize=(7.25,2.65),subplot_kw={"projection":"mollweide"},layout="constrained")
     for ax,x,y,v,norm,cmap,title,unit,extend in (
         (axs[0],ra,dec,100*cells[valid,index]/area,Normalize(0,100),"viridis",
          "Joint multi-epoch opportunity","Cell area with support (%)","neither"),
-        (axs[1],values[:,0],values[:,1],values[:,3],Normalize(0,22),"viridis",
-         "Finite fits at J2015.5","Median time baseline (yr)","max")):
+        (axs[1],values[:,0],values[:,1],values[:,3],Normalize(0,22),"jet_r" if joint_cells else "viridis",
+         "Finite fits in joint cells" if joint_cells else "Finite fits at J2015.5","Median time baseline (yr)","max")):
         image=paper.sky(ax,x+.5,y+.5,v,norm,cmap,size=2,label_lat=-.65,paper_labels=True)
         ax.set_title(title,loc="left",fontsize=9)
         paper.bar(fig,image,ax,unit,extend)

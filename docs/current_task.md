@@ -1,8 +1,12 @@
-# Active task · v2.9
+# v2.9 completed · 2026-12-13
 
-Follow [the user task](chromatic_calibration_20261212.md) and [registered comparisons](chromatic_protocol_v29.md). The remaining v2.8 scope below applies except where superseded by this task.
+The [task](chromatic_calibration_20261212.md) superseded the earlier freeze. The [registered comparison](chromatic_protocol_v29.md) supported retaining C0. Motion control expansion, adoption, same-master validation and export are complete.
 
-# Current task — v2.8 publication completion
+[Scientific report](../reports/experiment_A_v2.9_chromatic.md) · [Query](chromatic_release_v29.md) · [Figure facts](../reports/v29_figure_facts.md) · [Numbers and input hashes](../results/summary/v29_science_changes.json)
+
+The following task is archived. Do not resubmit it or change the manuscript.
+
+# Historical task — v2.8 publication completion
 
 ## Completed scientific result
 

@@ -1,3 +1,13 @@
+# 2026-12-13 · v2.9 adopted master
+
+The [unified scientific release](docs/chromatic_release_v29.md) supersedes the v2.8 query for current analyses. The [user task](docs/chromatic_calibration_20261212.md) reopened chromatic calibration on the actual C0 measurement and reference graph. The [paired decision](reports/experiment_A_v2.9_chromatic.md) retains C0. A measurable DCR response did not clear the prespecified PM improvement threshold and did not consistently transfer across source classes.
+
+The [release](results/summary/v29_release.json) contains 902,921,192 identities, 518,647,598 finite PMs and 258,785 accepted motion amendments. Counts changed through motion reassignment alone. The 23–23.5 joint multi-epoch QSO comparison improves P68 by 10.31% over Xiao2025, while the full mixed-mode bin worsens by 24.04%. See [changes](results/summary/v29_science_changes.json) and [22 scientific figures](reports/v29_figure_facts.md).
+
+The stage used 4.057222 additional billed CPU node-hours. Regular cumulative usage 12.218574/24. Conditional usage 0/24. No new allocations pending. All sections below record prior states. The manuscript remains at its earlier scientific baseline.
+
+---
+
 # Current project context — v2.8 scientific review
 
 The current science anchor is **f4aaecac9132249feac98791d3d1bb8593521cc4**. The unified motion catalogue, 254,942 adopted amendments, full DCR endpoint and same-master science readout are complete. Adopted calibration remains C0.

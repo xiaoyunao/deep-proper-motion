@@ -13,7 +13,7 @@ from .paper_figures_v25 import STYLE,bar,save,sky
 from .reference_visits_v26 import read
 
 
-def maps(data,output,stem):
+def maps(data,output,stem,*,xiao_style=False):
     g=[r for r in data if r["n"]>=30 and r["groups"]>=5]
     if not g:
         return []
@@ -21,6 +21,8 @@ def maps(data,output,stem):
     for i,k in enumerate(["median","nmad"]):
         norm=TwoSlopeNorm(vmin=-4,vcenter=0,vmax=4) if k=="median" else Normalize(0,12)
         cmap="RdBu_r" if k=="median" else "viridis"
+        if xiao_style and k=="median":
+            cmap,norm="jet",Normalize(-5,5)
         for j,axis in enumerate(["East","North"]):
             ax=axs[i,j]
             artist=sky(ax,[r["ra"] for r in g],[r["dec"] for r in g],[r[k][j] for r in g],norm,cmap,
@@ -156,8 +158,10 @@ def stellar_recovery(data,output):
     return [stem]
 
 
-def variance_panels(rows,output):
+def variance_panels(rows,output,*,include_sdss=False):
     modes=[("joint_multi_epoch","Joint multi-epoch"),("joint_two_epoch","Joint two-epoch"),("nsc_only","NSC only")]
+    if include_sdss:
+        modes.append(("sdss_only","SDSS only"))
     visible=[r for r in rows if r["n"]>=30 and r["lower_r"] is not None and 18<=r["lower_r"]<23.5]
     supported=[(mode,label) for mode,label in modes if any(r["mode"]==mode for r in visible)]
     if not supported:

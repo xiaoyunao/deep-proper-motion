@@ -1,14 +1,11 @@
-# v2.9 · one adopted calibration and master
+# 2026-12-13 · v2.9 completed
 
-From f4aaeca on the current branch. [Task](docs/chromatic_calibration_20261212.md) and [protocol](docs/chromatic_protocol_v29.md) override earlier calibration freezes.
+- [Task](docs/chromatic_calibration_20261212.md) and [protocol](docs/chromatic_protocol_v29.md) completed on the production C0 frame. All 12 training fits, development transfers, final paired refits and error checks are recorded. No further model selection on these holdouts.
+- Adoption closed. Keep C0 and all 254,942 prior amendments. The additional 3,843 trajectories passed identity closure. Confirmed 902,921,192 rows on readback.
+- Published products for this stage are the [catalogue entry](docs/chromatic_release_v29.md), [evidence](reports/experiment_A_v2.9_chromatic.md), [figure facts](reports/v29_figure_facts.md) and [numeric ledger](results/summary/v29_science_changes.json). All jobs terminal. Conditional recalibration allocation unused.
+- Remaining science limits include absolute offsets, faint transfer and very fast motion. Do not extrapolate joint multi-epoch performance to short baselines. Manuscript revisions belong to the paper author. No further production scheduled.
 
-1. Verified C0, 48 realizations, 2,570 origins and live master owners. Keep the signed visits and prospective roles.
-2. Development fixed the DCR challenger after 12 fits. Final positions and free-motion endpoints completed. Retain C0 (0.09921 < 0.10 mas/yr).
-3. No adjustment to production calibration or reference graph. Preserve the 254,942 adopted amendments.
-4. Motion controls and identity closure completed. Verify the 902,921,192-row master, aliases, external error comparisons and signed release.
-5. Deliver paper figures, facts, change manifest and budget ledger. Leave manuscript editing to ChatGPT.
-
-# Current plan — publication completion
+# Historical plan — publication completion
 
 The current science anchor is **f4aaecac9132249feac98791d3d1bb8593521cc4**. The unified motion catalogue, 254,942 adopted amendments, full DCR endpoint and same-master science readout are complete. Adopted calibration remains C0.
 

@@ -1,0 +1,205 @@
+{
+  "inputs": {
+    "v29_readback": "f089167065c8a77bde2055a7a601696622949e0801a1db0f40375a8fd9758f6f",
+    "v29_release": "3db197b42e1b03d832788e05073b26bbedacbf38c49abbb51f16006d5f411779",
+    "v29_panels": "e6e12b72c9870bea2215e6469b49fe49c3b48cb754b5ee18bbbc18d9282fe0fd",
+    "v27_production_area_complete_summary": "57c0b078f47597f9bee7a7ab91a7598023eed585ac1a8c6ae5ae915baa302958",
+    "v29_native": "6ae49707b4e21f927ea4e8fa8b8e7858f0eabdc0229cb75cff56ad116468bb4b",
+    "v28_held_motion": "f79c1e1b1284fbbc01eadd568ffa4a07fd0d3da7745c87f8c23d204ab0c87a5f",
+    "v29_archive_and_seasons": "20feecbd63eddb8c7f2dec2dc74cedd05783f78c15ea3be61a4a829105aab0ce",
+    "v29_conditions": "e6a371fc048620d29d1392cfbc41ed31cc3d1e6a25c686424352247abf29a95c"
+  },
+  "files": {
+    "finite_motion_baseline.png": "c9173d280e86999dc2076c50c5bd6e2900dfd066086d1af7b55ff40b995914f4",
+    "finite_motion_baseline.pdf": "8b3b3b2d21bf28b117e8c26d1a98f65d7344cdd4c1a8c1eea4fe66fb76b9a708",
+    "held_galaxy_zero_scatter.png": "fe248b3f242894a5f118a009a9bdb22bbe82e203a795d1426c4304076b6d5d4f",
+    "held_galaxy_zero_scatter.pdf": "415e114495beb006112b1b171e172e32eef1900b283a261fcf94184cbd347ff5",
+    "qso_zero_scatter_21_22.png": "b20021d160a714861f4e0439ab5cf5cf7def380b9117c75d3ef9425b184f9d05",
+    "qso_zero_scatter_21_22.pdf": "8fff9314468317fb82c1f7e6cb75077f0b9af3bd690331afe4cc861745c3854c",
+    "qso_zero_scatter_22_22p5.png": "8ebfbb9c0ea7048a330e134989c60144e783a1421bc5e58e668713081fb22768",
+    "qso_zero_scatter_22_22p5.pdf": "4509d7ebaae73761160d3c5c31b7b4a25158ce88f3f07da634110bde00af0d42",
+    "qso_zero_scatter_22p5_23.png": "fb30bd4a07d3c68f454710b668afdccfd707464e3a6d3ff0a7177a964e753991",
+    "qso_zero_scatter_22p5_23.pdf": "5ffcd9f703951ae6d64f931aa50cf2ff04d80ce6400aef7440baac2a80ab003f",
+    "qso_zero_scatter_23_23p5.png": "d9f1d8f1be04e04cfa19d8eed35237f6194d8e7a791f0e3d761b58aa0376d429",
+    "qso_zero_scatter_23_23p5.pdf": "2f2ad2023b922beb814868979277f70f0194e5d5c2be49e54fb8525e61f3f1dd",
+    "qso_magnitude_pm.png": "55feb7c61b896f420304c7bf1ad4f584f9592a3eb7ff792c83f50894619a738c",
+    "qso_magnitude_pm.pdf": "0f8e69677b0e832789378e74f9626a126c0160cedfe66de9a989f8cd3afdca9d",
+    "qso_same_object_improvement.png": "cbcfda23b63effb2cc719a726fc2424d5f40be4f40c7dd5a361f00d6858ea7ae",
+    "qso_same_object_improvement.pdf": "cbe68839a068009d8c5cfafa7c6f04d37ea518adb07e01c99d42c91030403332",
+    "hlc_pm.png": "525a99bf13f19ca3825715d557ed29cb67d799e5fd5912214efe2132d9dbbee0",
+    "hlc_pm.pdf": "8f33315e5c4c27fffe69750b328a1068d725de34f76b31e8a87dd9dc731e6ef9",
+    "gps1_plus_pm.png": "f77c5900c4d26edc6e081eb5708e2c1e261efe7e8ec3c953f7899de3cfef091e",
+    "gps1_plus_pm.pdf": "941e96c1b04428426c86f997dd02a762c4458318a2bb6f3972475d5543df7c92",
+    "stellar_recovery_residuals.png": "49701421d8b2756c8f727e7a97a92e0d6bd95c98a9d60eb30de0a467bb4e3b41",
+    "stellar_recovery_residuals.pdf": "1b018b82f40608c65c6afa592328b838616f5e9d8f6ad3916ec939ae716268ac",
+    "motion_variance_by_mode.png": "22230ce1ff0673e6ea0db377a8e0cde4698a257559d151c78c0ba2c79d65a0c5",
+    "motion_variance_by_mode.pdf": "260422d90d1c4d370210fbec70bd74aa270f6e1861022eca125a061257f38324",
+    "ground_motion_trajectories.png": "221990d1d1233eb8e986c72c2726078ab03c870ce9c181b6527bc3d484f43496",
+    "ground_motion_trajectories.pdf": "6acce9bec49f86dda1e68297ec8c3e4de289dc69f52d95c202fa7ea5f92bfbfa",
+    "held_ground_motion_recovery.png": "68af3c1250b9efe6ae17d194efaca8006cd5d7b83c2376c4aed5ecdb0da8c436",
+    "held_ground_motion_recovery.pdf": "1a8b168a9fd95dfeddd8390d0c986df5f7867b7ed6d689787412cf0044f0ba7d",
+    "standardized_sky.pdf": "29a2e1e947d15f2d71cf786dee21506a3c6362698c85bc167701f1d82139f78e",
+    "standardized_sky.png": "051fa8b82c396c75d0b7454784ae3c12e313677dddae093ead6cd13675565cc8",
+    "colour_magnitude_DECam_r.png": "38d23b9b7302f6d3655c207fd8b8a96cce15b5cedb5c681fefcb70fad51e8c0d",
+    "colour_magnitude_APO_r.png": "01a8ec7afe5ef9c54cadc971d11a98cd3f03308511c9619128c6596bd8a5b07d",
+    "colour_magnitude_APO_r.pdf": "bca5ba0eb415fefc8fca4daa35d8eb23c91f21d6f7c55fdb0249b51d61cd41ec",
+    "motion_response.png": "ac34dd53ae8f3d3a9144da999c3a609b56d48c6446b0bac991c358796ed6ba9a",
+    "colour_magnitude_DECam_r.pdf": "bc49c560687156ae942b100994e158a0f1ba9b3f63a23c417ef5d802a86ba1da",
+    "colour_magnitude_DECam_g.pdf": "ef44fc6325ca9d878dd5f008864cbb83d390880136e3c3fe7ed4beec7df324aa",
+    "motion_response.pdf": "6f7df74e0c5b6012517e87f83eb6988ad76f4a1bb93d9372698c81b2f7768cbd",
+    "zenith_components.png": "3004c679075d80549cdfaf25c15941da44cf6b80aa82a4e2397d388b560565de",
+    "colour_magnitude_DECam_g.png": "49d02c79eb82c57a55356a9e948e7f8535f258794830153aa08d1b94da8b8508",
+    "zenith_components.pdf": "42498df540830b657bda72df06f8d1b2052a5ccaf49d460bfb85b71ffa97b958",
+    "partial_magnitude.png": "4c7ad2518aa5f621a225cf98ff04a38ad3be3f1799ac379a9528cba1529da033",
+    "partial_colour.pdf": "c132400b864b01bca41d4172eb34d0ffeff655b861b073fcc9921e6097b95da8",
+    "partial_colour.png": "7777363e50d10b9c8c3e436b51f2058ed7146c694950a4cda1874808b0f495d3",
+    "partial_magnitude.pdf": "7d780949d58758272de1f06dfa782d02c74435d8993083902c59dc934e68f4d9"
+  },
+  "pilot": {
+    "zenith_components": {
+      "sample": "Final QSO; observed PSF r\u2212i\u22120.3 at APO, g\u2212i\u22120.7 elsewhere. C0 minus other-night mean.",
+      "support": [
+        {
+          "kind": "APO/r",
+          "visits": 449778,
+          "nights": 690
+        },
+        {
+          "kind": "DECam/g",
+          "visits": 715835,
+          "nights": 1241
+        },
+        {
+          "kind": "DECam/r",
+          "visits": 731253,
+          "nights": 1265
+        },
+        {
+          "kind": "DECam/i",
+          "visits": 548596,
+          "nights": 1102
+        }
+      ],
+      "limits": [
+        [
+          -1,
+          1.5
+        ],
+        [
+          -300,
+          300
+        ],
+        [
+          1,
+          300
+        ]
+      ],
+      "summary": "Red median of run or night medians; central 68% cluster bootstrap with 199 draws. N\u226530, groups\u22655."
+    },
+    "motion_response": {
+      "n": 68598,
+      "sample": "Held QSO, 21\u2264r<23.5 with colour and geometry",
+      "limits": [
+        -4,
+        4
+      ],
+      "summary": "Component change and reduction in absolute component; triangles median, bars p16\u201384, \u226530 sources."
+    },
+    "standardized_sky": {
+      "sample": "Paired final QSO, 21\u2264r<23. HEALPix RING NSIDE=8; weighted mean of four medians using global bin weights.",
+      "n": 65904,
+      "pixels": 245,
+      "minimum": 30,
+      "minimum_per_bin": 5,
+      "limits": [
+        -5,
+        5
+      ]
+    },
+    "colour_magnitude_APO_r": {
+      "visits": [
+        52430,
+        742956,
+        449778,
+        24797
+      ],
+      "roles": [
+        "held",
+        "train",
+        "final",
+        "transfer"
+      ],
+      "r": [
+        15,
+        23.5
+      ],
+      "colour": [
+        -1,
+        1.75
+      ],
+      "limits": [
+        -60,
+        60
+      ],
+      "threshold": 20,
+      "definition": "Per-visit median; marginal median trend \u226530 visits. DR3 external epoch prediction; other samples compared to mean on other nights."
+    },
+    "colour_magnitude_DECam_g": {
+      "visits": [
+        65979,
+        1170427,
+        715835,
+        22944
+      ],
+      "roles": [
+        "held",
+        "train",
+        "final",
+        "transfer"
+      ],
+      "r": [
+        15,
+        23.5
+      ],
+      "colour": [
+        -1,
+        1.75
+      ],
+      "limits": [
+        -60,
+        60
+      ],
+      "threshold": 20,
+      "definition": "Per-visit median; marginal median trend \u226530 visits. DR3 external epoch prediction; other samples compared to mean on other nights."
+    },
+    "colour_magnitude_DECam_r": {
+      "visits": [
+        100915,
+        1197600,
+        731253,
+        24533
+      ],
+      "roles": [
+        "held",
+        "train",
+        "final",
+        "transfer"
+      ],
+      "r": [
+        15,
+        23.5
+      ],
+      "colour": [
+        -1,
+        1.75
+      ],
+      "limits": [
+        -60,
+        60
+      ],
+      "threshold": 20,
+      "definition": "Per-visit median; marginal median trend \u226530 visits. DR3 external epoch prediction; other samples compared to mean on other nights."
+    }
+  },
+  "scope": "Production source maps: RING NSIDE 16 n\u226530 and \u22655 groups, median \u00b15 and NMAD 0\u201312 mas/yr. Support area in 1\u00b0 cells 0\u2013100%, median baseline of all finite fits with a span, 0\u201322 yr for n\u226530 in cells with positive joint opportunity. RING NSIDE 32 n\u226530 strict common QSO improvement 100(1\u2212P68/P68ref), Xiao \u00b150%, NSC \u00b180%. QSO density 20\u201323.5, \u00b140 mas/yr. External stellar bins and trend support in readback. Variance: four modes in half-mag bins, n\u226530, ratios have separate medians. Recovery uses held DR3 opportunities, native flags before competition, Wilson 95% intervals."
+}

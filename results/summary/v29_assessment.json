@@ -1,0 +1,52 @@
+{
+  "inputs": "681870248182c6d77c771ea87fe160ed16e269e755a11a5f43353e7cf269924b",
+  "adopted": 258785,
+  "replaced": 540125,
+  "new": 3843,
+  "unknown_r": 0,
+  "field_disagreement": {
+    "different_survey": 0,
+    "different_native_label": 0,
+    "different_exposure_id": 0,
+    "different_detector_id": 0,
+    "different_time_scale": 0,
+    "different_band": 0,
+    "different_instrument": 0,
+    "different_quality_flags": 0,
+    "different_sigma_east_mas": 0,
+    "different_sigma_north_mas": 0,
+    "different_magnitude": 0,
+    "different_magnitude_error": 0,
+    "different_morphology": 0,
+    "position": 0,
+    "epoch": 0
+  },
+  "withdrawn_due_to_native": 0,
+  "routes": [
+    {
+      "route": "Gaia-assisted",
+      "speed_min": 300,
+      "candidates": 1832,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "inclusion": 0.25,
+      "conditional_false_fraction_upper": 0.008054321952213834,
+      "adopt": true
+    },
+    {
+      "route": "ground",
+      "speed_min": 300,
+      "candidates": 3569,
+      "controls": {
+        "shifted": 0,
+        "incoherent": 0
+      },
+      "inclusion": 0.125,
+      "conditional_false_fraction_upper": 0.008268712701852475,
+      "adopt": true
+    }
+  ],
+  "original": "97f41140df4f5fd562f290e04e71cc67b386b44803a212c3c3db98c4fa90539b"
+}

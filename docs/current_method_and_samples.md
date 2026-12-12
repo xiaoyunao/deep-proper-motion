@@ -1,3 +1,9 @@
+# v2.9 · 2026-12-13
+
+唯一入口为 [chromatic_stage_v29.open_master](chromatic_release_v29.md)。主表保留原生坏标志修复、形态中性选择、C0 星系参考与同步协方差。额外颜色、二维星等和残余 DCR 只用于检验。主表更新来自相同物理源的高自行成员核对，包含旧修订及 3,843 条新修订。针对 23–23.5 等，主表模式混合与联合多历元共同样本的方向不同。
+
+[标定决定和主表统计](../reports/experiment_A_v2.9_chromatic.md) · [科学图口径](../reports/v29_figure_facts.md)。下方为历史方法记录，其中 v2.8 的入口、统计及旧参考试验均保留以备比较。
+
 # Adopted method and sample hierarchy — v2.8 review, 12 December 2026
 
 本轮已补齐 787 个旧试验来源，并按原规则得到 5,142 和 3,367 个留出 QSO 的配对值。SDSS/APO r 与 DECam g/r 的物理 DCR 候选未通过最暗档的绝对北向零点上界。独立 SDSS 扫描也未确认增加经验星等项。采用校准保持 C0。[配对端点与源类传递检验](../reports/experiment_A_v2.8_calibration_and_motion.md)

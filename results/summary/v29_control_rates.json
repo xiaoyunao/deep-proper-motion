@@ -1,0 +1,559 @@
+{
+  "staged": "0e85c01a1d6ce2a21dd7a730fa32a1613dd08e305526e6ddd2a086200a3cd2a8",
+  "plan": "c388f45b341988a63096f9d36651074f00380ce04d1fad1a82a10b0097515f08",
+  "strata": [
+    {
+      "route": "ground",
+      "trial": "actual",
+      "input_speed": "[50.0, 100.0)",
+      "n": 1470728,
+      "unique_targets": 124528,
+      "pass_rate": {
+        "n": 1470728,
+        "k": 142198,
+        "rate": 0.09668545101473557,
+        "wilson95": [
+          0.09620888448884937,
+          0.097164124404957
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        137210,
+        4988,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "actual",
+      "input_speed": "[100.0, 300.0)",
+      "n": 816155,
+      "unique_targets": 71533,
+      "pass_rate": {
+        "n": 816155,
+        "k": 82881,
+        "rate": 0.10155056331211595,
+        "wilson95": [
+          0.10089712310529123,
+          0.10220775432583123
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        4184,
+        78441,
+        256,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "actual",
+      "input_speed": "[300.0, 1000.0)",
+      "n": 574323,
+      "unique_targets": 3780,
+      "pass_rate": {
+        "n": 574323,
+        "k": 4781,
+        "rate": 0.008324583901393467,
+        "wilson95": [
+          0.008092867535269891,
+          0.008562877535817064
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        2,
+        397,
+        4382,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "actual",
+      "input_speed": "[1000.0, 2000.0)",
+      "n": 11202,
+      "unique_targets": 3,
+      "pass_rate": {
+        "n": 11202,
+        "k": 3,
+        "rate": 0.0002678093197643278,
+        "wilson95": [
+          9.108342195270915e-05,
+          0.0007871602027549568
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "shifted",
+      "input_speed": "[50.0, 100.0)",
+      "n": 183609,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 183609,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          2.0921515021353555e-05
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "shifted",
+      "input_speed": "[100.0, 300.0)",
+      "n": 101901,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 101901,
+        "k": 1,
+        "rate": 9.813446384235679e-06,
+        "wilson95": [
+          1.732316355767232e-06,
+          5.5590365639225455e-05
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "shifted",
+      "input_speed": "[300.0, 1000.0)",
+      "n": 72158,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 72158,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          5.323393559581294e-05
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "shifted",
+      "input_speed": "[1000.0, 2000.0)",
+      "n": 1407,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 1407,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.002722813960900437
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "incoherent",
+      "input_speed": "[50.0, 100.0)",
+      "n": 183609,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 183609,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          2.0921515021353555e-05
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "incoherent",
+      "input_speed": "[100.0, 300.0)",
+      "n": 101901,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 101901,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          3.769652909225556e-05
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "incoherent",
+      "input_speed": "[300.0, 1000.0)",
+      "n": 72158,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 72158,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          5.323393559581294e-05
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "ground",
+      "trial": "incoherent",
+      "input_speed": "[1000.0, 2000.0)",
+      "n": 1407,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 1407,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.002722813960900437
+        ]
+      },
+      "inclusion": 0.125,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "actual",
+      "input_speed": "[50.0, 100.0)",
+      "n": 447474,
+      "unique_targets": 86558,
+      "pass_rate": {
+        "n": 447474,
+        "k": 86558,
+        "rate": 0.19343693711813423,
+        "wilson95": [
+          0.19228225191454248,
+          0.19459688581981635
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        84811,
+        1747,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "actual",
+      "input_speed": "[100.0, 300.0)",
+      "n": 86792,
+      "unique_targets": 49882,
+      "pass_rate": {
+        "n": 86792,
+        "k": 49882,
+        "rate": 0.5747303898976864,
+        "wilson95": [
+          0.5714380882423052,
+          0.5780160766344121
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        1237,
+        48616,
+        29,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "actual",
+      "input_speed": "[300.0, 1000.0)",
+      "n": 3730,
+      "unique_targets": 1830,
+      "pass_rate": {
+        "n": 3730,
+        "k": 1830,
+        "rate": 0.4906166219839142,
+        "wilson95": [
+          0.4745914684613378,
+          0.5066610831608972
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        0,
+        29,
+        1801,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "actual",
+      "input_speed": "[1000.0, 2000.0)",
+      "n": 88,
+      "unique_targets": 1,
+      "pass_rate": {
+        "n": 88,
+        "k": 1,
+        "rate": 0.011363636363636364,
+        "wilson95": [
+          0.0020087853177044694,
+          0.061594938922985634
+        ]
+      },
+      "inclusion": 1,
+      "fitted_counts": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "shifted",
+      "input_speed": "[50.0, 100.0)",
+      "n": 112111,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 112111,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          3.426360659043591e-05
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "shifted",
+      "input_speed": "[100.0, 300.0)",
+      "n": 21823,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 21823,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00017599700936764306
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "shifted",
+      "input_speed": "[300.0, 1000.0)",
+      "n": 937,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 937,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.004083003342039407
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "shifted",
+      "input_speed": "[1000.0, 2000.0)",
+      "n": 20,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 20,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "incoherent",
+      "input_speed": "[50.0, 100.0)",
+      "n": 112111,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 112111,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          3.426360659043591e-05
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "incoherent",
+      "input_speed": "[100.0, 300.0)",
+      "n": 21823,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 21823,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.00017599700936764306
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "incoherent",
+      "input_speed": "[300.0, 1000.0)",
+      "n": 937,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 937,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.004083003342039407
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "route": "Gaia-assisted",
+      "trial": "incoherent",
+      "input_speed": "[1000.0, 2000.0)",
+      "n": 20,
+      "unique_targets": 0,
+      "pass_rate": {
+        "n": 20,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "inclusion": 0.25,
+      "fitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "Trials per seed; unique actual target IDs may overlap routes and speed bins."
+}

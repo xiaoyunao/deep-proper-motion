@@ -1,3 +1,7 @@
+## 2026-12-13 · v2.9 complete
+
+Use the [signed v2.9 entry](docs/chromatic_release_v29.md) and [scientific readout](reports/experiment_A_v2.9_chromatic.md). Retain C0 and the merged motion amendments. Earlier task headings are historical. Preserve all private dependencies and keep manuscript editing separate.
+
 ## Active priority 2026-12-12 · production C0 chromatic calibration
 
 User [integrated task](docs/chromatic_calibration_20261212.md) supersedes the earlier freeze on chromatic calibration and all older priority headings. Keep accepted references, master selection and adopted motion identities. Complete paired selection and independent evaluation before any global update or expanded motion controls. Preserve the paper draft unchanged.

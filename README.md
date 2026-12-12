@@ -2,15 +2,17 @@
 
 Galaxy-referenced multi-epoch proper motions from SDSS and NSC DR2.
 
-The completed **v2.8** science release covers all **18,110 registered acquisition regions** and provides one morphology-neutral main catalogue: **902,927,408 source records**, including **518,650,953 finite proper motions**. It incorporates **254,942 motion-aware association updates**, primarily mergers of fragmented tracks. Joint motion opportunity covers **12,821.13 deg²**, including **12,779.81 deg²** with multi-epoch support.
+The completed **v2.9** science release covers all **18,110 registered acquisition regions** and provides one morphology-neutral main catalogue: **902,921,192 source records**, including **518,647,598 finite proper motions**. It incorporates **258,785 motion-aware association updates**, primarily mergers of fragmented tracks. Joint motion opportunity covers **12,821.13 deg²**, including **12,779.81 deg²** with multi-epoch support.
 
-The adopted calibration is the quality-repaired **C0 galaxy reference**. On identical joint multi-epoch QSO, radial P68 improves by 8.5%, 14.5% and 10.3% relative to Xiao2025 at r=21–22, 22–23 and 23–23.5. Residual frame offsets, observing-mode dependence and temporal support remain part of the scientific characterization.
+The adopted calibration is the quality-repaired **C0 galaxy reference**. On identical joint multi-epoch QSO, radial P68 improves by 8.49%, 14.55% and 10.31% relative to Xiao2025 at r=21–22, 22–23 and 23–23.5. Residual frame offsets, observing-mode dependence and temporal support remain part of the scientific characterization.
 
-[Scientific report](reports/experiment_A_v2.8_calibration_and_motion.md) · [Same-master tables](reports/v28_same_master_science_tables.md) · [Systematic review](reports/review_v28_20261212.md) · [Scientific figures](figures/v28_production) · [Catalogue access](docs/motion_acceptance_v28.md) · [Release receipt](results/summary/v28_release.json)
+In the full 23–23.5 sample across observing modes P68 is 24.04% higher than Xiao2025. Use mode and time support for scientific selection. Physical residual DCR improved the independent QSO bias-field amplitude by 0.09921 mas/yr, below the predeclared 0.10 threshold. No new chromatic terms were applied.
+
+[Scientific report](reports/experiment_A_v2.9_chromatic.md) · [Figures and sample definitions](reports/v29_figure_facts.md) · [Catalogue access](docs/chromatic_release_v29.md) · [Release receipt](results/summary/v29_release.json) · [Numerical changes](results/summary/v29_science_changes.json)
 
 **Paper preparation:** [assistant-authored manuscript draft](paper/manuscript.md) · [evidence and figure record](paper/README.md) · [references](paper/references.bib).
 
-**Current processing task:** [bounded publication completion](docs/current_task.md) · [complete Codex prompt](docs/next_stage_v28_publication.md). The assistant writes the paper; Codex supplies processing, validation, factual tables and figures.
+The draft predates v2.9. The paper author retains responsibility for manuscript revisions. See the [completed task](docs/current_task.md) and [registered protocol](docs/chromatic_protocol_v29.md).
 
 Code, approved aggregates, documentation and figures are public here. Per-source, per-detection and private validation inputs remain on the project computing system.
 

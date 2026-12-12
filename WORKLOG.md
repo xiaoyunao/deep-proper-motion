@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.9 release and science figures
+
+- Signed delivery 63080325 complete. Verified 902,921,192 identities, 518,647,598 finite PMs and the pilot-support join. Retain C0. Changes are due to adopted motion revisions. The faintest QSO bin reverses sign when all modes are included.
+- Updated chromatic_atlas_v29, optional map and variance layouts, scripts/v29-facts.py, access docs, current context and report. Checked approved aggregates via v29-collect.py and v29-account.py --terminal. Additional 4.057222 billed hours, no conditional use.
+- python3 -m py_compile, targeted pytest (16 passed), v29-facts.py and 22 PDF/PNG pairs checked. Manuscript unchanged. Preserve the fixed decision and use the mode-specific facts for interpretation.
+
 # 2026-12-13 · independent ownership and same-master readout
 
 - 63078994 coalesced 18,110 origins and 821 testable expanded control trials. 63079069 verified 3,247 native origins. 3,843 new physical trajectories across routes, 10,059 additional previous IDs. Both control gates passed. 63079402 verified and removed 2,699 exact CSV copies (76,727,808,000 allocated bytes).

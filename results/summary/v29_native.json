@@ -1,0 +1,1030 @@
+{
+  "opportunity": "e8eb318b9f9edf7ee262d58b47ef6ff28bac9a2273b1fd86b38a01dbf3fe1aee",
+  "held": "d58a4eff0eba0246a9bdee8f398dbaa651e650a33a578c1a488c0140bd0fd185",
+  "rows": [
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "condition": "opportunity",
+      "n": 231245,
+      "recovery": {
+        "n": 231245,
+        "k": 192158,
+        "rate": 0.8309714804644425,
+        "wilson95": [
+          0.8294384720375634,
+          0.8324934928292007
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "condition": "native",
+      "n": 227121,
+      "recovery": {
+        "n": 227121,
+        "k": 190156,
+        "rate": 0.8372453449923168,
+        "wilson95": [
+          0.8357215006871772,
+          0.8387577813502065
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "condition": "opportunity",
+      "n": 42252,
+      "recovery": {
+        "n": 42252,
+        "k": 26280,
+        "rate": 0.6219823913660891,
+        "wilson95": [
+          0.6173480132025815,
+          0.626594590805089
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "condition": "native",
+      "n": 41404,
+      "recovery": {
+        "n": 41404,
+        "k": 26218,
+        "rate": 0.6332238431069462,
+        "wilson95": [
+          0.628569672132732,
+          0.637853295385899
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "condition": "opportunity",
+      "n": 1557,
+      "recovery": {
+        "n": 1557,
+        "k": 1235,
+        "rate": 0.7931920359666025,
+        "wilson95": [
+          0.7723646467070251,
+          0.8125762483726227
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "condition": "native",
+      "n": 1517,
+      "recovery": {
+        "n": 1517,
+        "k": 1235,
+        "rate": 0.8141067897165458,
+        "wilson95": [
+          0.7937458712059637,
+          0.8328809178473704
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "condition": "opportunity",
+      "n": 25,
+      "recovery": {
+        "n": 25,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3877787807814457e-17,
+          0.13319225093904846
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "condition": "native",
+      "n": 22,
+      "recovery": {
+        "n": 22,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.14865487460862087
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[0.0, 5.0)",
+      "condition": "opportunity",
+      "n": 3,
+      "recovery": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[0.0, 5.0)",
+      "condition": "native",
+      "n": 2,
+      "recovery": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "condition": "opportunity",
+      "n": 34980,
+      "recovery": {
+        "n": 34980,
+        "k": 29463,
+        "rate": 0.8422813036020583,
+        "wilson95": [
+          0.8384242274028162,
+          0.8460632102671355
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "condition": "native",
+      "n": 34176,
+      "recovery": {
+        "n": 34176,
+        "k": 28985,
+        "rate": 0.8481097846441947,
+        "wilson95": [
+          0.8442654653377175,
+          0.851875856109505
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "condition": "opportunity",
+      "n": 121070,
+      "recovery": {
+        "n": 121070,
+        "k": 99627,
+        "rate": 0.8228875856942265,
+        "wilson95": [
+          0.8207269243859795,
+          0.8250277576986039
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "condition": "native",
+      "n": 118546,
+      "recovery": {
+        "n": 118546,
+        "k": 98519,
+        "rate": 0.8310613601471158,
+        "wilson95": [
+          0.8289176655161076,
+          0.8331835995224025
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "condition": "opportunity",
+      "n": 112975,
+      "recovery": {
+        "n": 112975,
+        "k": 85390,
+        "rate": 0.7558309360477982,
+        "wilson95": [
+          0.7533172254429045,
+          0.758327249341953
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "condition": "native",
+      "n": 111316,
+      "recovery": {
+        "n": 111316,
+        "k": 84913,
+        "rate": 0.7628103776635884,
+        "wilson95": [
+          0.760302570070584,
+          0.7653000469762966
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "condition": "opportunity",
+      "n": 6051,
+      "recovery": {
+        "n": 6051,
+        "k": 5193,
+        "rate": 0.8582052553296976,
+        "wilson95": [
+          0.8491884252635334,
+          0.8667675629291501
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "condition": "native",
+      "n": 6024,
+      "recovery": {
+        "n": 6024,
+        "k": 5192,
+        "rate": 0.8618857901726428,
+        "wilson95": [
+          0.8529422516999718,
+          0.8703680791681205
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "mag_bin",
+      "bin": "[0, 16)",
+      "condition": "opportunity",
+      "n": 44718,
+      "recovery": {
+        "n": 44718,
+        "k": 32110,
+        "rate": 0.7180553692025583,
+        "wilson95": [
+          0.7138664713230927,
+          0.7222068066066007
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "mag_bin",
+      "bin": "[0, 16)",
+      "condition": "native",
+      "n": 42306,
+      "recovery": {
+        "n": 42306,
+        "k": 31027,
+        "rate": 0.733394790337068,
+        "wilson95": [
+          0.7291601664274058,
+          0.7375870327843975
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "mag_bin",
+      "bin": "[16, 18)",
+      "condition": "opportunity",
+      "n": 99731,
+      "recovery": {
+        "n": 99731,
+        "k": 80445,
+        "rate": 0.8066198072815874,
+        "wilson95": [
+          0.8041568460078047,
+          0.8090591485777164
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "mag_bin",
+      "bin": "[16, 18)",
+      "condition": "native",
+      "n": 98572,
+      "recovery": {
+        "n": 98572,
+        "k": 79978,
+        "rate": 0.8113663109199367,
+        "wilson95": [
+          0.808911948468948,
+          0.813796405744216
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "mag_bin",
+      "bin": "[18, 20)",
+      "condition": "opportunity",
+      "n": 130630,
+      "recovery": {
+        "n": 130630,
+        "k": 107118,
+        "rate": 0.8200107172931179,
+        "wilson95": [
+          0.8179179784366855,
+          0.822084635482885
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "mag_bin",
+      "bin": "[18, 20)",
+      "condition": "native",
+      "n": 129186,
+      "recovery": {
+        "n": 129186,
+        "k": 106604,
+        "rate": 0.8251977768488845,
+        "wilson95": [
+          0.8231170544312114,
+          0.8272591597603822
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "condition": "opportunity",
+      "n": 130558,
+      "recovery": {
+        "n": 130558,
+        "k": 93702,
+        "rate": 0.7177040089462154,
+        "wilson95": [
+          0.7152560486479838,
+          0.7201391584419015
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "condition": "native",
+      "n": 128079,
+      "recovery": {
+        "n": 128079,
+        "k": 92709,
+        "rate": 0.7238423160705502,
+        "wilson95": [
+          0.7213870761619854,
+          0.7262841290277806
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "condition": "opportunity",
+      "n": 1047,
+      "recovery": {
+        "n": 1047,
+        "k": 816,
+        "rate": 0.7793696275071633,
+        "wilson95": [
+          0.7532558662303843,
+          0.8034408600831318
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "condition": "native",
+      "n": 932,
+      "recovery": {
+        "n": 932,
+        "k": 773,
+        "rate": 0.8293991416309013,
+        "wilson95": [
+          0.8039089899810349,
+          0.852185046260676
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "condition": "opportunity",
+      "n": 133795,
+      "recovery": {
+        "n": 133795,
+        "k": 117130,
+        "rate": 0.8754437759258568,
+        "wilson95": [
+          0.8736635934220888,
+          0.8772023999200146
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "condition": "native",
+      "n": 131695,
+      "recovery": {
+        "n": 131695,
+        "k": 116229,
+        "rate": 0.882561980333346,
+        "wilson95": [
+          0.8808120480245067,
+          0.8842895951171783
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "condition": "opportunity",
+      "n": 9679,
+      "recovery": {
+        "n": 9679,
+        "k": 8025,
+        "rate": 0.8291145779522678,
+        "wilson95": [
+          0.8214855447771688,
+          0.8364824728852774
+        ]
+      }
+    },
+    {
+      "stage": "adopted",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "condition": "native",
+      "n": 9358,
+      "recovery": {
+        "n": 9358,
+        "k": 7898,
+        "rate": 0.8439837572130797,
+        "wilson95": [
+          0.8364907121280167,
+          0.8511945075286502
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "condition": "opportunity",
+      "n": 231245,
+      "recovery": {
+        "n": 231245,
+        "k": 159725,
+        "rate": 0.6907176371381003,
+        "wilson95": [
+          0.6888306603870977,
+          0.6925982775637416
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[50.0, 100.0)",
+      "condition": "native",
+      "n": 227121,
+      "recovery": {
+        "n": 227121,
+        "k": 157725,
+        "rate": 0.694453617234866,
+        "wilson95": [
+          0.6925559068211923,
+          0.6963447498954561
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "condition": "opportunity",
+      "n": 42252,
+      "recovery": {
+        "n": 42252,
+        "k": 3066,
+        "rate": 0.07256461232604373,
+        "wilson95": [
+          0.07012968175667587,
+          0.0750772587985185
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[100.0, 300.0)",
+      "condition": "native",
+      "n": 41404,
+      "recovery": {
+        "n": 41404,
+        "k": 3008,
+        "rate": 0.07264998550864651,
+        "wilson95": [
+          0.07018928017964399,
+          0.07518998246091921
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "condition": "opportunity",
+      "n": 1557,
+      "recovery": {
+        "n": 1557,
+        "k": 1,
+        "rate": 0.0006422607578676942,
+        "wilson95": [
+          0.00011338379257449095,
+          0.0036291223970725244
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[300.0, 1000.0)",
+      "condition": "native",
+      "n": 1517,
+      "recovery": {
+        "n": 1517,
+        "k": 1,
+        "rate": 0.0006591957811470006,
+        "wilson95": [
+          0.00011637372084092332,
+          0.00372456498241074
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "condition": "opportunity",
+      "n": 25,
+      "recovery": {
+        "n": 25,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          1.3877787807814457e-17,
+          0.13319225093904846
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "speed_bin",
+      "bin": "[1000.0, 2000.0)",
+      "condition": "native",
+      "n": 22,
+      "recovery": {
+        "n": 22,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.14865487460862087
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[0.0, 5.0)",
+      "condition": "opportunity",
+      "n": 3,
+      "recovery": {
+        "n": 3,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[0.0, 5.0)",
+      "condition": "native",
+      "n": 2,
+      "recovery": {
+        "n": 2,
+        "k": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.6576197724933469
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "condition": "opportunity",
+      "n": 34980,
+      "recovery": {
+        "n": 34980,
+        "k": 27443,
+        "rate": 0.7845340194396798,
+        "wilson95": [
+          0.7801943262000195,
+          0.7888112252180903
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[5.0, 10.0)",
+      "condition": "native",
+      "n": 34176,
+      "recovery": {
+        "n": 34176,
+        "k": 26966,
+        "rate": 0.7890332397003745,
+        "wilson95": [
+          0.78467531844605,
+          0.7933261922924273
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "condition": "opportunity",
+      "n": 121070,
+      "recovery": {
+        "n": 121070,
+        "k": 82134,
+        "rate": 0.6784009250846618,
+        "wilson95": [
+          0.67576424233517,
+          0.6810262871425983
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[10.0, 15.0)",
+      "condition": "native",
+      "n": 118546,
+      "recovery": {
+        "n": 118546,
+        "k": 81029,
+        "rate": 0.6835236954431191,
+        "wilson95": [
+          0.6808701869207302,
+          0.6861653102554871
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "condition": "opportunity",
+      "n": 112975,
+      "recovery": {
+        "n": 112975,
+        "k": 51406,
+        "rate": 0.45502102235007746,
+        "wilson95": [
+          0.45211882861216035,
+          0.45792627480037307
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[15.0, 20.0)",
+      "condition": "native",
+      "n": 111316,
+      "recovery": {
+        "n": 111316,
+        "k": 50931,
+        "rate": 0.4575353048977685,
+        "wilson95": [
+          0.45461019364872096,
+          0.460463346915948
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "condition": "opportunity",
+      "n": 6051,
+      "recovery": {
+        "n": 6051,
+        "k": 1809,
+        "rate": 0.2989588497768964,
+        "wilson95": [
+          0.28755450275842065,
+          0.3106182955638863
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "span_bin",
+      "bin": "[20.0, inf)",
+      "condition": "native",
+      "n": 6024,
+      "recovery": {
+        "n": 6024,
+        "k": 1808,
+        "rate": 0.300132802124834,
+        "wilson95": [
+          0.28868951695129763,
+          0.31183083242247167
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "mag_bin",
+      "bin": "[0, 16)",
+      "condition": "opportunity",
+      "n": 44718,
+      "recovery": {
+        "n": 44718,
+        "k": 23069,
+        "rate": 0.5158772753700971,
+        "wilson95": [
+          0.5112442245521194,
+          0.5205075985767991
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "mag_bin",
+      "bin": "[0, 16)",
+      "condition": "native",
+      "n": 42306,
+      "recovery": {
+        "n": 42306,
+        "k": 21990,
+        "rate": 0.519784427740746,
+        "wilson95": [
+          0.515022080963698,
+          0.5245431819226986
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "mag_bin",
+      "bin": "[16, 18)",
+      "condition": "opportunity",
+      "n": 99731,
+      "recovery": {
+        "n": 99731,
+        "k": 57790,
+        "rate": 0.5794587440214176,
+        "wilson95": [
+          0.5763920245567417,
+          0.5825193425059297
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "mag_bin",
+      "bin": "[16, 18)",
+      "condition": "native",
+      "n": 98572,
+      "recovery": {
+        "n": 98572,
+        "k": 57324,
+        "rate": 0.5815444548147547,
+        "wilson95": [
+          0.5784617842202157,
+          0.5846207699035108
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "mag_bin",
+      "bin": "[18, 20)",
+      "condition": "opportunity",
+      "n": 130630,
+      "recovery": {
+        "n": 130630,
+        "k": 81933,
+        "rate": 0.6272142693102656,
+        "wilson95": [
+          0.624588373836012,
+          0.6298326829808533
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "mag_bin",
+      "bin": "[18, 20)",
+      "condition": "native",
+      "n": 129186,
+      "recovery": {
+        "n": 129186,
+        "k": 81420,
+        "rate": 0.6302540522966885,
+        "wilson95": [
+          0.6276178274946786,
+          0.6328825308924568
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "condition": "opportunity",
+      "n": 130558,
+      "recovery": {
+        "n": 130558,
+        "k": 75165,
+        "rate": 0.57572113543406,
+        "wilson95": [
+          0.5730380613646143,
+          0.5783997536897644
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[0.0, 30000.0)",
+      "condition": "native",
+      "n": 128079,
+      "recovery": {
+        "n": 128079,
+        "k": 74174,
+        "rate": 0.5791269450885781,
+        "wilson95": [
+          0.576420830031773,
+          0.581828313796884
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "condition": "opportunity",
+      "n": 1047,
+      "recovery": {
+        "n": 1047,
+        "k": 742,
+        "rate": 0.708691499522445,
+        "wilson95": [
+          0.6804463694654502,
+          0.7354108431824241
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[100000.0, inf)",
+      "condition": "native",
+      "n": 932,
+      "recovery": {
+        "n": 932,
+        "k": 699,
+        "rate": 0.75,
+        "wilson95": [
+          0.7212121950229046,
+          0.7767353960009346
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "condition": "opportunity",
+      "n": 133795,
+      "recovery": {
+        "n": 133795,
+        "k": 81329,
+        "rate": 0.607862775141074,
+        "wilson95": [
+          0.6052436404429069,
+          0.6104757162070023
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[30000.0, 60000.0)",
+      "condition": "native",
+      "n": 131695,
+      "recovery": {
+        "n": 131695,
+        "k": 80432,
+        "rate": 0.6107445233304226,
+        "wilson95": [
+          0.6081079672608797,
+          0.613374618894751
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "condition": "opportunity",
+      "n": 9679,
+      "recovery": {
+        "n": 9679,
+        "k": 5556,
+        "rate": 0.5740262423804112,
+        "wilson95": [
+          0.5641475617847782,
+          0.5838461863411495
+        ]
+      }
+    },
+    {
+      "stage": "old",
+      "dimension": "density_bin",
+      "bin": "[60000.0, 100000.0)",
+      "condition": "native",
+      "n": 9358,
+      "recovery": {
+        "n": 9358,
+        "k": 5429,
+        "rate": 0.5801453301987605,
+        "wilson95": [
+          0.5701150296490047,
+          0.5901098584350277
+        ]
+      }
+    }
+  ]
+}

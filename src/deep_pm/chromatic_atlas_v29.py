@@ -64,17 +64,17 @@ def run(repo):
     assert inputs['v29_release'] and meta['decision']==release['decision']
     plt.rcParams.update(STYLE)
     q=new['qso']
-    stems=coverage_time(new['time_map'],get('v27_production_area_complete_summary'),out)
-    stems+=paper.maps(new['held_galaxy'],out,'held_galaxy_zero_scatter')
+    stems=coverage_time(new['time_map'],get('v27_production_area_complete_summary'),out,joint_cells=True)
+    stems+=paper.maps(new['held_galaxy'],out,'held_galaxy_zero_scatter',xiao_style=True)
     for key,label in [('[21.0, 22.0)','21_22'),('[22.0, 22.5)','22_22p5'),
                       ('[22.5, 23.0)','22p5_23'),('[23.0, 23.5)','23_23p5')]:
-        stems+=paper.maps([r for r in q['spatial'] if r['mag']==key],out,'qso_zero_scatter_'+label)
+        stems+=paper.maps([r for r in q['spatial'] if r['mag']==key],out,'qso_zero_scatter_'+label,xiao_style=True)
     stems+=paper.density_panels(q,out,'qso_magnitude_pm')
     stems+=paper.paired_improvement(q['strict_three'],out)
     for title,m in new['stellar_density'].items():
         stems+=paper.density_panels(m,out,title.lower().replace('+','_plus')+'_pm',title)
     stems+=paper.stellar_recovery(new,out)
-    stems+=paper.variance_panels(new['variance'],out)
+    stems+=paper.variance_panels(new['variance'],out,include_sdss=True)
     data=get('v29_native')
     prev=get('v28_held_motion')
     for r in prev['results']:
@@ -93,11 +93,11 @@ def run(repo):
             raise ValueError('Changed diagnostic panel')
         files[name]=h
     save_json(out/'figure_sources.json',dict(inputs=inputs,files=files,pilot=meta['figures'],
-       scope='Production source maps: n≥30 and ≥5 groups, median ±4 and NMAD 0–12 mas/yr. '
-       'Support area in 1° cells 0–100%, finite baselines 0–22 yr for n≥30. '
-       'Strict common QSO improvement 100(1−P68/P68ref), Xiao ±50%, NSC ±80%. '
+       scope='Production source maps: RING NSIDE 16 n≥30 and ≥5 groups, median ±5 and NMAD 0–12 mas/yr. '
+       'Support area in 1° cells 0–100%, median baseline of all finite fits with a span, 0–22 yr for n≥30 in cells with positive joint opportunity. '
+       'RING NSIDE 32 n≥30 strict common QSO improvement 100(1−P68/P68ref), Xiao ±50%, NSC ±80%. '
        'QSO density 20–23.5, ±40 mas/yr. External stellar bins and trend support in readback. '
-       'Recovery uses held DR3 opportunities, native flags before competition, Wilson 95% intervals.'))
+       'Variance: four modes in half-mag bins, n≥30, ratios have separate medians. Recovery uses held DR3 opportunities, native flags before competition, Wilson 95% intervals.'))
 
 
 if __name__=='__main__':

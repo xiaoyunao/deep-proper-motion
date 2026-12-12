@@ -84,6 +84,17 @@ def main(repo):
     fig=repo/'figures/v29_production/figure_sources.json'
     for name,h in read_summary(fig)['files'].items():
         assert digest(fig.parent/name)==h
+    archive=read('v29_archive_and_seasons')
+    for name,h in archive['figures'].items():
+        assert digest(fig.parent/name)==h
+    assert hashes['v29_conditions']==read_summary(fig)['inputs']['v29_conditions']
+    modes=[]
+    for row in new['qso']['strata']:
+        t=row['strict_three']
+        if not all(v.get('radial_p68') for v in t.values()):
+            continue
+        modes.append(dict(mode=row['mode'],magnitude=row['magnitude'],strict_three=t,
+            relative_to_xiao_pct=100*(1-t['adopted']['radial_p68']/t['xiao']['radial_p68'])))
     facts=dict(baseline='f4aaecac9132249feac98791d3d1bb8593521cc4',
        calibration=choice['adopted'],candidate=choice['choice'],gates=choice['checks'],
        reference=draws['reference'],updated_reference_components=0,prior_master=c0,adopted_master=c1,delta=delta,
@@ -91,7 +102,7 @@ def main(repo):
        area_sqdeg=area['areas_sqdeg'],scope='Geometric opportunity, unchanged by source reassignment. '
           'Strict QSO comparison within each catalogue version; not a fixed cross-version intersection.',
        pm_trial=endpoint,median_convention=transfer['median_sensitivity'],sky_rms=conditional['rms_vs_complement'],
-       supported_holdouts=support,held_motion=hpm,comparison=comp,temporal=stationary['temporal'],
+       supported_holdouts=support,held_motion=hpm,comparison=comp,by_mode=modes,counts=new['counts'],temporal=stationary['temporal'],
        external=[r for r in ext['rows'] if r['key']=='all'],storage=storage,
        accounting={k:v for k,v in cost.items() if k!='allocations'},sha256=hashes,figure_manifest=digest(fig))
     save_json(root/'v29_science_changes.json',facts)

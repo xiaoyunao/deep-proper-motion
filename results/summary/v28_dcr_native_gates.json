@@ -1,0 +1,5136 @@
+{
+  "parent": 168849,
+  "origins": 787,
+  "held": [
+    {
+      "lower_r": 21,
+      "n": 5142,
+      "physical_runs": 105,
+      "base": [
+        -0.1284001110181259,
+        -0.4192351253082357,
+        3.3224122924345085,
+        3.228893822896494,
+        5.404931941002842,
+        0.009918319719953326
+      ],
+      "dcr": [
+        -0.11668627153962423,
+        -0.10377937076188881,
+        3.3196070665167876,
+        3.182490543143806,
+        5.310425853987462,
+        0.009723842862699339
+      ]
+    },
+    {
+      "lower_r": 22,
+      "n": 3367,
+      "physical_runs": 99,
+      "base": [
+        -0.1708934010816185,
+        -0.31691314952153066,
+        4.3898904857426695,
+        4.3500290118408556,
+        7.408808496179928,
+        0.03504603504603505
+      ],
+      "dcr": [
+        -0.1959809990008625,
+        0.04721750575121512,
+        4.402454421708676,
+        4.383669564428186,
+        7.440037210331506,
+        0.033561033561033564
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "17",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "17",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "stage": "compatible_identity",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "stage": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 11387
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 11387
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 1557
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 1743
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 1739
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 1739
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 1743
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 1743
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "unavailable",
+      "stage": "compatible_identity",
+      "n": 5
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "unavailable",
+      "stage": "unusable_r",
+      "n": 5
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 591
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 591
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 9385
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 12187
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 12167
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 12163
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 12187
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 12187
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 692
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 1037
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 1036
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 1036
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 1037
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 1037
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "stage": "compatible_identity",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "stage": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "stage": "compatible_identity",
+      "n": 6
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "stage": "unusable_r",
+      "n": 6
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 355
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 530
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 526
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 526
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 530
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 530
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 1227
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 2086
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 2083
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 2082
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 2086
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 2086
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "stage": "compatible_identity",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "stage": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "stage": "compatible_identity",
+      "n": 4
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "stage": "unusable_r",
+      "n": 4
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "stage": "compatible_identity",
+      "n": 5
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "stage": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 31170
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 31170
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 2512
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 2614
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 2614
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 2614
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 2614
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 2614
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "stage": "compatible_identity",
+      "n": 5
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "stage": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 2012
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 2012
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 31397
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 34033
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 34024
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 34024
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 34033
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 34033
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 338
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 355
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 355
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 355
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 355
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 355
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "stage": "compatible_identity",
+      "n": 2
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "stage": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 893
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 1386
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 1383
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 1383
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 1386
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 1386
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 9291
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 13107
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 13104
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 13104
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 13107
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 13107
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "stage": "compatible_identity",
+      "n": 26
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "stage": "outside_source_r",
+      "n": 26
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "stage": "compatible_identity",
+      "n": 53
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "stage": "outside_source_r",
+      "n": 53
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 7522
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 7522
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 2321
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 2573
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "held_QSO",
+      "n": 506
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 2569
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 2569
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 2573
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 2573
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 14
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 17
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "held_QSO",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 17
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 17
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 17
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 17
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "18",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "18",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "stage": "compatible_identity",
+      "n": 8
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "stage": "outside_source_r",
+      "n": 8
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 779
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 779
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 20627
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 22595
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "held_QSO",
+      "n": 4463
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 22561
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 22560
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 22595
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 22595
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 2906
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 3255
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "held_QSO",
+      "n": 639
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 3249
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 3249
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 3255
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 3255
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "stage": "compatible_identity",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "stage": "outside_source_r",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "stage": "compatible_identity",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "stage": "unusable_r",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "18",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "18",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "stage": "compatible_identity",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "stage": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "stage": "compatible_identity",
+      "n": 18
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "stage": "outside_source_r",
+      "n": 18
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 903
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 1050
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "held_QSO",
+      "n": 170
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 1047
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 1048
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 1050
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 1050
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 12086
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 14061
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "held_QSO",
+      "n": 2673
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 14041
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 14036
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 14061
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 14061
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "stage": "compatible_identity",
+      "n": 1191
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "stage": "outside_source_r",
+      "n": 1191
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "24",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "24",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "stage": "compatible_identity",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "stage": "unusable_r",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "stage": "compatible_identity",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "stage": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "stage": "chromatic_visits",
+      "n": 15
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "stage": "compatible_identity",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "stage": "held_QSO",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "stage": "joint_epochs",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "stage": "measured_colour_covariance",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "stage": "paired_fits",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "stage": "passed_native_and_rank",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "chromatic_visits",
+      "n": 239
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "compatible_identity",
+      "n": 349
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "held_QSO",
+      "n": 50
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "joint_epochs",
+      "n": 346
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "measured_colour_covariance",
+      "n": 347
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "paired_fits",
+      "n": 349
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "stage": "passed_native_and_rank",
+      "n": 349
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "stage": "compatible_identity",
+      "n": 1002
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "stage": "outside_source_r",
+      "n": 1002
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "24",
+      "stage": "compatible_identity",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "24",
+      "stage": "outside_source_r",
+      "n": 3
+    }
+  ],
+  "admitted_visits": [
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "17",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "17",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "17",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 8
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 24837
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 19630
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 3905
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 25757
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 13685
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 24853
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 27173
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 13670
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 4940
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 14475
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "unknown/g",
+      "disposition": "outside_source_r",
+      "n": 12
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "unknown/r",
+      "disposition": "outside_source_r",
+      "n": 74
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 3818
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 2519
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 541
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 4008
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 2306
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 3993
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 17
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 4167
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 2162
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 907
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 2110
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "unknown/g",
+      "disposition": "passed_native_and_rank",
+      "n": 4
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "unknown/r",
+      "disposition": "passed_native_and_rank",
+      "n": 15
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/VR",
+      "disposition": "unusable_r",
+      "n": 12
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/g",
+      "disposition": "unusable_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 20,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/i",
+      "disposition": "unusable_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 1222
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 630
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 179
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 1020
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 500
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 1076
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 1188
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 815
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 107
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 735
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "unknown/r",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 26410
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 19774
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 3616
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 23287
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 13600
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 24885
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 26844
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 15617
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 1437
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 10469
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "unknown/r",
+      "disposition": "passed_native_and_rank",
+      "n": 16
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 2639
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 2354
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 611
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 1680
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 1676
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 2571
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 2835
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 1204
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 7
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 39
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/VR",
+      "disposition": "unusable_r",
+      "n": 5
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/Y",
+      "disposition": "unusable_r",
+      "n": 18
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/i",
+      "disposition": "unusable_r",
+      "n": 18
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "instrument_band": "k4m/z",
+      "disposition": "unusable_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 7
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 11
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 1237
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 75
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 244
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 748
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 614
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 1144
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 1357
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 607
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 8
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 81
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 4069
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 1596
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 1566
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 2531
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 2834
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 4337
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 5332
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 2071
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 14
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/Y",
+      "disposition": "unusable_r",
+      "n": 9
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "instrument_band": "c4d/i",
+      "disposition": "unusable_r",
+      "n": 8
+    },
+    {
+      "sample": "GPS1+",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "instrument_band": "k4m/z",
+      "disposition": "unusable_r",
+      "n": 14
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 18
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 63
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 25
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 41
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 43
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 36
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 36
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 618801
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 4904
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 354275
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 438236
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 602759
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 612151
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 13332
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 614615
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 9058
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 6287
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 11027
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 56383
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 432
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 11720
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 42239
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 45709
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 49804
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 2917
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 45146
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 677
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 926
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 1236
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 175
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 51
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 40
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 61
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 16
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 48
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 3
+    },
+    {
+      "sample": "HLC",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 4
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 87
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 19
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 40
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 42
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 42
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 9
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 42
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 38449
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 308
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 23033
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 21503
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 33640
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 32656
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 285
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 33959
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 567
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 78
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 558
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 668149
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 4549
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 267985
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 385048
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 568733
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 548696
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 10467
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 582763
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 9138
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 3903
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 9916
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 6462
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 30
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 1094
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 3024
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 4323
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 4482
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 59
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 4503
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 78
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 20
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 24
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "HLC",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 8
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 16
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 11
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 17
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 11
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 17685
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 109
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 17477
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 8225
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 27181
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 18281
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 12
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 28342
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 406
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 14
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 146776
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 1147
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 137772
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 50271
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 249498
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 158922
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 50
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 272427
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 4091
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 77
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 139
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 201
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 410
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 255
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 569
+    },
+    {
+      "sample": "HLC",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 9
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 5
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 7
+    },
+    {
+      "sample": "HLC",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 7
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 479
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 31
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 810
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 467
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 1080
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 998
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 52
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 1127
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 64
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 48
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 41
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 48105
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 8301
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 25789
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 73999
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 81075
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 91671
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 4748
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 88816
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 5192
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 4113
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 4792
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "unknown/g",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "20",
+      "instrument_band": "unknown/r",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 17499
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 2054
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 4747
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 22377
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 22689
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 26914
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 1698
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 24446
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 1559
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 1100
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 1358
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "21",
+      "instrument_band": "unknown/g",
+      "disposition": "passed_native_and_rank",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 193
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 12
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 109
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 94
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 123
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 20
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 87
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 20,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 9
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 9
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 14
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "17",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 7
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "18",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "18",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "18",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 66
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 12
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 33
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 19
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 29
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 37
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 8
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 5730
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 246
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 3285
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 6246
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 7859
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 8441
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 568
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 8282
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 1080
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 689
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 742
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 137433
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 21684
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 19022
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 163164
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 161430
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 199567
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 11789
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 171106
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 13127
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 6227
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 7559
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "unknown/g",
+      "disposition": "passed_native_and_rank",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "21",
+      "instrument_band": "unknown/r",
+      "disposition": "passed_native_and_rank",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 22315
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 3011
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 724
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 22333
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 19378
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 25957
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 1512
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 22237
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 954
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 229
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 90
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 190
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 73
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 51
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 98
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 10
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 44
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "23",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 21,
+      "source_lower_r": "unavailable",
+      "instrument_band": "k4m/z",
+      "disposition": "unusable_r",
+      "n": 8
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "18",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 22
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "18",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 21
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 11
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 8
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 7
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 10
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "19",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 100
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 10
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 128
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 168
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 204
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 12
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 114
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 28
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 8
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "20",
+      "instrument_band": "ksb/r",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 5631
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 215
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 601
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 5089
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 5986
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 6713
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 530
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 5801
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 1252
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 147
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 108
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 73006
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 11556
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 1086
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 85981
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 70161
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 98981
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 5926
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 72342
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 2571
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 146
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "22",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 73
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 4638
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 677
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 12
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 6377
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 5033
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 7683
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 488
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 3703
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 16
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "23",
+      "instrument_band": "ksb/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "24",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 14
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "24",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "24",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 2
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "24",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 22,
+      "source_lower_r": "unavailable",
+      "instrument_band": "k4m/z",
+      "disposition": "unusable_r",
+      "n": 16
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "16",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 65
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 5
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 13
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 66
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 59
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 46
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 2
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 54
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/g",
+      "disposition": "passed_native_and_rank",
+      "n": 2
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "21",
+      "instrument_band": "ksb/r",
+      "disposition": "passed_native_and_rank",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "APO/r",
+      "disposition": "passed_native_and_rank",
+      "n": 1113
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/VR",
+      "disposition": "passed_native_and_rank",
+      "n": 188
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/Y",
+      "disposition": "passed_native_and_rank",
+      "n": 27
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/g",
+      "disposition": "passed_native_and_rank",
+      "n": 1468
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/i",
+      "disposition": "passed_native_and_rank",
+      "n": 947
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/r",
+      "disposition": "passed_native_and_rank",
+      "n": 1200
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/u",
+      "disposition": "passed_native_and_rank",
+      "n": 208
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "c4d/z",
+      "disposition": "passed_native_and_rank",
+      "n": 756
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "22",
+      "instrument_band": "k4m/z",
+      "disposition": "passed_native_and_rank",
+      "n": 26
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 2948
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 294
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/Y",
+      "disposition": "outside_source_r",
+      "n": 6
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 5320
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 3718
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 5682
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/u",
+      "disposition": "outside_source_r",
+      "n": 493
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "c4d/z",
+      "disposition": "outside_source_r",
+      "n": 2205
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "23",
+      "instrument_band": "k4m/z",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "24",
+      "instrument_band": "APO/r",
+      "disposition": "outside_source_r",
+      "n": 12
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "24",
+      "instrument_band": "c4d/VR",
+      "disposition": "outside_source_r",
+      "n": 1
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "24",
+      "instrument_band": "c4d/g",
+      "disposition": "outside_source_r",
+      "n": 4
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "24",
+      "instrument_band": "c4d/i",
+      "disposition": "outside_source_r",
+      "n": 3
+    },
+    {
+      "sample": "QSO",
+      "external_r": 23,
+      "source_lower_r": "24",
+      "instrument_band": "c4d/r",
+      "disposition": "outside_source_r",
+      "n": 7
+    }
+  ],
+  "endpoint_sha": "5c01f1c39a9bd3cac0a2438c8cba6edc59ffc8f6e6bae5d006ed1ee41e8881f5",
+  "scope": "Per-origin receipts on PScratch. Visits counted per labelled source and per sample, after native flags. Component compatibility precedes photometry. Missing source magnitudes have no source-r bin. Measured colour covariance is a support descriptor; frozen eligibility uses the actual chromatic visit count."
+}

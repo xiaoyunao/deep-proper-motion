@@ -12,6 +12,35 @@ from .production_targets_v27 import context,physical_groups
 from .unified_trial_v27 import CheckedInput,raw_errors
 
 
+def merge_epoch_copies(frame):
+    """Resolve cross-origin copies with the adopted physical tolerances."""
+    frame=frame.copy()
+    frame["morphology_archive_disagreement"]=False
+    shared=frame.detection_id.duplicated(keep=False)
+    for _,part in frame.loc[shared].groupby("detection_id"):
+        a,d=np.deg2rad(part.ra_deg),np.deg2rad(part.dec_deg)
+        unit=np.column_stack((np.cos(d)*np.cos(a),np.cos(d)*np.sin(a),np.sin(d)))
+        distance=np.rad2deg(np.linalg.norm(np.ptp(unit,axis=0)))*3600000
+        if not np.isfinite(distance) or distance>.001 or np.ptp(part.observation_time.to_numpy())*86400>1e-5:
+            raise ValueError("Epoch or sky coordinate conflict in archived detection")
+        for col in ("survey","band","instrument","exposure_id","detector_id","time_scale"):
+            values=part[col].astype("string").str.strip()
+            if col in ("survey","band","instrument","time_scale"):
+                values=values.str.lower()
+            if col=="detector_id":
+                values=pd.to_numeric(values,errors="raise")
+            if values.nunique(dropna=False)>1:
+                raise ValueError("Different physical measurement metadata: "+col)
+        for col in ("sigma_east_mas","sigma_north_mas"):
+            v=part[col].dropna()
+            if len(v) and (len(v)!=len(part) or v.max()-v.min()>.001):
+                raise ValueError("Different native uncertainty: "+col)
+        if part.morphology.nunique(dropna=False)>1:
+            frame.loc[part.index,"morphology"]=np.nan
+            frame.loc[part.index,"morphology_archive_disagreement"]=True
+    return frame.drop_duplicates("detection_id").reset_index(drop=True)
+
+
 def observed_epochs(base, members, origins):
     """Return native and C0-corrected positions for exact detection IDs.
 
@@ -50,7 +79,7 @@ def observed_epochs(base, members, origins):
             parts.append(f)
     if not parts:
         raise ValueError("No saved members resolve")
-    frame=pd.concat(parts,ignore_index=True).drop_duplicates()
+    frame=merge_epoch_copies(pd.concat(parts,ignore_index=True))
     if set(frame.detection_id)!=wanted or frame.detection_id.duplicated().any():
         raise ValueError("Missing or inconsistent detection identity across origins")
     group,_,comp,gi=physical_groups(frame,groups)

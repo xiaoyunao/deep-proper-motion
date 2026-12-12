@@ -21,6 +21,7 @@ def collect(repo,host,scratch):
         "adoption/science/faint_motion.json":"results/summary/v28_faint_motion.json",
         "adoption/science/stationary_motion.json":"results/summary/v28_stationary_motion.json",
         "adoption/science/control_rates.json":"results/summary/v28_motion_control_rates.json",
+        "motion-evidence/refit_recovery.json":"results/summary/v28_refit_recovery.json",
         "motion-evidence/evidence_summary.json":"results/summary/v28_motion_search.json",
         "gaia-opportunity/summary.json":"results/summary/v28_gaia_opportunity.json",
         "residuals/redshift_transfer.json":"results/summary/v28_redshift_transfer.json",
@@ -52,9 +53,16 @@ def collect(repo,host,scratch):
                 raise ValueError("Changed release readback: "+remote)
             if local.suffix==".json":
                 json.loads(local.read_text())
-        stationary=json.loads((stage/"v28_stationary_motion.json").read_text())
-        if stationary["readback"] != h(stage/"v28_master_readback.json"):
-            raise ValueError("Stationary controls differ from adopted scientific readback")
+        readback_sha=h(stage/"v28_master_readback.json")
+        for name in ("v28_stationary_motion.json","v28_faint_motion.json"):
+            if json.loads((stage/name).read_text())["readback"]!=readback_sha:
+                raise ValueError("External controls differ from the adopted scientific readback: "+name)
+        readback=json.loads((stage/"v28_master_readback.json").read_text())
+        if json.loads((stage/"v28_motion_control_rates.json").read_text())["staged"]!=readback["staged"]:
+            raise ValueError("Motion controls differ from the accepted membership")
+        gates=json.loads((stage/"v28_dcr_native_gates.json").read_text())
+        if gates["endpoint_sha"]!=digests["v2.8/dcr-registered/registered_endpoint.json"]:
+            raise ValueError("DCR denominator and signed decision differ")
         examples=json.loads((stage/"v28_archive_and_seasons.json").read_text())
         for name,expected in examples["figures"].items():
             if Path(name).name!=name or h(stage/name)!=expected:

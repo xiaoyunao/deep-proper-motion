@@ -1,0 +1,54 @@
+{
+  "transfer": "98e883a14cfcc4e982068944b9c79c1c5fc5cad7ae690a10eaf501cc249ffbe9",
+  "spectra_sha": "769c1c4cc245d1b771dcb053531199ea43300bae4966e26ce3740f391e199dc6",
+  "fixed_unique": 42,
+  "with_Z_after": 34,
+  "with_incremental_Z": 2,
+  "rows": [
+    {
+      "kind": "APO/r",
+      "z": "[-inf, 1.0)",
+      "qsos": 4,
+      "nights": 4,
+      "groups": 4,
+      "median_mas": [
+        27.71712650805637,
+        -13.686090753016192
+      ]
+    },
+    {
+      "kind": "APO/r",
+      "z": "[1.0, 2.0)",
+      "qsos": 19,
+      "nights": 15,
+      "groups": 17,
+      "median_mas": [
+        22.149695578145742,
+        9.665670755802678
+      ]
+    },
+    {
+      "kind": "APO/r",
+      "z": "[2.0, inf)",
+      "qsos": 10,
+      "nights": 9,
+      "groups": 10,
+      "median_mas": [
+        60.11314663073607,
+        -9.725196631692551
+      ]
+    },
+    {
+      "kind": "DECam/z",
+      "z": "[-inf, 1.0)",
+      "qsos": 1,
+      "nights": 1,
+      "groups": 1,
+      "median_mas": [
+        35.39081200140989,
+        56.13806414024196
+      ]
+    }
+  ],
+  "scope": "Fixed QSO identities. Only isolated formal Matterhorn spectra with a unique nominal position within 0.5 arcsec and a runner-up gap >0.3 arcsec. No additional centroid or PM fits."
+}

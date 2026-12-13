@@ -97,10 +97,12 @@ def refit_block(bounds):
                 info['se_e'],info['se_n']=np.sqrt(np.diag(vv))
                 info['cross']=vv[0,1]
                 info['draw_change']=np.linalg.norm(np.std(effect,0)-np.std(effect[:24],0))
+        if "_audit" in pred:
+            pred["_audit"](info,g,ii,H,j,xy,t,c,center,variants,grad,state)
         out.append(info)
     return out
 
-def evaluate(f,models,variants,workers,final=False):
+def evaluate(f,models,variants,workers,final=False,audit=None):
     global FIT
     f=f.reset_index(drop=True)
     pred={}
@@ -113,6 +115,7 @@ def evaluate(f,models,variants,workers,final=False):
                 d=f.copy(deep=False)
                 d[column]=f[column]+1.
                 pred[label]=(design(d,result['terms'])-X)@result['coefficient']
+    if audit is not None:pred["_audit"]=audit
     idx=list(f.groupby('physical_id',sort=False).indices.items())
     FIT=f,None,models,variants,pred,X if final else None,final
     with ProcessPoolExecutor(max_workers=workers) as pool:

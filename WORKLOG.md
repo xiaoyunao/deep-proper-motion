@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.11 coupled test
+
+- Verified 145121a and the previous ledger. Locked docs/protocol_v211.md. Slurm 63101390, 63101415, 63101527, 63101535 ran final_sample/model/external/trial_v211 with cached graph responses and original physical members.
+- 1,152 fresh origins, 145,281 QSO, maximum control PM discrepancy 1.89e-13 mas/yr. DECam g/r/z improved paired field and PM protections. Transverse RMS rose 0.893 mas/mag versus 0.5 allowed. Retain decision and trace other-night contributions.
+- py_compile, pytest tests/test_final_v211.py tests/test_closure_v210.py tests/test_chromatic_v29.py (19 passed). Next verify strict pair readout and owner hashes, finish charts, account and release.
+
 # 2026-12-13 · v2.10 closure and delivery
 
 - Completed four-component response, locked development selection, 103,746 fresh QSO, paired inference, signed master access and all-modes SDSS geometry. Sources in src/deep_pm/closure_*_v210.py, scripts/v210-*.py, tests/test_closure_v210.py. Retain C0. Trial bias field 1.50969 → 1.13314 mas/yr, transverse protection missed.

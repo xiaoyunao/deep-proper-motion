@@ -77,10 +77,13 @@ def local(b,f):
                    n=len(h),ng=len(bins),boundary=border,bins=bins.to_numpy(),median=h[fields].median().to_numpy()))
     return rows
 
-def run(b):
-    w=b/'v2.10'
+def run(b,trial=None):
+    w=trial or b/'v2.10'
+    hist=density
+    if trial:
+        from .final_pairs_v211 import hist
     p=w/'private_positions.parquet'
-    assert digest(p)==read_summary(w/'diagnostics.json')['positions']
+    assert digest(p)==read_summary(w/('decision.json' if trial else 'diagnostics.json'))['positions']
     data=pd.read_parquet(p)
     q=pd.read_parquet(w/'private_result.parquet')
     choice=read_summary(w/'selection.json')['choice']
@@ -91,7 +94,7 @@ def run(b):
         q['trial_'+c]=q[choice+c]
         q['delta_'+c]=q['trial_'+c]-q['pm_'+c]
     paired=[sky(q,n,['pm','trial']) for n in [64,128]]
-    hist=[density(q,'obs_gi','delta_'+ax,np.linspace(-1,4,101),np.linspace(-3,3,121)) for ax in 'en']
+    deltas=[hist(q,'obs_gi','delta_'+ax,np.linspace(-1,4,101),np.linspace(-3,3,121)) for ax in 'en']
     rows=[]
     for (role,k),g in data.groupby(['role','kind']):
         if len(g)<50:continue
@@ -101,7 +104,7 @@ def run(b):
         raw=dict(role=role,kind=k,n=len(g),groups=len(a))
         if len(a):
             raw.update(positions=np.percentile(a.to_numpy()[:,:6],[16,50,84],axis=0))
-        if k in ('APO/r','DECam/g','DECam/r','DECam/u'):
+        if k in ('APO/r','DECam/g','DECam/r','DECam/z' if trial else 'DECam/u'):
             g=g.copy()
             g['cbin']=pd.cut(g.dc,np.linspace(-1,2,25),labels=False)
             g['mbin']=pd.cut(g.r,np.arange(15,23.6,.25),labels=False)
@@ -109,13 +112,13 @@ def run(b):
             m=z[['rawpar','newpar']].median().join(z.size().rename('n')).reset_index()
             raw['surface']=m[m.n>=20].to_numpy()
             curves=[]
-            for x,t in g.groupby(pd.cut(g.predictor,np.arange(-1.5,2.01,.2)),observed=True):
+            for x,t in g.groupby(pd.cut(g.predictor,np.arange(-1.5,2.01,.4 if trial else .2)),observed=True):
                 means=t.groupby('night')[['rawpar','rawperp','newpar','newperp']].median()
                 if len(means)>=5 and len(t)>=30:
                     curves.append([float(x.mid),len(t),len(means),*means.median().to_numpy()])
             raw['direction']=curves
         rows.append(raw)
-    save_json(w/'panels.json',dict(positions=digest(p),paired=paired,delta=hist,curves=rows,local=local(b,data)))
+    save_json(w/'panels.json',dict(positions=digest(p),paired=paired,delta=deltas,curves=rows,local=[] if trial else local(b,data)))
 
 if __name__=='__main__':
     assert os.getenv('SLURM_JOB_ID')

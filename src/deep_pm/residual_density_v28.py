@@ -6,7 +6,7 @@ import pandas as pd
 from .io import digest,save_json
 
 
-def run(base):
+def run(base,destination=None,step=1):
     w=base/"v2.8/residuals"
     src=w/"private_matched_conditions.parquet"
     f=pd.read_parquet(src,columns=["reference","group","kind","shape_class","is_holdout","parallel_mas",
@@ -24,12 +24,12 @@ def run(base):
         x,y=x[finite],y[finite]
         hist,_,_=np.histogram2d(x,y,bins=[xe,ye])
         trend=[]
-        for a,b in zip(xe[:-1],xe[1:]):
+        for a,b in zip(xe[:-step:step],xe[step::step]):
             part=y[(x>=a)&(x<b)]
             trend.append(dict(n=len(part),quantiles=np.quantile(part,[.16,.50,.84]).tolist() if len(part)>=30 else None))
         records.append(dict(kind=kind,visits=len(x),references=held.loc[finite,"reference"].nunique(),
              groups=held.loc[finite,"group"].nunique(),plotted=int(hist.sum()),hist=hist.astype(int).tolist(),trend=trend))
-    save_json(w/"density.json",dict(reference_results=digest(w/"conditions.json"),magnitude_edges=xe,residual_edges=ye,rows=records))
+    save_json(destination or w/"density.json",dict(reference_results=digest(w/"conditions.json"),magnitude_edges=xe,residual_edges=ye,rows=records))
 
 
 if __name__=="__main__":

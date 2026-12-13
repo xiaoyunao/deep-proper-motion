@@ -13,10 +13,10 @@ from .closure_pilot_v210 import frames
 from .closure_diagnostics_v210 import positions
 from .closure_panels_v210 import boundaries
 
-def sandwich(f):
+def sandwich(f,kinds=('DECam/g','DECam/r')):
     rows=[]
     scores=[]
-    for k in ('DECam/g','DECam/r'):
+    for k in kinds:
         g=f[(f.role=='fresh')&(f.kind==k)].copy()
         g['seeing']=g.fwhm.where(g.fwhm.between(.3,5))
         g['seeing']=g.seeing.fillna(g.seeing.median()).fillna(0.)
@@ -40,7 +40,7 @@ def sandwich(f):
     coef=np.stack(rows)
     joint=pd.concat(scores,axis=1).fillna(0).to_numpy()
     rng=np.random.default_rng(210)
-    draw=coef+(rng.standard_normal((499,len(joint)))@joint).reshape(-1,2,4)
+    draw=coef+(rng.standard_normal((499,len(joint)))@joint).reshape(-1,len(kinds),4)
     rms=np.sqrt((draw**2).mean(1))
     return dict(point=np.sqrt((coef**2).mean(0)),night_count=len(joint),paired_linearized_interval=np.percentile(
         rms[:,2:]-rms[:,:2],[2.5,50,97.5],axis=0))
@@ -64,7 +64,7 @@ def all_held(task):
     assert x.native_good.notna().all()
     return x
 
-def subset(b,full=False):
+def subset(b,full=False,trial=None):
     w=b/'v2.10'
     centres=sorted(set((x['ra'],x['dec']) for x in read_summary(w/'panels.json')['local']))
     entries=read_summary(b/'v2.4/joint/registration/private_full_coordinate_plan.json')['cores']
@@ -89,9 +89,9 @@ def subset(b,full=False):
     g['r']=g.physical_id.map(g.loc[early & g.magnitude.between(12,30)].groupby('physical_id').magnitude.median())
     g=geometry(g.drop(columns=['component']),groups,models)
     g=offset(features(g),models)
-    gal=read_summary(w/'galaxy.json')
+    gal=read_summary(w/'galaxy.json' if trial is None else trial/'response.json')
     gf=dict(terms=[[k,'dcr'] for k in gal['kinds']],coefficient=gal['coefficient'])
-    g=positions(g,gf,models,frames(w))
+    g=positions(g,gf,models,frames(w if trial is None else trial))
     rows=[]
     for a,d in centres:
         tile=g[g.ra_deg.between(a-1,a+1)&g.dec_deg.between(d-1,d+1)].copy()

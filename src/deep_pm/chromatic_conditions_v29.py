@@ -9,7 +9,7 @@ from .paper_figures_v25 import STYLE,plt,save
 
 DATA=None
 
-def partial(q,x,y,w,bin_id,index,run):
+def partial(q,x,y,w,bin_id,index,run,step=1):
     # Compare visits only within their physical group. Project both response
     # and predictor off other group-centred columns, using equal source mass.
     others=np.delete(x,index,axis=1)
@@ -28,6 +28,7 @@ def partial(q,x,y,w,bin_id,index,run):
     np.add.at(cluster,run,score)
     se=np.linalg.norm(cluster,axis=0)
     edges=np.arange(-2.5,2.51,.25) if index==0 else np.arange(-4,4.01,.4)
+    edges=edges[::step]
     g=pd.DataFrame(b,columns=['east','north','trial_e','trial_n'])
     g['unit']=run
     g['obs']=q.physical_id.to_numpy()
@@ -46,7 +47,7 @@ def partial(q,x,y,w,bin_id,index,run):
             median=med.to_numpy(),interval=np.percentile(boot,[16,84],axis=(0,1))))
     return dict(predictor=bin_id,slope=beta,se=se,bins=records)
 
-def analyse(key):
+def analyse(key,step=1):
     role,kind=key
     g=DATA.loc[(DATA.role==role)&(DATA.kind==kind)].copy()
     g['shape_point']=g['shape'].eq('point').astype(float)
@@ -68,7 +69,7 @@ def analyse(key):
     y=values[outcomes].to_numpy(float)
     w=1/g.groupby('physical_id').physical_id.transform('size').to_numpy()
     run=pd.factorize(g.night)[0]
-    rows=[partial(g,x,y,w,predictors[j],j,run) for j in [0,1]]
+    rows=[partial(g,x,y,w,predictors[j],j,run,step) for j in [0,1]]
     return dict(role=role,kind=kind,visits=len(g),sources=g.physical_id.nunique(),groups=g.group.nunique(),
        nights=int(run.max()+1),rank=np.linalg.matrix_rank(x),partial=rows)
 

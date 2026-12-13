@@ -1,3 +1,8 @@
+# 2026-12-13 · v2.11
+
+- [Task](docs/final_chromatic_v211.md) · [prospective protocol](docs/protocol_v211.md). Preserve historical results and a single master. Extra APO DCR stays zero.
+- Complete coupled reference and PM attribution, trace the transverse miss without retraining, verify pair masks, changed counts and dependencies. Finalize stellar attenuation, maps, paper data and ledger. Conditional production only on adoption.
+
 # 2026-12-13 · v2.10 completed
 
 - [Adopted C0 entry](docs/closure_method_v210.md) · [report](reports/experiment_A_v2.10_chromatic_closure.md) · [15 figure sets](reports/v210_figure_facts.md) · [11-band estimates](reports/v210_band_tables.md).

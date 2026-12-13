@@ -114,7 +114,8 @@ def one(e):
     a=pd.read_parquet(origin,columns=['physical_id','fit_ids','pm_e','pm_n','r','magnitude_error_median',
                     'mode','dominant_group','maximum_group_leverage','span_years','reference_model_sha'])
     ix=labels.index.get_indexer(a.physical_id)
-    a=a.loc[(ix>=0)&a['mode'].str.startswith('joint',na=False)].copy()
+    eligible=a['mode'].isin(['joint_multi_epoch','joint_two_epoch','nsc_only','sdss_only']) if len(scope)>1 and scope[1] else a['mode'].str.startswith('joint',na=False)
+    a=a.loc[(ix>=0)&eligible].copy()
     a=a.join(labels,on='physical_id')
     a=a.loc[a['sample'].eq('QSO')|a.physical_id.map(key).groupby(a['sample']).rank(method='first').le(40)]
     a['role']=[role(x) if sample=='QSO' else 'transfer' for x,sample in zip(a.physical_id,a['sample'])]

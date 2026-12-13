@@ -1,3 +1,7 @@
+# v2.12 · 2026-12-13
+
+Follow [task](docs/proper_motion_v212_calibration.md) and [locked protocol](docs/protocol_v212.md). Confirm J once on the registered unused origins, then update the connected reference and synchronized realizations, actual retained members and amendment set if supported. Verify one release by physical identity, covariance, same-source readout and footprint. No manuscript edits. Keep ordinary delivery reserve and charge production only after confirmation.
+
 # 2026-12-13 · v2.11 completed
 
 - One [adopted master](docs/final_method_v211.md), unchanged C0, 258,785 amended tracks preserved. All ten jobs closed. Regular 13.915796/24 h, conditional 0/24 h.

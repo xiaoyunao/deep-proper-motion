@@ -102,7 +102,7 @@ def refit_block(bounds):
         out.append(info)
     return out
 
-def evaluate(f,models,variants,workers,final=False,audit=None):
+def evaluate(f,models,variants,workers,final=False,audit=None,design=design):
     global FIT
     f=f.reset_index(drop=True)
     pred={}

@@ -12,7 +12,7 @@ from .closure_pilot_v210 import frames
 from .production_targets_v27 import context
 from .io import save_json,read_summary,digest
 
-def positions(f,fit,models,frames):
+def positions(f,fit,models,frames,design=design):
     from .coordinate_metric import forward_jacobian
     f=f.loc[f.supported].copy()
     f['tan']=np.hypot(f.ze,f.zn)

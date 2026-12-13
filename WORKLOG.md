@@ -1,3 +1,8 @@
+# 2026-12-13 · v2.12 prospective calibration
+
+- Verified 7ba537d. Added unified_sample/model/develop/validate_v212 and opt-in design callbacks. Original signed branch preserved. Slurm 63104151 for 960 unused origins. Historical replay 63104237 failed the 4-value check with a different row selection. Restored exact signed ordering, redshifts and independent-night support. 63104280 recovered all four values, closure 2.1e-13 mas. Free-motion test on 46,906 core visits.
+- Locked J before readout on the strength of within-cell colour and magnitude slopes and transfer checks. py_compile and pytest on v212/211/210/29 passed 22 tests. Next check fresh independent endpoint and price conditional production.
+
 # 2026-12-13 · v2.11 signed readout
 
 - From 46d5318, ran final_pairs, panels, release, budget, support and overlap modules under Slurm. Rehashed 33 signed projections. All 902,921,192 owners retained, 518,647,598 finite, 270,734,238 main joint. Other-night motion of the comparison position explains the transverse miss. C0 retained.

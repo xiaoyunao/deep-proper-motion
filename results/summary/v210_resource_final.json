@@ -1,0 +1,143 @@
+{
+  "historical_billed_hours": 57.9521484375,
+  "historical_parent_allocations": 297,
+  "regular_stage_cap": 24,
+  "conditional_cap": 24,
+  "conditional_used": 0,
+  "new_hours": 1.2033333333333334,
+  "regular_remaining": 10.578092447916667,
+  "stage_hours": 13.421907552083333,
+  "cumulative_hours": 59.15548177083333,
+  "queued_or_running_remaining_upper": 0.0,
+  "allocations": [
+    {
+      "job": "63097942",
+      "work": "confirm",
+      "state": "COMPLETED",
+      "seconds": 283,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.07861111111111112
+    },
+    {
+      "job": "63097995",
+      "work": "phot",
+      "state": "FAILED",
+      "seconds": 116,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.03222222222222222
+    },
+    {
+      "job": "63098023",
+      "work": "scope",
+      "state": "FAILED",
+      "seconds": 44,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.012222222222222223
+    },
+    {
+      "job": "63098046",
+      "work": "colours",
+      "state": "COMPLETED",
+      "seconds": 429,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.11916666666666667
+    },
+    {
+      "job": "63098059",
+      "work": "geo",
+      "state": "COMPLETED",
+      "seconds": 606,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.16833333333333333
+    },
+    {
+      "job": "63098213",
+      "work": "models",
+      "state": "COMPLETED",
+      "seconds": 796,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.22111111111111112
+    },
+    {
+      "job": "63098245",
+      "work": "reference",
+      "state": "COMPLETED",
+      "seconds": 418,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.11611111111111111
+    },
+    {
+      "job": "63098246",
+      "work": "pairs",
+      "state": "COMPLETED",
+      "seconds": 167,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04638888888888889
+    },
+    {
+      "job": "63098270",
+      "work": "held",
+      "state": "COMPLETED",
+      "seconds": 107,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.029722222222222223
+    },
+    {
+      "job": "63098352",
+      "work": "members",
+      "state": "COMPLETED",
+      "seconds": 231,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.06416666666666666
+    },
+    {
+      "job": "63098383",
+      "work": "inference",
+      "state": "COMPLETED",
+      "seconds": 164,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04555555555555556
+    },
+    {
+      "job": "63098396",
+      "work": "early",
+      "state": "FAILED",
+      "seconds": 91,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.025277777777777777
+    },
+    {
+      "job": "63098465",
+      "work": "owned",
+      "state": "COMPLETED",
+      "seconds": 108,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.03
+    },
+    {
+      "job": "63098528",
+      "work": "check",
+      "state": "COMPLETED",
+      "seconds": 215,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.059722222222222225
+    },
+    {
+      "job": "63098530",
+      "work": "release",
+      "state": "COMPLETED",
+      "seconds": 110,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.030555555555555555
+    },
+    {
+      "job": "63098658",
+      "work": "native",
+      "state": "COMPLETED",
+      "seconds": 447,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.12416666666666666
+    }
+  ],
+  "method": "Unique parent allocations, elapsed seconds \u00d7 Slurm AllocTRES billing / (256 \u00d7 3600). Conditional allowance excluded from regular spending."
+}

@@ -13,7 +13,7 @@ def collect(repo,host,root,part):
         raise ValueError('Invalid host or workspace')
     products={'geometry':['scope/scope','lineage','gmaps'],'pairs':['qmaps','pairs','stars'],
               'inputs':['confirmation','models','galaxy','fixed','combined','free','response'],
-              'decision':['selection','decision','diagnostics','panels','release']}
+              'decision':['selection','decision','diagnostics','panels'],'native':['native','paired'],'check':['check'],'release':['release'],'audit':['exclusions','early']}
     figures={}
     files=[name+'.json' for name in products[part]]
     for stem in figures.get(part,[]):

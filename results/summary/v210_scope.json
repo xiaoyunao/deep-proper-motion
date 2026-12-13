@@ -1,0 +1,2488 @@
+{
+  "ticket": {
+    "release": "3db197b42e1b03d832788e05073b26bbedacbf38c49abbb51f16006d5f411779",
+    "code": "16950794a89f0a6f9141b1b34c3497a114d785fe64878f2fb98f157b9201dba2",
+    "geometry": "e7d2bae3f1cbb6c04b191073253e9f236f651db7d72dcab0ede0f5ba80e79ecb",
+    "plan": "4f97612592cc5a7a74cb545fc78c8ac06fc54c6ab718180af623fabdbbaa75af",
+    "keys": "51b361f1c518853b97824f9be7157e0f9eff22a9088d8690ea319cb132893976"
+  },
+  "area": {
+    "20": {
+      "registered": 15062.594126428143,
+      "inside": 13186.01761872585,
+      "outside": 1876.5765077022932
+    },
+    "40": {
+      "registered": 15062.594126428627,
+      "inside": 13187.253535906313,
+      "outside": 1875.3405905223142
+    }
+  },
+  "parts": {
+    "0.parquet": "ace0cd27c9fa783e0ce4da0e831037ab0a223a295befe044a4d05583af2667af",
+    "1.parquet": "3f7f26d2cb9ef389b7c88a110eeff0c68d15b9d7485b43416fbe30c37bae19a8",
+    "2.parquet": "17114f6b3f5cc0e9123de670bc54d3805af70a4f56018bc5a9cbf60c5392342e",
+    "3.parquet": "c45f0c1f6d62e483b834e0812d0c00f5393814a5a6e179306aab563afcac599a",
+    "4.parquet": "cbb4d384269dd175f543ace4da1c5d80e499d7a639ab00c30c3eb1affd8525c2",
+    "5.parquet": "3a922f024bcedb2424e456ab32d5a40a021ea3f84458a1329349bc959153290c",
+    "6.parquet": "677047e86fc1f6f1a5cd3e4ba6e9fcb8b126296faf483b006b2efc304453c44a",
+    "7.parquet": "862bbe92679e2226aa2e36b31eee12c98987e6faaf2ba25284578a89b3dc144e",
+    "8.parquet": "3f6d4f4dfcba1db8f3caf16ce2efff1202ab225ed6a5dbc11dfd399e7779f6ba",
+    "9.parquet": "d59731fb9ee6fdd90ed6b6570b350fecb8e7b8274052a881bfd514b80d0d73d1",
+    "10.parquet": "43ef61abb932b477bf87578d542b36ae9138b21a857b52974e526b651fde2524",
+    "11.parquet": "58e2423cde8aa78f29c33057c107cbfba9318e20ff850badee1c511e2c8f35b1",
+    "12.parquet": "44c44177909abc1be74f080fbac82d7fc5395b33a62e61bb5ba50b241825bdce",
+    "13.parquet": "5848f9e4721d62d7f383e9eb6073000a6a41cdd42c602267417aa2fd1cb791cc",
+    "14.parquet": "53c373d8c448546f3fdda41e8541974e4b77b766ebaadc36961ef59789e78098",
+    "15.parquet": "261066b36f1efe3248167802d5e84b09bac2b4ba910f745b2616c2597f4c684d",
+    "16.parquet": "e012a94d385b4648e25de1afbb850bffee3ca2abaccdfb8a5bb540a02b702864",
+    "17.parquet": "6a934db394bfd97061c234eeb5c52ca97ad3caf43cd726740e70dd5ac6df8dd0",
+    "18.parquet": "e887205f9681ff914879cfac14d7a791f72ec836aaec5f101269286b4aa7dba3",
+    "19.parquet": "39dd82c41457c0471e5480dd2e5ec5a144adc750f7bb88abd2ef89c1a075e9a2",
+    "20.parquet": "7ecd855124f682b1e6ce4ab864eb6aa629f77d3aaf995f2c109b30172cae533a",
+    "21.parquet": "600c0b3831ff974839b92c5b6dd54ce9fcf29239f4c9fcce25fa79913fcf48be",
+    "22.parquet": "58ea6151b8ea2d86acd1d5f952a7420f30478d82213ada140ed85dad5edc4c91",
+    "23.parquet": "1b59b6989ec2ba1cb68acd1c567149589aef799e20528e63f7de5043a98a6442",
+    "24.parquet": "e97ae85db79d75a15a84d1386ca31261ffc084516b563b6ffd3bc9a2a07f04f6",
+    "25.parquet": "2741912253df41bec7ad0acd462f913dc4616dba5f7e16e042f930a9be3f75ed",
+    "26.parquet": "36e66485a34e54723bf7efa8383b4c26e09a280d1a82dcd8426f82d55f6abc27",
+    "27.parquet": "30ba0100624b5ff73b09be8981a29d0eb063f4ae55f43853a3ed1b2eb2d0a5ba",
+    "28.parquet": "3a454ebb5415ead4d95bd11539c7930bef89e9bfe8596caa9681fcfc0a3a3777",
+    "29.parquet": "7f456b384d3a349f8e0a244898b5bd487e76d3c099c67cb93e3b285d38eba400",
+    "30.parquet": "fea1f6f11eb769f84a4179c92eabbe45f3410f63bf625af7b4ec874a3e706982",
+    "31.parquet": "92593b0b3f14e7350c42478f2c670bf19bedc14d1a3d8ac0ee02f796dc345fbe",
+    "32.parquet": "cb270c99f6fc2a2ad40a88825a518f18cac33a25bdce0639eeb0cd91ef5d0641"
+  },
+  "rows": [
+    {
+      "zone": 0,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "21",
+      "n": 1,
+      "early": 1.0,
+      "late": 1.0,
+      "early_type": 1.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        8.296471341491918,
+        8.296471341491918,
+        8.296471341491918
+      ],
+      "north": [
+        8.509066001732426,
+        8.509066001732426,
+        8.509066001732426
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 419199,
+      "early": 0.0,
+      "late": 419199.0,
+      "early_type": 7714.0,
+      "phot_only": 119553.0,
+      "crowded": 3291.0,
+      "subday": 417852.0,
+      "e": [
+        2676795.311196498,
+        14277745.79360238,
+        31418764.822731163
+      ],
+      "north": [
+        2751505.1607244806,
+        13933586.057764895,
+        30652852.964255586
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 592202,
+      "early": 0.0,
+      "late": 592202.0,
+      "early_type": 69396.0,
+      "phot_only": 112323.0,
+      "crowded": 4162.0,
+      "subday": 589641.0,
+      "e": [
+        6744754.2171110045,
+        21833233.6481946,
+        47939680.26651654
+      ],
+      "north": [
+        6009957.652741385,
+        20645329.536882333,
+        47402318.32358647
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 399328,
+      "early": 0.0,
+      "late": 399328.0,
+      "early_type": 64868.0,
+      "phot_only": 51478.0,
+      "crowded": 1025.0,
+      "subday": 397794.0,
+      "e": [
+        8068567.953723219,
+        25363263.13539533,
+        51918890.72113665
+      ],
+      "north": [
+        6335379.98270359,
+        24018528.764474154,
+        51877983.51369259
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 619509,
+      "early": 0.0,
+      "late": 619509.0,
+      "early_type": 5746.0,
+      "phot_only": 161739.0,
+      "crowded": 4068.0,
+      "subday": 618101.0,
+      "e": [
+        1408098.9270521963,
+        10672619.158072835,
+        21894256.197088
+      ],
+      "north": [
+        1464584.0649495944,
+        10522979.20044664,
+        21485324.11407327
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "unknown",
+      "n": 3256547,
+      "early": 0.0,
+      "late": 3256547.0,
+      "early_type": 8303.0,
+      "phot_only": 0.0,
+      "crowded": 46745.0,
+      "subday": 3241726.0,
+      "e": [
+        6890554.840410444,
+        20099835.636253413,
+        40529732.91016906
+      ],
+      "north": [
+        6278655.28831507,
+        19668366.414493736,
+        39922490.043938555
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "21",
+      "n": 21,
+      "early": 0.0,
+      "late": 21.0,
+      "early_type": 0.0,
+      "phot_only": 18.0,
+      "crowded": 0.0,
+      "subday": 21.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "22",
+      "n": 18,
+      "early": 0.0,
+      "late": 18.0,
+      "early_type": 0.0,
+      "phot_only": 15.0,
+      "crowded": 0.0,
+      "subday": 18.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "23",
+      "n": 10,
+      "early": 0.0,
+      "late": 10.0,
+      "early_type": 0.0,
+      "phot_only": 9.0,
+      "crowded": 0.0,
+      "subday": 10.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "bright",
+      "n": 24,
+      "early": 0.0,
+      "late": 24.0,
+      "early_type": 0.0,
+      "phot_only": 18.0,
+      "crowded": 0.0,
+      "subday": 24.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "unknown",
+      "n": 83,
+      "early": 0.0,
+      "late": 83.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 1.0,
+      "subday": 83.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "21",
+      "n": 110,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 110.0,
+      "crowded": 2.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "22",
+      "n": 70,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 70.0,
+      "crowded": 0.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "23",
+      "n": 20,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 20.0,
+      "crowded": 0.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "bright",
+      "n": 284,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 284.0,
+      "crowded": 3.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "unknown",
+      "n": 647,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 3.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 0,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 11998,
+      "early": 11998.0,
+      "late": 0.0,
+      "early_type": 11998.0,
+      "phot_only": 2767.0,
+      "crowded": 128.0,
+      "subday": 10451.0,
+      "e": [
+        326597.30619480164,
+        954158.5893270421,
+        2373422.8834250662
+      ],
+      "north": [
+        348800.71337894304,
+        1327150.8576154227,
+        3255793.996269105
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 14483,
+      "early": 14483.0,
+      "late": 0.0,
+      "early_type": 14483.0,
+      "phot_only": 3215.0,
+      "crowded": 78.0,
+      "subday": 13838.0,
+      "e": [
+        594346.1336499776,
+        1165227.1576831741,
+        2959877.8915546658
+      ],
+      "north": [
+        630033.8665118349,
+        1561009.1491512551,
+        3503061.158934377
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 1000,
+      "early": 1000.0,
+      "late": 0.0,
+      "early_type": 1000.0,
+      "phot_only": 251.0,
+      "crowded": 11.0,
+      "subday": 945.0,
+      "e": [
+        727237.5527776623,
+        1122444.591693254,
+        3427662.1561553124
+      ],
+      "north": [
+        747720.214633537,
+        1149940.3716967963,
+        4437804.290552311
+      ]
+    },
+    {
+      "zone": 0,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 8646,
+      "early": 8646.0,
+      "late": 0.0,
+      "early_type": 8646.0,
+      "phot_only": 2578.0,
+      "crowded": 77.0,
+      "subday": 7187.0,
+      "e": [
+        51154.51701080679,
+        472657.2904067402,
+        1059460.7405135636
+      ],
+      "north": [
+        53594.40437489023,
+        493353.39623455924,
+        1314165.2802105935
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "21",
+      "n": 202104,
+      "early": 202104.0,
+      "late": 202104.0,
+      "early_type": 202104.0,
+      "phot_only": 1474.0,
+      "crowded": 745.0,
+      "subday": 0.0,
+      "e": [
+        4.796061386545789,
+        7.13730427730864,
+        11.704787727383689
+      ],
+      "north": [
+        4.751240025016441,
+        7.079163327289911,
+        11.632659208507778
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "22",
+      "n": 150716,
+      "early": 150716.0,
+      "late": 150716.0,
+      "early_type": 150716.0,
+      "phot_only": 3202.0,
+      "crowded": 444.0,
+      "subday": 0.0,
+      "e": [
+        6.642895116672709,
+        9.731099483047148,
+        14.576689113706342
+      ],
+      "north": [
+        6.567642482426045,
+        9.660374792760882,
+        14.479970029617862
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "23",
+      "n": 13620,
+      "early": 13620.0,
+      "late": 13620.0,
+      "early_type": 13620.0,
+      "phot_only": 534.0,
+      "crowded": 26.0,
+      "subday": 0.0,
+      "e": [
+        8.039210847927171,
+        11.490018959460592,
+        17.316460848058203
+      ],
+      "north": [
+        7.971624133784432,
+        11.404423207277969,
+        17.176264792285075
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "bright",
+      "n": 324031,
+      "early": 324031.0,
+      "late": 324031.0,
+      "early_type": 324031.0,
+      "phot_only": 5627.0,
+      "crowded": 559.0,
+      "subday": 0.0,
+      "e": [
+        3.242872401178715,
+        4.294887687971109,
+        6.192140708881192
+      ],
+      "north": [
+        3.250496817821318,
+        4.297133186746005,
+        6.20675556775925
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "21",
+      "n": 9115,
+      "early": 9115.0,
+      "late": 9115.0,
+      "early_type": 9115.0,
+      "phot_only": 397.0,
+      "crowded": 117.0,
+      "subday": 0.0,
+      "e": [
+        7.495594757066604,
+        11.932463054048464,
+        21.388806668106366
+      ],
+      "north": [
+        7.465216540850539,
+        11.974920443327692,
+        21.39264179741831
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "22",
+      "n": 11135,
+      "early": 11135.0,
+      "late": 11135.0,
+      "early_type": 11135.0,
+      "phot_only": 954.0,
+      "crowded": 109.0,
+      "subday": 0.0,
+      "e": [
+        9.92979555889689,
+        14.964312684480944,
+        22.60391421402306
+      ],
+      "north": [
+        9.909069740783545,
+        14.88133251651251,
+        22.466963432503405
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "23",
+      "n": 1815,
+      "early": 1815.0,
+      "late": 1815.0,
+      "early_type": 1815.0,
+      "phot_only": 154.0,
+      "crowded": 5.0,
+      "subday": 0.0,
+      "e": [
+        11.117251025644984,
+        16.30552410966421,
+        25.407575707159396
+      ],
+      "north": [
+        11.248262268861259,
+        16.24781173254036,
+        25.09090436904832
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "bright",
+      "n": 15870,
+      "early": 15870.0,
+      "late": 15870.0,
+      "early_type": 15870.0,
+      "phot_only": 743.0,
+      "crowded": 64.0,
+      "subday": 0.0,
+      "e": [
+        4.798373735437656,
+        6.287884881829695,
+        10.373790640693327
+      ],
+      "north": [
+        4.833239918511045,
+        6.360385344671024,
+        10.520044377951566
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 9808740,
+      "early": 0.0,
+      "late": 9808740.0,
+      "early_type": 15768.0,
+      "phot_only": 1765344.0,
+      "crowded": 40815.0,
+      "subday": 210985.0,
+      "e": [
+        11.747670321136523,
+        29.91610131463363,
+        145.86517341638555
+      ],
+      "north": [
+        11.769783863640876,
+        30.108135811854364,
+        145.93880816566517
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 12199928,
+      "early": 0.0,
+      "late": 12199928.0,
+      "early_type": 77957.0,
+      "phot_only": 1926541.0,
+      "crowded": 51829.0,
+      "subday": 227807.0,
+      "e": [
+        17.145171184773353,
+        39.07261260100692,
+        145.34731422523754
+      ],
+      "north": [
+        17.150889794149936,
+        39.146335568938554,
+        145.8944212794029
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 5548492,
+      "early": 0.0,
+      "late": 5548492.0,
+      "early_type": 50085.0,
+      "phot_only": 744539.0,
+      "crowded": 9337.0,
+      "subday": 202853.0,
+      "e": [
+        23.362720367095307,
+        51.67954881009844,
+        218.57736222837912
+      ],
+      "north": [
+        23.366392577836226,
+        51.73994247226975,
+        218.96856080688494
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 16164792,
+      "early": 0.0,
+      "late": 16164792.0,
+      "early_type": 27018.0,
+      "phot_only": 3297769.0,
+      "crowded": 36660.0,
+      "subday": 635650.0,
+      "e": [
+        8.1292353888198,
+        21.55630252178694,
+        90.67426066536564
+      ],
+      "north": [
+        8.17870570601726,
+        21.93680666781829,
+        91.69771414286042
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "unknown",
+      "n": 23168918,
+      "early": 0.0,
+      "late": 23168918.0,
+      "early_type": 18780.0,
+      "phot_only": 0.0,
+      "crowded": 93662.0,
+      "subday": 3718168.0,
+      "e": [
+        31.450648036099356,
+        129.85957017203862,
+        72413.44927128837
+      ],
+      "north": [
+        31.459603404851308,
+        131.02310921225035,
+        72579.0510284826
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "21",
+      "n": 1379921,
+      "early": 50110.0,
+      "late": 1329811.0,
+      "early_type": 51122.0,
+      "phot_only": 361319.0,
+      "crowded": 18041.0,
+      "subday": 1379921.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "22",
+      "n": 1117239,
+      "early": 46245.0,
+      "late": 1070994.0,
+      "early_type": 51127.0,
+      "phot_only": 227279.0,
+      "crowded": 19479.0,
+      "subday": 1117239.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "23",
+      "n": 929267,
+      "early": 7122.0,
+      "late": 922145.0,
+      "early_type": 11073.0,
+      "phot_only": 140190.0,
+      "crowded": 5447.0,
+      "subday": 929267.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "bright",
+      "n": 2246285,
+      "early": 101932.0,
+      "late": 2144353.0,
+      "early_type": 103378.0,
+      "phot_only": 654354.0,
+      "crowded": 19111.0,
+      "subday": 2246285.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "unknown",
+      "n": 22788260,
+      "early": 0.0,
+      "late": 22788260.0,
+      "early_type": 3289.0,
+      "phot_only": 0.0,
+      "crowded": 223099.0,
+      "subday": 22788260.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "21",
+      "n": 4010623,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 7980.0,
+      "phot_only": 4010623.0,
+      "crowded": 36417.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "22",
+      "n": 1878374,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 10883.0,
+      "phot_only": 1878374.0,
+      "crowded": 12869.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "23",
+      "n": 427223,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 5431.0,
+      "phot_only": 427223.0,
+      "crowded": 2261.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "bright",
+      "n": 11703858,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 20889.0,
+      "phot_only": 11703858.0,
+      "crowded": 85800.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "unknown",
+      "n": 43197833,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 210650.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "21",
+      "n": 2644,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 2644.0,
+      "phot_only": 2644.0,
+      "crowded": 242.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "22",
+      "n": 10025,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 10025.0,
+      "phot_only": 10025.0,
+      "crowded": 965.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "23",
+      "n": 8804,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 8804.0,
+      "phot_only": 8804.0,
+      "crowded": 607.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "bright",
+      "n": 1614,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 1614.0,
+      "phot_only": 1614.0,
+      "crowded": 79.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "21",
+      "n": 5,
+      "early": 0.0,
+      "late": 5.0,
+      "early_type": 0.0,
+      "phot_only": 2.0,
+      "crowded": 0.0,
+      "subday": 5.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "22",
+      "n": 4,
+      "early": 0.0,
+      "late": 4.0,
+      "early_type": 0.0,
+      "phot_only": 1.0,
+      "crowded": 0.0,
+      "subday": 4.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "23",
+      "n": 6,
+      "early": 0.0,
+      "late": 6.0,
+      "early_type": 0.0,
+      "phot_only": 1.0,
+      "crowded": 0.0,
+      "subday": 6.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "bright",
+      "n": 11,
+      "early": 0.0,
+      "late": 11.0,
+      "early_type": 0.0,
+      "phot_only": 3.0,
+      "crowded": 0.0,
+      "subday": 11.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "unknown",
+      "n": 16,
+      "early": 0.0,
+      "late": 16.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 16.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "21",
+      "n": 7997,
+      "early": 271.0,
+      "late": 7908.0,
+      "early_type": 271.0,
+      "phot_only": 50.0,
+      "crowded": 4.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "22",
+      "n": 3138,
+      "early": 190.0,
+      "late": 3096.0,
+      "early_type": 190.0,
+      "phot_only": 54.0,
+      "crowded": 1.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "23",
+      "n": 18,
+      "early": 18.0,
+      "late": 16.0,
+      "early_type": 18.0,
+      "phot_only": 8.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "bright",
+      "n": 20814,
+      "early": 659.0,
+      "late": 20592.0,
+      "early_type": 659.0,
+      "phot_only": 132.0,
+      "crowded": 7.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 1,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 54930,
+      "early": 54930.0,
+      "late": 0.0,
+      "early_type": 54930.0,
+      "phot_only": 34892.0,
+      "crowded": 150.0,
+      "subday": 2597.0,
+      "e": [
+        29998.027460123594,
+        42156.14263607513,
+        63383.62587414399
+      ],
+      "north": [
+        29917.746354679923,
+        42149.62041074397,
+        63312.225796559906
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 35586,
+      "early": 35586.0,
+      "late": 0.0,
+      "early_type": 35586.0,
+      "phot_only": 19461.0,
+      "crowded": 103.0,
+      "subday": 5194.0,
+      "e": [
+        43437.00694681973,
+        64220.07785235949,
+        124237.92709953422
+      ],
+      "north": [
+        43317.875705228245,
+        64219.27617407032,
+        124942.88367458171
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 2440,
+      "early": 2440.0,
+      "late": 0.0,
+      "early_type": 2440.0,
+      "phot_only": 1002.0,
+      "crowded": 15.0,
+      "subday": 412.0,
+      "e": [
+        60224.28707201399,
+        99743.72804770543,
+        248534.3980242481
+      ],
+      "north": [
+        59195.627514420325,
+        99271.30612928089,
+        248252.64474411446
+      ]
+    },
+    {
+      "zone": 1,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 82336,
+      "early": 82336.0,
+      "late": 0.0,
+      "early_type": 82336.0,
+      "phot_only": 47978.0,
+      "crowded": 114.0,
+      "subday": 4100.0,
+      "e": [
+        6487.236093771895,
+        26069.12311957715,
+        31647.01816037408
+      ],
+      "north": [
+        6303.828507404594,
+        26092.923449582817,
+        31645.575215745877
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "21",
+      "n": 28,
+      "early": 28.0,
+      "late": 28.0,
+      "early_type": 28.0,
+      "phot_only": 1.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        5.838884731324744,
+        9.000124541487855,
+        17.251717384909842
+      ],
+      "north": [
+        5.886585089060174,
+        9.55431641343593,
+        17.860258689531772
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "22",
+      "n": 25,
+      "early": 25.0,
+      "late": 25.0,
+      "early_type": 25.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        7.329628129134429,
+        12.644781149593436,
+        18.35910152545211
+      ],
+      "north": [
+        7.495185582860598,
+        12.149753389017633,
+        18.05516247653671
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "23",
+      "n": 3,
+      "early": 3.0,
+      "late": 3.0,
+      "early_type": 3.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        9.060070110199494,
+        16.89106782095459,
+        18.292497299515727
+      ],
+      "north": [
+        8.425786956898872,
+        15.757791513896159,
+        17.906268307372486
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "bright",
+      "n": 48,
+      "early": 48.0,
+      "late": 48.0,
+      "early_type": 48.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        3.2297874157551947,
+        4.139346383608795,
+        6.801384489606481
+      ],
+      "north": [
+        3.360827656592271,
+        4.427832654855649,
+        6.83513185884742
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "21",
+      "n": 4,
+      "early": 4.0,
+      "late": 4.0,
+      "early_type": 4.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        9.2396721167099,
+        12.463477214868625,
+        16.114828591998013
+      ],
+      "north": [
+        9.33973634668468,
+        12.984914322783611,
+        16.38273708356704
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "22",
+      "n": 7,
+      "early": 7.0,
+      "late": 7.0,
+      "early_type": 7.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        11.510564148893042,
+        15.134115443900061,
+        21.914913684481043
+      ],
+      "north": [
+        11.747421911026596,
+        14.074137843788755,
+        22.300958922928597
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "bright",
+      "n": 10,
+      "early": 10.0,
+      "late": 10.0,
+      "early_type": 10.0,
+      "phot_only": 1.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": [
+        5.54983947999618,
+        7.087392440757092,
+        16.34639618839136
+      ],
+      "north": [
+        5.48058514279815,
+        7.338896034667056,
+        16.166375415061907
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 11845,
+      "early": 0.0,
+      "late": 11845.0,
+      "early_type": 704.0,
+      "phot_only": 1623.0,
+      "crowded": 140.0,
+      "subday": 11776.0,
+      "e": [
+        8100179.435417143,
+        20306642.606207285,
+        77516020.91190931
+      ],
+      "north": [
+        8398335.532687463,
+        20777745.688870504,
+        80065610.07137741
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 31959,
+      "early": 0.0,
+      "late": 31959.0,
+      "early_type": 7829.0,
+      "phot_only": 4395.0,
+      "crowded": 170.0,
+      "subday": 31364.0,
+      "e": [
+        6729453.555765576,
+        31440486.442120153,
+        79607815.00862347
+      ],
+      "north": [
+        6645921.280076165,
+        31617760.933836814,
+        85974116.076839
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 29295,
+      "early": 0.0,
+      "late": 29295.0,
+      "early_type": 7375.0,
+      "phot_only": 4539.0,
+      "crowded": 36.0,
+      "subday": 28819.0,
+      "e": [
+        4114449.942749795,
+        33140900.644086316,
+        78819523.54872495
+      ],
+      "north": [
+        4103339.496188618,
+        33945030.49035854,
+        82991703.6506263
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 19713,
+      "early": 0.0,
+      "late": 19713.0,
+      "early_type": 684.0,
+      "phot_only": 2636.0,
+      "crowded": 128.0,
+      "subday": 19651.0,
+      "e": [
+        5944923.289154997,
+        15214707.25487843,
+        46924793.80568575
+      ],
+      "north": [
+        5899414.260034859,
+        15834435.40410899,
+        47775320.31174091
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "unknown",
+      "n": 222779,
+      "early": 0.0,
+      "late": 222779.0,
+      "early_type": 1736.0,
+      "phot_only": 0.0,
+      "crowded": 1083.0,
+      "subday": 222118.0,
+      "e": [
+        11367854.536069563,
+        20377172.962952286,
+        44577048.39295047
+      ],
+      "north": [
+        11319587.386028962,
+        20768215.63158613,
+        44426503.57888792
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "21",
+      "n": 9,
+      "early": 8.0,
+      "late": 1.0,
+      "early_type": 9.0,
+      "phot_only": 3.0,
+      "crowded": 0.0,
+      "subday": 9.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "22",
+      "n": 22,
+      "early": 19.0,
+      "late": 3.0,
+      "early_type": 22.0,
+      "phot_only": 12.0,
+      "crowded": 0.0,
+      "subday": 22.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "23",
+      "n": 5,
+      "early": 4.0,
+      "late": 1.0,
+      "early_type": 5.0,
+      "phot_only": 3.0,
+      "crowded": 0.0,
+      "subday": 5.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "bright",
+      "n": 15,
+      "early": 15.0,
+      "late": 0.0,
+      "early_type": 15.0,
+      "phot_only": 2.0,
+      "crowded": 0.0,
+      "subday": 15.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "unknown",
+      "n": 1,
+      "early": 0.0,
+      "late": 1.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 1.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "22",
+      "n": 5,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 5.0,
+      "phot_only": 5.0,
+      "crowded": 0.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "23",
+      "n": 4,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 4.0,
+      "phot_only": 4.0,
+      "crowded": 0.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "bright",
+      "n": 3,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 3.0,
+      "phot_only": 3.0,
+      "crowded": 0.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "unknown",
+      "n": 15,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "23",
+      "n": 1,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 1.0,
+      "phot_only": 1.0,
+      "crowded": 0.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "21",
+      "n": 1,
+      "early": 1.0,
+      "late": 0.0,
+      "early_type": 1.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "22",
+      "n": 2,
+      "early": 2.0,
+      "late": 0.0,
+      "early_type": 2.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "bright",
+      "n": 3,
+      "early": 3.0,
+      "late": 0.0,
+      "early_type": 3.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 2,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 10412,
+      "early": 10412.0,
+      "late": 0.0,
+      "early_type": 10412.0,
+      "phot_only": 1798.0,
+      "crowded": 99.0,
+      "subday": 4492.0,
+      "e": [
+        23953.515681123015,
+        50138.803424683414,
+        825198.9546358801
+      ],
+      "north": [
+        23697.56490701246,
+        49574.876216363875,
+        887560.9014547943
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 6499,
+      "early": 6499.0,
+      "late": 0.0,
+      "early_type": 6499.0,
+      "phot_only": 1315.0,
+      "crowded": 47.0,
+      "subday": 3049.0,
+      "e": [
+        31120.924446485886,
+        65488.86976381795,
+        824170.6599169908
+      ],
+      "north": [
+        30665.977383396563,
+        65147.23763067239,
+        852693.4675968894
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 492,
+      "early": 492.0,
+      "late": 0.0,
+      "early_type": 492.0,
+      "phot_only": 101.0,
+      "crowded": 0.0,
+      "subday": 217.0,
+      "e": [
+        44833.52058358445,
+        92102.46989852304,
+        1052668.2186970809
+      ],
+      "north": [
+        44682.8293031684,
+        90767.10760513794,
+        1063666.2740460797
+      ]
+    },
+    {
+      "zone": 2,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 17004,
+      "early": 17004.0,
+      "late": 0.0,
+      "early_type": 17004.0,
+      "phot_only": 3329.0,
+      "crowded": 188.0,
+      "subday": 8305.0,
+      "e": [
+        20645.104243512083,
+        33484.771406789274,
+        626946.1942352502
+      ],
+      "north": [
+        20764.67643367786,
+        33379.39701518509,
+        632050.0402110091
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "21",
+      "n": 81259252,
+      "early": 81259252.0,
+      "late": 81259252.0,
+      "early_type": 81259252.0,
+      "phot_only": 303213.0,
+      "crowded": 474372.0,
+      "subday": 0.0,
+      "e": [
+        4.492602220101406,
+        7.313312376272152,
+        12.377580216199197
+      ],
+      "north": [
+        4.474992552212218,
+        7.2869613668187565,
+        12.318167187798823
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "22",
+      "n": 72863629,
+      "early": 72863629.0,
+      "late": 72863629.0,
+      "early_type": 72863629.0,
+      "phot_only": 2424060.0,
+      "crowded": 342509.0,
+      "subday": 0.0,
+      "e": [
+        6.519247042214954,
+        10.056544238160098,
+        15.327257949819465
+      ],
+      "north": [
+        6.4702845699185,
+        10.007819895248616,
+        15.252219012492793
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "23",
+      "n": 8196672,
+      "early": 8196672.0,
+      "late": 8196672.0,
+      "early_type": 8196672.0,
+      "phot_only": 493578.0,
+      "crowded": 24550.0,
+      "subday": 0.0,
+      "e": [
+        8.099962570141411,
+        11.51660648687947,
+        17.133127685649743
+      ],
+      "north": [
+        8.053512417512595,
+        11.466645670023615,
+        17.048105359906856
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_multi_epoch",
+      "status": "finite",
+      "mag": "bright",
+      "n": 100360459,
+      "early": 100360459.0,
+      "late": 100360459.0,
+      "early_type": 100360459.0,
+      "phot_only": 344297.0,
+      "crowded": 275439.0,
+      "subday": 0.0,
+      "e": [
+        2.8080638890142215,
+        4.158446464927484,
+        6.48974851751359
+      ],
+      "north": [
+        2.8312094980276963,
+        4.180636384322579,
+        6.538328871397279
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "21",
+      "n": 1488662,
+      "early": 1488662.0,
+      "late": 1488662.0,
+      "early_type": 1488662.0,
+      "phot_only": 51367.0,
+      "crowded": 71119.0,
+      "subday": 0.0,
+      "e": [
+        9.546790213637717,
+        16.65241639863248,
+        26.588800497224426
+      ],
+      "north": [
+        9.589569021398093,
+        16.620518829553056,
+        26.54829907281742
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "22",
+      "n": 4109626,
+      "early": 4109626.0,
+      "late": 4109626.0,
+      "early_type": 4109626.0,
+      "phot_only": 433257.0,
+      "crowded": 64296.0,
+      "subday": 0.0,
+      "e": [
+        12.52896133259923,
+        17.12000424880447,
+        23.969605819983148
+      ],
+      "north": [
+        12.520187615060914,
+        17.105427395077815,
+        23.898188165865374
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "23",
+      "n": 902234,
+      "early": 902234.0,
+      "late": 902234.0,
+      "early_type": 902234.0,
+      "phot_only": 94843.0,
+      "crowded": 8084.0,
+      "subday": 0.0,
+      "e": [
+        12.719076785354682,
+        17.376313991833175,
+        26.03940956496684
+      ],
+      "north": [
+        12.741070777418821,
+        17.365482409859958,
+        25.960008648744143
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "joint_two_epoch",
+      "status": "finite",
+      "mag": "bright",
+      "n": 1553704,
+      "early": 1553704.0,
+      "late": 1553704.0,
+      "early_type": 1553704.0,
+      "phot_only": 45337.0,
+      "crowded": 28258.0,
+      "subday": 0.0,
+      "e": [
+        5.1784569406248,
+        7.206909869026295,
+        12.196671542015867
+      ],
+      "north": [
+        5.220148399395003,
+        7.453144358247764,
+        12.309014556739116
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 7138924,
+      "early": 0.0,
+      "late": 7138924.0,
+      "early_type": 1705837.0,
+      "phot_only": 430474.0,
+      "crowded": 347984.0,
+      "subday": 379150.0,
+      "e": [
+        19.245626927956227,
+        59.46763917224854,
+        383.22375166505174
+      ],
+      "north": [
+        19.337966945352388,
+        59.883764619101136,
+        383.64938011008473
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 48577703,
+      "early": 0.0,
+      "late": 48577703.0,
+      "early_type": 21182873.0,
+      "phot_only": 4052226.0,
+      "crowded": 538413.0,
+      "subday": 936734.0,
+      "e": [
+        24.709415964725938,
+        62.04837069099236,
+        244.26514874917942
+      ],
+      "north": [
+        24.810212589537617,
+        62.46183593199905,
+        245.74458904039352
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 39248787,
+      "early": 0.0,
+      "late": 39248787.0,
+      "early_type": 13429217.0,
+      "phot_only": 4600214.0,
+      "crowded": 131601.0,
+      "subday": 1322789.0,
+      "e": [
+        25.004049525949544,
+        62.94576740662794,
+        370.8431215442544
+      ],
+      "north": [
+        25.105249557895533,
+        63.2872858486156,
+        355.93425022483586
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 7211674,
+      "early": 0.0,
+      "late": 7211674.0,
+      "early_type": 870785.0,
+      "phot_only": 763657.0,
+      "crowded": 306372.0,
+      "subday": 910579.0,
+      "e": [
+        11.164459135641906,
+        43.051595305561044,
+        2921.916746054298
+      ],
+      "north": [
+        11.20818437445661,
+        44.22156763802538,
+        2823.3866073193285
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "nsc_only",
+      "status": "finite",
+      "mag": "unknown",
+      "n": 67041243,
+      "early": 0.0,
+      "late": 67041243.0,
+      "early_type": 189631.0,
+      "phot_only": 0.0,
+      "crowded": 846218.0,
+      "subday": 9972125.0,
+      "e": [
+        46.28713302108743,
+        191.53841409443126,
+        71788.63251915749
+      ],
+      "north": [
+        46.51243502628041,
+        192.26536489467784,
+        72151.32009779876
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "21",
+      "n": 16002281,
+      "early": 7981594.0,
+      "late": 8020687.0,
+      "early_type": 8131528.0,
+      "phot_only": 521808.0,
+      "crowded": 1172040.0,
+      "subday": 16002281.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "22",
+      "n": 26640310,
+      "early": 18090340.0,
+      "late": 8549970.0,
+      "early_type": 19627929.0,
+      "phot_only": 2234304.0,
+      "crowded": 1213512.0,
+      "subday": 26640310.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "23",
+      "n": 12609679,
+      "early": 3405998.0,
+      "late": 9203681.0,
+      "early_type": 5128415.0,
+      "phot_only": 1595163.0,
+      "crowded": 236973.0,
+      "subday": 12609679.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "bright",
+      "n": 20270788,
+      "early": 9024693.0,
+      "late": 11246095.0,
+      "early_type": 9122882.0,
+      "phot_only": 956188.0,
+      "crowded": 523470.0,
+      "subday": 20270788.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "insufficient_time_rank",
+      "mag": "unknown",
+      "n": 170260335,
+      "early": 0.0,
+      "late": 170260335.0,
+      "early_type": 64680.0,
+      "phot_only": 0.0,
+      "crowded": 2714311.0,
+      "subday": 170260335.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "21",
+      "n": 3712060,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 298526.0,
+      "phot_only": 3712060.0,
+      "crowded": 30514.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "22",
+      "n": 1656464,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 490746.0,
+      "phot_only": 1656464.0,
+      "crowded": 7444.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "23",
+      "n": 399775,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 310525.0,
+      "phot_only": 399775.0,
+      "crowded": 582.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "bright",
+      "n": 11768304,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 733628.0,
+      "phot_only": 11768304.0,
+      "crowded": 104096.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_adopted_reference",
+      "mag": "unknown",
+      "n": 20114479,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 126723.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "21",
+      "n": 842639,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 842639.0,
+      "phot_only": 842639.0,
+      "crowded": 161584.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "22",
+      "n": 4431663,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 4431663.0,
+      "phot_only": 4431663.0,
+      "crowded": 808806.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "23",
+      "n": 5120445,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 5120445.0,
+      "phot_only": 5120445.0,
+      "crowded": 479807.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "bright",
+      "n": 546198,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 546198.0,
+      "phot_only": 546198.0,
+      "crowded": 41863.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "no_valid_astrometry",
+      "mag": "unknown",
+      "n": 13,
+      "early": 0.0,
+      "late": 0.0,
+      "early_type": 11.0,
+      "phot_only": 0.0,
+      "crowded": 2.0,
+      "subday": null,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "21",
+      "n": 4,
+      "early": 0.0,
+      "late": 4.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 4.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "22",
+      "n": 20,
+      "early": 0.0,
+      "late": 20.0,
+      "early_type": 6.0,
+      "phot_only": 3.0,
+      "crowded": 0.0,
+      "subday": 20.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "23",
+      "n": 28,
+      "early": 1.0,
+      "late": 27.0,
+      "early_type": 7.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 27.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "bright",
+      "n": 15,
+      "early": 0.0,
+      "late": 15.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "subday": 15.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "numerical_time_rank",
+      "mag": "unknown",
+      "n": 26,
+      "early": 0.0,
+      "late": 26.0,
+      "early_type": 0.0,
+      "phot_only": 0.0,
+      "crowded": 1.0,
+      "subday": 26.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "21",
+      "n": 39235,
+      "early": 39235.0,
+      "late": 8174.0,
+      "early_type": 39235.0,
+      "phot_only": 2826.0,
+      "crowded": 56.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "22",
+      "n": 22075,
+      "early": 22075.0,
+      "late": 6489.0,
+      "early_type": 22075.0,
+      "phot_only": 4044.0,
+      "crowded": 50.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "23",
+      "n": 2106,
+      "early": 2106.0,
+      "late": 910.0,
+      "early_type": 2106.0,
+      "phot_only": 821.0,
+      "crowded": 3.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "position_only",
+      "status": "reference_component_ambiguous",
+      "mag": "bright",
+      "n": 99300,
+      "early": 99300.0,
+      "late": 18198.0,
+      "early_type": 99300.0,
+      "phot_only": 5991.0,
+      "crowded": 64.0,
+      "subday": 0.0,
+      "e": null,
+      "north": null
+    },
+    {
+      "zone": 3,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "21",
+      "n": 1188869,
+      "early": 1188869.0,
+      "late": 0.0,
+      "early_type": 1188869.0,
+      "phot_only": 140123.0,
+      "crowded": 47623.0,
+      "subday": 42049.0,
+      "e": [
+        45.26511101238027,
+        360.18122798930324,
+        22717.95992323541
+      ],
+      "north": [
+        44.8883149000482,
+        358.89282399511825,
+        22230.85347099704
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "22",
+      "n": 1574408,
+      "early": 1574408.0,
+      "late": 0.0,
+      "early_type": 1574408.0,
+      "phot_only": 270699.0,
+      "crowded": 32506.0,
+      "subday": 117053.0,
+      "e": [
+        67.98487640224376,
+        710.924154593676,
+        23984.07600384133
+      ],
+      "north": [
+        67.44577534915538,
+        701.8840475491478,
+        23553.294214552425
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "23",
+      "n": 100679,
+      "early": 100679.0,
+      "late": 0.0,
+      "early_type": 100679.0,
+      "phot_only": 21327.0,
+      "crowded": 3567.0,
+      "subday": 6314.0,
+      "e": [
+        84.5764666470025,
+        467.83434600989995,
+        25602.37342999292
+      ],
+      "north": [
+        83.77888458426746,
+        465.40531561110623,
+        24928.1768650555
+      ]
+    },
+    {
+      "zone": 3,
+      "mode": "sdss_only",
+      "status": "finite",
+      "mag": "bright",
+      "n": 2363469,
+      "early": 2363469.0,
+      "late": 0.0,
+      "early_type": 2363469.0,
+      "phot_only": 254639.0,
+      "crowded": 24373.0,
+      "subday": 55938.0,
+      "e": [
+        21.857588446633695,
+        131.0763862569492,
+        15159.08885679977
+      ],
+      "north": [
+        21.78657667690641,
+        128.3682427833985,
+        14887.84378032627
+      ]
+    }
+  ]
+}

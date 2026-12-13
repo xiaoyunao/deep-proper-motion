@@ -1,0 +1,30 @@
+{
+  "ticket": {
+    "response": "22b983649a4267c2d00ecbd7cf0eb5ef2ec7d7d8018e6d59a9b1412844f31f15",
+    "fits": "0130174bcd151d9997817b92ecf16cbe4620b98793c1e4304b6be0b569cb2dbb",
+    "code": "8da0a0ede34ce6eb91f130cdcf028a14aea3ca7614fb1f23b60410dd0bd92090"
+  },
+  "development": {
+    "main": {
+      "base": 1.537178378942598,
+      "fixed": 1.244431696648594,
+      "free": 1.2460682068489493,
+      "combined": 1.2064397633890842
+    },
+    "night": {
+      "base": 1.502181224602489,
+      "fixed": 1.1700459585082876,
+      "free": 1.1727182813990837,
+      "combined": 1.1466139929831
+    },
+    "cell": {
+      "base": 1.146695345343274,
+      "fixed": 1.0631145706282419,
+      "free": 1.0687195926386335,
+      "combined": 1.0091299843168393
+    }
+  },
+  "choice": "combined",
+  "sha": "366ba10ffd42323a83011db480af0d8d24f796fd7f07dbe3b7dcb054f0f2ccf2",
+  "max_c0": 1.1725712073007737e-13
+}

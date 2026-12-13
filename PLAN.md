@@ -1,3 +1,10 @@
+# 2026-12-13 · v2.10 completed
+
+- [Adopted C0 entry](docs/closure_method_v210.md) · [report](reports/experiment_A_v2.10_chromatic_closure.md) · [15 figure sets](reports/v210_figure_facts.md) · [11-band estimates](reports/v210_band_tables.md).
+- Confirmed on new sources with coupled reference response. Bias and precision protections passed, transverse condition missed. No new production coefficients. Keep C0, all master identities and motion amendments.
+- Final usage 13.421908/24 regular including v2.9. Zero conditional. No pending jobs for this stage.
+- Open science questions concern source-class transfer, weak bands and missing colours. Any later study needs independent targets. Do not retune against these confirmation objects or rewrite the historical decisions. Manuscript work remains with the author and ChatGPT.
+
 # 2026-12-13 · v2.10
 
 - [Task](docs/codex_chromatic_closure_and_figures_20261213.md) · [signed protocol](docs/chromatic_protocol_v210.md). Freeze v2.9 owners, redo residual response on all connected components, confirm once on independent sources.

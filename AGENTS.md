@@ -1,3 +1,7 @@
+## 2026-12-13 · v2.10 current
+
+Use [one signed catalogue](docs/closure_method_v210.md) with C0 and inherited motion amendments. Preserve the [v2.10 test](reports/experiment_A_v2.10_chromatic_closure.md), prior decision and dependencies. Use observed source r for main comparisons and spectral r for confirmation. Keep scan coverage separate from actual membership and fitted mode. Reference [figure definitions](reports/v210_figure_facts.md) for updated plots. Leave manuscript revisions to the author and ChatGPT.
+
 ## 2026-12-13 · v2.9 complete
 
 Use the [signed v2.9 entry](docs/chromatic_release_v29.md) and [scientific readout](reports/experiment_A_v2.9_chromatic.md). Retain C0 and the merged motion amendments. Earlier task headings are historical. Preserve all private dependencies and keep manuscript editing separate.

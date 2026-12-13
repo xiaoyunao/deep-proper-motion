@@ -1,3 +1,9 @@
+# v2.10 · 2026-12-13
+
+[Task](codex_chromatic_closure_and_figures_20261213.md) · [Locked protocol](chromatic_protocol_v210.md) · [Method and master](closure_method_v210.md) · [Report](../reports/experiment_A_v2.10_chromatic_closure.md) · [Band tables](../reports/v210_band_tables.md) · [Figures](../reports/v210_figure_facts.md) · [Receipts](../results/summary/v210_release.json)
+
+Keep C0 and the v2.9 identities. The new coupled solution was evaluated once on fresh QSO. It reduced the measured field but did not pass every adoption condition. No conditional production. No manuscript edits.
+
 # v2.9 completed · 2026-12-13
 
 The [task](chromatic_calibration_20261212.md) superseded the earlier freeze. The [registered comparison](chromatic_protocol_v29.md) supported retaining C0. Motion control expansion, adoption, same-master validation and export are complete.

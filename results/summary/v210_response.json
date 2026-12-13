@@ -1,0 +1,166 @@
+{
+  "reference": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "components": [
+    {
+      "ticket": {
+        "graph": "1b4a7740ea615cbf1401e9d654601610e7c7f694d8d1a58ce2cae473b839c03e",
+        "galaxy": "3432a66d7e052ace495e8cd57abeb089878c34aa689877694b2a3fdae3f42e82",
+        "sources": "af72eee49fcb76017acbffc64940356caa38c36895bfdc0559f92342533ba9ea",
+        "exposures": "a2c3bbaaeba1ac72bd637c53b3941ac4d8c0b6807bf328617033cd5f8adafefa",
+        "code": "9f974f412fb69df3a5a210a3bde1e7cebe8a0c757c8f9d5efdf966445a49590d",
+        "schur": "a81e09b5f0ae7d8aa9fa37f32e716a982f3fdc395cdaab4b76dea98f937b4620"
+      },
+      "sha": "819ee6e4a26f402bf1c63b5a8474388825f237eca7b966779fd52a6ddf85c7b9",
+      "component": 1,
+      "ng": 34,
+      "nsc": 24,
+      "mapped": 24,
+      "references": 1685,
+      "colours": 1577,
+      "visits": 19353,
+      "max_normal_residual": 1.5073130577953145e-09,
+      "operator_relative_difference": 2.7691931126681467e-15,
+      "check": {
+        "frozen_max": 7.890866271509367e-08,
+        "irls_p50_p95_max": [
+          0.39096226508652476,
+          1.4124594060079094,
+          2.7196058532814895
+        ]
+      },
+      "groups": {
+        "SDSS": [
+          27.009764664094835,
+          27.461274346049002,
+          28.38866552409742,
+          28.791626470046534
+        ],
+        "NSC": [
+          10.922320055540387,
+          22.018876175978313,
+          26.83403065687139,
+          32.5396421947056
+        ]
+      }
+    },
+    {
+      "ticket": {
+        "graph": "a23788fa70fae97abd2cf0e207656afd957ed16b3758ddabceb789e3a2ed261f",
+        "galaxy": "3432a66d7e052ace495e8cd57abeb089878c34aa689877694b2a3fdae3f42e82",
+        "sources": "6f3c8cff14aee4ac50d6280c06b5a37c8a9bc09edcb332414aa752e8ee9fc605",
+        "exposures": "a2c3bbaaeba1ac72bd637c53b3941ac4d8c0b6807bf328617033cd5f8adafefa",
+        "code": "9f974f412fb69df3a5a210a3bde1e7cebe8a0c757c8f9d5efdf966445a49590d",
+        "schur": "a81e09b5f0ae7d8aa9fa37f32e716a982f3fdc395cdaab4b76dea98f937b4620"
+      },
+      "sha": "c2cdf4f96ed4e4b47961a1e9442f93ed36b7b4e7c1718c3a4198cfeee43c7326",
+      "component": 2,
+      "ng": 18,
+      "nsc": 8,
+      "mapped": 8,
+      "references": 282,
+      "colours": 241,
+      "visits": 823,
+      "max_normal_residual": 1.5318962094126115e-09,
+      "operator_relative_difference": 4.148936442861075e-16,
+      "check": {
+        "frozen_max": 5.4989342856970325e-08,
+        "irls_p50_p95_max": [
+          0.9881233929322786,
+          4.190922892509171,
+          6.188158268455032
+        ]
+      },
+      "groups": {
+        "SDSS": [
+          28.31179079286189,
+          32.50225512712883,
+          36.190459163217305,
+          41.355175976334905
+        ],
+        "NSC": [
+          7.615283515219504,
+          14.850445933712525,
+          18.779194454406454,
+          21.697885474119225
+        ]
+      }
+    },
+    {
+      "ticket": {
+        "graph": "5d48b2e46c2368c767e4c54c9d5341860788b8d92b97f30020ad516efdeef128",
+        "galaxy": "3432a66d7e052ace495e8cd57abeb089878c34aa689877694b2a3fdae3f42e82",
+        "sources": "71e158fa00fbcaf75433a918868f60f5e5642fa5820c30506881da77f7cf2c72",
+        "exposures": "a2c3bbaaeba1ac72bd637c53b3941ac4d8c0b6807bf328617033cd5f8adafefa",
+        "code": "9f974f412fb69df3a5a210a3bde1e7cebe8a0c757c8f9d5efdf966445a49590d",
+        "schur": "a81e09b5f0ae7d8aa9fa37f32e716a982f3fdc395cdaab4b76dea98f937b4620"
+      },
+      "sha": "e4e7774596767495d2e91a6931e8d86f3031db269a8b1ec1262138cb883707f8",
+      "component": 3,
+      "ng": 300,
+      "nsc": 294,
+      "mapped": 294,
+      "references": 6180,
+      "colours": 6006,
+      "visits": 49291,
+      "max_normal_residual": 1.946024016831939e-09,
+      "operator_relative_difference": 9.799817805155607e-16,
+      "check": {
+        "frozen_max": 4.0040184501322074e-08,
+        "irls_p50_p95_max": [
+          0.021621970031900542,
+          0.07740245824580326,
+          0.9081150845100155
+        ]
+      },
+      "groups": {
+        "SDSS": [
+          1.0676919974246082,
+          1.0992025322186456,
+          1.1211566410089069,
+          1.1336271857593143
+        ],
+        "NSC": [
+          0.6620511596890124,
+          1.0636242433974754,
+          8.315473728945358,
+          27.852395912762052
+        ]
+      }
+    },
+    {
+      "ticket": {
+        "graph": "d938d021885dcff562a825614a88f84ec5fd84ebd648c4bbfef7c5699df2e6cc",
+        "galaxy": "3432a66d7e052ace495e8cd57abeb089878c34aa689877694b2a3fdae3f42e82",
+        "sources": "29c6c3d91b8e70b1dca1e5b201b2667321c9dc97d12fabdb8834160ca3773711",
+        "exposures": "a2c3bbaaeba1ac72bd637c53b3941ac4d8c0b6807bf328617033cd5f8adafefa",
+        "code": "9f974f412fb69df3a5a210a3bde1e7cebe8a0c757c8f9d5efdf966445a49590d",
+        "schur": "a81e09b5f0ae7d8aa9fa37f32e716a982f3fdc395cdaab4b76dea98f937b4620"
+      },
+      "sha": "20e11efb74cccd12772af16014b85d10a62eb7dc17dcf146ec7715fdfedbbc13",
+      "component": 0,
+      "ng": 166106,
+      "nsc": 161740,
+      "mapped": 161734,
+      "references": 31646415,
+      "colours": 31472500,
+      "visits": 609329132,
+      "max_normal_residual": 1.9966553427210627e-09,
+      "operator_relative_difference": 6.633072026874982e-15,
+      "check": {},
+      "groups": {
+        "SDSS": [
+          1.578344737290992,
+          2.5954971002596103,
+          2.919227701918457,
+          4.04202723764619
+        ],
+        "NSC": [
+          2.436605318592094,
+          5.395725012051571,
+          26.05078662832087,
+          58.367840855042374
+        ]
+      }
+    }
+  ]
+}

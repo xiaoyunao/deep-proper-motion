@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.10
+
+Use the [current entry](docs/closure_method_v210.md) for sky and solution-mode selections. No changes to parent identities, finite PM, motion amendments or reference selection. Scan-intersecting registered positions comprise 739,718,236 rows, including 445,179,994 finite and 262,680,012 joint multi-epoch solutions. Keep the 66,890,870 NSC-only solutions outside SDSS in a separate sample.
+
+The [paired trial](reports/experiment_A_v2.10_chromatic_closure.md) coupled all four C0 reference components to the residual calibration. The empirical bias-field amplitude fell from 1.510 to 1.133 mas/yr. Retain C0. The transverse guard missed slightly and transfer varies across instruments and source classes. The 103,746 confirmation QSO are no longer an unseen test. See [figures](reports/v210_figure_facts.md) and [coefficients](reports/v210_band_tables.md).
+
 # 2026-12-13 · v2.9 adopted master
 
 The [unified scientific release](docs/chromatic_release_v29.md) supersedes the v2.8 query for current analyses. The [user task](docs/chromatic_calibration_20261212.md) reopened chromatic calibration on the actual C0 measurement and reference graph. The [paired decision](reports/experiment_A_v2.9_chromatic.md) retains C0. A measurable DCR response did not clear the prespecified PM improvement threshold and did not consistently transfer across source classes.

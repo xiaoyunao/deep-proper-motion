@@ -1,0 +1,51 @@
+{
+  "version": "2.10",
+  "parent": "3db197b42e1b03d832788e05073b26bbedacbf38c49abbb51f16006d5f411779",
+  "adoption": "C0",
+  "decision": "07d659f0179db6c6ddb8ae42a11a4e65e3fab1bc7eda48cfd1c57aa45663c4bf",
+  "reference": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "scope": "0127a3b7d19b45b0298d218a57b284d1bfef58815950b7d7c06ff264522bf861",
+  "statuses": "284b523b5e10ff458cc32f9e8dad129aa4c31642ffaf1cfcf2d9cc1c59642c09",
+  "dependencies": {
+    "response": "22b983649a4267c2d00ecbd7cf0eb5ef2ec7d7d8018e6d59a9b1412844f31f15",
+    "selection": "e8979f0b25ee995ce578332fa7b7f526c4396675b3287899565eac369b83f1d3",
+    "diagnostics": "80c5259d33a6bebdc0e26af53d5abfee7cc1a811510c7c0df994880bed89e176",
+    "paired": "8cebf4eac9a9971159c2d4865a3cb0c7bb360bdf5fd337f5c7dff5751347ce03",
+    "models": "0130174bcd151d9997817b92ecf16cbe4620b98793c1e4304b6be0b569cb2dbb",
+    "panels": "d40d60a3ac85afe72798fbcb2d6c48effaffc3636a99c3902e947ba5e9d303f4",
+    "confirmation": "bad5cba3ca2b81bb0fd6dfedaa657800671f52d36df99d81f17374b08408f6ab",
+    "pairs": "d5c7a265c845d8fd760cd14108fe879eacc4456c553ce7b2ed91541e81ce5970",
+    "qmaps": "f1fb061245a2c1d3496e0a2305b816bf86d5974d0840cde5eb9768da548820ff",
+    "gmaps": "998039ed2c09f807f36ce5bc00b07fa311e330c7c22b49e9ae2865976c2c0872",
+    "stars": "f13a92b109baa262f28bafae20c4d5b59fb33f709b66ae3060db21b46500f0b0",
+    "lineage": "f56524d4892c7a7f77aab203b78d426722ff61432379bdd0f14d646b4151e657",
+    "exclusions": "bb3f25937bff40cc6fc7356f230c7dc2ab947db810e4bb1e04cf6f1547bec163",
+    "early": "bd96354b27e007cfde98ae7083b3723b44028c2dd744a932c33111b7927487e7",
+    "fixed": "bc727b0408da2c67086d2b3c28923ef1cb640ffe485e123948736365f0b2b8f5",
+    "free": "4c19a4fe3e99612184cb57baf227c23520491f4d3cded8c6353a63b05436acfe",
+    "combined": "6cc08d52ad25b8c63e932d401ee5ffdc6fd27431a9ab73755e6d277013f7e4d0",
+    "galaxy": "3432a66d7e052ace495e8cd57abeb089878c34aa689877694b2a3fdae3f42e82"
+  },
+  "access": "deep_pm.closure_release_v210.open_master",
+  "code": "4d0367d72f706ad4f36092d3d1f3f36c5c6898eeb0757144a2393d4095ff166c",
+  "protocol": "445d335300cc5f50cc5a6ca5536c336e532cffae649d5ee1648e27c3d7e9badd",
+  "change_counts": {
+    "identity": 0,
+    "pm": 0,
+    "adopted_coefficients": 0,
+    "amendments": 0
+  },
+  "readback": {
+    "rows": 902921192,
+    "unique": 902921192,
+    "finite": 518647598,
+    "inside": 739718236,
+    "joint": 270734238,
+    "violations": 0,
+    "tested": 103746,
+    "amended_probe": [
+      12,
+      0
+    ]
+  }
+}

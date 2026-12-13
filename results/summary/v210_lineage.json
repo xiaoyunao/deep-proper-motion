@@ -1,0 +1,50 @@
+{
+  "scope": "0127a3b7d19b45b0298d218a57b284d1bfef58815950b7d7c06ff264522bf861",
+  "rows": [
+    {
+      "zone": 3,
+      "mode": "nsc_only",
+      "n": 18838,
+      "early_type": 18376.0,
+      "phot_only": 3011.0,
+      "crowded": 8.0,
+      "early": 0.0
+    },
+    {
+      "zone": 1,
+      "mode": "nsc_only",
+      "n": 3,
+      "early_type": 2.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "early": 0.0
+    },
+    {
+      "zone": 3,
+      "mode": "joint_two_epoch",
+      "n": 5,
+      "early_type": 5.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "early": 5.0
+    },
+    {
+      "zone": 3,
+      "mode": "joint_multi_epoch",
+      "n": 43591,
+      "early_type": 43591.0,
+      "phot_only": 585.0,
+      "crowded": 17.0,
+      "early": 43591.0
+    },
+    {
+      "zone": 1,
+      "mode": "joint_multi_epoch",
+      "n": 2,
+      "early_type": 2.0,
+      "phot_only": 0.0,
+      "crowded": 0.0,
+      "early": 2.0
+    }
+  ]
+}

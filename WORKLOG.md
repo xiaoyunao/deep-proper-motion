@@ -1,3 +1,10 @@
+# 2026-12-13 · v2.10 closure and delivery
+
+- Completed four-component response, locked development selection, 103,746 fresh QSO, paired inference, signed master access and all-modes SDSS geometry. Sources in src/deep_pm/closure_*_v210.py, scripts/v210-*.py, tests/test_closure_v210.py. Retain C0. Trial bias field 1.50969 → 1.13314 mas/yr, transverse protection missed.
+- 63098396 stopped on duplicate boundary claims. 63098465 joined the actual owner before diagnostics. 63098530 validated all 902,921,192 reads and 518,647,598 finite solutions. 63098528 exposed sparse 1/64 holdouts. 63098658 read complete holdouts for the same two native windows only.
+- v210-collect.py allowlist, v210-account.py --terminal and v210-facts.py verified 16 terminal parent jobs including three failures, 1.203333 new billed hours, 20 public dependency hashes and 15 PNG/PDF pairs. Conditional budget untouched. py_compile and pytest tests/test_chromatic_v29.py tests/test_closure_v210.py passed (15).
+- Updated README, task, context, AGENTS, PLAN, method, [report](reports/experiment_A_v2.10_chromatic_closure.md), response and figure tables. Preserve parent graph, signatures, trial support, all negative results. Future work needs independent star transfer evidence. No paper edits.
+
 # 2026-12-13 · v2.10 pre-registration and inputs
 
 - Verified bfb92a0 and the v2.9 live ledger. Locked docs/chromatic_protocol_v210.md before collecting visits. No change to the historical decision or adopted HPM relations.

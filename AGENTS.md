@@ -1,3 +1,7 @@
+## 2026-12-13 · v2.11 current
+
+Use the [single signed C0 master](docs/final_method_v211.md). Keep the [locked grz test](docs/protocol_v211.md) distinct from production. Do not tune on the disclosed confirmation sample. Xiao comparisons require main_sky, fitted_sdss and fitted_nsc, with joint_multi_epoch primary. Use original density resolution and recompute trends in doubled bins. See [figure facts](reports/v211_figure_facts.md).
+
 ## 2026-12-13 · v2.10 current
 
 Use [one signed catalogue](docs/closure_method_v210.md) with C0 and inherited motion amendments. Preserve the [v2.10 test](reports/experiment_A_v2.10_chromatic_closure.md), prior decision and dependencies. Use observed source r for main comparisons and spectral r for confirmation. Keep scan coverage separate from actual membership and fitted mode. Reference [figure definitions](reports/v210_figure_facts.md) for updated plots. Leave manuscript revisions to the author and ChatGPT.

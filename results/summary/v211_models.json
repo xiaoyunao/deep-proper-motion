@@ -1,0 +1,111 @@
+{
+  "files": {
+    "core": "7f159384e97beb44042d38025af0303e2a77a96cdf4f539692921758ec26275d",
+    "joint": "6d2d425ac620faca2b5a914a12855af81b358efc9e9757602560257a7a4ec7f5",
+    "band": "4275de6b87747dc8a5866cc0305e2c02a7a9b1da206dc5a1c4666db55a1a9f2d"
+  },
+  "reference": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "protocol": "ff605c06eb1bce6e50a185674a9703ab99a2903a0e401546b27d8241c63973a4",
+  "response": "f3bc9ca27b630967cf465f22d5c5d97f29abb04d2dd77b65a2d2498e0eeaabda",
+  "support": [
+    {
+      "kind": "90Prime/g",
+      "sources": 27547,
+      "groups": 3352,
+      "nights": 116,
+      "visits": 56961,
+      "z_std": 0.1238640846819831,
+      "fit": true
+    },
+    {
+      "kind": "90Prime/r",
+      "sources": 26831,
+      "groups": 3579,
+      "nights": 110,
+      "visits": 59653,
+      "z_std": 0.114374251968293,
+      "fit": true
+    },
+    {
+      "kind": "APO/r",
+      "sources": 126722,
+      "groups": 2874,
+      "nights": 514,
+      "visits": 430748,
+      "z_std": 0.11871894972204726,
+      "fit": true
+    },
+    {
+      "kind": "DECam/VR",
+      "sources": 6764,
+      "groups": 959,
+      "nights": 62,
+      "visits": 31152,
+      "z_std": 0.1594730761944016,
+      "fit": true
+    },
+    {
+      "kind": "DECam/Y",
+      "sources": 15201,
+      "groups": 2792,
+      "nights": 606,
+      "visits": 110239,
+      "z_std": 0.23296143415946363,
+      "fit": true
+    },
+    {
+      "kind": "DECam/g",
+      "sources": 95411,
+      "groups": 11284,
+      "nights": 955,
+      "visits": 639489,
+      "z_std": 0.2587095602605155,
+      "fit": true
+    },
+    {
+      "kind": "DECam/i",
+      "sources": 44189,
+      "groups": 7391,
+      "nights": 848,
+      "visits": 486815,
+      "z_std": 0.2483490642940816,
+      "fit": true
+    },
+    {
+      "kind": "DECam/r",
+      "sources": 95029,
+      "groups": 10632,
+      "nights": 982,
+      "visits": 649695,
+      "z_std": 0.2687103290992569,
+      "fit": true
+    },
+    {
+      "kind": "DECam/u",
+      "sources": 5983,
+      "groups": 733,
+      "nights": 153,
+      "visits": 36800,
+      "z_std": 0.14781019341471166,
+      "fit": true
+    },
+    {
+      "kind": "DECam/z",
+      "sources": 92029,
+      "groups": 11970,
+      "nights": 924,
+      "visits": 649089,
+      "z_std": 0.2977772186516889,
+      "fit": true
+    },
+    {
+      "kind": "Mosaic3/z",
+      "sources": 30536,
+      "groups": 6511,
+      "nights": 196,
+      "visits": 73071,
+      "z_std": 0.1237506338250346,
+      "fit": true
+    }
+  ]
+}

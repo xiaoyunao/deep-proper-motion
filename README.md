@@ -2,15 +2,15 @@
 
 Galaxy-referenced multi-epoch proper motions from SDSS and NSC DR2.
 
-The current **v2.10** research catalogue retains the C0 astrometry, all 258,785 adopted motion revisions and the v2.9 identities. This experimental product has 902,921,192 records and 518,647,598 finite proper motions. In the registered SDSS scan footprint, 262,680,012 sources have joint multi-epoch solutions. Coverage, fitted surveys, baseline and solution mode are separate fields.
+The current **v2.11** research catalogue retains the C0 astrometry, all 258,785 adopted motion revisions and the v2.9 identities. This experimental product has 902,921,192 records and 518,647,598 finite proper motions. In the registered SDSS scan footprint, 262,680,012 sources have joint multi-epoch solutions. Coverage, fitted surveys, baseline and solution mode are separate fields.
 
-For joint multi-epoch QSO in this footprint, paired radial P68 improves by 8.33%, 14.16% and 10.18% over Xiao2025 at r=21–22, 22–23 and 23–23.5. Across all modes in the last bin, P68 is 23.54% higher than Xiao2025. The new trial reduced the empirical QSO bias field but missed the prespecified transverse-response requirement. No additional chromatic corrections were deployed.
+For joint multi-epoch QSO in this footprint, paired radial P68 improves by 8.33%, 14.16% and 10.18% over Xiao2025 at r=21–22, 22–23 and 23–23.5. The joint two-epoch subset performs worse in all three bins. NSC-only solutions are excluded from that comparison. The new trial reduced the empirical QSO bias field but missed the prespecified transverse-response requirement. No additional chromatic corrections were deployed.
 
-[Science](reports/experiment_A_v2.10_chromatic_closure.md) · [Figures](reports/v210_figure_facts.md) · [Instrument responses](reports/v210_band_tables.md) · [Access and method](docs/closure_method_v210.md) · [Manifest](results/summary/v210_release.json) · [Previous decision](reports/experiment_A_v2.9_chromatic.md)
+[Science](reports/experiment_A_v2.11_final_chromatic.md) · [Figures](reports/v211_figure_facts.md) · [Instrument responses](reports/v211_terms.md) · [Access and method](docs/final_method_v211.md) · [Manifest](results/summary/v211_release.json) · [Previous decision](reports/experiment_A_v2.10_chromatic_closure.md)
 
 **Paper preparation:** [assistant-authored manuscript draft](paper/manuscript.md) · [evidence and figure record](paper/README.md) · [references](paper/references.bib).
 
-The draft predates v2.9. The paper author retains responsibility for manuscript revisions. See the [completed task](docs/current_task.md) and [registered protocol](docs/chromatic_protocol_v210.md).
+The draft predates v2.9. The paper author retains responsibility for manuscript revisions. See the [completed task](docs/current_task.md) and [registered protocol](docs/protocol_v211.md).
 
 Code, approved aggregates, documentation and figures are public here. Per-source, per-detection and private validation inputs remain on the project computing system.
 

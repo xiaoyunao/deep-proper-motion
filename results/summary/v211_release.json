@@ -1,0 +1,48 @@
+{
+  "version": "2.11",
+  "parent": "14d940938f81b888717b01169e55dcce7c27d3e7ebf2cd12bb314c538ff1e094",
+  "reference": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "scope": "0127a3b7d19b45b0298d218a57b284d1bfef58815950b7d7c06ff264522bf861",
+  "adoption": "C0",
+  "dependencies": {
+    "decision": "afa291a406ca5f4f7a69d3a1ae1bf93ef40b0df3d19e47d5e58a3150156ddc40",
+    "endpoint": "ee28d28494853c72fb501dc0ffcf8ab4769dc158644713e82b955d72c2679e83",
+    "paired": "66ebad27d7c7c93edaa91e81b3cf4e6b60167aea1854e024baace0e61257df96",
+    "response": "f3bc9ca27b630967cf465f22d5c5d97f29abb04d2dd77b65a2d2498e0eeaabda",
+    "models": "f5651a6c61647c73294cc822edf6ed4b3ad18abfa51e728817e5abe61a681e80",
+    "selection": "f5f4b542e6e6bbac1d0accf8de39aea9ebaf96933af08347d52c325cb92d329d",
+    "core": "7f159384e97beb44042d38025af0303e2a77a96cdf4f539692921758ec26275d",
+    "band": "4275de6b87747dc8a5866cc0305e2c02a7a9b1da206dc5a1c4666db55a1a9f2d",
+    "joint": "6d2d425ac620faca2b5a914a12855af81b358efc9e9757602560257a7a4ec7f5",
+    "confirmation": "c5448552780822b3a6011b30e048ed7c7676af8c07a761ac572dd26305adb5e1",
+    "external": "0ec2c175d13ede3797f82b752aa2df5c7ba11deca3896107c32d79c4c3197f47",
+    "external_inputs": "f6067bea674dc7b7511d3533ed698a0ea1e8d580aae3f7c4b2822e81a2b69237",
+    "pairs": "77c4fe66fa3488ba1bc6d41134a882326d5be98db3836fe647d6d585d34ed590",
+    "sky": "f1cf992ad1b6ce0179aea21fa8ef60cfd223224871abe84d590f72756b397d23"
+  },
+  "support": "38352a568027d039259a824b422b68267094edf8737353d680350a2f8fb5fdca",
+  "access": "deep_pm.final_release_v211.open_master",
+  "code": "2244f15fa0232ee3b4f89173e9c34f444f80f1f0cb20c68d2628d0fe9773312d",
+  "protocol": "ff605c06eb1bce6e50a185674a9703ab99a2903a0e401546b27d8241c63973a4",
+  "change_counts": {
+    "identity": 0,
+    "pm": 0,
+    "adopted_coefficients": 0,
+    "amendments": 0
+  },
+  "verified_unchanged_owner_shards": 33,
+  "readback": {
+    "rows": 902921192,
+    "finite": 518647598,
+    "inside": 739718236,
+    "joint": 270734238,
+    "violations": 0,
+    "unique_by_unchanged_hash": 902921192,
+    "tested": 145281,
+    "tested_inside": 145096,
+    "amended_probe": [
+      12,
+      0
+    ]
+  }
+}

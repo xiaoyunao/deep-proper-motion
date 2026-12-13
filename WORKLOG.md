@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.11 signed readout
+
+- From 46d5318, ran final_pairs, panels, release, budget, support and overlap modules under Slurm. Rehashed 33 signed projections. All 902,921,192 owners retained, 518,647,598 finite, 270,734,238 main joint. Other-night motion of the comparison position explains the transverse miss. C0 retained.
+- v211-collect.py, v211-account.py --terminal, v211-facts.py, final_figures_v211. Verified strict joint controls and external input composition, freshly aggregated doubled bins and both native axes. Preserved 16 PDF/PNG sets plus previous unchanged maps. Removed only a verified staging copy and ten empty terminal spill directories.
+- Final py_compile and 19 targeted pytest checks passed. Verified 25 aggregate hashes, plot pairs and report links. Ten parent jobs, 0.493889 new billed hours. Updated release access, science report, term/figure tables and project entry points. See PLAN.md for remaining transfer and time-support limitations. No manuscript edits.
+
 # 2026-12-13 · v2.11 coupled test
 
 - Verified 145121a and the previous ledger. Locked docs/protocol_v211.md. Slurm 63101390, 63101415, 63101527, 63101535 ran final_sample/model/external/trial_v211 with cached graph responses and original physical members.

@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.11 completed
+
+- One [adopted master](docs/final_method_v211.md), unchanged C0, 258,785 amended tracks preserved. All ten jobs closed. Regular 13.915796/24 h, conditional 0/24 h.
+- [Empirical decision](reports/experiment_A_v2.11_final_chromatic.md) and [figures](reports/v211_figure_facts.md). Retain the new coupled result as a diagnostic. No additional calibration searches or manuscript edits.
+- Any future adoption study needs an external positional origin independent of other-night changes and new physical groups. Do not tune the disclosed test. Unverified early r epochs and weak double-epoch precision remain selection limits.
+
 # 2026-12-13 · v2.11
 
 - [Task](docs/final_chromatic_v211.md) · [prospective protocol](docs/protocol_v211.md). Preserve historical results and a single master. Extra APO DCR stays zero.

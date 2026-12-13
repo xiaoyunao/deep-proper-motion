@@ -1,3 +1,9 @@
+# v2.11 · completed 2026-12-13
+
+[Task](final_chromatic_v211.md) · [Protocol](protocol_v211.md) · [Access](final_method_v211.md) · [Result](../reports/experiment_A_v2.11_final_chromatic.md) · [Scientific figures](../reports/v211_figure_facts.md)
+
+C0 retained. No production recalibration. Older task entries are historical.
+
 # v2.10 · 2026-12-13
 
 [Task](codex_chromatic_closure_and_figures_20261213.md) · [Locked protocol](chromatic_protocol_v210.md) · [Method and master](closure_method_v210.md) · [Report](../reports/experiment_A_v2.10_chromatic_closure.md) · [Band tables](../reports/v210_band_tables.md) · [Figures](../reports/v210_figure_facts.md) · [Receipts](../results/summary/v210_release.json)

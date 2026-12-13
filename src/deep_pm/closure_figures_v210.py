@@ -12,8 +12,8 @@ def read(k):
     p=S/('v210_'+k+'.json')
     return read_summary(p if p.exists() else p.with_suffix('.json.gz'))
 
-def stars():
-    for name,axes in read('stars').items():
+def stars(sets=None):
+    for name,axes in (sets or read('stars')).items():
         fig=plt.figure(figsize=(7.25,4.3))
         gs=fig.add_gridspec(2,3,height_ratios=(1,.225),width_ratios=(1,1,.04),
                left=.09,right=.92,bottom=.13,top=.935,wspace=.152,hspace=.065)
@@ -49,8 +49,8 @@ def stars():
         fig.colorbar(im,cax=fig.add_subplot(gs[:,2]),label='Stars per bin',extend='max')
         save(fig,OUT,'hlc' if name=='HLC' else 'gps1_plus')
 
-def fig3():
-    data=read_summary(S/'v28_held_residual_density.json')
+def fig3(data=None):
+    data=data or read_summary(S/'v28_held_residual_density.json')
     xe,ye=map(np.array,(data['magnitude_edges'],data['residual_edges']))
     fig,axes=plt.subplots(1,4,figsize=(7.2,2.03),sharey=True,sharex=True,layout='constrained')
     norm=LogNorm(1,max(np.max(x['hist']) for x in data['rows']))
@@ -58,7 +58,8 @@ def fig3():
         n=np.array(r['hist']).T
         assert n.sum()==r['plotted']
         im=ax.pcolormesh(xe,ye,np.ma.masked_equal(n,0),norm=norm,cmap='Spectral_r',rasterized=True)
-        mid=(xe[:-1]+xe[1:])/2
+        edges=xe[::(len(xe)-1)//len(r['trend'])]
+        mid=(edges[:-1]+edges[1:])/2
         band=np.array([s['quantiles'] or [np.nan]*3 for s in r['trend']])
         ax.axhline(0,color='.3',lw=.5,ls='--')
         for a in [0,1,2]:ax.plot(mid,band[:,a],color='black',lw=1.2 if a==1 else .7,ls='-' if a==1 else ':')
@@ -120,10 +121,10 @@ def sky_maps():
     save(fig,OUT,'pair_improvement')
 
 
-def native():
+def native(rows=None,axis=1):
     from matplotlib.collections import LineCollection
     from matplotlib.ticker import MaxNLocator
-    rows=read('native')['local']
+    rows=rows or read('native')['local']
     for idx in range(len(rows)//3):
         section=rows[idx*3:idx*3+3]
         fig,axes=plt.subplots(3,3,figsize=(7.25,6.85),sharex=True,sharey=True,layout='constrained')
@@ -137,7 +138,7 @@ def native():
                     edges=np.concatenate((border,border[:,:1]),axis=1)
                     ax.add_collection(LineCollection(edges,colors='.55',linewidths=.4,zorder=1))
                 if len(bins):
-                    im=ax.scatter(a+(bins[:,0]+.5)/16,d+(bins[:,1]+.5)/16,c=bins[:,col],
+                    im=ax.scatter(a+(bins[:,0]+.5)/16,d+(bins[:,1]+.5)/16,c=bins[:,col+axis-1],
                           s=14,lw=0,cmap='jet',vmin=-100,vmax=100,rasterized=True,zorder=2)
                 ax.set(xlim=(a+1,a-1),ylim=(d-1,d+1))
                 ax.set_box_aspect(1)
@@ -148,13 +149,14 @@ def native():
                 if not j:ax.set_ylabel(name+'   Dec (deg)')
             print(g['kind'],a,d,g['mjd_tt'],g['n'],len(bins),len(border))
         fig.colorbar(im,ax=axes.flatten().tolist(),orientation='horizontal',pad=.018,shrink=.62,aspect=40,
-                     label='North residual relative to other nights (mas)',extend='both')
-        save(fig,OUT,'native_'+str(idx+1))
+                     label=['East','North'][axis]+' residual relative to other nights (mas)',extend='both')
+        save(fig,OUT,'native_'+str(idx+1)+('' if axis else '_east'))
 
-def evidence():
-    panels=read('panels')
-    table=read('diagnostics')['partial']
-    sel=['APO/r','DECam/u','DECam/g','DECam/r']
+def evidence(panels=None,table=None,sel=None):
+    panels=panels or read('panels')
+    table=table or read('diagnostics')['partial']
+    raw_colours=sel is not None
+    sel=sel or ['APO/r','DECam/u','DECam/g','DECam/r']
     pairs=[('#99412c','C0'),('#145c93','Trial')]
     fig,axes=plt.subplots(2,4,figsize=(7.35,3.95),sharex=True,sharey=True,layout='constrained')
     for j,k in enumerate(sel):
@@ -169,7 +171,9 @@ def evidence():
             ax.set_yticks([19,20,21,22,23])
             if not j:ax.set_ylabel(pairs[i][1]+r'   $r$ (mag)')
             if not i:ax.set_title(k)
-            if i:ax.set_xlabel(r'$\widehat{(r-i)}-0.3$' if not j else r'$\widehat{(g-i)}-0.7$')
+            if i:
+                if raw_colours:ax.set_xlabel(r'$(r-i)-0.3$' if not j else r'$(g-i)-0.7$')
+                else:ax.set_xlabel(r'$\widehat{(r-i)}-0.3$' if not j else r'$\widehat{(g-i)}-0.7$')
     fig.colorbar(im,ax=axes.ravel().tolist(),orientation='horizontal',shrink=.58,aspect=40,pad=.02,
                  label='Median zenith residual (mas)',extend='both')
     save(fig,OUT,'colour_magnitude')
@@ -219,8 +223,8 @@ def evidence():
     save(fig,OUT,'paired_change')
 
 
-def paired_sky():
-    h=read('panels')['paired'][0]
+def paired_sky(h=None):
+    h=h or read('panels')['paired'][0]
     z=np.array(h['rows'])
     z=z[z[:,11:15].max(axis=1)<=2]
     a,d=hp.pix2ang(64,z[:,0].astype(int),lonlat=True)

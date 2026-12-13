@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.11 科学状态
+
+[当前 C0 入口](docs/final_method_v211.md) · [本轮科学报告](reports/experiment_A_v2.11_final_chromatic.md) · [采用与贡献](reports/v211_terms.md) · [统计](reports/v211_science_tables.md) · [论文图](reports/v211_figure_facts.md)
+
+145121a 的主表物理身份、参考解与自行不变。独立联合 QSO 证实 DECam g/r/z 令偏差场下降约 21%，但跨夜正交斜率增量超过事前容差，未部署。二维星等和颜色项无足够额外收益。正式主区联合多历元三暗档相对 Xiao2025 改善 8.33%、14.16%、10.18%。双历元均较差。NSC-only 单列。GPS1+ 条件斜率随输入组成、时基和误差显著变化，未做自行尺度校正。
+
 # 2026-12-13 · v2.10
 
 Use the [current entry](docs/closure_method_v210.md) for sky and solution-mode selections. No changes to parent identities, finite PM, motion amendments or reference selection. Scan-intersecting registered positions comprise 739,718,236 rows, including 445,179,994 finite and 262,680,012 joint multi-epoch solutions. Keep the 66,890,870 NSC-only solutions outside SDSS in a separate sample.

@@ -158,7 +158,7 @@ def stellar_recovery(data,output):
     return [stem]
 
 
-def variance_panels(rows,output,*,include_sdss=False):
+def variance_panels(rows,output,*,include_sdss=False,width=.5):
     modes=[("joint_multi_epoch","Joint multi-epoch"),("joint_two_epoch","Joint two-epoch"),("nsc_only","NSC only")]
     if include_sdss:
         modes.append(("sdss_only","SDSS only"))
@@ -173,7 +173,7 @@ def variance_panels(rows,output,*,include_sdss=False):
             ax=axs[i,j]
             for tag,label,color in [("sdss","SDSS","#a54131"),("nsc","NSC","#214b79"),
                                     ("floor","Position floor","#167b61"),("shared_reference","Reference","#8347a0")]:
-                ax.plot([r["lower_r"]+.25 for r in table],[r[f"{tag}_{i+1}"] for r in table],
+                ax.plot([r["lower_r"]+min(width,23.5-r["lower_r"])/2 for r in table],[r[f"{tag}_{i+1}"] for r in table],
                         "o-",ms=2.4,linewidth=.75,label=label,color=color)
             if i==0:
                 ax.set_title(title,fontsize=9)

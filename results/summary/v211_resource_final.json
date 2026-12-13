@@ -1,0 +1,95 @@
+{
+  "historical_billed_hours": 59.15548177083333,
+  "historical_parent_allocations": 313,
+  "regular_stage_cap": 24,
+  "conditional_cap": 24,
+  "conditional_used": 0,
+  "new_hours": 0.4938888888888889,
+  "regular_remaining": 10.084203559027777,
+  "stage_hours": 13.915796440972223,
+  "cumulative_hours": 59.64937065972222,
+  "queued_or_running_remaining_upper": 0.0,
+  "allocations": [
+    {
+      "job": "63101390",
+      "work": "reserve",
+      "state": "COMPLETED",
+      "seconds": 411,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.11416666666666667
+    },
+    {
+      "job": "63101415",
+      "work": "models",
+      "state": "COMPLETED",
+      "seconds": 231,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.06416666666666666
+    },
+    {
+      "job": "63101527",
+      "work": "external",
+      "state": "COMPLETED",
+      "seconds": 82,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.02277777777777778
+    },
+    {
+      "job": "63101535",
+      "work": "trial",
+      "state": "COMPLETED",
+      "seconds": 169,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04694444444444444
+    },
+    {
+      "job": "63101649",
+      "work": "panels",
+      "state": "COMPLETED",
+      "seconds": 533,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.14805555555555555
+    },
+    {
+      "job": "63101707",
+      "work": "pairs",
+      "state": "COMPLETED",
+      "seconds": 92,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.025555555555555557
+    },
+    {
+      "job": "63101739",
+      "work": "release",
+      "state": "COMPLETED",
+      "seconds": 69,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.019166666666666665
+    },
+    {
+      "job": "63101754",
+      "work": "budget",
+      "state": "COMPLETED",
+      "seconds": 79,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.021944444444444444
+    },
+    {
+      "job": "63101800",
+      "work": "support",
+      "state": "COMPLETED",
+      "seconds": 59,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.01638888888888889
+    },
+    {
+      "job": "63101872",
+      "work": "overlap",
+      "state": "COMPLETED",
+      "seconds": 53,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.014722222222222222
+    }
+  ],
+  "method": "Unique parent allocations, elapsed seconds \u00d7 Slurm AllocTRES billing / (256 \u00d7 3600). Conditional allowance excluded from regular spending."
+}

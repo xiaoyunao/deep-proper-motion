@@ -1,3 +1,7 @@
+## v2.12 production in progress
+
+[Validation](results/summary/v212_validation.json) supports the locked J model. Keep 7ba537d as accessible parent and 40bfeec as prospective protocol. [Bounded resources](docs/production_v212.md). Recompute the four reference components and 48 aligned draws once. Next check retained source partitions, merge the 258,785 HPM amendments on their actual members, require exact identities and covariance closure, then sign the one state overlay and read out validation and figures.
+
 # v2.12 · 2026-12-13
 
 Follow [task](docs/proper_motion_v212_calibration.md) and [locked protocol](docs/protocol_v212.md). Confirm J once on the registered unused origins, then update the connected reference and synchronized realizations, actual retained members and amendment set if supported. Verify one release by physical identity, covariance, same-source readout and footprint. No manuscript edits. Keep ordinary delivery reserve and charge production only after confirmation.

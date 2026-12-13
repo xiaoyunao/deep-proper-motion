@@ -1,3 +1,8 @@
+# 2026-12-13 · v2.12 adopted J, production in progress
+
+- 63104151 finished 960 origins and 146,319 unseen identities. 63104376/63104499 cross-class and within-band tests; 63104346 fresh paired PM and cross-night validation. 0.3975 regular CPU node-hours including failed replay. Lock SHA starts 7aaa4eaf. Pooled field 1.3294→1.0155, zenith 15.45→1.49. 22–23 north sign reversal, weak z response and 12 independent supported time/group cases remain limitations.
+- Started 63104546 and six dependent draw jobs, then reference assembly. 63104582 used unsupported DuckDB relation API; switched to connection.execute, smoke-tested, resumed 63104598. scripts/v212-collect.py decision and v212-account.py audited. 23 targeted tests passed, including common draw cancellation. Do not sign a new master until closure succeeds.
+
 # 2026-12-13 · v2.12 prospective calibration
 
 - Verified 7ba537d. Added unified_sample/model/develop/validate_v212 and opt-in design callbacks. Original signed branch preserved. Slurm 63104151 for 960 unused origins. Historical replay 63104237 failed the 4-value check with a different row selection. Restored exact signed ordering, redshifts and independent-night support. 63104280 recovered all four values, closure 2.1e-13 mas. Free-motion test on 46,906 core visits.

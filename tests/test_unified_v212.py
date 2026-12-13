@@ -30,3 +30,24 @@ def test_irregular_free_motion_held_prediction():
     np.testing.assert_allclose(d,0,atol=1e-9)
     np.testing.assert_allclose(e,0,atol=1e-9)
     np.testing.assert_allclose(n,0,atol=1e-9)
+
+def test_new_fit_matches_original_state_and_draws():
+    from deep_pm.unified_fit_v212 import fit
+    from deep_pm.production_targets_v27 import fit_row
+    rng=np.random.default_rng(88)
+    x=rng.normal(size=(5,2))*23.
+    t=np.array([2002.,2016.,2016.5,2017.,2019.])
+    j=np.broadcast_to(np.eye(2),(5,2,2))
+    c=j*3400.
+    g=np.arange(5)
+    group=np.array(list('abcde'))
+    d=rng.normal(size=(5,48,2))
+    survey=np.array(['SDSS']+['NSC']*4)
+    center=(42.,23.)
+    a=fit(x,t,c,j,g==0,group,center,d,d*0,np.zeros_like(j))
+    b=fit_row(g,(survey,g*0,g,x,t,c,j*900,t,t,group),[(center,None,None,d,None,'mock')])
+    np.testing.assert_allclose(a[:4],[b[k] for k in ['ra_deg','dec_deg','pm_e','pm_n']])
+    np.testing.assert_allclose(a[4],b['cov4'],atol=1.e-9)
+    extra=fit(x,t,c,j,g==0,group,center,d,-d,np.ones_like(j))
+    np.testing.assert_allclose(extra[8]+extra[10]+extra[11],0.,atol=1.e-10)
+    np.testing.assert_allclose(extra[9],0.,atol=1.e-10)

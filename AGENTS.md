@@ -1,3 +1,7 @@
+## 2026-12-13 · v2.13 experiment only
+
+[实验报告](reports/experiment_A_v2.13_stellar_calibration.md) · [方法](docs/method_v213.md) · [参数和结果](reports/v213_science_tables.md)。[v2.12 J](docs/method_v212.md) 继续作为唯一签发目录。v2.13 是 137 块局部固定成员实验，不是可查询的新星表。保留三架对照和逐带支持，禁止把本次已读出的验证源当作新确认样本。新原生色项可覆盖真实缺色源，但不能在暗星外部零点或覆盖证据不足时批量替换 J。仅在作者另行决定后考虑更新；不改论文。
+
 ## 2026-12-13 · v2.12 active
 
 Use the [single signed J master](docs/method_v212.md), [release](results/summary/v212_release.json), [report](reports/experiment_A_v2.12_unified_calibration.md) and [figures](reports/v212_figure_facts.md). These supersede all historical current-entry instructions below. Preserve C0 and existing membership, calibration and motion files as dependencies. No fitting on the disclosed confirmation sample. Extra APO r DCR stays zero. Keep original and updated geometry distinct. Use actual dual-survey, common-area, joint multi-epoch fits for the primary Xiao comparison. Never treat a finite short-arc motion as evidence of reliability or a conditional external slope as a PM scale. Leave paper text to the author and ChatGPT.

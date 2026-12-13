@@ -1,3 +1,7 @@
+## 2026-12-13 · v2.13 · 亮星方向收益与暗端转移
+
+[实验报告](reports/experiment_A_v2.13_stellar_calibration.md) · [方法](docs/method_v213.md) · [参数和结果](reports/v213_science_tables.md)。[v2.12 J](docs/method_v212.md) 继续作为唯一签发目录。v2.13 是 137 块局部固定成员实验，不是可查询的新星表。保留三架对照和逐带支持，禁止把本次已读出的验证源当作新确认样本。新原生色项可覆盖真实缺色源，但不能在暗星外部零点或覆盖证据不足时批量替换 J。仅在作者另行决定后考虑更新；不改论文。
+
 # 2026-12-13 · v2.12 正式重拟合
 
 [正式入口](docs/method_v212.md) · [科学报告](reports/experiment_A_v2.12_unified_calibration.md) · [采用系数](reports/v212_terms.md) · [生产数值](reports/v212_science_tables.md) · [图件](reports/v212_figure_facts.md) · [回执](results/summary/v212_release.json)

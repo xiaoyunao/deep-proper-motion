@@ -1,0 +1,31 @@
+{
+  "files": {
+    "stellar_motion.pdf": "e62aa7aa9391ff0222a8ae9235b2d127698d7e2f75150d2a59c45e028bc4306d",
+    "stellar_motion.png": "0b9ef59ac281b93251722df209a2edcfd96dc4a0c33a577783a78df4916b181a",
+    "native_position.png": "8a59e66ec2bf50328b4decfa112e98be2d76dff66e0ea4f2a4b5dbf318e285ae",
+    "native_position.pdf": "c1852c62b146ab8c18dea517f0e86db1e8dd4246b264c478c42381baf96b0ffd",
+    "frame_transfer.png": "0b7910e82d91a3bb8948828c60366993944ea5a9b742c142d32e92287eeca03b",
+    "frame_transfer.pdf": "f5cf2085ad729291f015b47fb73b8c21836d24ea21a6c6e723674f701f3b8c76"
+  },
+  "input": {
+    "position": "7ddda71013eb74be27360b31c37df88fa63f323de2a7880664f0624fea47601e",
+    "figure": "f61f9d782ba5f827603cff84fc888fcf42569c7382e54511bd00c9d202098300",
+    "model": "90959a5250f513c01e87742f15363e3e9e965f1a0009c9e8502b05bb2c3800da",
+    "control": "909c7c3fbadd87016f7c05701b33bc02986470eec67f0c62eb7907f6cf55f716"
+  },
+  "order": [
+    "C0",
+    "J",
+    "G",
+    "A",
+    "H"
+  ],
+  "n": {
+    "test": 22212,
+    "QSO": 12147,
+    "HLC": 616,
+    "GPS1+": 8476
+  },
+  "pixel": "80x120, g-r [-.5,2], residual [-24,24] mas/yr",
+  "trends": "minimum 15, 11 linear bins in r and g-r, 9 conditional quantile bins for visits"
+}

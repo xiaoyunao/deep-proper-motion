@@ -1,3 +1,7 @@
+## 2026-12-13 · v2.13 · 局部结论
+
+[实验报告](reports/experiment_A_v2.13_stellar_calibration.md) · [方法](docs/method_v213.md) · [参数和结果](reports/v213_science_tables.md)。[v2.12 J](docs/method_v212.md) 继续作为唯一签发目录。v2.13 是 137 块局部固定成员实验，不是可查询的新星表。保留三架对照和逐带支持，禁止把本次已读出的验证源当作新确认样本。新原生色项可覆盖真实缺色源，但不能在暗星外部零点或覆盖证据不足时批量替换 J。仅在作者另行决定后考虑更新；不改论文。
+
 # v2.12 · complete
 
 One adopted J catalogue, 33 exact membership checks, variance closure and full entry readback. [Report](reports/experiment_A_v2.12_unified_calibration.md) · [delivery and hashes](results/summary/v212_changes.json) · [accounting](results/summary/v212_resource_final.json). No pending production, re-selection or paper-writing task. Future science uses must consider short arcs, spatial support, weak z and independent instrument transfer, and limited faint stellar truth. The v2.12 validation sample has been disclosed. Preserve historical stages below for audit only.

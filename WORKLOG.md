@@ -1,3 +1,13 @@
+# 2026-12-13 · v2.13 局部验证
+
+- 63111627 重复读取早端测光耗时过高，停止并改用签发色支持。63111937 完成 4,264 个完整修订身份的测光核查和 43,451 个目标的固定架归因。13 个父作业总计 0.673889 CPU 节点小时，无预留。
+- py_compile、pytest（v2.12/v2.13 共 14 项）、v213-tables、stellar_figures_v213、v213-account --terminal。检查 PNG、配对统计与权限。结论见[报告](reports/experiment_A_v2.13_stellar_calibration.md)。保留 J，不做全域派发。
+- 63111428 重拟合 137 个比较分片，63111493 在固定成员下回读 C0/J/G/A/H。70,347 个有 J 值的对象最大归一化差 1.74e-8。未改身份、生产目录或论文。
+- 63111163 写出匹配静态项后，原生归档的通配读取超时。改为只开入选块的运动修订文件。保留已完成的静态表。
+- 63110962 锁定颜色模型。63111061 启动缺少 Path，修正后 63111122 十步试解仍有约 40 mas 末步变化，撤回待运行的 63111239；63111262 强连接组固定常数，允许 65 步，三路 19 个子图末步均 <0.015 mas。
+- 从 80abbf5 恢复，核对 J 凭据 83bcffaa、账本和只读依赖。按 docs/protocol_v213.md 预选 137 块。Slurm 63110558、63110741、63110843 完成 inventory/data/phot。先重接实际 active 图、J owners 与 DR3 协方差，再按身份抽取，避免沿用稀薄旧训练缓存。
+- py_compile 通过。终验前固定条件和保护项。
+
 # 2026-12-13 · v2.12 J delivered
 
 - 63108801 verified all buckets and variance support. 63108980 confirmed the fixed QSO field with production PM (1.3294 → 1.0180). 63108983 compared identical held galaxies. DuckDB's matched predicate in a SEMI join selected a nested loop. Stopped 63108981, demonstrated hash semijoin equality, prefiltered the stellar keys and completed 63109027 in 70 s. No model, membership or position matching changes.

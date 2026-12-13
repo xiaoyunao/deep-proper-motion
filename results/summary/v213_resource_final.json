@@ -1,0 +1,120 @@
+{
+  "historical_billed_hours": 73.8896484375,
+  "historical_parent_allocations": 368,
+  "regular_stage_cap": 24,
+  "conditional_cap": 24,
+  "prior_conditional_used": 13.699166666666667,
+  "conditional_used": 0.0,
+  "new_hours": 0.6738888888888889,
+  "regular_remaining": 8.869203559027776,
+  "stage_hours": 15.130796440972224,
+  "cumulative_hours": 74.56353732638888,
+  "queued_or_running_remaining_upper": 0.0,
+  "allocations": [
+    {
+      "job": "63110558",
+      "work": "inventory",
+      "state": "COMPLETED",
+      "seconds": 26,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.007222222222222222
+    },
+    {
+      "job": "63110741",
+      "work": "intake",
+      "state": "COMPLETED",
+      "seconds": 125,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.034722222222222224
+    },
+    {
+      "job": "63110843",
+      "work": "photo",
+      "state": "COMPLETED",
+      "seconds": 164,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04555555555555556
+    },
+    {
+      "job": "63110962",
+      "work": "train",
+      "state": "COMPLETED",
+      "seconds": 143,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.03972222222222222
+    },
+    {
+      "job": "63111061",
+      "work": "frame",
+      "state": "FAILED",
+      "seconds": 23,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.006388888888888889
+    },
+    {
+      "job": "63111122",
+      "work": "frame2",
+      "state": "COMPLETED",
+      "seconds": 148,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04111111111111111
+    },
+    {
+      "job": "63111163",
+      "work": "static",
+      "state": "TIMEOUT",
+      "seconds": 841,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.2336111111111111
+    },
+    {
+      "job": "63111239",
+      "work": "paired",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63111262",
+      "work": "refine",
+      "state": "COMPLETED",
+      "seconds": 252,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.07
+    },
+    {
+      "job": "63111428",
+      "work": "compare",
+      "state": "COMPLETED",
+      "seconds": 72,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.02
+    },
+    {
+      "job": "63111493",
+      "work": "score",
+      "state": "COMPLETED",
+      "seconds": 40,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.011111111111111112
+    },
+    {
+      "job": "63111627",
+      "work": "control",
+      "state": "CANCELLED",
+      "seconds": 529,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.14694444444444443
+    },
+    {
+      "job": "63111937",
+      "work": "bounded",
+      "state": "COMPLETED",
+      "seconds": 63,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.0175
+    }
+  ],
+  "method": "Unique parent allocations, elapsed seconds \u00d7 Slurm AllocTRES billing / (256 \u00d7 3600). Conditional allowance excluded from regular spending."
+}

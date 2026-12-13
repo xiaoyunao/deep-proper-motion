@@ -1,0 +1,49 @@
+{
+  "n": 4264,
+  "any_member": 4270,
+  "members": 200370,
+  "missingSD": 213,
+  "speed": [
+    60.13213530975475,
+    82.18623076252665,
+    150.83377660600107
+  ],
+  "bands": {
+    "DECam/VR": {
+      "n": 542,
+      "in_domain": 226
+    },
+    "DECam/Y": {
+      "n": 1488,
+      "in_domain": 1307
+    },
+    "DECam/g": {
+      "n": 4106,
+      "in_domain": 3110
+    },
+    "DECam/i": {
+      "n": 2544,
+      "in_domain": 1807
+    },
+    "DECam/r": {
+      "n": 4114,
+      "in_domain": 1934
+    },
+    "DECam/u": {
+      "n": 352,
+      "in_domain": 314
+    },
+    "DECam/z": {
+      "n": 3658,
+      "in_domain": 1782
+    },
+    "90Prime/g": {
+      "n": 267,
+      "in_domain": 182
+    },
+    "90Prime/r": {
+      "n": 268,
+      "in_domain": 193
+    }
+  }
+}

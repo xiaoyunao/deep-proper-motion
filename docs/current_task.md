@@ -1,3 +1,7 @@
+# v2.13 · 2026-12-13
+
+[局部科学验证](proper_motion_v213_stellar_calibration.md) · [协议](protocol_v213.md)。[结果](../reports/experiment_A_v2.13_stellar_calibration.md)。当前生产保持 v2.12 J，以下为历史记录。
+
 # v2.12 · 2026-12-13
 
 [Task](proper_motion_v212_calibration.md) · [Prospective decision](protocol_v212.md) · [Resource bounds](production_v212.md) · [Response evidence](../reports/v212_terms.md)

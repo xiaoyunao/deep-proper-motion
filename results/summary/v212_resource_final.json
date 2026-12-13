@@ -1,0 +1,375 @@
+{
+  "historical_billed_hours": 59.64937065972222,
+  "historical_parent_allocations": 323,
+  "regular_stage_cap": 24,
+  "conditional_cap": 24,
+  "conditional_used": 13.699166666666667,
+  "new_hours": 0.5411111111111111,
+  "regular_remaining": 9.543092447916665,
+  "stage_hours": 14.456907552083335,
+  "cumulative_hours": 73.8896484375,
+  "queued_or_running_remaining_upper": 0.0,
+  "allocations": [
+    {
+      "job": "63104151",
+      "work": "sample",
+      "state": "COMPLETED",
+      "seconds": 894,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.24833333333333332
+    },
+    {
+      "job": "63104237",
+      "work": "develop",
+      "state": "FAILED",
+      "seconds": 87,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.024166666666666666
+    },
+    {
+      "job": "63104280",
+      "work": "dev2",
+      "state": "COMPLETED",
+      "seconds": 135,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.0375
+    },
+    {
+      "job": "63104346",
+      "work": "validate",
+      "state": "COMPLETED",
+      "seconds": 159,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04416666666666667
+    },
+    {
+      "job": "63104376",
+      "work": "transfer",
+      "state": "COMPLETED",
+      "seconds": 94,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.026111111111111113
+    },
+    {
+      "job": "63104499",
+      "work": "sameband",
+      "state": "COMPLETED",
+      "seconds": 62,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.017222222222222222
+    },
+    {
+      "job": "63104546",
+      "work": "point",
+      "state": "COMPLETED",
+      "seconds": 3427,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.9519444444444445
+    },
+    {
+      "job": "63104559",
+      "work": "d01",
+      "state": "COMPLETED",
+      "seconds": 2248,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6244444444444445
+    },
+    {
+      "job": "63104567",
+      "work": "d9",
+      "state": "COMPLETED",
+      "seconds": 2308,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6411111111111111
+    },
+    {
+      "job": "63104570",
+      "work": "d17",
+      "state": "COMPLETED",
+      "seconds": 2258,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6272222222222222
+    },
+    {
+      "job": "63104571",
+      "work": "d25",
+      "state": "COMPLETED",
+      "seconds": 2246,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6238888888888889
+    },
+    {
+      "job": "63104572",
+      "work": "d33",
+      "state": "COMPLETED",
+      "seconds": 2236,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6211111111111111
+    },
+    {
+      "job": "63104573",
+      "work": "d41",
+      "state": "COMPLETED",
+      "seconds": 2099,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.5830555555555555
+    },
+    {
+      "job": "63104581",
+      "work": "ref",
+      "state": "COMPLETED",
+      "seconds": 350,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.09722222222222222
+    },
+    {
+      "job": "63104582",
+      "work": "owners",
+      "state": "FAILED",
+      "seconds": 31,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.008611111111111111
+    },
+    {
+      "job": "63104598",
+      "work": "keys",
+      "state": "COMPLETED",
+      "seconds": 615,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.17083333333333334
+    },
+    {
+      "job": "63104651",
+      "work": "pilot",
+      "state": "FAILED",
+      "seconds": 2089,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.5802777777777778
+    },
+    {
+      "job": "63104710",
+      "work": "overlap",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "allocated_billing_units": 0,
+      "billed_hours": 0.0
+    },
+    {
+      "job": "63107705",
+      "work": "axes",
+      "state": "COMPLETED",
+      "seconds": 68,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.01888888888888889
+    },
+    {
+      "job": "63107718",
+      "work": "motion",
+      "state": "TIMEOUT",
+      "seconds": 1921,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.5336111111111111
+    },
+    {
+      "job": "63107819",
+      "work": "probe",
+      "state": "FAILED",
+      "seconds": 36,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.01
+    },
+    {
+      "job": "63107855",
+      "work": "normal0",
+      "state": "FAILED",
+      "seconds": 2451,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6808333333333333
+    },
+    {
+      "job": "63107861",
+      "work": "dense0",
+      "state": "CANCELLED",
+      "seconds": 2862,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.795
+    },
+    {
+      "job": "63107863",
+      "work": "dense1",
+      "state": "FAILED",
+      "seconds": 2725,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.7569444444444444
+    },
+    {
+      "job": "63107867",
+      "work": "normal1",
+      "state": "FAILED",
+      "seconds": 2676,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.7433333333333333
+    },
+    {
+      "job": "63107873",
+      "work": "normal2",
+      "state": "FAILED",
+      "seconds": 2480,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6888888888888889
+    },
+    {
+      "job": "63107877",
+      "work": "normal3",
+      "state": "FAILED",
+      "seconds": 2429,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.6747222222222222
+    },
+    {
+      "job": "63107884",
+      "work": "normal4",
+      "state": "FAILED",
+      "seconds": 2734,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.7594444444444445
+    },
+    {
+      "job": "63107890",
+      "work": "huge0",
+      "state": "FAILED",
+      "seconds": 672,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.18666666666666668
+    },
+    {
+      "job": "63107891",
+      "work": "huge1",
+      "state": "COMPLETED",
+      "seconds": 1599,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.44416666666666665
+    },
+    {
+      "job": "63107981",
+      "work": "overlap2",
+      "state": "COMPLETED",
+      "seconds": 65,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.018055555555555554
+    },
+    {
+      "job": "63108192",
+      "work": "giant",
+      "state": "COMPLETED",
+      "seconds": 912,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.25333333333333335
+    },
+    {
+      "job": "63108198",
+      "work": "h0rest",
+      "state": "COMPLETED",
+      "seconds": 1406,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.39055555555555554
+    },
+    {
+      "job": "63108418",
+      "work": "hpm",
+      "state": "COMPLETED",
+      "seconds": 894,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.24833333333333332
+    },
+    {
+      "job": "63108504",
+      "work": "w130",
+      "state": "COMPLETED",
+      "seconds": 167,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.04638888888888889
+    },
+    {
+      "job": "63108653",
+      "work": "denfix",
+      "state": "COMPLETED",
+      "seconds": 781,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.21694444444444444
+    },
+    {
+      "job": "63108715",
+      "work": "normfix",
+      "state": "COMPLETED",
+      "seconds": 491,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.1363888888888889
+    },
+    {
+      "job": "63108774",
+      "work": "tailfix",
+      "state": "COMPLETED",
+      "seconds": 269,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.07472222222222222
+    },
+    {
+      "job": "63108797",
+      "work": "repeat",
+      "state": "COMPLETED",
+      "seconds": 357,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.09916666666666667
+    },
+    {
+      "job": "63108801",
+      "work": "audit",
+      "state": "COMPLETED",
+      "seconds": 327,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.09083333333333334
+    },
+    {
+      "job": "63108980",
+      "work": "sqso",
+      "state": "COMPLETED",
+      "seconds": 112,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.03111111111111111
+    },
+    {
+      "job": "63108981",
+      "work": "sstars",
+      "state": "CANCELLED",
+      "seconds": 126,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.035
+    },
+    {
+      "job": "63108983",
+      "work": "sgalaxy",
+      "state": "COMPLETED",
+      "seconds": 76,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.021111111111111112
+    },
+    {
+      "job": "63109027",
+      "work": "sstars2",
+      "state": "COMPLETED",
+      "seconds": 70,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.019444444444444445
+    },
+    {
+      "job": "63109056",
+      "work": "release",
+      "state": "COMPLETED",
+      "seconds": 1221,
+      "allocated_billing_units": 256,
+      "billed_hours": 0.33916666666666667
+    }
+  ],
+  "method": "Unique parent allocations, elapsed seconds \u00d7 Slurm AllocTRES billing / (256 \u00d7 3600). Conditional allowance excluded from regular spending."
+}

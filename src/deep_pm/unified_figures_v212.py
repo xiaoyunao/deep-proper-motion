@@ -22,8 +22,10 @@ def paired(ax,old,new,limit,ymax):
     for series,color,label,fmt in [(old,'#212121','C0','o--'),(new,'#a50026','J','^-')]:
         if not series['trend']:continue
         x,y,m,n=np.array(series['trend']).T
+        # Keep the before/after tracks readable on the highest-density cells.
+        ax.plot(x,y,fmt,color='white',lw=2.2,ms=5.,mec='white',zorder=3)
         ax.errorbar(x,y,yerr=1.2533*m/np.sqrt(n),color=color,fmt=fmt,mec='white',mew=.3,
-                    ms=3.7,lw=.8,elinewidth=.65,label=label)
+                    ms=4.2,lw=1.,elinewidth=.75,label=label,zorder=4)
     ax.tick_params(top=True,right=True)
     ax.set_ylim(-limit,limit)
     return image
@@ -42,7 +44,7 @@ def directions():
                 if i:ax.set_xlabel(r'$(g-i-0.7)\tan z$ (mag)')
                 ax.set_xticks([-1,0,1,2])
                 ax.set_xlim(-1.5,2.5)
-        axes[0,0].legend(frameon=False,loc='upper right',ncol=2,fontsize=7,handletextpad=.2,columnspacing=.55)
+        axes[0,0].legend(frameon=True,facecolor='white',edgecolor='none',framealpha=.93,loc='upper right',ncol=2,fontsize=7,handletextpad=.2,columnspacing=.55)
         fig.colorbar(im,ax=axes.ravel().tolist(),aspect=34,pad=.02,label=title+' · J measurements per bin',extend='max')
         save(fig,OUT,label.lower()+'_directions')
 
@@ -56,7 +58,7 @@ def trends():
             im=paired(ax,h['base'+a],h['pm_'+a],8,12000)
             if not j:ax.set_ylabel('$'+AXES[i]+'$ '+UNIT)
             if i:ax.set_xlabel(['Observed '+r'$g-i$ (mag)','Observed source '+r'$r$ (mag)'][j])
-    axes[0,0].legend(frameon=False,loc='upper left',ncol=2,fontsize=8)
+    axes[0,0].legend(frameon=True,facecolor='white',edgecolor='none',framealpha=.93,loc='upper left',ncol=2,fontsize=8)
     fig.colorbar(im,ax=axes.ravel().tolist(),aspect=36,pad=.02,label='Joint multi-epoch QSOs per J bin',extend='max')
     save(fig,OUT,'qso_colour_magnitude')
 

@@ -167,3 +167,29 @@ def test_bucket_audit_and_motion_replacement(tmp_path,monkeypatch):
     monkeypatch.setattr(closure,'PARENT',33)
     closure.audit(b)
     assert read_summary(w/'summary.json')['main_joint']==33
+
+def test_signed_population_and_external_denominators():
+    from pathlib import Path
+    from deep_pm.io import read_summary
+    root=Path(__file__).parents[1]/'results/summary'
+    def read(label):
+        return read_summary(root/f'v212_{label}.json')
+    summary=read('summary')
+    counts=read('applied')['rows']
+    assert sum(r['n'] for r in counts)==summary['finite']==read('cost')['rows']
+    assert sum(r['n'] for r in counts if r['mode'].startswith('joint') and r['zone']==3)==summary['main_joint']
+    assert all(r['direct_k']<=r['eligible_band'] and r['direct_l']<=r['points']
+               and r['direct_m']<=r['points'] for r in counts)
+    p=read('pairs')
+    assert p['confirmation']['registered_field']['field_n']==read('endpoint')['field_n']
+    assert p['confirmation']['frozen']['n']==read('endpoint')['joint']['n']
+    for h in p['rows']:
+        assert h['ours']['n']==h['before']['n']==h['external']['n']
+        if h['comparison']=='xiao':
+            assert h['mode'] in ('joint_two_epoch','joint_multi_epoch')
+    assert {r['mag'] for r in p['rows'] if r['comparison']=='xiao' and
+            r['mode']=='joint_multi_epoch' and r['mag']>=21}=={21,22,23}
+    for h in read('stellar').values():
+        for z in h:
+            assert z['base']['n']==z['adopted']['n']==z['main_n']
+            assert z['main_n']<=z['all_parent']['position']['k']<=z['all_parent']['parent']

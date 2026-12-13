@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.12 正式重拟合
+
+[正式入口](docs/method_v212.md) · [科学报告](reports/experiment_A_v2.12_unified_calibration.md) · [采用系数](reports/v212_terms.md) · [生产数值](reports/v212_science_tables.md) · [图件](reports/v212_figure_facts.md) · [回执](results/summary/v212_release.json)
+
+唯一现行解为 J。按 7ba537d 固定的物理身份，四个完整连通分量和 48 份同步实现已更新。902,921,192 行，518,647,598 个有限自行，含 258,785 个运动修订。保留缺 r 和无解记录。独立身份的 QSO 偏差场 1.3294 → 1.0180 mas/yr。北向颜色趋势减小，但 22–23 等零点变号，非共享观测组支持稀少，最暗恒星无充分外部验证。主区联合多历元同源对 Xiao2025 改善 10.09%、14.78%、10.26%。双历元三档均较差。以下均为历史阶段。
+
 # 2026-12-13 · v2.11 科学状态
 
 [当前 C0 入口](docs/final_method_v211.md) · [本轮科学报告](reports/experiment_A_v2.11_final_chromatic.md) · [采用与贡献](reports/v211_terms.md) · [统计](reports/v211_science_tables.md) · [论文图](reports/v211_figure_facts.md)

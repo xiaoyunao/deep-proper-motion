@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.12 J delivered
+
+- 63108801 verified all buckets and variance support. 63108980 confirmed the fixed QSO field with production PM (1.3294 → 1.0180). 63108983 compared identical held galaxies. DuckDB's matched predicate in a SEMI join selected a nested loop. Stopped 63108981, demonstrated hash semijoin equality, prefiltered the stellar keys and completed 63109027 in 70 s. No model, membership or position matching changes.
+- 63109056 completed the live master aggregate check in 20m21s. 902,921,192 records, 518,647,598 finite, 258,785 motion revisions, zero entry violations. Receipt 83bcffaa. No active reservations. 45 Slurm parents, 0.541111 regular + 13.699167 conditional billed CPU node-hours, including failed work.
+- Ran v212-collect.py, v212-account.py --terminal, unified_figures_v212, v212-tables.py, py_compile, focused pytest and public file checks. Signed [release](results/summary/v212_release.json), [report](reports/experiment_A_v2.12_unified_calibration.md), [tables](reports/v212_science_tables.md), [14 panels](reports/v212_figure_facts.md). No manuscript changes. Limits include weak z transfer, different-instrument extrapolation, north sign reversal and short arcs. Preserve all external dependencies.
+
 # 2026-12-13 · v2.12 full refit receipts
 
 - All 18,104 state receipts present. 518,647,598 updated PMs, 6,494,659,937 retained visits, including the 258,785 motion revisions. First-member-set C0 replay per processing slice within 7.77e−8 normalized discrepancy. 221 flagged covariance roundoff cases.

@@ -1,3 +1,7 @@
+## 2026-12-13 · v2.12 active
+
+Use the [single signed J master](docs/method_v212.md), [release](results/summary/v212_release.json), [report](reports/experiment_A_v2.12_unified_calibration.md) and [figures](reports/v212_figure_facts.md). These supersede all historical current-entry instructions below. Preserve C0 and existing membership, calibration and motion files as dependencies. No fitting on the disclosed confirmation sample. Extra APO r DCR stays zero. Keep original and updated geometry distinct. Use actual dual-survey, common-area, joint multi-epoch fits for the primary Xiao comparison. Never treat a finite short-arc motion as evidence of reliability or a conditional external slope as a PM scale. Leave paper text to the author and ChatGPT.
+
 ## 2026-12-13 · v2.11 current
 
 Use the [single signed C0 master](docs/final_method_v211.md). Keep the [locked grz test](docs/protocol_v211.md) distinct from production. Do not tune on the disclosed confirmation sample. Xiao comparisons require main_sky, fitted_sdss and fitted_nsc, with joint_multi_epoch primary. Use original density resolution and recompute trends in doubled bins. See [figure facts](reports/v211_figure_facts.md).

@@ -50,9 +50,10 @@ def stars(b):
         assert digest(path)==sha
         f=pd.read_parquet(path)
         with open_sample(b) as db:
-            db.register('labels',f[['ground_id','matched']])
+            # Filtering labels first keeps this a hash semijoin in DuckDB 1.1.
+            db.register('labels',f.loc[f.matched,['ground_id']])
             states=db.sql("""select physical_id,pm_e,pm_n,se_e,se_n,zone,mode,obs_gi,ra,"dec"
-                 from states semi join labels on ground_id=physical_id and matched""").df().set_index('physical_id')
+                 from states semi join labels on ground_id=physical_id""").df().set_index('physical_id')
         keep=f.matched
         g=states.reindex(f.loc[keep,'ground_id'])
         assert g.pm_e.notna().all() and (g['mode'].values==f.loc[keep,'mode'].values).all()

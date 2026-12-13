@@ -29,7 +29,7 @@ $$
 
 ## 目录读取与复核
 
-在 NERSC 计算节点已加载项目运行环境后，使用仓库 src 包。只有 release.json 完成签发才可读取。
+在 NERSC 计算节点已加载项目运行环境后，使用仓库 src 包和独占的作业临时目录 TMPDIR。只有 release.json 完成签发才可读取。整表查询会跨版本拼接物理身份，需预留单节点内存与临时磁盘。需要计数、方差或星等分布时先查 [summary](../results/summary/v212_summary.json)、[applied](../results/summary/v212_applied.json) 和 [variance](../results/summary/v212_variance.json)，避免用多次宽表扫描生成相同汇总。
 
 ```python
 import os
@@ -38,6 +38,7 @@ from deep_pm.unified_release_v212 import open_master
 
 with open_master(Path(os.environ["PSCRATCH"]) / "deep-proper-motion") as db:
     db.execute("SET threads=32")
+    db.execute("SET temp_directory=?", [os.environ["TMPDIR"]])
     db.execute("SET memory_limit='260GB'")
     print(db.sql("""SELECT mode, count(*) AS n, sum((n_k>0)::bigint) AS direct
                     FROM master WHERE main_joint AND status='finite' GROUP BY mode"""))

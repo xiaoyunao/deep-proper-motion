@@ -1,3 +1,7 @@
+# v2.12 · complete
+
+One adopted J catalogue, 33 exact membership checks, variance closure and full entry readback. [Report](reports/experiment_A_v2.12_unified_calibration.md) · [delivery and hashes](results/summary/v212_changes.json) · [accounting](results/summary/v212_resource_final.json). No pending production, re-selection or paper-writing task. Future science uses must consider short arcs, spatial support, weak z and independent instrument transfer, and limited faint stellar truth. The v2.12 validation sample has been disclosed. Preserve historical stages below for audit only.
+
 # v2.12 · state refit complete, evaluation underway
 
 All source receipts present. Require 33 original/updated set comparisons, full external readouts, terminal entry audit and aggregate SHA checks before publication. [Method](docs/method_v212.md). Earlier milestones follow.

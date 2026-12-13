@@ -13,6 +13,9 @@ def collect(repo,host,root,part):
         raise ValueError('Invalid host or workspace')
     products={'decision':['confirmation','paired','development','operator','loo','directions','transfer','endpoint','lock','validation','adoption','overlap'],
               'science':['pairs','sky','external','gmaps','maps','support','variance','summary','release','applied','stellar','directions_final'],
+              'audit':['summary','applied','variance'],
+              'sky':['pairs','sky','gmaps','maps','support'],'transfer':['external','stellar'],
+              'sign':['release'],
               'residuals':['directions_final'],'production':['production/reference','production/cost']}
     figures={}
     files=[name+'.json' for name in products[part]]

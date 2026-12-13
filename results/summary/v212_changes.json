@@ -1,0 +1,129 @@
+{
+  "anchor": "7ba537d092a02711da6ef7eaeec86cfd84dcef5e",
+  "release": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "model": "7aaa4eaff34eb9331b4b2a43277ab557416c74475b707c28b7782d33f6b97cec",
+  "reference": "2bd92533f55a85ee5be5836ece0f193464c479a3b4df8f7d33f40f69e990a6b8",
+  "fixed_identity_counts": {
+    "rows": 902921192,
+    "finite": 518647598,
+    "motion": 258785
+  },
+  "position_zone_changes": 446047,
+  "application": {
+    "n": 518647598.0,
+    "points": 212767305.0,
+    "direct_k": 189761878.0,
+    "direct_l": 89076453.0,
+    "direct_m": 146135508.0,
+    "eligible_band": 397252368.0,
+    "incomplete_k": 207490490.0,
+    "core_visits": 3963997635.0,
+    "k_visits": 2574147868.0,
+    "l_visits": 1178397164.0,
+    "m_visits": 1693773530.0,
+    "training": 31684398.0,
+    "held": 13583730.0
+  },
+  "paired_field": {
+    "trial": [
+      1.3294170312648261,
+      1.015526199036057
+    ],
+    "production": [
+      1.3294170312648261,
+      1.0180159536602962
+    ],
+    "upper_change": -0.09255383207333537,
+    "cell_members": 52406
+  },
+  "xiao_joint_multi_epoch": [
+    {
+      "r": "21–22",
+      "n": 840852,
+      "p68_C0_J_Xiao": [
+        7.074833460038289,
+        6.9390469882429935,
+        7.71802165763349
+      ],
+      "relative_reduction_J_vs_Xiao": 0.10092931892981327
+    },
+    {
+      "r": "22–23",
+      "n": 505907,
+      "p68_C0_J_Xiao": [
+        10.718907045792125,
+        10.640640705396258,
+        12.486782947765931
+      ],
+      "relative_reduction_J_vs_Xiao": 0.1478477082601949
+    },
+    {
+      "r": "23–23.5",
+      "n": 44213,
+      "p68_C0_J_Xiao": [
+        14.32434807537043,
+        14.311602528190397,
+        15.947715856248381
+      ],
+      "relative_reduction_J_vs_Xiao": 0.10259233001175827
+    }
+  ],
+  "science_panels": {
+    "galaxies_sky": {
+      "pdf": "3b85dadb8d5704a730a58e489a33c2a2f567ea625d49a339532a8d76c68a51b1",
+      "png": "c9448397b40c2a918cdec1182049ddf8e1454c118eab90a7bafa96327bed2ef0"
+    },
+    "galaxies_zoom": {
+      "pdf": "fd2c4717e414c2dba735dda149bc354680557817f2f233376aa331ab24b19d14",
+      "png": "d39471915f49a9611668e406b495484d5a677c4ac47e869280850be1787baff2"
+    },
+    "galaxy_directions": {
+      "pdf": "d45e449963ec9f958671c94915ddd56cde13989ebc5b118904b3fb02324ef3f7",
+      "png": "7c3d659e073e0ed7a9b1eafb645f82163b35e17f2bc59ae5c2cc36927b2da289"
+    },
+    "gps1_plus": {
+      "pdf": "aa5ac3d3ffcfbf42e57d2e17ecbe7469ad1894c9e0eea6c04a46b1306354c973",
+      "png": "9c8adbea33250b43ee9ebc06dcefa077fe8825e4cbdd8e6e6d65fc6e48410052"
+    },
+    "hlc": {
+      "pdf": "f2b7d8af06cb32f17379cd9582af23f837df2beab73c855b3747fcedcbd1bc41",
+      "png": "03c37bc8c02d9ea0403ec8639d9a527cd0cf591bfc93cb765a52f2cb5078ba69"
+    },
+    "joint_improvement": {
+      "pdf": "c6f5ec22b021a454d33ca27c20c4ec9fb1315eb71ce769eb737295d69726aff1",
+      "png": "935614221a3a2eab91922096d3ff925a59c36f0494deb0f1c5c8aa43186ab8cc"
+    },
+    "joint_sky": {
+      "pdf": "b86380616804ace47d3739b0d35690648ad5fd42468edcaca7951d816677a586",
+      "png": "d5703d4a568c44f6eb7fb4c82c9059d99dd5319d4ac4fd3718ec31d4d159673b"
+    },
+    "joint_zoom": {
+      "pdf": "e125f91383f2dcdf2d7353cc4da948e6253cf8907461fbe025444232f7c5643e",
+      "png": "d4ee0f44e2a14db1e235c4e391fd558a4a36f488150cba374bb66b74dab15995"
+    },
+    "motion_variance_by_mode": {
+      "pdf": "74fbbcc74de81cb91dad64cf4dbf55037b54b95dcc9f092f16b2e70353cbb9e7",
+      "png": "8e42650287f49eb7ab495c17a50f320e99fab867a8ce0cda0bbb13411d10da3d"
+    },
+    "qso_colour_magnitude": {
+      "pdf": "867bfce14e3f3b3417b770c6ec7dc6e60cb2176ced7a93e8af74df0860c83f32",
+      "png": "485b3d9c47e22e3f29b91685dd994f03b4df8727c680b85a1831f50a82db64f9"
+    },
+    "qso_directions": {
+      "pdf": "97d9b76f331870251d40505d82dec1b6d9dfd2422fb30f193285e4edd5c91164",
+      "png": "81c3970059a4109189b27ac911d1ddb6abaef4eefc0b9e9135faa9c27f350d0b"
+    },
+    "qso_precision": {
+      "pdf": "ec697a2d3d72b77e071cc12b7d587336d282297428e16810cf06d6b25fe3bf62",
+      "png": "533f49fd5abeb17c9383f227c45b06972ea998dbee4378293d0f63ad2dedb1e3"
+    },
+    "qso_sky_change": {
+      "pdf": "0ce7ecbec2b4d0db347103822ed4b70fbbd3cd4dcabc82ceaec551303913f21f",
+      "png": "67f5b036e2b8f4321e02d24d25414ad91c5cc8e1b0efae873e593f3099824abb"
+    },
+    "star_directions": {
+      "pdf": "57200d797813dee284cde9ce9c47e650d87a411dc68e08faa9db7b8b3b08702d",
+      "png": "bbd545fa4596171baf80e588017998c8a16abde2d5965982abd1f504f2256067"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 [Task](proper_motion_v212_calibration.md) · [Prospective decision](protocol_v212.md) · [Resource bounds](production_v212.md) · [Response evidence](../reports/v212_terms.md)
 
-J selected. Full reference rebuilt. Production in progress, not a signed release yet. Keep prior references and manifests as immutable dependencies.
+Complete. Use the [one signed J catalogue](method_v212.md) and [results](../reports/experiment_A_v2.12_unified_calibration.md). [Science tables](../reports/v212_science_tables.md) · [Figures](../reports/v212_figure_facts.md) · [Receipt](../results/summary/v212_release.json) · [Budget](../results/summary/v212_resource_final.json). Prior references and manifests are immutable dependencies. Earlier tasks below are historical.
 
 # v2.11 · completed 2026-12-13
 

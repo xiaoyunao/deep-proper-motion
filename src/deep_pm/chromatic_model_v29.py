@@ -26,6 +26,13 @@ def support(f):
 def names(kinds,variant):
     terms=[]
     for k in sorted(kinds):
+        if variant in ('fixed','combined','free'):
+            if k!='APO/r' or variant=='free':
+                terms.append((k,'dcr'))
+            if variant=='combined':
+                if k!='APO/r':
+                    terms.extend((k,t) for t in ['ce','cn','me','mn'])
+                terms.extend((k,t) for t in ['be','bn'])
         if variant in ('dcr','joint','space'):
             terms.append((k,'dcr'))
         if k!='APO/r' and variant in ('static','joint','space'):
@@ -42,7 +49,7 @@ def design(f,terms):
         if t=='dcr':
             a[ok,:,j]=f.loc[ok,['ze','zn']].to_numpy()*f.dc.to_numpy()[ok,None]
         else:
-            v=f.dm if t[0]=='m' else f.dc*f.sd if t[0]=='s' else f.dc
+            v=f.db if t[0]=='b' else f.dm if t[0]=='m' else f.dc*f.sd if t[0]=='s' else f.dc
             a[ok,int(t[1]=='n'),j]=v.to_numpy()[ok]
     return a
 

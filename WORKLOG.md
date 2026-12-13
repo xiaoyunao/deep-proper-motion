@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.10 pre-registration and inputs
+
+- Verified bfb92a0 and the v2.9 live ledger. Locked docs/chromatic_protocol_v210.md before collecting visits. No change to the historical decision or adopted HPM relations.
+- Added closure_sample/phot/scope/schur/reference/model/readout_v210, opt-in v29 design extensions, allocation ledger. Slurm 63097942 selected 103,746 fresh QSO. 63097995 stopped on changed optional CSV. 63098046 used original DR17 photometry when signatures failed. 63098023 stopped on a reserved SQL identifier. 63098059 resumed signed partitions.
+- python3 -m py_compile and targeted pytest on frozen gauge, wrap and zenith signs. Next verify graph response, development ranking, paired confirmation and geographic readout.
+
 # 2026-12-13 · v2.9 release and science figures
 
 - Signed delivery 63080325 complete. Verified 902,921,192 identities, 518,647,598 finite PMs and the pilot-support join. Retain C0. Changes are due to adopted motion revisions. The faintest QSO bin reverses sign when all modes are included.

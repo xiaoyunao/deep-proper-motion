@@ -98,9 +98,9 @@ def geometry(f,groups,models):
     return pd.concat(out,ignore_index=True)
 
 def one(e):
-    b,labels,groups,models,signature=COMMON
+    b,labels,groups,models,signature,*scope=COMMON
     name=e['core']
-    dest=b/'v2.9/visits'/(name+'.parquet')
+    dest=(scope[0] if scope else b/'v2.9/visits')/(name+'.parquet')
     receipt=dest.with_suffix('.json')
     origin=b/'v2.7/main-production/origins'/dest.name
     identity=read_summary(origin.with_suffix('.json'))[origin.name]

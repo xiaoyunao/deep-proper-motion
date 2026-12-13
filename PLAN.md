@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.10
+
+- [Task](docs/codex_chromatic_closure_and_figures_20261213.md) · [signed protocol](docs/chromatic_protocol_v210.md). Freeze v2.9 owners, redo residual response on all connected components, confirm once on independent sources.
+- Preserve one catalogue. Only use conditional budget after the registered gate. Separate scan geography, survey membership and PM mode in figures and facts.
+- Remaining work includes complete graph verification, uncertainty, external comparisons, figure and denominator audits, final ledger.
+
 # 2026-12-13 · v2.9 completed
 
 - [Task](docs/chromatic_calibration_20261212.md) and [protocol](docs/chromatic_protocol_v29.md) completed on the production C0 frame. All 12 training fits, development transfers, final paired refits and error checks are recorded. No further model selection on these holdouts.

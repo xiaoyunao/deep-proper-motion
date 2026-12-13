@@ -8,6 +8,23 @@ from .chromatic_visits_v29 import geometry,measured_colours,SDSS
 from .unified_model_v212 import design,support,CORE
 from .closure_scope_v210 import locate
 
+def stable_output(cov,scale):
+    """Limit roundoff in extrapolated near-singular states; never mask a resolved negative eigenvalue."""
+    cor=cov/scale[:,None]/scale
+    try:
+        np.linalg.cholesky(cor)
+        return cov,False
+    except np.linalg.LinAlgError:
+        # Tiny time spans make PM and epoch position indistinguishable at
+        # float64 precision. Preserve all four marginal variances exactly.
+        sym=(cor+cor.T)*.5
+        eps=np.finfo(float).eps
+        if np.linalg.eigvalsh(sym)[0] < -64*eps or np.max(abs(cor-cor.T))>64*eps:raise
+        out=(cov+cov.T)*.5*(1-96*eps)
+        np.fill_diagonal(out,np.diag(cov))
+        np.linalg.cholesky(out/scale[:,None]/scale)
+        return out,True
+
 def fit(x,t,c,j,early,group,center,refdraw,coefdraw,photo):
     model=fit_vector_motion(x,t,c,2015.5)
     state=icrs_motion(model.coeff[0],model.coeff[1],center)
@@ -26,7 +43,7 @@ def fit(x,t,c,j,early,group,center,refdraw,coefdraw,photo):
     diag=np.diag(cov)
     if np.any(diag<=0) or not np.isfinite(cov).all():raise ValueError('unresolved state')
     scale=np.sqrt(diag)
-    np.linalg.cholesky(cov/scale[:,None]/scale)
+    cov,adjusted=stable_output(cov,scale)
     names,idx=np.unique(group,return_inverse=True)
     a=np.bincount(idx.ravel(),weights=np.linalg.norm(hpm,axis=(0,2)))
     separated=np.einsum('ina,nda->di',hpm,refdraw)
@@ -35,11 +52,11 @@ def fit(x,t,c,j,early,group,center,refdraw,coefdraw,photo):
     return (*state['position_deg'],*state['pm_icrs_masyr'],cov.ravel(),
         dv[:,early].sum(1),dv[:,~early].sum(1),df.sum(1),var,
         photcov.diagonal()[[1,3]],common.diagonal()[[1,3]]-var-cross,cross,
-        names[a.argmax()],a.max()/a.sum(),model.chi2/(2*len(t)-4) if len(t)>2 else None)
+        names[a.argmax()],a.max()/a.sum(),model.chi2/(2*len(t)-4) if len(t)>2 else None,adjusted)
 
 COLUMNS=['ra_deg','dec_deg','pm_e','pm_n','cov4','sdss_var','nsc_var','floor_var',
          'shared_reference_var','photometric_var','direct_coefficient_var','reference_coefficient_cross',
-         'dominant_group','maximum_group_leverage','reduced_mahalanobis']
+         'dominant_group','maximum_group_leverage','reduced_mahalanobis','cov_roundoff']
 
 def apply(v,m,model):
     j=forward_jacobian(v.ra_deg,v.dec_deg,m[0])

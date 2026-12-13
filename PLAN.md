@@ -1,3 +1,7 @@
+# v2.12 · production audit outstanding
+
+[Final reference diagnostics](reports/v212_terms.md) use J. The historical 2,184 fully disjoint objects include only 18 with the core direct response. Preserve the weak-transfer limit. Retry only missing signatures, including failed short-time-span covariances. Require all 33 owner buckets, the exact finite set, stable variances, signed external readouts and a final master readback before activating a new entry. Continue to use the v2.11 entry until then.
+
 ## v2.12 production in progress
 
 [Validation](results/summary/v212_validation.json) supports the locked J model. Keep 7ba537d as accessible parent and 40bfeec as prospective protocol. [Bounded resources](docs/production_v212.md). Recompute the four reference components and 48 aligned draws once. Next check retained source partitions, merge the 258,785 HPM amendments on their actual members, require exact identities and covariance closure, then sign the one state overlay and read out validation and figures.

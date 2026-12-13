@@ -51,3 +51,40 @@ def test_new_fit_matches_original_state_and_draws():
     extra=fit(x,t,c,j,g==0,group,center,d,-d,np.ones_like(j))
     np.testing.assert_allclose(extra[8]+extra[10]+extra[11],0.,atol=1.e-10)
     np.testing.assert_allclose(extra[9],0.,atol=1.e-10)
+
+def test_batch_preserves_uncalibrated_and_magnitude_only_members(monkeypatch):
+    from deep_pm import unified_fit_v212 as uf
+    from deep_pm.io import read_summary
+    from pathlib import Path
+    model=read_summary(Path(__file__).parents[1]/'results/summary/v212_lock.json')['model']
+    src=pd.DataFrame(dict(physical_id=['a','b'],fit_ids=[['a1','a2'],['b1','b2']],pm_e=0.,pm_n=0.,
+                          r=[22.,np.nan],magnitude_error_median=[.12,np.nan]))
+    raw=pd.DataFrame(dict(survey='NSC',ra_deg=180.,dec_deg=1.,time_scale='TT',instrument='c4d',morphology=1.,
+        observation_time=[57152.1,58000.2]*2,band=['g','z']*2,sigma_east_mas=52.,sigma_north_mas=32.,
+        exposure_id=['A','B']*2,detector_id='1',gi=np.nan,var_gi=np.nan),index=['a1','a2','b1','b2'])
+    m=[((180.,1.),None,np.zeros((2,2)),np.zeros((2,48,2)),None,'sha')]
+    monkeypatch.setattr(uf,'locate',lambda ra,dec:np.ones(len(ra)))
+    result,parity=uf.batch(src,raw,({'A':(0,0),'B':(0,1)},m,model,(),m))
+    assert result.n_k.tolist()==[0,0] and result.n_m.tolist()==[2,0]
+    assert result.pm_n.iloc[0]!=0. and abs(result.pm_n.iloc[1])<1.e-8
+    assert parity<1.e-8
+
+def test_empty_photometry_is_numeric(tmp_path):
+    from deep_pm.sdss_colour_cov_v26 import measured_colours
+    a=measured_colours([],tmp_path)
+    f=pd.DataFrame({'detection_id':['NSC:7']}).join(a,on='detection_id')
+    assert np.isnan(np.sqrt(f.var_gi.to_numpy())).all()
+    assert f.gi.isna().all() and f.gi.dtype.kind=='f'
+
+def test_roundoff_only_at_extrapolated_rank_limit():
+    import pytest
+    from deep_pm.unified_fit_v212 import stable_output
+    s=np.array([1.e10,1.e7,100.,5.])
+    v=np.outer(s,s)
+    new,flag=stable_output(v,s)
+    assert flag
+    np.linalg.cholesky(new/s[:,None]/s)
+    np.testing.assert_array_equal(new.diagonal(),v.diagonal())
+    assert np.max(abs(new/v-1))<3.e-14
+    v[0,1]=v[1,0]=v[0,1]*1.00001
+    with pytest.raises(np.linalg.LinAlgError):stable_output(v,s)

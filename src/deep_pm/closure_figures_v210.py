@@ -73,9 +73,10 @@ def fig3(data=None):
     fig.colorbar(im,ax=axes.tolist(),label='Visits per bin',pad=.015,aspect=18)
     save(fig,OUT,'galaxy_magnitude')
 
-def sky_maps():
-    maps=read('qmaps')
-    for tag,layer in [('joint',maps['joint']),('galaxies',read('gmaps')['cells'])]:
+def sky_maps(maps=None,galaxies=None,comparison=True):
+    if maps is None:maps=read('qmaps')
+    if galaxies is None:galaxies=read('gmaps')['cells']
+    for tag,layer in [('joint',maps['joint']),('galaxies',galaxies)]:
         for zoom in (0,1):
             m=layer[zoom]
             z=np.asarray(m['rows'])
@@ -107,6 +108,7 @@ def sky_maps():
                 fig.colorbar(im,ax=axes[i].tolist(),orientation='horizontal',shrink=.6,aspect=40,
                            pad=.045,extend='max' if i else 'both',label=UNIT)
             save(fig,OUT,tag+('_zoom' if zoom else '_sky'))
+    if not comparison:return
     fig,axes=plt.subplots(1,2,figsize=(7.4,2.75),subplot_kw={'projection':'mollweide'},layout='constrained')
     for ax,k,label,lim in zip(axes,['xiao','nsc'],['Xiao et al. (2025)','NSC DR2'],[50,80]):
         m=maps[k][0]

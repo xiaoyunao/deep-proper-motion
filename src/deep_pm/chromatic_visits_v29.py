@@ -54,7 +54,7 @@ def sample_labels(b):
         rows.append(a[['physical_id','sample','refmag']])
     return pd.concat(rows,ignore_index=True).dropna(subset=['physical_id']).drop_duplicates('physical_id').set_index('physical_id')
 
-def native(src,e,ids):
+def native(src,e,ids,*,indexed=False):
     marker=src/'run_manifest.json'
     if digest(marker)!=e['source_receipt_sha256']:
         raise ValueError('Changed receipt')
@@ -62,8 +62,11 @@ def native(src,e,ids):
              for k,v in h[-1]['outputs'].items()}
     data=CheckedInput(src/'detections.csv')
     cols=set(DETECTION_COLUMNS)|{'x','y','fwhm','airmass','color','psf_ri'}
+    # Avoid rebuilding the same multi-million-element hash table per CSV chunk.
+    def keep(col):
+        return col.map(ids.__contains__) if indexed else col.isin(ids)
     with BufferedReader(data,buffer_size=1024**2) as stream:
-        parts=[d.loc[d.detection_id.isin(ids)].copy() for d in pd.read_csv(stream,
+        parts=[d.loc[keep(d.detection_id)].copy() for d in pd.read_csv(stream,
                usecols=lambda c:c in cols,dtype={'exposure_id':str,'detector_id':str},
                chunksize=125000,low_memory=False)]
     if data.hash.hexdigest()!=outputs['detections.csv']:

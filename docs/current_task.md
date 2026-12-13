@@ -1,3 +1,9 @@
+# v2.12 · 2026-12-13
+
+[Task](proper_motion_v212_calibration.md) · [Prospective decision](protocol_v212.md) · [Resource bounds](production_v212.md) · [Response evidence](../reports/v212_terms.md)
+
+J selected. Full reference rebuilt. Production in progress, not a signed release yet. Keep prior references and manifests as immutable dependencies.
+
 # v2.11 · completed 2026-12-13
 
 [Task](final_chromatic_v211.md) · [Protocol](protocol_v211.md) · [Access](final_method_v211.md) · [Result](../reports/experiment_A_v2.11_final_chromatic.md) · [Scientific figures](../reports/v211_figure_facts.md)

@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.12 final frame, signed refits underway
+
+- Ran unified_reference_v212 point, draw and final (63104581). Four components with 48 paired realizations each. Largest departure from the development response 23.526 mas in a group with 13 reference visits. Controls 63107705, 63107981. Replaced a pending, unbilled shared request after 103 minutes. See [terms and support](reports/v212_terms.md).
+- Pilot 63104651. Probe 63107819 traced empty colour joins to object dtype. Keep missing values numeric. Reuse indexed selection of the exact same physical IDs, cache SDSS fields, dispatch 5 normal, 2 dense and 2 large partitions plus retained motion job. Small float64 Cholesky failures isolated. For those failed fits only, bound loss of precision by a correlation-scale eigentest, preserve the four variances, record the flag. No PM change from the numerical guard.
+- py_compile and pytest tests/test_{unified_v212,closure_v210,final_v211}.py passed. Ran scripts/v212-terms.py and unified_figures_v212 directions. Reviewed directional density panels. Conditional usage 6.690 h mid-run. Next check all outstanding shards, both kernel receipts and the amended IDs before release.
+
 # 2026-12-13 · v2.12 adopted J, production in progress
 
 - 63104151 finished 960 origins and 146,319 unseen identities. 63104376/63104499 cross-class and within-band tests; 63104346 fresh paired PM and cross-night validation. 0.3975 regular CPU node-hours including failed replay. Lock SHA starts 7aaa4eaf. Pooled field 1.3294→1.0155, zenith 15.45→1.49. 22–23 north sign reversal, weak z response and 12 independent supported time/group cases remain limitations.

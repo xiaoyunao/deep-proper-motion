@@ -50,7 +50,10 @@ def measured_colours(ids, archive):
                 vg,vr,vi=e**2
                 data.append((name,r-i,g-i,vr+vi,vg+vi,vi))
     columns=["detection_id","ri","gi","var_ri","var_gi","cov_ri_gi"]
-    return pd.DataFrame(data,columns=columns).set_index("detection_id")
+    table=pd.DataFrame(data,columns=columns).set_index("detection_id")
+    # With no measured colours the default object dtype breaks covariance
+    # propagation in NSC-only chunks. Keep absence as numeric NaN on join.
+    return table if data else table.astype(float)
 
 
 def source_colour_draws(measurements, rng, draws=48):

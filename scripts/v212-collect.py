@@ -11,9 +11,9 @@ import shutil
 def collect(repo,host,root,part):
     if not re.fullmatch('[a-zA-Z0-9_@.-]+',host) or not re.fullmatch('/[A-Za-z0-9_./-]+',root) or '..' in Path(root).parts:
         raise ValueError('Invalid host or workspace')
-    products={'decision':['confirmation','paired','development','operator','loo','directions','transfer','endpoint','lock','validation','adoption'],
-              'science':['pairs','sky','external','gmaps','maps','support','variance','summary','release','applied','stellar'],
-              'production':['production/reference','production/cost']}
+    products={'decision':['confirmation','paired','development','operator','loo','directions','transfer','endpoint','lock','validation','adoption','overlap'],
+              'science':['pairs','sky','external','gmaps','maps','support','variance','summary','release','applied','stellar','directions_final'],
+              'residuals':['directions_final'],'production':['production/reference','production/cost']}
     figures={}
     files=[name+'.json' for name in products[part]]
     for stem in figures.get(part,[]):

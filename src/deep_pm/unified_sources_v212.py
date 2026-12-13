@@ -1,5 +1,6 @@
 """One sparse state overlay, without discovering, merging or dropping any sources."""
-import os,sys
+import os,sys,traceback
+from itertools import zip_longest
 from concurrent.futures import ProcessPoolExecutor,as_completed
 from multiprocessing import get_context
 from pathlib import Path
@@ -18,6 +19,11 @@ from .io import digest,save_json,read_summary
 
 def setup(b):
     global CTX,ROOT,REG,OWN,SIGN
+    # Randomly ordered members in a partition otherwise reopen the same SDSS
+    # fields on every batch. Bound the per-worker cache and preserve all rows.
+    from functools import lru_cache
+    from . import sdss_colour_cov_v26 as phot
+    phot.field_colours=lru_cache(maxsize=160)(phot.field_colours.__wrapped__)
     ROOT=b/'v2.12/production'
     REG={e['core']:e for e in read_summary(b/'v2.4/joint/registration/private_full_coordinate_plan.json')['cores']}
     OWN=read_summary(ROOT/'private_owners.json')
@@ -57,7 +63,7 @@ def tracks(name):
     if not len(tab):return tab,None,sha
     ids=set(i for block in tab.fit_ids for i in block)
     if sum(map(len,tab.fit_ids))!=len(ids):raise ValueError('member duplicated')
-    raw=native(Path(entry['source']),entry,ids)
+    raw=native(Path(entry['source']),entry,ids,indexed=True)
     if len(raw)!=len(ids) or not raw.detection_id.is_unique:raise ValueError('missing member')
     return tab,raw.set_index('detection_id'),sha
 
@@ -104,16 +110,21 @@ def part(name,workers=1):
     else:BLOCK,VISITS,parent=tracks(name)
     n=len(BLOCK)
     res=dict(sign=SIGN,parent=parent,n=n,io_seconds=monotonic()-t,job=os.environ['SLURM_JOB_ID'])
+    res['loader']=[digest(Path(__file__).with_name(f+'.py')) for f in
+                   ['unified_sources_v212','sdss_colour_cov_v26','chromatic_visits_v29']]
     if n:
+        assert VISITS.index.is_unique
         chunk=max(6,min(1600,int(n*40000/len(VISITS))))
         pairs=[(i,min(i+chunk,n)) for i in range(0,n,chunk)]
         tmp=p.with_suffix('.partial')
         peak=0.
+        stabilized=0
         writer=None
         pool=ProcessPoolExecutor(workers,mp_context=get_context('fork')) if workers>1 else None
         try:
             for z,parity in (pool.map(subset,pairs) if pool else map(subset,pairs)):
                 peak=max(peak,parity)
+                stabilized+=int(z.cov_roundoff.sum())
                 table=pa.Table.from_pandas(z,preserve_index=False)
                 if writer is None:
                     schema=table.schema
@@ -125,16 +136,47 @@ def part(name,workers=1):
             if writer:writer.close()
         assert pq.ParquetFile(tmp).metadata.num_rows==n
         tmp.replace(p)
-        res.update(sha=digest(p),parity=peak,rows=len(VISITS),size=p.stat().st_size)
+        res.update(sha=digest(p),stabilized=stabilized,parity=peak,rows=len(VISITS),size=p.stat().st_size)
     BLOCK=VISITS=None
     res['seconds']=monotonic()-t
     save_json(marker,res)
     return name,n,res['seconds']
 
-def run(b,mode,partno='0',parts='1',workers='56'):
+def release_memory():
+    global BLOCK,VISITS
+    BLOCK=VISITS=None
+    import gc,ctypes
+    gc.collect()
+    pa.default_memory_pool().release_unused()
+    if sys.platform=='linux':
+        ctypes.CDLL(None).malloc_trim(0)
+
+def monitored(name,workers=1):
+    try:
+        return part(name,workers)
+    except Exception:
+        print('retained for retry',name,traceback.format_exc(),flush=True)
+        return None
+    finally:
+        release_memory()
+
+def run(b,mode,partno='0',parts='1',workers='56',*reserved):
     setup(b)
     workers=int(workers)
     entries=sorted(OWN['origins'],key=lambda n:(-OWN['origins'][n][2],n))
+    if mode=='single':
+        assert partno in entries
+        if not (ROOT/'delta'/(partno+'.json')).exists():
+            print(part(partno,workers),flush=True)
+        return
+    if mode=='probe':
+        name=partno
+        lo=pq.ParquetFile(ROOT/'delta'/(name+'.partial')).metadata.num_rows
+        block,visits,_=tracks(name)
+        chunk=max(6,min(1600,int(len(block)*40000/len(visits))))
+        print('first incomplete range',lo,lo+chunk,len(block),flush=True)
+        batch(block.iloc[lo:lo+chunk],visits,CTX)
+        return
     if mode=='motion':
         print(part('motion',workers),flush=True)
         return
@@ -144,15 +186,29 @@ def run(b,mode,partno='0',parts='1',workers='56'):
         limits={'huge':(4.e9,np.inf),'dense':(1.e9,4.e9),'normal':(0,1.e9)}
         lo,hi=limits[mode]
         names=[n for n in entries if lo<=OWN['origins'][n][2]<hi][int(partno)::int(parts)]
+    if reserved:names=[n for n in names if n not in reserved]
     names=[n for n in names if not (ROOT/'delta'/(n+'.json')).exists()]
+    if mode in ('normal','dense'):
+        # Mix size bands to keep the heaviest readers out of the same wave.
+        waves=min(5,max(1,len(names)//(2*workers)))
+        names=[str(s) for row in zip_longest(*np.array_split(names,waves)) for s in row if s is not None]
     print('scheduled',mode,len(names),flush=True)
+    errors=0
     if mode=='huge':
-        for n in names:print(part(n,workers),flush=True)
+        for n in names:
+            r=monitored(n,workers)
+            if r is None:errors+=1
+            else:print(r,flush=True)
     else:
         with ProcessPoolExecutor(workers,mp_context=get_context('fork')) as pool:
-            for i,x in enumerate(as_completed([pool.submit(part,n) for n in names])):
+            for i,x in enumerate(as_completed([pool.submit(monitored,n) for n in names])):
                 r=x.result()
+                if r is None:
+                    errors+=1
+                    continue
                 if i%25==0 or r[-1]>180:print('partition',i,r,flush=True)
+
+    if errors:raise RuntimeError(('unsigned origins',errors))
 
 if __name__=='__main__':
     assert os.getenv('SLURM_JOB_ID')

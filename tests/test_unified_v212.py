@@ -88,3 +88,82 @@ def test_roundoff_only_at_extrapolated_rank_limit():
     assert np.max(abs(new/v-1))<3.e-14
     v[0,1]=v[1,0]=v[0,1]*1.00001
     with pytest.raises(np.linalg.LinAlgError):stable_output(v,s)
+
+def test_one_entry_with_mixed_roundoff_versions(monkeypatch,tmp_path):
+    import duckdb
+    from deep_pm import unified_release_v212 as entry
+    from deep_pm.io import save_json,digest
+    w=tmp_path/'v2.12'
+    old=tmp_path/'v2.11/release.json'
+    d=w/'production/delta'
+    d.mkdir(parents=True)
+    old.parent.mkdir()
+    save_json(old,{})
+    monkeypatch.setattr(entry,'BASE',digest(old))
+    db=duckdb.connect()
+    monkeypatch.setattr(entry,'previous',lambda b:db)
+    a={k:0 for k in entry.REVISED}
+    a.update(physical_id=['aa','bb','cc'],status=['finite','finite','unresolved'],mode='joint_multi_epoch',
+             pmra=0.,pmdec=0.,reference_model_sha='old',main_sky=False,main_joint=False,
+             registered_position=False,sdss_scan=False,outside_registered_epoch=True,
+             extra_dcr_applied=False,catalogue_version='old',adopted_model_sha='before',
+             source_checkpoint_sha='receipt',adopted_position_model='base',chromatic_support='base')
+    db.register('tab',pd.DataFrame(a))
+    db.execute('CREATE TEMP VIEW master AS SELECT * FROM tab')
+    for i,k in enumerate(['aa','bb']):
+        row={n:1 for n in entry.REVISED}
+        row.update(physical_id=k,pm_e=i+2,scan_zone=3,component=0,n_k=i,n_l=0,n_m=1,n_core=1,
+          colour_support=bool(i),mag_support=True,pointlike=True,obs_gi=None,photometric_var=[1,2],
+          direct_coefficient_var=[3,4],reference_coefficient_cross=[-1,-2])
+        if i:row['cov_roundoff']=True
+        pd.DataFrame([row]).to_parquet(d/(k+'.parquet'))
+    save_json(w/'lock.json',{})
+    save_json(d.parent/'private_state_manifest.json',dict(files={f.name:digest(f) for f in d.glob('*.parquet')}))
+    save_json(d.parent/'reference.json',dict(components=[dict(component=0,sha='frame')]))
+    info=dict(parent=entry.BASE,inputs={k:digest(w/k) for k in ['production/reference.json','lock.json']})
+    with entry.connect(tmp_path,info) as master:
+        assert master.sql('select pmra,main_joint,extra_dcr_applied,covariance_roundoff,reference_model_sha from master order by physical_id').fetchall()==[
+            (2,True,False,False,'frame'),(3,True,True,True,'frame'),(0,False,False,False,'old')]
+
+def test_bucket_audit_and_motion_replacement(tmp_path,monkeypatch):
+    import duckdb
+    from deep_pm import unified_closure_v212 as closure
+    from deep_pm.io import save_json,digest,read_summary
+    b=tmp_path
+    w=b/'v2.12'
+    delta=w/'production/delta'
+    prior=b/'v2.10/scope'
+    spectra=b/'v2.9/adopted/v2.8/adoption/science/private_spectra.parquet'
+    for folder in [delta,prior,spectra.parent,b/'v2.11']:folder.mkdir(parents=True)
+    monkeypatch.setenv('TMPDIR',str(b))
+    with duckdb.connect() as db:
+        names=dict(db.sql('select hash(i::varchar)%32,min(i::varchar) from range(1000)t(i) group by 1').fetchall())
+    names[32]='motion'
+    files={}
+    parts={}
+    for i,name in names.items():
+        u=dict(physical_id=name,mode='joint_two_epoch',zone=3,status='finite',r=22.,span_years=8.,
+               sdss_runs=1,nsc_nights=1,nsc_member=True,held=None,se_e=1.,se_n=1.)
+        z=dict(physical_id=name,scan_zone=3,pm_e=1.,pm_n=2.,ra_deg=1.,dec_deg=2.,dominant_group='A',
+               component=0,pointlike=True,obs_gi=.9,colour_support=True,mag_support=True,n_core=1,n_k=1,n_m=1,n_l=1,
+               cov4=np.eye(4).ravel(),reference_used=False,sdss_var=[.5,.5],nsc_var=[.25,.25],floor_var=[.25,.25],
+               shared_reference_var=[0.,0.],photometric_var=[0.,0.],direct_coefficient_var=[0.,0.],
+               reference_coefficient_cross=[0.,0.])
+        p=prior/f'{i}.parquet'
+        pd.DataFrame([u]).to_parquet(p)
+        parts[p.name]=digest(p)
+        p=delta/(name+'.parquet')
+        pd.DataFrame([z]).to_parquet(p)
+        files[p.name]=digest(p)
+    save_json(delta.parent/'private_state_manifest.json',dict(files=files))
+    save_json(prior/'scope.json',dict(parts=parts,area=1.))
+    save_json(prior.parent/'release.json',dict(scope=digest(prior/'scope.json')))
+    pd.DataFrame(dict(external=['motion'],valid=[True])).to_parquet(spectra)
+    save_json(b/'v2.11/pairs.json',dict(spectra=digest(spectra)))
+    pd.DataFrame(dict(ground_id=list(names.values()),matched=True)).to_parquet(b/'v2.11/private_X.parquet')
+    save_json(b/'v2.11/external_inputs.json',dict(X='mock'))
+    monkeypatch.setattr(closure,'summary',lambda b:True)
+    monkeypatch.setattr(closure,'FINITE',33)
+    monkeypatch.setattr(closure,'PARENT',33)
+    closure.audit(b)
+    assert read_summary(w/'summary.json')['main_joint']==33

@@ -1,3 +1,7 @@
+# v2.12 · state refit complete, evaluation underway
+
+All source receipts present. Require 33 original/updated set comparisons, full external readouts, terminal entry audit and aggregate SHA checks before publication. [Method](docs/method_v212.md). Earlier milestones follow.
+
 # v2.12 · production audit outstanding
 
 [Final reference diagnostics](reports/v212_terms.md) use J. The historical 2,184 fully disjoint objects include only 18 with the core direct response. Preserve the weak-transfer limit. Retry only missing signatures, including failed short-time-span covariances. Require all 33 owner buckets, the exact finite set, stable variances, signed external readouts and a final master readback before activating a new entry. Continue to use the v2.11 entry until then.

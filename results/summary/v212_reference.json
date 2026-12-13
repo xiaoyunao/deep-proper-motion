@@ -1,0 +1,106 @@
+{
+  "parent": "1bd61214d3e2fd122a9d619e368ece231e1d5135be7280bb618de424991fa8f4",
+  "adoption": "4b44867cf3d0bd8514db03cf25dc90b1e03caa70806108629d961269b1ee6a5d",
+  "components": [
+    {
+      "component": 0,
+      "sha": "495d73362c2762fe99c774edb3b63ca4a27d5f5fb37f74b4858c6239935e3fed",
+      "parent": "d938d021885dcff562a825614a88f84ec5fd84ebd648c4bbfef7c5699df2e6cc",
+      "inputs": {
+        "numeric_sha256": "bf13bf2b3609da14f28f90b10319dc2a7ac856a2540b1139d12c0d72f8d67bf5",
+        "implementation_sha256": "2b32a0b163d6e4f348bf14612cc9d5be3d4eb4d8594cded2e204402568b09a62",
+        "solver_sha256": "209d682993da9d9a5598cafde40b2f1849bfe4334a285b09125131e48e6af8b9",
+        "bootstrap_draws": 48,
+        "seed": 45116,
+        "final_IRLS": "6updates then finalsolve",
+        "bootstrap_IRLS": "frozen final",
+        "native_application_se_mas": 12
+      },
+      "groups": 166106,
+      "nsc": 161740,
+      "error": 1.975217393192661e-09,
+      "parity": 6.5172482833001186e-15,
+      "nonlinearity": [
+        0.08175698386816305,
+        0.4145011621536617,
+        1.4525215646423841,
+        23.525680096449065
+      ]
+    },
+    {
+      "component": 1,
+      "sha": "d70df7dc731348678626a0e78679d9208bf520b9c3a30d99a2bfbc407343c23d",
+      "parent": "1b4a7740ea615cbf1401e9d654601610e7c7f694d8d1a58ce2cae473b839c03e",
+      "inputs": {
+        "numeric_sha256": "5a243eb6b83dc830b89513fdef2ea3523b074ebb25bca237bb63b6e458cb37a0",
+        "implementation_sha256": "2b32a0b163d6e4f348bf14612cc9d5be3d4eb4d8594cded2e204402568b09a62",
+        "solver_sha256": "209d682993da9d9a5598cafde40b2f1849bfe4334a285b09125131e48e6af8b9",
+        "bootstrap_draws": 48,
+        "seed": 45117,
+        "final_IRLS": "6updates then finalsolve",
+        "bootstrap_IRLS": "frozen final",
+        "native_application_se_mas": 12
+      },
+      "groups": 34,
+      "nsc": 24,
+      "error": 1.4995493839493732e-09,
+      "parity": 2.1365405466444615e-15,
+      "nonlinearity": [
+        0.08353828765114248,
+        0.2522366310456165,
+        0.28895309464594143,
+        0.2963261904297689
+      ]
+    },
+    {
+      "component": 2,
+      "sha": "5ab02e3e19d7846bd4ef8ddbefdbe33b0984b99707d8df3a543209beda0c2bb6",
+      "parent": "a23788fa70fae97abd2cf0e207656afd957ed16b3758ddabceb789e3a2ed261f",
+      "inputs": {
+        "numeric_sha256": "76154f6cb7712f5582877a444a98f878108237d780f5d95df218fc976999e36d",
+        "implementation_sha256": "2b32a0b163d6e4f348bf14612cc9d5be3d4eb4d8594cded2e204402568b09a62",
+        "solver_sha256": "209d682993da9d9a5598cafde40b2f1849bfe4334a285b09125131e48e6af8b9",
+        "bootstrap_draws": 48,
+        "seed": 45118,
+        "final_IRLS": "6updates then finalsolve",
+        "bootstrap_IRLS": "frozen final",
+        "native_application_se_mas": 12
+      },
+      "groups": 18,
+      "nsc": 8,
+      "error": 1.5541800382614753e-09,
+      "parity": 4.686558358865274e-16,
+      "nonlinearity": [
+        0.16322801614005952,
+        0.593682336164478,
+        0.9629151918055352,
+        1.0552234057158005
+      ]
+    },
+    {
+      "component": 3,
+      "sha": "bc9296416d12d846a653c7f92444f2b1e2b250741c2ce5093286e36d20dd7806",
+      "parent": "5d48b2e46c2368c767e4c54c9d5341860788b8d92b97f30020ad516efdeef128",
+      "inputs": {
+        "numeric_sha256": "fd3ca07fe8c024d191490965f9d77d3f914f95368f5a1ebfdb4a84cc2c7f95ba",
+        "implementation_sha256": "2b32a0b163d6e4f348bf14612cc9d5be3d4eb4d8594cded2e204402568b09a62",
+        "solver_sha256": "209d682993da9d9a5598cafde40b2f1849bfe4334a285b09125131e48e6af8b9",
+        "bootstrap_draws": 48,
+        "seed": 45119,
+        "final_IRLS": "6updates then finalsolve",
+        "bootstrap_IRLS": "frozen final",
+        "native_application_se_mas": 12
+      },
+      "groups": 300,
+      "nsc": 294,
+      "error": 1.946024016831939e-09,
+      "parity": 9.799817805155607e-16,
+      "nonlinearity": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

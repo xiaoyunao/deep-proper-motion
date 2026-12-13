@@ -1,3 +1,9 @@
+# 2026-12-13 · v2.12 full refit receipts
+
+- All 18,104 state receipts present. 518,647,598 updated PMs, 6,494,659,937 retained visits, including the 258,785 motion revisions. First-member-set C0 replay per processing slice within 7.77e−8 normalized discrepancy. 221 flagged covariance roundoff cases.
+- 63107718 timed out opening repeated SDSS files for motion colours. Sorted and chunked the exact detection IDs with signed photometry cache. 63108418 complete. After 63107890 OOM, split the largest origin and limited workers. Retained signed outputs from partial jobs. Cancelled the slow last repeat_rich attempt after all other dense slices closed. Read SDSS fields once and finished 159,981 rows in 63108797. Cost includes partial runs.
+- Updated unified_sources, unified_closure, unified_science and tests. Ran py_compile and pytest tests/test_{unified_v212,closure_v210,final_v211}.py (18 passed). 63108801 checks SHA, ownership, held roles, variance and narrow readout. Next compare the locked sample against the actual final state, audit boundary changes, read all modes and sign only after full closure.
+
 # 2026-12-13 · v2.12 final frame, signed refits underway
 
 - Ran unified_reference_v212 point, draw and final (63104581). Four components with 48 paired realizations each. Largest departure from the development response 23.526 mas in a group with 13 reference visits. Controls 63107705, 63107981. Replaced a pending, unbilled shared request after 103 minutes. See [terms and support](reports/v212_terms.md).

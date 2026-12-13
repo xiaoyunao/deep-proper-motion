@@ -67,6 +67,39 @@ def tracks(name):
     if len(raw)!=len(ids) or not raw.detection_id.is_unique:raise ValueError('missing member')
     return tab,raw.set_index('detection_id'),sha
 
+def scan_photometry(ids):
+    """Group SDSS identifiers before opening photoObj, with restartable narrow receipts."""
+    from .sdss_colour_cov_v26 import measured_colours
+    from .chromatic_visits_v29 import SDSS
+    folder=ROOT/'motion_photometry'
+    key=sha256(('\n'.join(ids)).encode()).hexdigest()
+    table=folder/(key+'.parquet')
+    note=table.with_suffix('.json')
+    bind=[OWN['motion'],digest(Path(__file__).with_name('sdss_colour_cov_v26.py')),key]
+    if note.is_file():
+        ticket=read_summary(note)
+        assert ticket['inputs']==bind and digest(table)==ticket['sha']
+    else:
+        cols=measured_colours(ids,SDSS)
+        cols.reset_index().to_parquet(table,index=False)
+        save_json(note,dict(inputs=bind,sha=digest(table)))
+    return table
+
+def motion_colours(x,workers):
+    ids=sorted(x.index[x.survey.eq('SDSS')].tolist())
+    if not ids:return x
+    (ROOT/'motion_photometry').mkdir(exist_ok=True)
+    parts=[ids[i:i+640] for i in range(0,len(ids),640)]
+    print('SDSS photometry',len(ids),len(parts),flush=True)
+    with ProcessPoolExecutor(workers,mp_context=get_context('fork')) as pool:
+        tables=[]
+        for i,path in enumerate(pool.map(scan_photometry,parts)):
+            tables.append(pd.read_parquet(path,use_threads=False))
+            if i%100==0:print('colour ranges',i,flush=True)
+    cols=pd.concat(tables,ignore_index=True).set_index('detection_id')
+    assert cols.index.is_unique
+    return x.join(cols[['gi','var_gi']].astype(float))
+
 def load_motion(b):
     p=ROOT/'private_motion.parquet'
     assert OWN['motion']==digest(p)
@@ -106,8 +139,20 @@ def part(name,workers=1):
         row=read_summary(marker)
         if row['sign']!=SIGN or (row['n'] and digest(p)!=row['sha']):raise ValueError('version conflict')
         return name,row['n'],0.
-    if name=='motion':BLOCK,VISITS,parent=load_motion(ROOT.parent.parent)
-    else:BLOCK,VISITS,parent=tracks(name)
+    if name=='motion':
+        BLOCK,VISITS,parent=load_motion(ROOT.parent.parent)
+        VISITS=motion_colours(VISITS,workers)
+        workers=min(workers,32)
+    else:
+        BLOCK,VISITS,parent=tracks(name)
+        if len(BLOCK) and OWN['origins'][name][2]<4.e9:
+            # Scan each SDSS field once, not once per 1,600-source slice.
+            from .sdss_colour_cov_v26 import measured_colours
+            from .chromatic_visits_v29 import SDSS
+            ids=VISITS.index[VISITS.survey.eq('SDSS')]
+            phot=measured_colours(ids,SDSS)[['gi','var_gi']].astype(float)
+            assert phot.index.is_unique
+            VISITS=VISITS.join(phot)
     n=len(BLOCK)
     res=dict(sign=SIGN,parent=parent,n=n,io_seconds=monotonic()-t,job=os.environ['SLURM_JOB_ID'])
     res['loader']=[digest(Path(__file__).with_name(f+'.py')) for f in
@@ -180,7 +225,11 @@ def run(b,mode,partno='0',parts='1',workers='56',*reserved):
     if mode=='motion':
         print(part('motion',workers),flush=True)
         return
-    if mode=='pilot':
+    if mode in ('retry','tail'):
+        names=list(reserved)
+        assert names and len(names)==len(set(names)) and set(names)<=set(entries)
+        reserved=[]
+    elif mode=='pilot':
         names=entries[12::max(1,len(entries)//96)][:96]
     else:
         limits={'huge':(4.e9,np.inf),'dense':(1.e9,4.e9),'normal':(0,1.e9)}
@@ -194,7 +243,7 @@ def run(b,mode,partno='0',parts='1',workers='56',*reserved):
         names=[str(s) for row in zip_longest(*np.array_split(names,waves)) for s in row if s is not None]
     print('scheduled',mode,len(names),flush=True)
     errors=0
-    if mode=='huge':
+    if mode in ('huge','tail'):
         for n in names:
             r=monitored(n,workers)
             if r is None:errors+=1

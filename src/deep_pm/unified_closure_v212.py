@@ -11,6 +11,9 @@ from .unified_model_v212 import clean
 from .alias_closure_v25 import literal
 from .unified_release_v212 import BASE
 
+FINITE=518647598
+PARENT=902921192
+
 def checked_file(p):
     m=read_summary(p)
     if m['n'] and digest(p.with_suffix('.parquet'))!=m['sha']:raise ValueError('state SHA')
@@ -36,7 +39,7 @@ def summary(b):
     if expected!=set(meta):
         save_json(root/'progress.json',cost)
         return False
-    assert rows==518647598 and meta['motion']['n']==258785
+    assert rows==FINITE and meta['motion']['n']==258785
     hashes={tuple(m['sign']) for m in meta.values()}
     # The only kernel change handles *failed* float64 Cholesky calls;
     # all prior successes follow the identical arithmetic path.
@@ -131,10 +134,10 @@ def audit(b):
             where hash(physical_id)%128=0 and zone=3 group by all order by 1,2""").df()
         save_json(w/'variance.json',clean(dict(rows=table.to_dict('records'),fraction='hash mod 128 = 0',zone=3)))
     result=pd.DataFrame([z for q in parts for z in q['rows']]).groupby(['mode','zone','component','mag'],as_index=False).sum()
-    assert result.n.sum()==518647598 and sum(q['parent'] for q in parts)==902921192
+    assert result.n.sum()==FINITE and sum(q['parent'] for q in parts)==PARENT
     save_json(w/'applied.json',clean(dict(rows=result.to_dict('records'),states=digest(manifest),crossings=sum(q['crossings'] for q in parts),
          signatures=[q['sha'] for q in parts])))
-    save_json(w/'summary.json',clean(dict(rows=902921192,finite=518647598,amendments=258785,area=original['area'],
+    save_json(w/'summary.json',clean(dict(rows=PARENT,finite=FINITE,amendments=258785,area=original['area'],
         main_joint=result.loc[result['mode'].str.startswith('joint')&result.zone.eq(3),'n'].sum(),
         by_mode=result.groupby('mode').n.sum().to_dict(),coverage=result.groupby('zone').n.sum().to_dict(),
         application=result.drop(columns=['mode','zone','component','mag']).sum().to_dict())))

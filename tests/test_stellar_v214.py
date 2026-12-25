@@ -113,7 +113,7 @@ def test_summary_same_member_and_signed_frame_contrast(monkeypatch):
     from deep_pm import stellar_final_v214 as final
     i=np.arange(60)
     f=pd.DataFrame(dict(sid=i,origin=i//10,early=i//3,late=i//4,
-             sample='QSO',strict=True,wide=True,mode='joint_multi_epoch',zone=3,
+             sample='QSO',strict=True,wide=True,drift=i==5,mode='joint_multi_epoch',zone=3,
              r=21.3,plotmag=21.3,colour=.7,chrom=False,nocolour=False,bands='APO/r,DECam/g',
              xiao_pm_e=2.,xiao_pm_n=1.,nsc_pm_e=3.,nsc_pm_n=-1.,newnight=True,newgroup=True,
              span=13.,Dfrac=.5,Lfrac=.2,Mfrac=0.,outside=False,newcore=True,cross=False,
@@ -131,3 +131,5 @@ def test_summary_same_member_and_signed_frame_contrast(monkeypatch):
     assert 'two_xiao_21' not in q['official']
     assert q['trends']['joint'][0][-1].shape==(2,13,2)
     assert final.block_interval(np.ones((4,4)),np.arange(4)) is None
+    _,w=final.summary(('QSO','wide'))
+    assert w['all']['n']==60 and w['without_drift']['21']['n']==59

@@ -77,7 +77,7 @@ def partition(n):
         src=g.drop_duplicates('sid')
         idx=np.r_[src.index,len(g)]
         out=src[['sid','sample','origin','mode','zone','span_years','r','obs_gi','chrom','pointlike','px','mue','mun',
-          'other_e','other_n','error_e','error_n','jsee','jsen','je','jn','strict','wide','xiao_pm_e','xiao_pm_n','nsc_pm_e','nsc_pm_n']].reset_index(drop=True)
+          'other_e','other_n','error_e','error_n','jsee','jsen','je','jn','strict','wide','drift','xiao_pm_e','xiao_pm_n','nsc_pm_e','nsc_pm_n']].reset_index(drop=True)
         gb=g.groupby('sid',sort=False)
         out[['Dfrac','Lfrac','Mfrac']]=gb[['hasD','hasL','hasM']].mean().to_numpy()
         out['span']=(gb.observation_time.max()-gb.observation_time.min()).to_numpy()/365.25
@@ -216,6 +216,9 @@ def summary(task):
             out['trends'][name]=rows
     for k,q in [('newnight',g.newnight),('newgroup',g.newgroup),('newcore',g.newcore),('noSD',~g.chrom),('newD',~g.chrom&g.direct),('lostD',g.chrom&~g.direct),('noProxy',g.nocolour),('outsideNSC',g.outside&g['mode'].astype('string').str.startswith('nsc',na=False)),('cross',g.cross),('noGi',g.obs_gi.isna()),('short',g.span<10),('long',g.span>=10),('nsc',g['mode'].astype('string').str.startswith('nsc',na=False))]+[(k,g.bands.str.contains(k)) for k in ['DECam','Mosaic3','90Prime']]:
         out[k]=stats(g[q],modes)
+    if full=='wide':
+        out['without_drift']={tag:stats(b[~b.drift],modes) for tag,b in [('all',main)]+[
+            (str(l),main[main.r.between(l,h,inclusive='left')]) for l,h in [(21,22),(22,23),(23,23.5)]]}
     if full=='strict':
         out['band']={}
         out['NSC_band']={}
@@ -326,6 +329,31 @@ def distribution():
         hist[k+'_'+family]=[bins,np.histogram(c[ok],bins)[0],int(ok.sum())]
     return hist
 
+def stability(table):
+    """Compare the longest-running component before and after refinement, outcome blind."""
+    evidence=V/'fast_private_piece_U_0.parquet'
+    it=V/'converged_fast_private_piece_U_0.npz'
+    if not evidence.exists() or not it.exists():return dict(),[]
+    original=read_summary(evidence.with_suffix('.json'))
+    assert digest(evidence)==original['sha']
+    assert original['sign'][:2]==read_summary(V/'U.json')['sign'][:2]
+    old=pd.read_parquet(evidence)
+    group=old.index
+    current=table.loc[group,['Ux','Uy']].to_numpy()
+    with np.load(it,allow_pickle=False) as f:
+        assert f['signature'].tolist()==read_summary(V/'U.json')['sign']
+        recent=f['offsets']
+        step=int(f['step'])
+    delta=abs(current-old[['Ux','Uy']].to_numpy()).max(1)
+    late=abs(current-recent).max(1)
+    assert np.isfinite(delta+late).all()
+    flags=(delta>1)|(late>.1)
+    if flags.sum()>len(group)*.01:raise ArithmeticError('unstable union component')
+    pct=[50,95,99,100]
+    return dict(n=len(group),step=step,change=np.percentile(delta,pct),last=np.percentile(late,pct),
+                flagged=flags.sum(),power=table.loc[group[flags],'Upower'].to_numpy(),
+                effective=table.loc[group[flags],'Ueff'].to_numpy()),group[flags]
+
 def run():
     global F,GR,UNION,MODEL,GAMMA,SETS,TMP,POS,TABLE,FIT
     import inspect
@@ -342,6 +370,7 @@ def run():
         return pd.read_parquet(f)
     GR=frame('GAH')
     UNION=frame('U')
+    numeric,flagged=stability(UNION)
     original=pd.read_parquet(GPATH,columns=['physical_id','gid','group','night','sample'])
     train=original[original['sample'].isin(['ref','train','anchor'])]
     fields=('group sid night ra_deg dec_deg origin sample kind component prole gi0 physical_id detection_id gid '
@@ -358,16 +387,17 @@ def run():
     F['unseen']=~F.physical_id.isin(original.physical_id)&~F.gid.fillna('').isin(original.gid.dropna()[lambda x:x!=''])
     F['strict']=matched(F,GR,'conn')
     F['wide']=matched(F,UNION,'link')
+    F['drift']=F.group.isin(flagged).groupby(F.sid).transform('any')
     signature={k:hashlib.sha256(pd.util.hash_pandas_object(g[['physical_id','group','detection_id','strict','wide','unseen']],index=False).values.tobytes()).hexdigest() for k,g in F.groupby('sample')}
     del original,train
     flow={}
     for k,b in F.groupby('sample'):
         fresh=b[b.unseen]
         a=fresh[fresh.strict]
-        flow[k]=dict(pool=profile(b),fresh=profile(fresh),strict=profile(a),wide=profile(fresh[fresh.wide]),
+        flow[k]=dict(drift=int(fresh.loc[fresh.wide&fresh.drift,'sid'].nunique()),pool=profile(b),fresh=profile(fresh),strict=profile(a),wide=profile(fresh[fresh.wide]),
                     newnight=profile(a[a.newnight]),newgroup=profile(a[a.newgroup]),
                     no_group=int(fresh.loc[~fresh.group.isin(GR.index),'sid'].nunique()))
-    lock=clean(dict(identity=signature,flow=flow,protocol=digest(Path('docs/protocol_v214.md')),
+    lock=clean(dict(numeric=numeric,identity=signature,flow=flow,protocol=digest(Path('docs/protocol_v214.md')),
             model=digest(V/'terms.json'),code=digest(Path(__file__)),GAH=digest(V/'GAH.json'),union=digest(V/'U.json')))
     p=V/'lock.json'
     if p.exists():assert read_summary(p)==lock

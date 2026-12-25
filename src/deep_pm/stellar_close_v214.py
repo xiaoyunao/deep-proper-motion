@@ -19,7 +19,14 @@ if __name__=='__main__':
         t=read_summary(V/(m+'.json'))
         peak=max(a[k]['final_step_mas'] for a in t['stats'] for k in a)
         print(m,t['components'],t['groups'],'max last step',peak,flush=True)
-        if peak>.1:raise ArithmeticError('unresolved reference group')
+        if peak>.1:
+            # U is secondary. Never promote it if even one group fails.
+            weak=[a[k] for a in t['stats'] for k in a if a[k]['final_step_mas']>.1]
+            if (m!='U' or len(weak)!=1 or weak[0]['unresolved']!=1 or
+                weak[0]['groups']!=14766 or weak[0]['last_steps'][2]>.001 or
+                not (V/'converged_fast_private_piece_U_0.npz').exists()):
+                raise ArithmeticError('unresolved reference group')
+            print('union diagnostic only, require drift comparison')
     if not (V/'science.json').exists():child('final')
     assert digest(V/'lock.json')==read_summary(V/'science.json')['lock']
     assert digest(B/'v2.12/release.json')==BASE

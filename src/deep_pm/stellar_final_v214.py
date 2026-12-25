@@ -13,7 +13,7 @@ def profile(g):
     z=g.drop_duplicates('sid')
     return dict(n=len(z),visits=len(g),nights=g.night.nunique(),groups=g.group.nunique(),blocks=g.origin.nunique(),
         runs=g[g.kind.eq('APO/r')].group.nunique(),late=g[~g.kind.eq('APO/r')].night.nunique(),
-        joint=int(z['mode'].str.startswith('joint',na=False).sum()),bins=[int(z.r.between(a,b,inclusive='left').sum()) for a,b in [(21,22),(22,23),(23,23.5)]])
+        joint=int(z['mode'].astype('string').str.startswith('joint',na=False).sum()),bins=[int(z.r.between(a,b,inclusive='left').sum()) for a,b in [(21,22),(22,23),(23,23.5)]])
 def partition(n):
     note=TMP/(n+'.json')
     if note.exists():
@@ -53,17 +53,21 @@ def partition(n):
         v['L']=v['G']+cor[:,2]
         g[['hasD','hasL','hasM']]=use
         g['native']=g.Bg-g.Br
+        g['ce']=np.nan
         g['colour']=np.nan
         for kind,i in g.groupby('kind').indices.items():
             s=MODEL[kind]['point']
             if s:g.loc[i,'colour']=proxy(g.iloc[i],s['colour'])
             elif kind=='Mosaic3/z':g.loc[i,'colour']=proxy(g.iloc[i],'rz')
+            if s or kind=='Mosaic3/z':
+                first,last=s['colour'] if s else 'rz'
+                g.loc[i,'ce']=np.sqrt(g['v'+first].iloc[i].to_numpy()+g['v'+last].iloc[i].to_numpy())
         # Absolute residuals for withheld Gaia. Static populations use a same-band origin.
         pick=g.strict&(g['sample'].eq('test')|(g['sample'].isin(['held','QSO'])&(g.groupby(['sid','kind']).sid.transform('size')>=2)))
         if pick.any():
             b=g[pick]
             p=b['sample'].eq('test').to_numpy()
-            h=b[['sid','sample','kind','night','group','origin','colour','ze','zn','z','mag','r','sn','fwhm','chrom','hasD','hasL','hasM','nightfold','skyfold','newnight','redshift','pointlike']].copy()
+            h=b[['sid','sample','kind','night','group','origin','colour','ce','ze','zn','z','mag','r','sn','fwhm','chrom','hasD','hasL','hasM','nightfold','skyfold','newnight','redshift','pointlike']].copy()
             for m in 'CJDLGAH':
                 a=v[m][pick].copy()
                 a[p]-=truth[pick][p]
@@ -78,6 +82,8 @@ def partition(n):
         out[['Dfrac','Lfrac','Mfrac']]=gb[['hasD','hasL','hasM']].mean().to_numpy()
         out['span']=(gb.observation_time.max()-gb.observation_time.min()).to_numpy()/365.25
         out['colour']=gb.native.median().to_numpy()
+        out['skyra']=gb.ra_deg.first().to_numpy()
+        out['skydec']=gb.dec_deg.first().to_numpy()
         out['early']=gb.group.first().str.rsplit(':',n=1).str[0].to_numpy()
         out['late']=gb.night.last().to_numpy()
         out['bands']=gb.kind.agg(lambda s:','.join(sorted(set(s)))).to_numpy()
@@ -141,7 +147,7 @@ def stats(g,modes,boot=False):
         err=g[[m+'se',m+'sn']].to_numpy()
         if m=='J' and g['sample'].iat[0]!='held':err=np.hypot(g[['jsee','jsen']].to_numpy(),g[['auxe','auxn']].to_numpy())
         ext=g['sample'].iat[0] in ['HLC','GPS1+']
-        if ext:y-=g[['other_e','other_n']].to_numpy()
+        if ext:y=y-g[['other_e','other_n']].to_numpy()
         def se(rho):
             if not ext:return err
             q=g[['error_e','error_n']].to_numpy()
@@ -170,11 +176,19 @@ def stats(g,modes,boot=False):
         for key in ['origin','early','late','sid']:
             out['ci_'+key]=intervals(v,np.stack(errors,axis=1),g[key],modes.index('J'))
     return out
+def block_interval(y,labels):
+    # Block-resampling over entire vectors, with identical multiplicities for all models.
+    support=list(pd.Series(np.arange(len(y))).groupby(np.asarray(labels)).indices.values())
+    if len(support)<5:return None
+    rng=np.random.default_rng(4214)
+    trials=[np.median(y[np.concatenate([support[j] for j in rng.integers(len(support),size=len(support))])],axis=0) for _ in range(120)]
+    return np.percentile(trials,[2.5,97.5],axis=0)
+
 def summary(task):
     label,full=task
     g=TABLE[TABLE['sample'].eq(label)&TABLE[full]]
     modes='CJDLGAHXYZTNR' if full=='strict' else 'UJ'
-    joint=g['mode'].str.startswith('joint',na=False)&g.zone.eq(3)
+    joint=g['mode'].astype('string').str.startswith('joint',na=False)&g.zone.eq(3)
     if label=='held':joint=g.bands.str.contains('APO/')&g.bands.str.contains('DECam|90Prime|Mosaic')&g.span.ge(1)
     main=g[joint]
     out=dict(all=stats(main,modes),modes={m:stats(t,modes) for m,t in g.groupby('mode')})
@@ -188,7 +202,7 @@ def summary(task):
                 for survey in ['xiao','nsc']:out['strict'+str(l)][survey]=metrics(x[[survey+'_pm_e',survey+'_pm_n']].to_numpy())
     if label in ['QSO','test','held','HLC','GPS1+']:
         out['trends']={}
-        for name,z in [('joint',main),('noSD',g[~g.chrom]),('nsc',g[g['mode'].str.startswith('nsc',na=False)])]:
+        for name,z in [('joint',main),('noSD',g[~g.chrom]),('nsc',g[g['mode'].astype('string').str.startswith('nsc',na=False)])]:
             y=np.stack([z[[m+'e',m+'n']].to_numpy() for m in modes],axis=1)
             if label in ['HLC','GPS1+']:y-=z[['other_e','other_n']].to_numpy()[:,None,:]
             x=z.plotmag.to_numpy()
@@ -196,14 +210,16 @@ def summary(task):
             for left,right in zip(np.arange(15.,23.5,.5),np.arange(15.5,24.,.5)):
                 ok=(x>=left)&(x<right)
                 if ok.sum()<15:continue
-                rows.append([np.median(x[ok]),ok.sum(),np.median(y[ok],axis=0),np.percentile(np.linalg.norm(y[ok],axis=2),68,axis=0)])
+                p=np.percentile(np.linalg.norm(y[ok],axis=2),68,axis=0)
+                ci=block_interval(y[ok],z.origin.to_numpy()[ok])
+                rows.append([np.median(x[ok]),ok.sum(),np.median(y[ok],axis=0),p,ci])
             out['trends'][name]=rows
-    for k,q in [('newnight',g.newnight),('newgroup',g.newgroup),('newcore',g.newcore),('noSD',~g.chrom),('newD',~g.chrom&g.direct),('lostD',g.chrom&~g.direct),('noProxy',g.nocolour),('outsideNSC',g.outside&g['mode'].str.startswith('nsc',na=False)),('cross',g.cross),('noGi',g.obs_gi.isna()),('short',g.span<10),('long',g.span>=10),('nsc',g['mode'].str.startswith('nsc',na=False))]+[(k,g.bands.str.contains(k)) for k in ['DECam','Mosaic3','90Prime']]:
+    for k,q in [('newnight',g.newnight),('newgroup',g.newgroup),('newcore',g.newcore),('noSD',~g.chrom),('newD',~g.chrom&g.direct),('lostD',g.chrom&~g.direct),('noProxy',g.nocolour),('outsideNSC',g.outside&g['mode'].astype('string').str.startswith('nsc',na=False)),('cross',g.cross),('noGi',g.obs_gi.isna()),('short',g.span<10),('long',g.span>=10),('nsc',g['mode'].astype('string').str.startswith('nsc',na=False))]+[(k,g.bands.str.contains(k)) for k in ['DECam','Mosaic3','90Prime']]:
         out[k]=stats(g[q],modes)
     if full=='strict':
         out['band']={}
         out['NSC_band']={}
-        nsc=g[g['mode'].str.startswith('nsc',na=False)]
+        nsc=g[g['mode'].astype('string').str.startswith('nsc',na=False)]
         for k in PROX:
             a=main[main.bands.str.split(',').map(lambda b:k in b)]
             out['band'][k]=stats(a,'JNRDLGAH')
@@ -213,14 +229,19 @@ def summary(task):
             if label in ['HLC','GPS1+']:v-=main[['other_e','other_n']].to_numpy()[:,None,:]
             idx=pd.Series(range(len(main))).groupby(main.origin.to_numpy()).indices
             out['fields']=[(len(i),np.median(v[i],axis=0)) for i in idx.values() if len(i)>=15]
+            # Sky cells contain no source identifiers or individual astrometry.
+            out['origins']=[[float(np.median(main.skyra.to_numpy()[i])),float(np.median(main.skydec.to_numpy()[i])),len(i),np.median(v[i],axis=0)]
+                            for i in idx.values() if len(i)>=15]
+            delta=v[:,[2,3,5,6]]-v[:,[1,1,4,4]]
+            out['frame_ci']=block_interval(delta,main.origin)
             out['AG']=metrics(v[:,2]-v[:,1])
             out['HG']=metrics(v[:,3]-v[:,1])
             out['YX']=metrics(v[:,5]-v[:,4])
             out['ZX']=metrics(v[:,6]-v[:,4])
     if label=='QSO':
         out['official']={}
-        for tag,z in [('joint',main[main['mode'].eq('joint_multi_epoch')]),('nsc',g[g['mode'].str.startswith('nsc',na=False)]),('two',main[~main['mode'].eq('joint_multi_epoch')])]:
-            for survey in (['nsc'] if tag=='nsc' else ['xiao','nsc']):
+        for tag,z in [('joint',main[main['mode'].eq('joint_multi_epoch')]),('nsc',g[g['mode'].astype('string').str.startswith('nsc',na=False)]),('two',main[~main['mode'].eq('joint_multi_epoch')])]:
+            for survey in (['nsc'] if tag!='joint' else ['xiao','nsc']):
                 cols=[survey+'_pm_e',survey+'_pm_n']
                 a=z.dropna(subset=cols)
                 for lo,hi in [(21,22),(22,23),(23,23.5)]:
@@ -259,11 +280,25 @@ def angles(k):
             l,h=spec['domain']
             a['out_domain']=score((c<l)|(c>h))
             a['in_domain']=score((c>=l)&(c<=h))
+        a['precise']=score(g.ce.lt(.05).to_numpy())
+        a['noisy']=score(g.ce.ge(.10).to_numpy())
         a['noSD']=score(~g.chrom.to_numpy(dtype=bool))
         a['newD']=score((~g.chrom&g.hasD).to_numpy(dtype=bool))
         a.update(available=len(q),nights=g.night.nunique(),sources=g.sid.nunique(),groups=g.group.nunique(),
             night=score(g.nightfold.eq(0).to_numpy()),sky=score(g.skyfold.eq(0).to_numpy()),newnight=score(g.newnight.to_numpy()),
             faint=score(g.r.ge(21).to_numpy()),redshift=score(g.redshift.ge(2).to_numpy()),point=score(g.pointlike.to_numpy()))
+        # Residual conditions within actual group after partialling out the DCR vector.
+        # Same-band centering removes persistent galaxy offsets, so L/M below are
+        # interpretable as absolute static slopes only for the Gaia test population.
+        finite=np.isfinite(c+g.mag.to_numpy()+g.r.to_numpy())
+        if finite.sum()>=60:
+            des=np.c_[c,g.mag.to_numpy(),g.r.to_numpy(),v,y][finite]
+            des=demean(des,[pd.factorize(g.group.to_numpy()[finite])[0]],np.ones(len(des)))
+            for j,name in [(1,'band_fit'),(2,'r_fit')]:
+                cols=des[:,[0,j,3,4]]
+                cond=np.linalg.cond(cols)
+                if cond<1000:
+                    a[name]=dict(n=len(cols),condition=cond,slopes=np.linalg.lstsq(cols,np.clip(des[:,5:],-180,180),rcond=None)[0])
         Y=y.reshape(-1,7,2)
         Yc=d[:,2:].reshape(-1,7,2)
         p=np.column_stack([np.einsum('nki,ni->nk',s,w) for s in [Y,Yc] for w in [unit,np.c_[-unit[:,1],unit[:,0]]]]+[d[:,2:]])
@@ -309,7 +344,7 @@ def run():
     UNION=frame('U')
     original=pd.read_parquet(GPATH,columns=['physical_id','gid','group','night','sample'])
     train=original[original['sample'].isin(['ref','train','anchor'])]
-    fields=('group sid night origin sample kind component prole gi0 physical_id detection_id gid '
+    fields=('group sid night ra_deg dec_deg origin sample kind component prole gi0 physical_id detection_id gid '
             'a0 a1 a2 a3 cx cy jx jy dxe dxn mag z ze zn obs_gi observation_time r '
             'sigma_east_mas sigma_north_mas chrom sn fwhm nightfold skyfold redshift pointlike '
             'mode zone span_years px mue mun other_e other_n error_e error_n jsee jsen je jn '
@@ -361,6 +396,7 @@ def run():
     TMP=V/('private_check_'+FIT[:16])
     TMP.mkdir(exist_ok=True)
     if len(SETS):
+        assert pd.DataFrame(dict(sid=F.sid,origin=F.origin)).groupby('sid').origin.nunique().max()==1
         with ProcessPoolExecutor(64,mp_context=get_context('fork')) as pool:
             for i,_ in enumerate(pool.map(partition,sorted(SETS,key=lambda k:-len(SETS[k])))):
                 if i%10==0:print('fit',i,len(SETS),flush=True)
@@ -378,7 +414,7 @@ def run():
         for label in ['NSConly','noSDSS','QSO','test','held','HLC','GPS1+']:
             for tag in ['strict','wide']:
                 w=TABLE[TABLE['sample'].eq(label)&TABLE[tag]]
-                y=w[w['mode'].str.startswith('nsc',na=False)]
+                y=w[w['mode'].astype('string').str.startswith('nsc',na=False)]
                 for mode,g in [('all',w),('nsc',y),('nonJ',w[~w.chrom])]:
                     access[label+'_'+tag+'_'+mode]=dict(n=len(g),unknown=g.r.isna().sum(),direct=g.direct.sum(),cross=g.cross.sum(),no_colour=g.nocolour.sum(),noJ_withD=(~g.chrom&g.direct).sum(),M=g.Mfrac.gt(0).sum(),L=g.Lfrac.gt(0).sum())
         save_json(V/'science.json',clean(dict(hist=hist,access=access,lock=digest(V/'lock.json'),max_diff=discrepancy.max(),n=len(a),results=results,

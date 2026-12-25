@@ -65,8 +65,10 @@ def main():
     gpu=mode=='gpu'
     a=pools[int(gpu)]
     if mode=='interactive':
-        assert sys.argv[4]=='inventory' and cores==4 and minutes<=12
-        subprocess.check_call(['salloc','-A',a,'-C','cpu','-q','shared_interactive','-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm214-inventory',str(anchor/'scripts/v214-worker.sh'),str(anchor),'inventory'])
+        assert (sys.argv[4]=='inventory' and cores==4 and minutes<=12) or (sys.argv[4]=='graph' and cores<=64 and minutes<=90)
+        os.environ['DPM_INTERACTIVE']=str(minutes)+' '+str(cores)
+        fcntl.flock(lock,fcntl.LOCK_UN)
+        subprocess.check_call(['salloc','-A',a,'-C','cpu','-q','shared_interactive','-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm214-'+sys.argv[4],str(anchor/'scripts/v214-worker.sh'),str(anchor),sys.argv[4]])
         return
     command=['sbatch','--parsable','--no-requeue','-A',a,'-C','gpu' if gpu else 'cpu','-q','shared' if mode in ('gpu','shared') else mode,'-t',str(minutes),'-N1','-n1','-c',str(2*cores),'-J','dpm214-'+sys.argv[4],'-o',str(path/'%j.log')]
     if os.getenv('DPM_AFTER'):

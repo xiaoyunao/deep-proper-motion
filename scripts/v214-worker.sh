@@ -6,6 +6,10 @@ cd "$1"
 shift
 export PYTHONPATH="$PWD/src:$PYTHONPATH" PYTHONDONTWRITEBYTECODE=1 TMPDIR=/dev/shm
 export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+if [[ "$1" == graph && -n "${DPM_INTERACTIVE:-}" ]]; then
+  echo "$SLURM_JOB_ID $DPM_ACCOUNT interactive $DPM_INTERACTIVE graph" >> "$base/v2.14/private_jobs.txt"
+  exec > "$base/v2.14/$SLURM_JOB_ID.log" 2>&1
+fi
 if [[ "$1" == inventory ]]; then
   echo "$SLURM_JOB_ID $DPM_ACCOUNT interactive 12 4 inventory" >> "$base/v2.14/private_jobs.txt"
   srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c 8 "$python" -um deep_pm.stellar_bench_v214 host

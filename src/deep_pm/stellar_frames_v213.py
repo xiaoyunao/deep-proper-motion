@@ -86,7 +86,7 @@ def block(x):
     n,a,b=x.shape
     return sp.bsr_matrix((x,np.arange(n),np.arange(n+1)),shape=(n*a,n*b)).tocsr()
 
-def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False):
+def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False,matrix_free=None,resume=None):
     """Eliminate galaxy positions and Gaussian latent Gaia parameters before group solve."""
     j=jac(f)
     w0=np.linalg.inv(j@((np.eye(2)[None,:,:])*(2500+f[['sigma_east_mas','sigma_north_mas']].to_numpy()[:,None,:]**2))@j.transpose(0,2,1))
@@ -128,29 +128,50 @@ def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False):
             r,c=np.broadcast_arrays(row,col)
             H=sp.coo_matrix((h.ravel(),(r.ravel(),c.ravel())),shape=(ng*2,ns*d)).tocsr()
             T=H@block(inv)
-            N-=T@H.T
+            if matrix_free is None:N-=T@H.T
             rhs-=T@t.ravel()
             blocks.append((ii,sid,U,inv,t,H,T,h))
-        lu=splu(N.tocsc()[free,:][:,free])
-        def apply(b):
-            x=np.zeros_like(b)
-            x[free]=lu.solve(b[free])
-            return x
+        if matrix_free is None:
+            lu=splu(N.tocsc()[free,:][:,free])
+            def apply(b):
+                x=np.zeros_like(b)
+                x[free]=lu.solve(b[free])
+                return x
+        else:
+            from .stellar_cg_v214 import factor
+            apply=factor(N,blocks,free,matrix_free)
         offsets=apply(rhs)
         r=y-offsets.reshape(-1,2)[idx]
         for ii,sid,U,inv,t,H,T,h in blocks:
             u=mv(inv,t-(H.T@offsets).reshape(t.shape))
             r[ii]-=mv(U,u[sid])
         return offsets.reshape(-1,2),r,blocks,apply
-    for it in range(65):
+    limit=215 if resume is not None else 65
+    start=0
+    if resume is not None:
+        p,sign=resume
+        if p.exists():
+            with np.load(p,allow_pickle=False) as snapshot:
+                assert snapshot['signature'].tolist()==sign
+                start=int(snapshot['step'])
+                old=snapshot['offsets']
+                weight=snapshot['weight']
+                assert len(weight)==len(f) and np.isfinite(weight).all() and np.all(weight>0)
+    for it in range(start,limit):
         offsets,r,blocks,apply=step(weight)
         if it:
             peak=abs(offsets-old).max(1)
             change=peak.max()
+        if matrix_free is not None and it%5==0:print('iter',mode,it,len(f),change if it else None,flush=True)
         if it and change<.015:break
         old=offsets
-        if it==64:break
+        if it==limit-1:break
         weight=np.minimum(1,6/(4+np.einsum('ni,nij,nj->n',r,w0,r)))
+        if resume is not None and (it+1)%5==0:
+            part=p.with_suffix('.part')
+            with part.open('wb') as stream:
+                np.savez(stream,signature=sign,step=it+1,offsets=old,weight=weight)
+            part.replace(p)
     # Freeze the final IRLS operator for correlated coefficient/photometric perturbations
     # and the per-reference multiplier sandwich. Re-solve each group synchronously.
     delta=np.zeros((ng,ND,2))
@@ -164,7 +185,10 @@ def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False):
                 keys=pd.unique(f.sid.to_numpy()[ii])
                 z=np.stack([phot_noise(keys,'gaia'+str(k)) for k in range(5)],axis=1)
                 dy-=U@z[sid]
-            rhs+=sums(idx[ii],w0[ii]@dy*weight[ii,None,None]).reshape(-1,ND)
+            # A class can have no measurements in the final groups of the union.
+            # bincount already zero-fills internal gaps. Leave trailing rows at zero.
+            contribution=sums(idx[ii],w0[ii]@dy*weight[ii,None,None]).reshape(-1,ND)
+            rhs[:len(contribution)]+=contribution
             rhs-=T@sums(sid,h.transpose(0,2,1)@dy).reshape(-1,ND)
         delta=apply(rhs).reshape(ng,2,ND).transpose(0,2,1)
     if extra is not None:

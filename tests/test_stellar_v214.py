@@ -81,3 +81,30 @@ def test_pivot_with_class_intercept_preserves_motion():
     after=trajectory(alt,newgamma)
     for x,y in zip(before,after):np.testing.assert_allclose(x,y,atol=1e-9)
     assert np.linalg.norm(before[1]-trajectory(alt,gamma)[1])>.01
+
+def test_schur_without_exposure_pairs():
+    from deep_pm.stellar_cg_v214 import factor
+    import scipy.sparse as sp
+    rng=np.random.default_rng(214)
+    a=rng.normal(size=(14,9))
+    n=sp.eye(14,format='csr')*45
+    h=sp.csr_matrix(a)
+    free=np.arange(2,14)
+    b=rng.normal(size=(14,8))
+    result=factor(n,[(None,None,None,None,None,h,h,None)],free,None)(b)
+    np.testing.assert_allclose(result[free],np.linalg.solve((n.toarray()-a@a.T)[2:,2:],b[free]),atol=1e-9)
+    assert (result[:2]==0).all()
+
+def test_union_retains_group_with_only_one_reference_class():
+    i=np.tile(np.arange(4),16)
+    sid=np.repeat(np.arange(16),4)
+    f=pd.DataFrame(dict(sid=sid,group=i,cx=12+i,cy=i*.5,dxe=12.,dxn=0.,
+        sample=np.where(sid<8,'ref','anchor'),kind='a',prole='point',
+        a0=1.,a1=0.,a2=0.,a3=1.,sigma_east_mas=7.,sigma_north_mas=8.))
+    f[GP]=np.zeros((len(f),10))
+    f['G0']=2.
+    f['G6']=1.
+    f=f[(sid<8)|(i<3)].reset_index(drop=True)
+    a,r,_=solve(f,list(range(4)),f.group.to_numpy(),'H',{},extra=Effects({},False),prior=True)
+    np.testing.assert_allclose(a,np.outer(np.arange(4),[1,.5]),atol=1e-8)
+    np.testing.assert_allclose(r[:, :, 0],np.tile(r[0,:,0],(4,1)),atol=1e-8)

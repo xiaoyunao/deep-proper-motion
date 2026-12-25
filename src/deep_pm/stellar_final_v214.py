@@ -273,6 +273,24 @@ def angles(k):
             if np.isfinite(x).sum()>50:a[name]=trend(x,p,np.unique(np.percentile(x[np.isfinite(x)],np.linspace(1,99,10))))
         result[label]=a
     return k,result
+def distribution():
+    a=pd.read_parquet(GPATH,columns='sample nightfold skyfold kind sid mag z ze zn Bu Bg Br Bi Bz BY vr vz'.split(),
+                      filters=[('sample','in',['train','ref'])])
+    add_cross(a)
+    a=a[(a.skyfold!=0)&(a.nightfold!=0)]
+    hist={}
+    for (k,label),g in a.groupby(['kind','sample']):
+        family='point' if label=='train' else 'galaxy'
+        spec=MODEL[k][family]
+        if spec is None:
+            if family=='point' and MODEL[k]['tests']:spec=MODEL[k]['tests'][0]['s']
+            else:continue
+        c=proxy(g,spec['colour'])
+        ok=np.isfinite(c+g.ze+g.zn+g.mag)&(abs(c)<5)&(g.mag>12)&(g.mag<27)
+        bins=np.linspace(*spec['domain'],24)
+        hist[k+'_'+family]=[bins,np.histogram(c[ok],bins)[0],int(ok.sum())]
+    return hist
+
 def run():
     global F,GR,UNION,MODEL,GAMMA,SETS,TMP,POS,TABLE,FIT
     import inspect
@@ -281,6 +299,7 @@ def run():
     prod.setup(B)
     cfg=read_summary(V/'terms.json')
     MODEL=cfg['terms'];GAMMA=cfg['gamma']
+    hist=distribution()
     def frame(label):
         f=V/('private_'+label+'.parquet')
         rec=read_summary(V/(label+'.json'))
@@ -362,6 +381,6 @@ def run():
                 y=w[w['mode'].str.startswith('nsc',na=False)]
                 for mode,g in [('all',w),('nsc',y),('nonJ',w[~w.chrom])]:
                     access[label+'_'+tag+'_'+mode]=dict(n=len(g),unknown=g.r.isna().sum(),direct=g.direct.sum(),cross=g.cross.sum(),no_colour=g.nocolour.sum(),noJ_withD=(~g.chrom&g.direct).sum(),M=g.Mfrac.gt(0).sum(),L=g.Lfrac.gt(0).sum())
-        save_json(V/'science.json',clean(dict(access=access,lock=digest(V/'lock.json'),max_diff=discrepancy.max(),n=len(a),results=results,
+        save_json(V/'science.json',clean(dict(hist=hist,access=access,lock=digest(V/'lock.json'),max_diff=discrepancy.max(),n=len(a),results=results,
               positions=positions,coverage=cover)))
 if __name__=='__main__':run()

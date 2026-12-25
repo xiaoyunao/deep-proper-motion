@@ -69,6 +69,10 @@ def main():
         subprocess.check_call(['salloc','-A',a,'-C','cpu','-q','shared_interactive','-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm214-inventory',str(anchor/'scripts/v214-worker.sh'),str(anchor),'inventory'])
         return
     command=['sbatch','--parsable','--no-requeue','-A',a,'-C','gpu' if gpu else 'cpu','-q','shared' if mode in ('gpu','shared') else mode,'-t',str(minutes),'-N1','-n1','-c',str(2*cores),'-J','dpm214-'+sys.argv[4],'-o',str(path/'%j.log')]
+    if os.getenv('DPM_AFTER'):
+        parent=os.environ['DPM_AFTER']
+        assert parent.isdigit() and parent in jobs and jobs[parent]==a
+        command+=['--dependency=afterany:'+parent]
     if gpu:command+=['--gpus-per-task=1']
     i=call(*command,str(anchor/'scripts/v214-worker.sh'),str(anchor),*sys.argv[4:]).split(';')[0]
     with open(ids,'a') as f:print(i,a,*sys.argv[1:],file=f)

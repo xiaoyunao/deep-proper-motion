@@ -79,8 +79,9 @@ class Original:
             if noise is not None:noise[a]=d[:,None,:]*np.asarray(m['reference_shift'])[None,:,i,None]
     def finish(self,*args):pass
 
-def piece(label):
-    path=TMP/(str(label)+'.parquet')
+def piece(task):
+    label,modes=task
+    path=TMP/(str(label)+modes+'.parquet')
     note=path.with_suffix('.json')
     if note.exists():
         r=read_summary(note)
@@ -88,9 +89,9 @@ def piece(label):
         return r['stats']
     t=F.iloc[INDEX[label]].reset_index(drop=True)
     x=pd.DataFrame(index=pd.Index(sorted(t.group.unique())))
-    x['conn']=label
+    if 'L' in modes:x['conn']=label
     meta={}
-    for mode in 'LGP':
+    for mode in modes:
         f=t
         if mode=='P':
             f=peel(t[pd.util.hash_pandas_object(t.physical_id,index=False)%4==0])
@@ -101,8 +102,14 @@ def piece(label):
         assert ix.min()>=0 and f.component.nunique()==1
         js=prod.CTX[1][k][2][ix]-prod.CTX[-1][k][2][ix]
         effects=Effects(CFG['gamma'],False) if mode=='G' else Original()
+        kernel=None
+        if len(f)>350000 and len(names)>900:
+            from .stellar_cg_v214 import compile_local
+            kernel=compile_local()
+        print('start',label,mode,len(f),len(names),flush=True)
         y,v,meta[mode]=kernels.solve(f,names,names.get_indexer(f.group),'G',
-            CFG['terms'] if mode=='G' else {},draws=mode!='P',extra=effects,fixed_updates=6)
+            CFG['terms'] if mode=='G' else {},draws=mode!='P',extra=effects,fixed_updates=6,matrix_free=kernel)
+        x[mode+'last']=pd.Series(effects.last_update,index=names)
         links=connected(f,names)
         for p in links.unique():
             a=links.eq(p).to_numpy()
@@ -132,7 +139,10 @@ def run():
     SIGN=[digest(src),digest(V/'terms.json'),code,digest(Path(kernels.__file__)),BASE]
     TMP=O/('network-'+code[:10])
     TMP.mkdir(exist_ok=True)
-    f=pd.read_parquet(src,filters=[('sample','==','ref')])
+    columns=('sample sid physical_id kind group component prole gi0 sigma_east_mas sigma_north_mas '
+             'a0 a1 a2 a3 cx cy dxe dxn mag z ze zn obs_gi').split()
+    columns+=[p+b for p in ['B','v'] for b in ['u','g','r','i','z','Y','VR']]
+    f=pd.read_parquet(src,columns=columns,filters=[('sample','==','ref')])
     before=len(f)
     F=peel(f).reset_index(drop=True)
     del f
@@ -145,9 +155,12 @@ def run():
     print('sizes',len(names),len(F),len(labels),[len(INDEX[k]) for k in labels[:6]],flush=True)
     checks=basis(F)
     assert sum(c['checked'] for c in checks)>0
-    with ProcessPoolExecutor(18,mp_context=get_context('fork')) as pool:
-        meta=list(pool.map(piece,labels))
-    table=pd.concat([pd.read_parquet(TMP/(str(i)+'.parquet')) for i in labels])
+    tasks=[(i,m) for i in labels for m in (['L','G','P'] if len(INDEX[i])>350000 else ['LGP'])]
+    os.environ['DPM_CG_THREADS']=str(max(3,min(20,100//max(1,len(tasks)-len(labels)))))
+    with ProcessPoolExecutor(16,mp_context=get_context('fork')) as pool:
+        meta=list(pool.map(piece,tasks))
+    table=pd.concat([pd.concat([pd.read_parquet(TMP/(str(i)+m+'.parquet'))
+                           for l,m in tasks if l==i],axis=1) for i in labels])
     if 'quarter' not in table:table['quarter']=None
     assert table.index.is_unique and len(table)==len(names)
     path=O/'private_network.parquet'

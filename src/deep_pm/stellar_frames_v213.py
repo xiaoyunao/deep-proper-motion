@@ -194,6 +194,7 @@ def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False,matrix_free
             rhs[:len(contribution)]+=contribution
             rhs-=T@sums(sid,h.transpose(0,2,1)@dy).reshape(-1,ND)
         delta=apply(rhs).reshape(ng,2,ND).transpose(0,2,1)
+    if fixed_updates is not None and extra is not None:extra.last_update=peak
     if extra is not None:
         extra.finish(f,idx,w0,weight,blocks,apply,r)
     assert np.isfinite(offsets).all()

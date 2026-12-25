@@ -86,11 +86,12 @@ def block(x):
     n,a,b=x.shape
     return sp.bsr_matrix((x,np.arange(n),np.arange(n+1)),shape=(n*a,n*b)).tocsr()
 
-def solve(f,names,idx,mode,model,draws=True):
+def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False):
     """Eliminate galaxy positions and Gaussian latent Gaia parameters before group solve."""
     j=jac(f)
     w0=np.linalg.inv(j@((np.eye(2)[None,:,:])*(2500+f[['sigma_east_mas','sigma_north_mas']].to_numpy()[:,None,:]**2))@j.transpose(0,2,1))
     corr,_,noise=component(f,model,draws)
+    if extra is not None:extra(f,corr,noise)
     y=xy(f)-corr.sum(1)
     ga=f['sample'].eq('anchor').to_numpy()
     y[ga]-=f.loc[ga,['dxe','dxn']].to_numpy()
@@ -158,9 +159,16 @@ def solve(f,names,idx,mode,model,draws=True):
         for ii,sid,U,inv,t,H,T,h in blocks:
             eta=phot_noise(f.sid.to_numpy()[ii],'ref')
             dy=r[ii,:,None]*eta[:,None,:]-noise[ii].transpose(0,2,1)
+            if prior and U.shape[2]==5:
+                # Whitened five-parameter Gaia error is shared by all epochs.
+                keys=pd.unique(f.sid.to_numpy()[ii])
+                z=np.stack([phot_noise(keys,'gaia'+str(k)) for k in range(5)],axis=1)
+                dy-=U@z[sid]
             rhs+=sums(idx[ii],w0[ii]@dy*weight[ii,None,None]).reshape(-1,ND)
             rhs-=T@sums(sid,h.transpose(0,2,1)@dy).reshape(-1,ND)
         delta=apply(rhs).reshape(ng,2,ND).transpose(0,2,1)
+    if extra is not None:
+        extra.finish(f,idx,w0,weight,blocks,apply,r)
     assert np.isfinite(offsets).all()
     return offsets,delta,dict(groups=ng,sources=f.sid.nunique(),visits=len(f),iterations=it+1,
           final_step_mas=change,last_steps=np.percentile(peak,[50,95,99,100]),unresolved=int((peak>.1).sum()),components=len(frozen) if mode=='G' else None,

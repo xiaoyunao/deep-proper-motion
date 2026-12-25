@@ -1,0 +1,53 @@
+import numpy as np
+import pandas as pd
+from deep_pm.stellar_graph_v214 import Effects,connected,solve
+from deep_pm.stellar_frames_v213 import GP
+from deep_pm.stellar_replay_v214 import influence
+from deep_pm.stellar_model_v213 import basis
+from deep_pm.stellar_terms_v214 import masked
+from deep_pm.stellar_bench_v214 import kernel
+
+def test_shared_gaia_and_gauge():
+    i=np.tile(np.arange(4),16)
+    sid=np.repeat(np.arange(16),4)
+    f=pd.DataFrame(dict(sid=sid,group=i,cx=12+i,cy=i*.5,dxe=12.,dxn=0.,
+        sample='anchor',kind='a',prole='point',a0=1.,a1=0.,a2=0.,a3=1.,
+        sigma_east_mas=7.,sigma_north_mas=8.))
+    f[GP]=np.zeros((len(f),10))
+    f['G0']=2.
+    f['G6']=1.
+    a,r,_=solve(f,list(range(4)),i,'A',{},extra=Effects({},False),prior=True)
+    np.testing.assert_allclose(a,np.outer(np.arange(4),[1,.5]),atol=1e-8)
+    np.testing.assert_allclose(r[:, :, 0],np.tile(r[0,:,0],(4,1)),atol=1e-8)
+    assert .2<r[0,:,0].std()<.9
+    assert connected(f,pd.Index(range(4))).nunique()==1
+    f.loc[f.group>=2,'sid']+=20
+    assert connected(f,pd.Index(range(4))).nunique()==2
+
+def test_translation_and_projection():
+    t=np.array([2002.,2005.,2015.,2018.])
+    y=np.c_[t-2000,2*t-4000]
+    w=np.repeat(np.eye(2)[None]*25,4,axis=0)
+    R,pm=influence(t,y,w,(40.,35.))
+    np.testing.assert_allclose(R.sum(1),0.,atol=1e-8)
+    d=np.array([[0.,-11.],[0.,-11.],[0.,0.],[0.,0.]])
+    np.testing.assert_allclose(np.einsum('kij,ij->k',R,d),influence(t,y+d,w,(40.,35.))[1]-pm,atol=1e-7)
+
+def test_pivot_and_range():
+    g=pd.DataFrame(dict(Bg=[20.,22.,23.],Br=[19.,21.,21.],mag=[np.nan,25.,19.],ze=.7,zn=.4))
+    for form in ['linear','hinge','saturate','spline']:
+        s=dict(population='point',pivot=.7,mp=19.,form=form,knots=[.2,.9,1.2],
+               colour='gr',domain=[-1,1.5],m_domain=[18,22])
+        c=np.array([.4,.95,1.3])
+        u=dict(s,pivot=1.03)
+        np.testing.assert_allclose(basis(c,s),basis(c,u)+basis(np.array([1.03]),s),atol=1e-12)
+        n=basis(c,s).shape[1]
+        s.update(use=[True]*(n+4),coef=[1.]*(n+4))
+        assert np.isfinite(masked(g,s,'D')).all()
+        assert np.all(masked(g,s,'D')[-1]==0)
+
+def test_batched_identity():
+    x=np.eye(4).reshape(1,2,2,4)
+    b,v=kernel(np,x,np.ones((1,2,2,1)),np.tile(np.eye(2),(1,2,1,1)))
+    np.testing.assert_allclose(b,1)
+    np.testing.assert_allclose(v[0],np.eye(4))

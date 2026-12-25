@@ -1,3 +1,9 @@
+# 2026-12-26 · v2.15 冻结效应分解
+
+- 比较独立重加权的局部 J、同网 G 和仅 DECam i 点源 D。新增 protocol_v215、stellar_intake/network_v215 和 v214 提交脚本阶段分账，stellar_frames_v213 可显式控制迭代。v2.12 J 只读。
+- git fetch、squeue、iris、showquota、py_compile、pytest（v213–215 共 15 项通过）。首轮预选只命中两个 HLC 块，reference_intake_v26 训练元数据约 1/256。按含留出元数据补选，解算仍限 active；按签名复用首轮访问。
+- 下一步核对生产修正重放、固定身份分母、三种参考条件的同源反事实和终账。
+
 # 2026-12-26 · v2.14 终验和交付
 
 - 686f1b0 锁定读出。Slurm close 收齐 616 个分片，235,004 个 J 重放最大归一化差 1.28e−8。仅三条 HLC 轨迹触及慢组，均不在暗档。亮端架差大幅下降，HLC 并集北偏按早晚分组仍超过容差。保留 J。

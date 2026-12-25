@@ -86,7 +86,7 @@ def block(x):
     n,a,b=x.shape
     return sp.bsr_matrix((x,np.arange(n),np.arange(n+1)),shape=(n*a,n*b)).tocsr()
 
-def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False,matrix_free=None,resume=None):
+def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False,matrix_free=None,resume=None,fixed_updates=None):
     """Eliminate galaxy positions and Gaussian latent Gaia parameters before group solve."""
     j=jac(f)
     w0=np.linalg.inv(j@((np.eye(2)[None,:,:])*(2500+f[['sigma_east_mas','sigma_north_mas']].to_numpy()[:,None,:]**2))@j.transpose(0,2,1))
@@ -147,6 +147,9 @@ def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False,matrix_free
             r[ii]-=mv(U,u[sid])
         return offsets.reshape(-1,2),r,blocks,apply
     limit=215 if resume is not None else 65
+    if fixed_updates is not None:
+        assert fixed_updates>=1 and resume is None
+        limit=fixed_updates+1
     start=0
     if resume is not None:
         p,sign=resume
@@ -163,7 +166,7 @@ def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False,matrix_free
             peak=abs(offsets-old).max(1)
             change=peak.max()
         if matrix_free is not None and it%5==0:print('iter',mode,it,len(f),change if it else None,flush=True)
-        if it and change<.015:break
+        if fixed_updates is None and it and change<.015:break
         old=offsets
         if it==limit-1:break
         weight=np.minimum(1,6/(4+np.einsum('ni,nij,nj->n',r,w0,r)))

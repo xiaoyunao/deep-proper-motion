@@ -2,7 +2,8 @@
 from pathlib import Path
 import os,subprocess,json
 from collections import Counter
-base=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.14'
+follow=os.environ.get('DPM_STAGE')=='215'
+base=Path(os.environ['PSCRATCH'])/'deep-proper-motion'/('v2.15' if follow else 'v2.14')
 os.umask(0o077)
 roles={q[0]:q[5:] for q in [s.split() for s in (base/'private_jobs.txt').read_text().splitlines()]}
 raw=subprocess.check_output(['sacct','-nP','-j',','.join(roles),'-o','jobid,account,qos,elapsedraw,alloctres,state,timelimitraw,restarts,MaxRSS,reqtres,start,end'],text=True)
@@ -32,5 +33,9 @@ for k in ('cpu','gpu'):
 out['prior_cpu']=74.56353732638888
 out['regular_remaining']=8.869203559027776-out['cpu']['charged']
 out['conditional_remaining']=24-13.699166666666667
+if follow:
+    parent=json.loads((base.parent/'v2.14/ledger.json').read_text())
+    out['prior_cpu']+=parent['cpu']['charged']
+    out['regular_remaining']-=parent['cpu']['charged']
 out['open']=0
 (base/'ledger.json').write_text(json.dumps(out,indent=2)+'\n')

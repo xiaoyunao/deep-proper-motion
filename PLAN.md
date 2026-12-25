@@ -1,3 +1,7 @@
+## 2026-12-26 · v2.15 局部验证
+
+见 [预设与阈值](docs/protocol_v215.md)。冻结 J，完成新区域选择、星系算子回放、局部网络和 i 响应的独立对照、配对不确定度和采用决策。未授权全域更新。
+
 ## 2026-12-26 · v2.14 局部独立验证完成
 
 [报告](reports/experiment_A_v2.14_calibration_frame_resolution.md) · [图注](reports/v214_figure_facts.md) · [结果表](reports/v214_science_tables.md) · [方法](docs/method_v214.md) · [资源](reports/v214_resources.md)。保留 [v2.12 J](docs/method_v212.md) 作为唯一签发入口，不更改论文。

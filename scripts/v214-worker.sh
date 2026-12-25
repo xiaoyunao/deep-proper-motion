@@ -20,4 +20,4 @@ if [[ "$1" == bench && ${2:-} != host ]]; then
   export PYTHONPATH="$PWD/src"
   python=$(command -v python)
 fi
-exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$python" -um deep_pm.stellar_"$1"_v214 "${@:2}"
+exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$python" -um deep_pm.stellar_"$1"_v"${DPM_STAGE:-214}" "${@:2}"

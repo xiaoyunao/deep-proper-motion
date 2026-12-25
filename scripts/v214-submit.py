@@ -8,7 +8,11 @@ def hours(t):
     return int(d or 0)*24+sum(float(x)*60**(i-2) for i,x in enumerate(reversed(s.split(':'))))
 def main():
     os.umask(0o077)
-    path=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.14'
+    follow=os.environ.get('DPM_STAGE')=='215'
+    label='215' if follow else '214'
+    path=Path(os.environ['PSCRATCH'])/('deep-proper-motion/v2.'+label[-2:])
+    if follow and sys.argv[1]!='status':
+        assert sys.argv[1] in ('debug','shared','regular') and sys.argv[4] in ('intake','network','factorial','readout')
     anchor=Path(__file__).resolve().parents[1]
     lock=open(path/'private.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX)
@@ -52,25 +56,26 @@ def main():
                 elif not any(line.startswith(i+"|") for line in lines):running+=float(joblimit)/60
                 log.append(row)
         assert all(i in seen for i,p in jobs.items() if p==a)
+        if follow:limit=min(limit,1.)
         cap=min(limit,.1*max(0,min(mine,project)))
         print(a,'reserve-adjusted',round(mine,3),round(project,2),'spent',round(spent,6),'open',running,'cap',cap)
         if stage and a==pools[int(mode=='gpu')]:
             minutes,cores=map(int,sys.argv[2:4])
             ratio={'gpu':.25,'interactive':cores/128,'shared':cores/128,'regular':1,'debug':1}[mode]
-            assert spent+running+ratio*minutes/60<=cap*(1 if 'final' in sys.argv[4] else .85)
+            assert spent+running+ratio*minutes/60<=cap*(1 if 'final' in sys.argv[4] or (follow and sys.argv[4] in ('factorial','readout')) else .85)
         with open(path/'private_audit.jsonl','a') as f:
             print(json.dumps([call('date','-Iseconds'),q,lines,history,log]),file=f)
     if not stage:return
-    assert 'dpm214-'+sys.argv[4] not in call('squeue','-hu',os.environ['USER'],'-o','%j')
+    assert (follow and os.getenv('DPM_AFTER') in jobs and sys.argv[4]=='intake') or 'dpm'+label+'-'+sys.argv[4] not in call('squeue','-hu',os.environ['USER'],'-o','%j')
     gpu=mode=='gpu'
     a=pools[int(gpu)]
     if mode=='interactive':
         assert (sys.argv[4]=='inventory' and cores==4 and minutes<=12) or (sys.argv[4]=='graph' and cores<=64 and minutes<=90)
         os.environ['DPM_INTERACTIVE']=str(minutes)+' '+str(cores)
         fcntl.flock(lock,fcntl.LOCK_UN)
-        subprocess.check_call(['salloc','-A',a,'-C','cpu','-q','shared_interactive','-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm214-'+sys.argv[4],str(anchor/'scripts/v214-worker.sh'),str(anchor),sys.argv[4]])
+        subprocess.check_call(['salloc','-A',a,'-C','cpu','-q','shared_interactive','-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm'+label+'-'+sys.argv[4],str(anchor/'scripts/v214-worker.sh'),str(anchor),sys.argv[4]])
         return
-    command=['sbatch','--parsable','--no-requeue','-A',a,'-C','gpu' if gpu else 'cpu','-q','shared' if mode in ('gpu','shared') else mode,'-t',str(minutes),'-N1','-n1','-c',str(2*cores),'-J','dpm214-'+sys.argv[4],'-o',str(path/'%j.log')]
+    command=['sbatch','--parsable','--no-requeue','-A',a,'-C','gpu' if gpu else 'cpu','-q','shared' if mode in ('gpu','shared') else mode,'-t',str(minutes),'-N1','-n1','-c',str(2*cores),'-J','dpm'+label+'-'+sys.argv[4],'-o',str(path/'%j.log')]
     if os.getenv('DPM_AFTER'):
         parent=os.environ['DPM_AFTER']
         assert parent.isdigit() and parent in jobs and jobs[parent]==a

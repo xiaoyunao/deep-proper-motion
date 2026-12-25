@@ -56,7 +56,7 @@ def main():
         print(a,'reserve-adjusted',round(mine,3),round(project,2),'spent',round(spent,6),'open',running,'cap',cap)
         if stage and a==pools[int(mode=='gpu')]:
             minutes,cores=map(int,sys.argv[2:4])
-            ratio={'gpu':.25,'shared':cores/128,'regular':1,'debug':1}[mode]
+            ratio={'gpu':.25,'interactive':cores/128,'shared':cores/128,'regular':1,'debug':1}[mode]
             assert spent+running+ratio*minutes/60<=cap*(1 if 'final' in sys.argv[4] else .85)
         with open(path/'private_audit.jsonl','a') as f:
             print(json.dumps([call('date','-Iseconds'),q,lines,history,log]),file=f)
@@ -64,6 +64,10 @@ def main():
     assert 'dpm214-'+sys.argv[4] not in call('squeue','-hu',os.environ['USER'],'-o','%j')
     gpu=mode=='gpu'
     a=pools[int(gpu)]
+    if mode=='interactive':
+        assert sys.argv[4]=='inventory' and cores==4 and minutes<=12
+        subprocess.check_call(['salloc','-A',a,'-C','cpu','-q','shared_interactive','-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm214-inventory',str(anchor/'scripts/v214-worker.sh'),str(anchor),'inventory'])
+        return
     command=['sbatch','--parsable','--no-requeue','-A',a,'-C','gpu' if gpu else 'cpu','-q','shared' if mode in ('gpu','shared') else mode,'-t',str(minutes),'-N1','-n1','-c',str(2*cores),'-J','dpm214-'+sys.argv[4],'-o',str(path/'%j.log')]
     if gpu:command+=['--gpus-per-task=1']
     i=call(*command,str(anchor/'scripts/v214-worker.sh'),str(anchor),*sys.argv[4:]).split(';')[0]

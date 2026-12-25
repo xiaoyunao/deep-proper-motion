@@ -75,42 +75,58 @@ def prepare(f,union):
     if union:t=t[t.link.isin(t.link[t['sample']=='anchor'])]
     assert t.groupby('link').component.nunique().max()==1
     return t
-def graph(label):
-    f=DATA[DATA.link==label].reset_index(drop=True)
+def graph(task):
+    label,modes=task
+    file=V/('private_piece_%s_%d.parquet'%(modes,label))
+    note=file.with_suffix('.json')
+    if note.exists():
+        saved=read_summary(note)
+        assert saved['sign']==SIGN and digest(file)==saved['sha']
+        return pd.read_parquet(file),saved['stats']
+    f=DATA.iloc[IX[label]].reset_index(drop=True)
     names=pd.Index(sorted(f.group.unique()))
     tab=pd.DataFrame(index=names)
     tab['conn']=f.groupby('group').gconn.first()
     tab['link']=label
     tab['component']=f.component.iat[0]
     summary={}
-    for m in MODES:
+    for m in modes:
         d=f if m in 'HU' else f[f['sample'].eq('ref' if m=='G' else 'anchor')]
-        op=Effects(GAMMA,HIST)
+        op=Effects(GAMMA,HIST or not m=="U")
         y,v,meta=solve(d,names,names.get_indexer(d.group),'H' if m=='U' else m,TERMS,
                       draws=not HIST,extra=op,prior=True)
         tab[[m+'x',m+'y']]=y
         if HIST:
             for j,s in enumerate(SW):tab[[m+s+'x',m+s+'y']]=op.response[:,:,j]
-        else:tab[m+'draw']=list(v.reshape(len(v),-1))
+        else:
+            tab[m+'draw']=list(v.reshape(len(v),-1))
+            if m!='U':
+                for sub in ['noGamma','localJ']:
+                    tab[[m+sub+'x',m+sub+'y']]=op.response[:,:,SW.index(sub)]
         tab[m+'count']=d.groupby('group').sid.nunique()
         tab[m+'power']=op.share
         tab[m+'eff']=op.eff
         summary[m]=dict(**meta,residual=op.res,share=np.percentile(op.share,[10,50,90]),effective=np.percentile(op.eff,[10,50,90]))
-    print('graph',MODES,label,len(f),len(tab),flush=True)
+    tab.to_parquet(file,compression='zstd')
+    save_json(note,clean(dict(sign=SIGN,sha=digest(file),stats=summary)))
+    print('graph',modes,label,len(f),len(tab),flush=True)
     return tab,summary
 def run():
-    global DATA,TERMS,GAMMA,MODES,HIST
+    global DATA,TERMS,GAMMA,MODES,HIST,SIGN,IX
     assert os.environ['SLURM_JOB_ID']
     HIST='old' in sys.argv
     kernels.ND=48
-    if HIST:prod.setup(B)
+    prod.setup(B)
     src=GPATH if HIST else V/'private_join.parquet'
     lock=W/'model.json' if HIST else V/'terms.json'
     cfg=read_summary(lock)
     assert HIST or digest(Path('docs/protocol_v214.md'))==cfg['protocol']
     TERMS=read_summary(W/'model.json')['terms'] if HIST else cfg['terms']
     GAMMA={} if HIST else cfg['gamma']
-    f=pd.read_parquet(src,filters=[('sample','in',['ref','anchor'])])
+    columns=('sample sid kind group component prole gi0 sigma_east_mas sigma_north_mas '
+        'a0 a1 a2 a3 cx cy jx jy dxe dxn mag z ze zn obs_gi').split()+kernels.GP
+    columns+=[p+b for p in ['B','v'] for b in ['u','g','r','i','z','Y','VR']]
+    f=pd.read_parquet(src,columns=columns,filters=[('sample','in',['ref','anchor'])])
     if not HIST:add_cross(f)
     for union in ([False] if HIST else [False,True]):
         MODES='U' if union else 'GAH'
@@ -125,11 +141,26 @@ def run():
         DATA=prepare(f,union)
         labels=DATA.groupby('link').size().sort_values(ascending=False)
         print(name,len(labels),len(DATA),labels.iloc[0],flush=True)
-        with ProcessPoolExecutor(10,mp_context=get_context('fork')) as pool:
-            pieces,stats=zip(*pool.map(graph,labels.index))
+        IX=DATA.groupby('link').indices
+        SIGN=sign
+        tasks=[(l,m) for l in labels.index for m in MODES]
+        with ProcessPoolExecutor(8,mp_context=get_context('fork')) as pool:
+            parts=list(pool.map(graph,tasks))
+        stats=[];pieces=[]
+        for i in range(0,len(parts),len(MODES)):
+            current=parts[i:i+len(MODES)]
+            joined=current[0][0]
+            for frame,_ in current[1:]:
+                assert joined.index.equals(frame.index)
+                joined=joined.join(frame.drop(columns=['conn','component','link']))
+            pieces.append(joined)
+            stats.append({k:v for _,meta in current for k,v in meta.items()})
         out=pd.concat(pieces)
         assert out.index.is_unique
         out.to_parquet(file,compression='zstd')
         save_json(end,clean(dict(sign=sign,sha=digest(file),groups=len(out),components=len(labels),stats=stats,
            g_modes=out.conn.nunique(),mode=MODES,draws=0 if HIST else kernels.ND)))
+    if not HIST:
+        from .stellar_support_v214 import run as support
+        support()
 if __name__=='__main__':run()

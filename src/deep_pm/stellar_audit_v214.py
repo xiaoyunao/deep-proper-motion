@@ -6,9 +6,11 @@ def inventory(root,local=False):
     paths={}
     if local:
         for p in root.iterdir():
-            if p.is_dir() and p.name not in ['src','tests','scripts']:paths[p]='C'
+            if p.name not in ['src','tests','scripts','.pytest_cache']:paths[p]='C'
         for n in ['src','tests','scripts']:
             for p in (root/n).glob('**/__pycache__'):paths[p]='A'
+            for p in (root/n).iterdir():
+                if p.name!='__pycache__':paths[p]='C'
         if (root/'.pytest_cache').exists():paths[root/'.pytest_cache']='A'
         other=root.with_name(root.name+'-stellar-v22')
         if other.exists():paths[other]='C'
@@ -22,6 +24,10 @@ def inventory(root,local=False):
                 elif p.is_file() or p.name in ['comparison','native','visits','graphs','active','refined']:paths[p]='C'
         for n in ['v2.4/joint/registration','v2.7/main-production/origins','v2.12/production/owners','v2.12/production/delta','v2.12/production/motion_photometry','v2.7/reference-flags','v2.6/visits']:
             paths[root/n]='C'
+        for k in ['v2.7/main-production/closure-attempt-63000228','v2.7/main-production/closure-detached','v2.7/main-production/native-area-detached-20','v2.8/adoption-pilot','v2.8/motion-evidence-pilot','v2.6/wide-owners-pilot']:
+            paths[root/k]='B'
+        for k in ['v2.7/main-production/graph','v2.7/main-production/reference','v2.9/adopted/v2.8/adoption/science','v2.12/production/reference']:
+            paths[root/k]='C'
     out=[]
     for p,role in sorted(paths.items()):
         if not p.exists():continue
@@ -44,10 +50,18 @@ def inventory(root,local=False):
         if p.is_file():count(p)
         elif not p.is_symlink():
             for base,dirs,files in os.walk(p):
-                dirs.sort()
+                dirs[:]=sorted(d for d in dirs if Path(base)/d not in paths)
                 for n in sorted(files):count(Path(base)/n)
         if record['files']:
             out.append(dict(path=str(p),tier=role,key=hashlib.sha256(str(p).encode()).hexdigest()[:12],verify=h.hexdigest(),**record))
+    for r in out:
+        rel=os.path.relpath(r['path'],root)
+        r.update(version=rel.split('/')[0],last_use='mtime only; may still be read',
+            backup='not verified; assume unique',active='check live dependencies and snapshots again before any action',
+            reclaim_files_upper=r['files'] if r['tier']=='A' else 0,usage={'A':'regenerable interpreter cache','B':'historical intermediate or executable snapshot, archive or resolve dependencies first','C':'master provenance, source or validation evidence'}[r['tier']],
+            rebuild={'A':'automatic upon local import','B':'unknown until archived and verified','C':'not budgeted, preserve'}[r['tier']],
+            verified_free=0,estimated_upper=r['allocated'] if r['tier']=='A' else 0,
+            verify_by='repeat read-only stat walk; compare fingerprint, linked files, terminal jobs and protected dependency ledger')
     return sorted(out,key=lambda x:-x['allocated'])
 if __name__=='__main__':
     local='--mac' in sys.argv
@@ -72,3 +86,17 @@ if __name__=='__main__':
     for k in 'ABC':
         sub=[r for r in rows if r['tier']==k]
         print(k,len(sub),sum(x['allocated'] for x in sub),sum(x['files'] for x in sub),[(x['path'],x['allocated']) for x in sub[:4]])
+
+def annotate(output):
+    """Supplement this run's read-only inventory without walking historical trees again."""
+    for k in ['bytes','inodes']:
+        p=output/('private_'+k+'.json')
+        records=json.loads(p.read_text())
+        for r in records:
+            rel=Path(r['path']).relative_to(output.parent)
+            r.update(version=rel.parts[0],last_use='mtime is only a lower bound; check read dependencies',
+                usage=' / '.join(rel.parts[1:])+' · '+r['usage'],
+                backup='not verified; treat as unique',
+                active='protected pending explicit dependency and queue check',
+                reclaim_files_upper=0)
+        (output/('private_review_'+k+'.json')).write_text(json.dumps(records,indent=2))

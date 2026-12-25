@@ -9,7 +9,8 @@ def kernel(a,x,y,w):
     return v@rhs.sum(1),v
 def run():
     assert os.environ['SLURM_JOB_ID']
-    import torch
+    import sys
+    if 'host' not in sys.argv:import torch
     import pandas as pd
     start=time.monotonic()
     base=Path(os.environ['PSCRATCH'])/'deep-proper-motion'
@@ -33,6 +34,17 @@ def run():
     ready=time.monotonic()
     ref=kernel(np,x,z,w)
     cpu=time.monotonic()
+    if 'host' in sys.argv:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(4) as pool:
+            parts=list(pool.map(lambda a:kernel(np,x[a],z[a],w[a]),np.array_split(np.arange(len(s)),4)))
+        done=time.monotonic()
+        out=[np.concatenate(v) for v in zip(*parts)]
+        diff=[float(np.max(abs(a-b)/np.maximum(abs(a),1))) for a,b in zip(out,ref)]
+        info=dict(sources=len(s),rows=len(f),signature=hashlib.sha256(f.sid.to_numpy().tobytes()).hexdigest(),read=read-start,prep=ready-read,cpu=cpu-ready,threads4=done-cpu,wall=done-start,rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,max_error=diff)
+        print(info)
+        (base/'v2.14/host.json').write_text(json.dumps(info))
+        return
     torch.cuda.init()
     go=time.monotonic()
     arrays=[torch.from_numpy(t).cuda() for t in (x,z,w)]

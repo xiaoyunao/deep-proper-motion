@@ -51,3 +51,33 @@ def test_batched_identity():
     b,v=kernel(np,x,np.ones((1,2,2,1)),np.tile(np.eye(2),(1,2,1,1)))
     np.testing.assert_allclose(b,1)
     np.testing.assert_allclose(v[0],np.eye(4))
+
+def test_support_is_per_source_and_includes_every_member():
+    from deep_pm.stellar_final_v214 import matched,intervals
+    g=pd.DataFrame({'sid':[1,1,2,2,3,3],'group':['a','b','a','c','a','x']})
+    table=pd.DataFrame({'conn':[1,1,2]},index=['a','b','c'])
+    assert matched(g,table,'conn').tolist()==[True,True,False,False,False,False]
+    v=np.full((36,2,2),1.5)
+    v[:,1]*=2
+    out=intervals(v,np.ones_like(v)*2,np.arange(len(v))//4,0)
+    np.testing.assert_allclose(out['paired'][0,1,:3],[1.5,1.5,1])
+    np.testing.assert_allclose(out['paired'][1,0],0)
+
+def test_pivot_with_class_intercept_preserves_motion():
+    from deep_pm.stellar_compare_v213 import refit
+    t=np.array([2001.,2004.,2014.,2018.,2020.])
+    z=np.c_[np.sin(t),np.cos(t)]
+    c=np.linspace(.55,.9,len(t))
+    base=np.c_[20*(t-2015.5),-30*(t-2015.5)]
+    spec=dict(form='spline',pivot=.803,knots=[.36,.79,.98])
+    b=np.array([-42.6,8.5])
+    gamma=-19.34
+    alt=dict(spec,pivot=.596)
+    newgamma=gamma+(basis(np.array([alt['pivot']]),spec)@b)[0]
+    def trajectory(a,g):
+        y=base-z*(basis(c,a)@b+g)[:,None]
+        return y,refit(t,y,np.tile(np.eye(2)*2500.,(len(t),1,1)),(40.,35.),None,None)[0]
+    before=trajectory(spec,gamma)
+    after=trajectory(alt,newgamma)
+    for x,y in zip(before,after):np.testing.assert_allclose(x,y,atol=1e-9)
+    assert np.linalg.norm(before[1]-trajectory(alt,gamma)[1])>.01

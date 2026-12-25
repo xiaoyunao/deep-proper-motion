@@ -6,7 +6,12 @@ cd "$1"
 shift
 export PYTHONPATH="$PWD/src:$PYTHONPATH" PYTHONDONTWRITEBYTECODE=1 TMPDIR=/dev/shm
 export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-if [[ "$1" == bench ]]; then
+if [[ "$1" == inventory ]]; then
+  echo "$SLURM_JOB_ID $DPM_ACCOUNT interactive 12 4 inventory" >> "$base/v2.14/private_jobs.txt"
+  srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c 8 "$python" -um deep_pm.stellar_bench_v214 host
+  set -- audit
+fi
+if [[ "$1" == bench && ${2:-} != host ]]; then
   module load pytorch/2.8.0
   export PYTHONPATH="$PWD/src"
   python=$(command -v python)

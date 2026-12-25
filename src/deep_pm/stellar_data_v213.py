@@ -56,6 +56,9 @@ def match(g,f):
     f.loc[ok,'gid']=good.source_id.astype(str).to_numpy()[ix[ok]]
     f.loc[ok,'sample']='Gaia'
 
+EXTRA_MATCH=None
+LIMITS={'QSO':99999,'old':60,'HLC':400,'GPS1+':350,'Gaia':1300,'NSConly':120,'noSDSS':75,'other':30}
+
 def targets(n):
     p=B/'v2.7/main-production/origins'/(n+'.parquet')
     a=ROOT/'owners'/p.name
@@ -72,18 +75,26 @@ def targets(n):
     t['gid']=''
     src=Path(prod.REG[n]['source'])
     tags={k:v for steps in read_summary(src/'run_manifest.json')['stages'].values() if steps[-1]['state']=='completed' for k,v in steps[-1]['outputs'].items()}
-    if tags.get('validation/gaia.csv'):
+    if tags.get('validation/gaia.csv') and (EXTRA_MATCH is None or (src/'validation/gaia.csv').is_file()):
         p=src/'validation/gaia.csv'
         assert digest(p)==tags['validation/gaia.csv']
         match(pd.read_csv(p,dtype={'source_id':'int64'},low_memory=False),t)
+    elif EXTRA_MATCH is not None:EXTRA_MATCH(t,prod.REG[n]['spec'])
     t.loc[t['sample'].eq('QSO')&('fresh' not in SEL[n]['roles']),'sample']='old'
     z=pd.util.hash_pandas_object(t[ID],index=False)
     t['sample']=t['sample'].fillna(pd.Series(np.select([t['mode'].str.startswith('nsc'),~t.chrom],['NSConly','noSDSS'],'other'),index=t.index))
-    t=t[z.groupby(t['sample']).rank(method='first')<=t['sample'].map({'QSO':99999,'old':60,'HLC':400,'GPS1+':350,'Gaia':1300,'NSConly':120,'noSDSS':75,'other':30})].copy()
+    t=t[z.groupby(t['sample']).rank(method='first')<=t['sample'].map(LIMITS)].copy()
     for i,ax in [(5,'e'),(15,'n')]:t['jse'+ax]=t.cov4.map(lambda x:np.sqrt(x[i]))
     return t.drop(columns='cov4')
 
 def archive(n):
+    try:return materialize(n)
+    except FileNotFoundError as err:
+        if EXTRA_MATCH is None:raise
+        print('unavailable input',n,err,flush=True)
+        return n
+
+def materialize(n):
     p=D/(n+'.parquet')
     if p.exists():
         assert digest(p)==read_summary(p.with_suffix('.json'))['sha']
@@ -153,8 +164,13 @@ def run():
     LABEL=labels()
     print('paired inputs',LABEL['sample'].value_counts(),flush=True)
     with ProcessPoolExecutor(28,mp_context=get_context('fork')) as pool:
-        for i,_ in enumerate(pool.map(archive,SEL)):
+        missing=[]
+        for i,failed in enumerate(pool.map(archive,SEL)):
+            if failed:missing.append(failed)
             if i%25==0:print('processed',i,flush=True)
+    if missing:
+        SEL={k:v for k,v in SEL.items() if k not in missing}
+        save_json(W/'private_selection.json',dict(entries=SEL,missing=missing,anchor=BASE))
     a=pd.concat([pd.read_parquet(D/(n+'.parquet'),columns=['gid','sample',ID]).drop_duplicates(ID) for n in SEL])
     print('targets',a['sample'].value_counts(),flush=True)
     ids=pd.Index(a.gid.dropna().loc[lambda s:s!=''].unique().astype('int64'))

@@ -86,6 +86,8 @@ def native_photo(f):
             if k+b[1:] not in x:x[k+b[1:]]=np.nan
     return x
 
+REF_DIVISOR=8
+
 def one(n):
     p=D/(n+'.parquet')
     a=CACHE/p.name
@@ -95,7 +97,7 @@ def one(n):
     assert digest(p)==read_summary(p.with_suffix('.json'))['sha']
     f=pd.read_parquet(p,use_threads=False)
     mask=f['sample'].eq('ref')
-    f=f.loc[~mask|(pd.util.hash_pandas_object(f[ID],index=False)%8==0)].reset_index(drop=True)
+    f=f.loc[~mask|(pd.util.hash_pandas_object(f[ID],index=False)%REF_DIVISOR==0)].reset_index(drop=True)
     ga=f['sample'].eq('Gaia')
     f.loc[ga,'sample']=f.loc[ga,'gid'].map(roles)
     f=f[f['sample'].notna()].copy()

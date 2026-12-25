@@ -148,7 +148,9 @@ def run():
         result=dict(pool.map(task,tasks))
     pos=pd.read_parquet(O/'private_position.parquet')
     directions={}
-    for k,g in pos[pos.strict].groupby('sample'):
+    # Only stellar absolute positions here. QSO use the same-source
+    # operator and the independently centered cache in stellar_control_v215.
+    for k,g in pos[pos.strict&pos['sample'].eq('test')].groupby('sample'):
         directions[k]=direction(g)
         directions[k+'_new']=direction(g[g.newnight])
     save_json(O/'science.json',clean(dict(models=MODES,comparisons=PAIRS,fit=digest(O/'factorial.json'),

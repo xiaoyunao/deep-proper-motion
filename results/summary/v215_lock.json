@@ -1,0 +1,318 @@
+{
+  "signature": "df90b8f8f49231aafb99098fa79a74e7b539cbeb14905dc82fd68de3347fd636",
+  "flow": {
+    "GPS1+": {
+      "pool": {
+        "n": 21567,
+        "visits": 531422,
+        "nights": 362,
+        "groups": 1044,
+        "blocks": 13,
+        "runs": 181,
+        "late": 278,
+        "joint": 21058,
+        "bins": [
+          9517,
+          2527,
+          13
+        ]
+      },
+      "fresh": {
+        "n": 21567,
+        "visits": 531422,
+        "nights": 362,
+        "groups": 1044,
+        "blocks": 13,
+        "runs": 181,
+        "late": 278,
+        "joint": 21058,
+        "bins": [
+          9517,
+          2527,
+          13
+        ]
+      },
+      "strict": {
+        "n": 21523,
+        "visits": 530139,
+        "nights": 361,
+        "groups": 1043,
+        "blocks": 13,
+        "runs": 181,
+        "late": 277,
+        "joint": 21014,
+        "bins": [
+          9490,
+          2524,
+          13
+        ]
+      },
+      "thin": {
+        "n": 20624,
+        "visits": 495296,
+        "nights": 361,
+        "groups": 1014,
+        "blocks": 13,
+        "runs": 179,
+        "late": 277,
+        "joint": 20144,
+        "bins": [
+          9107,
+          2494,
+          13
+        ]
+      }
+    },
+    "HLC": {
+      "pool": {
+        "n": 17229,
+        "visits": 1259551,
+        "nights": 353,
+        "groups": 2309,
+        "blocks": 12,
+        "runs": 440,
+        "late": 261,
+        "joint": 17227,
+        "bins": [
+          3722,
+          525,
+          0
+        ]
+      },
+      "fresh": {
+        "n": 17229,
+        "visits": 1259551,
+        "nights": 353,
+        "groups": 2309,
+        "blocks": 12,
+        "runs": 440,
+        "late": 261,
+        "joint": 17227,
+        "bins": [
+          3722,
+          525,
+          0
+        ]
+      },
+      "strict": {
+        "n": 16126,
+        "visits": 1189314,
+        "nights": 348,
+        "groups": 2170,
+        "blocks": 12,
+        "runs": 434,
+        "late": 256,
+        "joint": 16124,
+        "bins": [
+          3525,
+          502,
+          0
+        ]
+      },
+      "thin": {
+        "n": 15939,
+        "visits": 1172571,
+        "nights": 347,
+        "groups": 2033,
+        "blocks": 12,
+        "runs": 434,
+        "late": 255,
+        "joint": 15937,
+        "bins": [
+          3498,
+          496,
+          0
+        ]
+      }
+    },
+    "QSO": {
+      "pool": {
+        "n": 12195,
+        "visits": 368050,
+        "nights": 920,
+        "groups": 5859,
+        "blocks": 55,
+        "runs": 567,
+        "late": 733,
+        "joint": 9968,
+        "bins": [
+          3902,
+          3752,
+          832
+        ]
+      },
+      "fresh": {
+        "n": 12195,
+        "visits": 368050,
+        "nights": 920,
+        "groups": 5859,
+        "blocks": 55,
+        "runs": 567,
+        "late": 733,
+        "joint": 9968,
+        "bins": [
+          3902,
+          3752,
+          832
+        ]
+      },
+      "strict": {
+        "n": 11885,
+        "visits": 356566,
+        "nights": 898,
+        "groups": 5588,
+        "blocks": 54,
+        "runs": 542,
+        "late": 716,
+        "joint": 9769,
+        "bins": [
+          3799,
+          3661,
+          820
+        ]
+      },
+      "thin": {
+        "n": 11710,
+        "visits": 347365,
+        "nights": 882,
+        "groups": 5366,
+        "blocks": 54,
+        "runs": 541,
+        "late": 700,
+        "joint": 9615,
+        "bins": [
+          3748,
+          3626,
+          815
+        ]
+      }
+    },
+    "held": {
+      "pool": {
+        "n": 17062,
+        "visits": 556466,
+        "nights": 1050,
+        "groups": 8899,
+        "blocks": 80,
+        "runs": 933,
+        "late": 823,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "n": 17062,
+        "visits": 556466,
+        "nights": 1050,
+        "groups": 8899,
+        "blocks": 80,
+        "runs": 933,
+        "late": 823,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "strict": {
+        "n": 17028,
+        "visits": 554985,
+        "nights": 1048,
+        "groups": 8782,
+        "blocks": 80,
+        "runs": 930,
+        "late": 821,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "thin": {
+        "n": 16840,
+        "visits": 546721,
+        "nights": 1038,
+        "groups": 8433,
+        "blocks": 80,
+        "runs": 921,
+        "late": 811,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "test": {
+      "pool": {
+        "n": 17391,
+        "visits": 541634,
+        "nights": 1034,
+        "groups": 8011,
+        "blocks": 79,
+        "runs": 759,
+        "late": 810,
+        "joint": 15344,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "n": 17391,
+        "visits": 541634,
+        "nights": 1034,
+        "groups": 8011,
+        "blocks": 79,
+        "runs": 759,
+        "late": 810,
+        "joint": 15344,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "strict": {
+        "n": 16179,
+        "visits": 497543,
+        "nights": 1011,
+        "groups": 7495,
+        "blocks": 79,
+        "runs": 723,
+        "late": 791,
+        "joint": 14587,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "thin": {
+        "n": 15332,
+        "visits": 457135,
+        "nights": 989,
+        "groups": 7107,
+        "blocks": 79,
+        "runs": 685,
+        "late": 775,
+        "joint": 13808,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "protocol": "d67d48cda9e21d13dfd451c654cdf89c29e157c4c454158ec526a8a5306ad92a",
+  "network": "77afbe18f89b38cc380482ec0628864f6ceb972c8bc62b6b341cb99ad654a6bc",
+  "model": "85cbb5e80b58039732d93acb91b7b6270c3db4756851383254450c517fb1d6fd"
+}

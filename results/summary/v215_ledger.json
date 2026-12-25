@@ -1,0 +1,104 @@
+{
+  "allocations": [
+    {
+      "phase": "intake",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 377,
+      "units": 256,
+      "charged": 0.10472222222222222,
+      "raw": 0.10472222222222222,
+      "physical": 13.404444444444444,
+      "card": 0.0,
+      "peak_gib": 51.187522888183594
+    },
+    {
+      "phase": "intake_expand",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 385,
+      "units": 256,
+      "charged": 0.10694444444444444,
+      "raw": 0.10694444444444444,
+      "physical": 13.688888888888888,
+      "card": 0.0,
+      "peak_gib": 125.11284255981445
+    },
+    {
+      "phase": "factorial_chain",
+      "pool": "cpu",
+      "state": "FAILED",
+      "seconds": 90,
+      "units": 256,
+      "charged": 0.025,
+      "raw": 0.025,
+      "physical": 3.2,
+      "card": 0.0,
+      "peak_gib": 10.936511993408203
+    },
+    {
+      "phase": "factorial_chain",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 544,
+      "units": 256,
+      "charged": 0.1511111111111111,
+      "raw": 0.1511111111111111,
+      "physical": 19.342222222222222,
+      "card": 0.0,
+      "peak_gib": 34.59611129760742
+    },
+    {
+      "phase": "control",
+      "pool": "cpu",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "units": 0,
+      "charged": 0.0,
+      "raw": 0.0,
+      "physical": 0.0,
+      "card": 0.0,
+      "peak_gib": 0.0
+    },
+    {
+      "phase": "control",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 34,
+      "units": 8,
+      "charged": 0.0002951388888888889,
+      "raw": 0.009444444444444445,
+      "physical": 0.03777777777777778,
+      "card": 0.0,
+      "peak_gib": 0.0
+    },
+    {
+      "phase": "control",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 37,
+      "units": 8,
+      "charged": 0.00032118055555555556,
+      "raw": 0.010277777777777778,
+      "physical": 0.04111111111111111,
+      "card": 0.0,
+      "peak_gib": 2.4052085876464844
+    }
+  ],
+  "cpu": {
+    "charged": 0.38839409722222223,
+    "raw": 0.4075,
+    "physical": 49.714444444444446,
+    "card": 0.0
+  },
+  "gpu": {
+    "charged": 0,
+    "raw": 0,
+    "physical": 0,
+    "card": 0
+  },
+  "prior_cpu": 76.06413628472221,
+  "regular_remaining": 6.980210503472219,
+  "conditional_remaining": 10.300833333333333,
+  "open": 0
+}

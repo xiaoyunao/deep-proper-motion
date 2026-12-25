@@ -1,3 +1,9 @@
+## 2026-12-26 · v2.15 局部网络与点源响应验证完成
+
+[中文报告](reports/experiment_A_v2.15_network_response.md) · [数值与区间](reports/v215_science_tables.md) · [方法](docs/method_v215.md) · [预设](docs/protocol_v215.md)。唯一生产入口保留 [v2.12 J](docs/method_v212.md)。不重算全域、不改论文。
+
+80 个新来源块。单换局部网络使两档 QSO 径向 P68 降低 6.81%、2.85%，同网换 G 星系响应未进一步降低。i 的恒星天顶趋势显著减弱，暗端外表自行未一致改善。完整 G 的北偏和局部 J 的覆盖未达预设。节省核时，结束本轮，不清理数据。本次目标已读出。未来如有新独立组合，优先用固定 J 响应检查参考网接缝、弱组稳定性、末端零点与覆盖。下文为历史记录。
+
 ## 2026-12-26 · v2.14 局部独立验证完成
 
 [报告](reports/experiment_A_v2.14_calibration_frame_resolution.md) · [图注](reports/v214_figure_facts.md) · [结果表](reports/v214_science_tables.md) · [方法](docs/method_v214.md) · [资源](reports/v214_resources.md)。保留 [v2.12 J](docs/method_v212.md) 作为唯一签发入口，不更改论文。

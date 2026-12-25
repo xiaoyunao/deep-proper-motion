@@ -78,3 +78,14 @@ def test_same_member_replay(monkeypatch,tmp_path):
     np.testing.assert_allclose(v['I']-v['J'],v['K']-v['L'])
     np.testing.assert_allclose(v['I']-v['J'],v['G']-v['X'])
     assert np.isfinite(e['G']).all()
+
+def test_reference_keys(tmp_path):
+    from deep_pm import stellar_network_v215 as net
+    import inspect,re,duckdb
+    query=re.search('db.execute\\("""(.*?)"""',inspect.getsource(net.basis),re.S)[1]
+    pd.DataFrame(dict(reference=['a','b','c'],rid=[1,2,3])).to_parquet(tmp_path/'index')
+    pd.DataFrame(dict(rid=[1],ra=4.,dec=3.,gi=.9)).to_parquet(tmp_path/'colour')
+    with duckdb.connect() as db:
+        db.register('wanted',pd.DataFrame(dict(wanted_key=['a','c'])))
+        z=db.execute(query,[str(tmp_path/'index'),str(tmp_path/'colour')]).df().set_index('selected_key')
+    assert set(z.index)=={'a','c'} and np.isnan(z.loc['c','gi']) and z.loc['a','gi']==.9

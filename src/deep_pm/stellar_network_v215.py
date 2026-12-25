@@ -36,12 +36,12 @@ def basis(f):
         ref=f.loc[i,'physical_id'].str.slice(4)
         with duckdb.connect() as db:
             db.execute('set threads=24')
-            db.register('wanted',pd.DataFrame({'ref':ref.unique()}))
-            t=db.execute("""SELECT CAST(reference AS VARCHAR) ref, rid, gi, ra, dec
+            db.register('wanted',pd.DataFrame({'wanted_key':ref.unique()}))
+            t=db.execute("""SELECT CAST(reference AS VARCHAR) AS selected_key, rid, gi, ra, dec
                   FROM (SELECT reference,rid FROM read_parquet(?) SEMI JOIN wanted
-                         ON CAST(reference AS VARCHAR)=wanted.ref)
+                         ON CAST(reference AS VARCHAR)=wanted.wanted_key)
                   LEFT JOIN read_parquet(?) USING(rid)""",[str(path/'private_reference_index.parquet'),str(phot)]).df()
-        u=t.set_index('ref',verify_integrity=True).reindex(ref)
+        u=t.set_index('selected_key',verify_integrity=True).reindex(ref)
         assert u.rid.notna().all()
         e=exp.reindex(f.loc[i,'group'])
         m=prod.CTX[1][k]

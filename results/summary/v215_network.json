@@ -1,0 +1,51 @@
+{
+  "sign": [
+    "724e4c4b4d0ba55727a8d1d94753212cde4417091aaee525da9049b784eb03dc",
+    "85cbb5e80b58039732d93acb91b7b6270c3db4756851383254450c517fb1d6fd",
+    "a546e3277728add912c3fac7a36a6dddda4e9f53fbddac34c2fecf8113af3c3d",
+    "40930324820b7ce1f4667a46ed65ccdb1a023e2a68df05a4e0e5b7c95c825217",
+    "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b"
+  ],
+  "sha": "77afbe18f89b38cc380482ec0628864f6ceb972c8bc62b6b341cb99ad654a6bc",
+  "before": 6518538,
+  "checks": [
+    {
+      "component": 0,
+      "checked": 96,
+      "changed": 3860056,
+      "max_mas": 9.525713551283843e-14
+    }
+  ],
+  "network": {
+    "L": {
+      "counts": {
+        "visits": 6518168,
+        "sources": 198516,
+        "groups": 9026,
+        "components": 20,
+        "unresolved": 504
+      },
+      "max_last_mas": 29.089397824338306
+    },
+    "G": {
+      "counts": {
+        "visits": 6518168,
+        "sources": 198516,
+        "groups": 9026,
+        "components": 20,
+        "unresolved": 501
+      },
+      "max_last_mas": 29.330021941220252
+    },
+    "P": {
+      "counts": {
+        "visits": 1622526,
+        "sources": 49539,
+        "groups": 8648,
+        "components": 20,
+        "unresolved": 1980
+      },
+      "max_last_mas": 39.87151152307655
+    }
+  }
+}

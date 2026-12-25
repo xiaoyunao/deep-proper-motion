@@ -77,7 +77,14 @@ def partition(n):
             p=a[['sid','origin','group','night','sample','strict','r','ze','zn','newnight','newgroup']].copy()
             p['iz']=a.Bi-a.Bz
             for m in 'JILKRSG':
-                p[[m+'e',m+'n']]=local(a,(v[m]-truth)[take])
+                diff=(v[m]-truth)[take]
+                # QSO positions have no propagated Gaia origin. Subtract the
+                # fixed sky location in graph coordinates before any rotation.
+                qs=a['sample'].eq('QSO').to_numpy()
+                if qs.any():
+                    fixed=pd.DataFrame(v['J'][take][qs]).groupby(a.sid.to_numpy()[qs]).transform('mean')
+                    diff[qs]-=fixed.to_numpy()
+                p[[m+'e',m+'n']]=local(a,diff)
             pos.append(p)
         src=g.drop_duplicates('sid')
         idx=np.r_[src.index,len(g)]

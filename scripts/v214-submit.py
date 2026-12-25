@@ -12,7 +12,8 @@ def main():
     label='215' if follow else '214'
     path=Path(os.environ['PSCRATCH'])/('deep-proper-motion/v2.'+label[-2:])
     if follow and sys.argv[1]!='status':
-        assert sys.argv[1] in ('debug','shared','regular') and sys.argv[4] in ('intake','network','factorial','readout')
+        assert ((sys.argv[1] in ('debug','shared','regular') and sys.argv[4] in ('intake','network','factorial','readout','control')) or
+                (sys.argv[1]=='interactive' and sys.argv[4]=='control'))
     anchor=Path(__file__).resolve().parents[1]
     lock=open(path/'private.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX)
@@ -62,7 +63,7 @@ def main():
         if stage and a==pools[int(mode=='gpu')]:
             minutes,cores=map(int,sys.argv[2:4])
             ratio={'gpu':.25,'interactive':cores/128,'shared':cores/128,'regular':1,'debug':1}[mode]
-            assert spent+running+ratio*minutes/60<=cap*(1 if 'final' in sys.argv[4] or (follow and sys.argv[4] in ('factorial','readout')) else .85)
+            assert spent+running+ratio*minutes/60<=cap*(1 if 'final' in sys.argv[4] or (follow and sys.argv[4] in ('factorial','readout','control')) else .85)
         with open(path/'private_audit.jsonl','a') as f:
             print(json.dumps([call('date','-Iseconds'),q,lines,history,log]),file=f)
     if not stage:return
@@ -70,7 +71,7 @@ def main():
     gpu=mode=='gpu'
     a=pools[int(gpu)]
     if mode=='interactive':
-        assert (sys.argv[4]=='inventory' and cores==4 and minutes<=12) or (sys.argv[4]=='graph' and cores<=64 and minutes<=90)
+        assert (follow and sys.argv[4]=='control' and cores==4 and minutes<=5) or (sys.argv[4]=='inventory' and cores==4 and minutes<=12) or (sys.argv[4]=='graph' and cores<=64 and minutes<=90)
         os.environ['DPM_INTERACTIVE']=str(minutes)+' '+str(cores)
         fcntl.flock(lock,fcntl.LOCK_UN)
         subprocess.check_call(['salloc','-A',a,'-C','cpu','-q','shared_interactive','-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm'+label+'-'+sys.argv[4],str(anchor/'scripts/v214-worker.sh'),str(anchor),sys.argv[4]])

@@ -6,6 +6,10 @@ cd "$1"
 shift
 export PYTHONPATH="$PWD/src:$PYTHONPATH" PYTHONDONTWRITEBYTECODE=1 TMPDIR=/dev/shm
 export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+if [[ "$1" == control && "${DPM_STAGE:-214}" == 215 && -n "${DPM_INTERACTIVE:-}" ]]; then
+  echo "$SLURM_JOB_ID $DPM_ACCOUNT interactive $DPM_INTERACTIVE control" >> "$base/v2.15/private_jobs.txt"
+  exec > "$base/v2.15/$SLURM_JOB_ID.log" 2>&1
+fi
 if [[ "$1" == graph && -n "${DPM_INTERACTIVE:-}" ]]; then
   echo "$SLURM_JOB_ID $DPM_ACCOUNT interactive $DPM_INTERACTIVE graph" >> "$base/v2.14/private_jobs.txt"
   exec > "$base/v2.14/$SLURM_JOB_ID.log" 2>&1

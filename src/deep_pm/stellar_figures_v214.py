@@ -2,12 +2,21 @@
 from pathlib import Path
 from .paper_figures_v25 import np,plt,STYLE,save,sky,read,bar
 from matplotlib.colors import TwoSlopeNorm
+from matplotlib import patheffects
 from .stellar_model_v213 import basis
 S=Path('results/summary')
 D=Path('figures/v214')
 def load(k):return read(S/f'v214_{k}.json')
 order=['APO/r','DECam/u','DECam/g','DECam/r','DECam/i','DECam/z','DECam/Y','DECam/VR','90Prime/g','90Prime/r','Mosaic3/z']
 colors=['#888888','#212121','#5794bc','#9274b2','#17795e','#b97715','#b3283d']
+def field_sky(ax,*args,**kwargs):
+    pts=sky(ax,*args,label_lat=.95,**kwargs)
+    # Stripe 82 lies exactly on the conventional RA labels.
+    ax.tick_params(axis='x',labelbottom=False)
+    for x in np.arange(-150,151,30):
+        ax.text(np.deg2rad(x),np.deg2rad(-22),str((270-x)%360),fontsize=6.8,ha='center',va='center',
+                path_effects=[patheffects.withStroke(linewidth=2,foreground='white')])
+    return pts
 def response():
     model=load('terms')['terms']
     hist=load('science')['hist']
@@ -58,7 +67,7 @@ def mechanism():
         h=np.asarray(v['sky'],float)
         ax=fig.add_subplot(a[0,i],projection='aitoff')
         ax.set_title(['Gaia DR3','Spectroscopic QSO'][i]+r'   $A-G$,  $N=$'+str(v['actual']['n']),fontsize=10,pad=15)
-        p=sky(ax,h[:,0],h[:,1],h[:,3],TwoSlopeNorm(0,-3,3),'RdBu_r',size=10,paper_labels=True)
+        p=field_sky(ax,h[:,0],h[:,1],h[:,3],TwoSlopeNorm(0,-3,3),'RdBu_r',size=10,paper_labels=True)
         bar(fig,p,ax,r'$\Delta\mu_\delta$  (mas yr$^{-1}$)','both')
         ax=fig.add_subplot(a[1,i])
         lim=np.nanmax(abs(h[:,[3,5]]))*1.08
@@ -75,7 +84,7 @@ def group_motion():
     v=np.array([q[2][1] for q in t['cell']],float)
     for i,title in enumerate(['A − G','H − G']):
         ax=fig.add_subplot(a[0,i],projection='aitoff')
-        im=sky(ax,v[:,6],v[:,7],v[:,2*i+1],TwoSlopeNorm(0,-20,20),'RdBu_r',size=18,paper_labels=True)
+        im=field_sky(ax,v[:,6],v[:,7],v[:,2*i+1],TwoSlopeNorm(0,-20,20),'RdBu_r',size=18,paper_labels=True)
         ax.set_title(title+'   |   Group shift',pad=14)
         bar(fig,im,ax,'North shift (mas)','both')
     d=np.array([q[2] for q in t['season']],float)
@@ -99,6 +108,8 @@ def trends(s):
     for number,keys in [('02_absolute',['colour','airmass','angle']),('02_geometry',['colour','airmass','angle']),('03_photometry',['r','mag','seeing'])]:
         for role in ['test','held','QSO']:
             if number=='02_absolute' and role!='test':continue
+            if number=='03_photometry':
+                keys=['colour' if role=='held' else 'r','mag','seeing']
             fig,axes=plt.subplots(11,6,figsize=(10.4,12.8))
             for i,k in enumerate(order):
                 p=s['positions'].get(k,{}).get(role,{})
@@ -136,7 +147,7 @@ def spatial(s):
                 ax.set_axis_off()
                 continue
             v=np.array([[a,b,u[m][1]] for a,b,_,u in data])
-            p=sky(ax,v[:,0],v[:,1],v[:,2],TwoSlopeNorm(0,-3,3),'RdBu_r',size=14,paper_labels=True)
+            p=field_sky(ax,v[:,0],v[:,1],v[:,2],TwoSlopeNorm(0,-3,3),'RdBu_r',size=14,paper_labels=True)
             ax.set_title(['Gaia DR3','Held galaxies','QSO'][i]+'    '+method+'    '+str(len(v))+' fields',fontsize=9,pad=11)
     fig.subplots_adjust(hspace=.39,wspace=.1,bottom=.17)
     fig.colorbar(p,cax=fig.add_axes([.29,.075,.42,.018]),orientation='horizontal',extend='both',

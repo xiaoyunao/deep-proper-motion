@@ -175,3 +175,36 @@ for k,a in s['coverage'].items():
         if b=='15':continue
         rows(k,b,v[0],f(100*v[5]/v[0]),f(100*(1-v[5]/v[0])))
 dest.write_text('\n'.join(lines)+'\n')
+
+heading('按早期、末夜及来源块的配对非劣区间')
+lines+=['按指定单元整组有放回抽样。同一行内方法与 J 始终同分母。列按相对 J 的绝对中位偏差增量、P68 相对变化、尾率差、与 0.6827 的距离增量。均为 95% 区间，后三类为比例。early 只取最早组的扫描前缀，不代表所有早期位置独立。','']
+header('样本|r|单位|组数|模型|东偏|北偏|P68|尾|东覆盖|北覆盖')
+for k,a in s['results'].items():
+    for lo in ('21','22','23'):
+        z=a[lo]
+        for key in ('origin','early','late','sid'):
+            t=z.get('ci_'+key)
+            if not t:continue
+            for i,m in enumerate(z['order']):
+                if m not in 'GAHU':continue
+                rows(k,lo,key,t['groups'],m,*[f([r[i][j] for r in t['paired']]) for j in range(6)])
+heading('本带与主表亮度的条件斜率')
+lines+=['Gaia 测试星，位置 mas/mag。按组消除常数，同时控制色和两轴天顶预测量。没有显著色域或星等动态范围时留空。星系、QSO 同带截距吸收静态项，不以其重复位置估计绝对静态项。','']
+header('波段|亮度|测量数|条件数|J 东北|D 东北|DL 东北|G 东北|H 东北')
+for k,a in s['positions'].items():
+    for key in ('r_fit','band_fit'):
+        b=a.get('test',{}).get(key)
+        if b:rows(k,key,b['n'],f(b['condition']),*[f(b['slopes'][1][i*2:i*2+2]) for i in (1,2,3,4,6)])
+heading('补充样本可用性')
+header('范围|对象|未知 r|有 D|有 L|有 M|跨机色可得|所需色不可得|无 J 色且有 D')
+for k,x in s['access'].items():
+    if k.endswith('_all') or k in ('QSO_wide_nsc','test_wide_nsc'):
+        rows(k,*[x[j] for j in ('n','unknown','direct','L','M','cross','no_colour','noJ_withD')])
+heading('弱组敏感性')
+header('样本|r|全样本|不接触慢组|U 北|去弱组 U 北|U P68|去弱组 U P68')
+for k,z in s['results'].items():
+    for tag,b in z.get('without_drift',{}).items():
+        a=z[tag]
+        if 'U' in b:
+            rows(k,tag,a['n'],b['n'],*[f(t['U']['median'][1]) for t in (a,b)],*[f(t['U']['p68']) for t in (a,b)])
+dest.write_text('\n'.join(lines)+'\n')

@@ -1,3 +1,9 @@
+## 2026-12-26 · v2.14 局部独立验证完成
+
+[报告](../reports/experiment_A_v2.14_calibration_frame_resolution.md) · [图注](../reports/v214_figure_facts.md) · [结果表](../reports/v214_science_tables.md) · [方法](method_v214.md) · [资源](../reports/v214_resources.md)。保留 [v2.12 J](method_v212.md) 作为唯一签发入口，不更改论文。
+
+从 4c07bbc 继续的局部实验已收束。参考[协议](protocol_v214.md)和[逐项终验](../results/summary/v214_science.json)。维护既有 J，不启动生产，不清理历史。以下为历史记录。
+
 # v2.13 · 2026-12-13
 
 [局部科学验证](proper_motion_v213_stellar_calibration.md) · [协议](protocol_v213.md)。[结果](../reports/experiment_A_v2.13_stellar_calibration.md)。当前生产保持 v2.12 J，以下为历史记录。

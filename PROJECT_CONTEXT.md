@@ -1,3 +1,9 @@
+## 2026-12-26 · v2.14 局部独立验证完成
+
+[报告](reports/experiment_A_v2.14_calibration_frame_resolution.md) · [图注](reports/v214_figure_facts.md) · [结果表](reports/v214_science_tables.md) · [方法](docs/method_v214.md) · [资源](reports/v214_resources.md)。保留 [v2.12 J](docs/method_v212.md) 作为唯一签发入口，不更改论文。
+
+历史早晚组位移传播解释了北向参考架差。109 个来源块的新增试验中，类间天顶项将独立 Gaia 的 A−G 北差从 +0.774 降到 +0.195 mas/yr，QSO 从 +0.995 到 +0.222。G 的空间残差更小，但 22–23 等 QSO 北偏为 +0.558，H 为 +0.821，J 为 +0.276。联合扩展的 HLC 两档 37,823 与 5,560 对象均有北偏退化。恒星 DECam i 的方向改进支持保留实验线索，暂不发布。所有本轮目标已读出，不再用于新方案的盲确认。
+
 ## 2026-12-13 · v2.13 · 亮星方向收益与暗端转移
 
 [实验报告](reports/experiment_A_v2.13_stellar_calibration.md) · [方法](docs/method_v213.md) · [参数和结果](reports/v213_science_tables.md)。[v2.12 J](docs/method_v212.md) 继续作为唯一签发目录。v2.13 是 137 块局部固定成员实验，不是可查询的新星表。保留三架对照和逐带支持，禁止把本次已读出的验证源当作新确认样本。新原生色项可覆盖真实缺色源，但不能在暗星外部零点或覆盖证据不足时批量替换 J。仅在作者另行决定后考虑更新；不改论文。

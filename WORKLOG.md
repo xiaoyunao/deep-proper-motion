@@ -1,3 +1,9 @@
+# 2026-12-26 · v2.14 终验和交付
+
+- 686f1b0 锁定读出。Slurm close 收齐 616 个分片，235,004 个 J 重放最大归一化差 1.28e−8。仅三条 HLC 轨迹触及慢组，均不在暗档。亮端架差大幅下降，HLC 并集北偏按早晚分组仍超过容差。保留 J。
+- stellar_figures_v214、v214-tables、reports、PROJECT_CONTEXT、PLAN、current_task。运行 py_compile、pytest、v214-tables、stellar_figures_v214，检查六组 PDF/PNG 及签名。标签离开赤道；留出星系无统一 r，位置图改用观测色。
+- sacct、iris、showquota 和独立工作区清单核验。CPU 1.500599、GPU 0.001389 计费节点小时，包含失败和终止，无在途、无清理。主表及论文不改。下一步仅在另行决定后安排新验证。
+
 # 2026-12-26 · 并集数值敏感性
 
 - 初解最大分量 99 分位步长仅 5.66e−5 mas，单一慢组仍需独立标识。终验前补入 docs/protocol_v214.md，stellar_close/final_v214 在全体之外另列剔除接触该组的完整轨迹，G/A/H 原样。py_compile、pytest 13 项通过。继续检查实测差异。

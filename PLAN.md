@@ -1,3 +1,11 @@
+## 2026-12-26 · v2.14 局部独立验证完成
+
+[报告](reports/experiment_A_v2.14_calibration_frame_resolution.md) · [图注](reports/v214_figure_facts.md) · [结果表](reports/v214_science_tables.md) · [方法](docs/method_v214.md) · [资源](reports/v214_resources.md)。保留 [v2.12 J](docs/method_v212.md) 作为唯一签发入口，不更改论文。
+
+- 已核验回放、参考图、类间常数、11 带原生响应、同源 PM、六组图和终账。保留 [终验约定](docs/protocol_v214.md) 及失败对照。
+- 本轮不提交后续全域计算。若另行安排，优先分离局部 J 网络效应和 G 的 DECam i 响应，使用新的独立早晚组合和暗星资料。验收保留零点、尾率、误差覆盖及空间一致性。
+- 历史数据只读清单已交付，未经作者按项确认不清理。
+
 ## v2.14 · 2026-12-25
 
 [协议](docs/protocol_v214.md)。复核账本、两端只读目录、历史组位移回放 → 局部 G/A/H 与单类支持 H 对照 → 独立暗端和逐带响应。主表为 v2.12 J。既有图仅作回放，预锁开关、掩码和目标后一次终验。保留所有负结果，不运行全域或更改论文。

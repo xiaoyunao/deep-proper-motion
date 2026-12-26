@@ -1,0 +1,92 @@
+{
+  "allocations": [
+    {
+      "phase": "seal",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 102,
+      "units": 40,
+      "charged": 0.004427083333333333,
+      "raw": 0.028333333333333332,
+      "physical": 0.5666666666666667,
+      "card": 0.0,
+      "peak_gib": 7.249233245849609
+    },
+    {
+      "phase": "fresh",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 410,
+      "units": 64,
+      "charged": 0.02847222222222222,
+      "raw": 0.11388888888888889,
+      "physical": 3.6444444444444444,
+      "card": 0.0,
+      "peak_gib": 38.711002349853516
+    },
+    {
+      "phase": "check",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 96,
+      "units": 32,
+      "charged": 0.0033333333333333335,
+      "raw": 0.02666666666666667,
+      "physical": 0.4266666666666667,
+      "card": 0.0,
+      "peak_gib": 9.847976684570312
+    },
+    {
+      "phase": "batch",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 295,
+      "units": 76,
+      "charged": 0.024327256944444445,
+      "raw": 0.08194444444444444,
+      "physical": 3.113888888888889,
+      "card": 0.0,
+      "peak_gib": 53.31037521362305
+    },
+    {
+      "phase": "final_audit",
+      "pool": "cpu",
+      "state": "FAILED",
+      "seconds": 173,
+      "units": 32,
+      "charged": 0.006006944444444444,
+      "raw": 0.04805555555555555,
+      "physical": 0.7688888888888888,
+      "card": 0.0,
+      "peak_gib": 8.451637268066406
+    },
+    {
+      "phase": "final_camera_open",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 213,
+      "units": 68,
+      "charged": 0.015716145833333334,
+      "raw": 0.059166666666666666,
+      "physical": 2.0116666666666667,
+      "card": 0.0,
+      "peak_gib": 32.00654602050781
+    }
+  ],
+  "cpu": {
+    "charged": 0.08228298611111111,
+    "raw": 0.35805555555555557,
+    "physical": 10.532222222222222,
+    "card": 0.0
+  },
+  "gpu": {
+    "charged": 0,
+    "raw": 0,
+    "physical": 0,
+    "card": 0
+  },
+  "prior_cpu": 77.06914496527776,
+  "regular_remaining": 6.281312934027775,
+  "conditional_remaining": 10.300833333333333,
+  "open": 0
+}

@@ -1,3 +1,9 @@
+## 2026-12-27 · v2.19 正式 J + W 定稿
+
+[最终报告](reports/experiment_A_v2.19_release_review.md) · [论文数字](reports/v219_paper_changes.md) · [图件与分母](reports/v219_figure_facts.md) · [群体运动](reports/v219_groups.md) · [选用指南](reports/v219_user_guide.md) · [复核凭据](results/summary/v219_proof.json)
+
+正式 v2.12 入口及成员不变，主区联合 270,734,256，其中多历元 262,680,024。主区联合多历元在 21–22、22–23 等共同光谱 QSO 上相对 Xiao2025 地基 P68 改善 10.09%、14.78%。双历元落后，不能合并宣传。39 块一次终验确认 T 可减小部分共同位置场误差，但最暗档零点、误差覆盖、空间分量和双端独立性不支持全域替换。Gaia 曝光试验停止。本篇选择结束，无全域重算、清理或正文编辑。以下按时间保留历史。
+
 ## 2026-12-27 · v2.18 固定 T 的误差与暗星检验完成
 
 [科学报告](reports/experiment_A_v2.18_fixed_T.md) · [三组科学图](reports/v218_figure_facts.md) · [验收表](reports/v218_science_tables.md) · [同场暗星对照](reports/v218_faint_tables.md) · [方法](docs/method_v218.md) · [预登记](docs/protocol_v218.md) · [资源](results/summary/v218_ledger.json)

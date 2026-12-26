@@ -58,3 +58,12 @@ def test_guard():
     assert check(.8,.60,.07,.02,True)
     assert not check(.7,.61,.07,.03,True)
     assert not check(.8,np.nan,0,.01)
+
+
+def test_matched_support_retains_origin_and_scan():
+    u=np.arange(30)
+    g=pd.DataFrame(dict(Je=u,Jn=u/2.,early=u%3,late=u%5,origin=u%2,sid=u,stage='x'))
+    h=g.iloc[:17].copy()
+    z=e.common(g,h,['origin','early'])
+    assert z['paired'][0]['n']==17 and z['paired'][1]['blocks']==2
+    assert e.common(g,g.iloc[:2],['origin'])['paired'][0]=={'n':2}

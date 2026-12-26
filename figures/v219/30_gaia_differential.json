@@ -1,0 +1,37 @@
+{
+  "input": "v219_gaia.json",
+  "input_sha": "0252044a6c9662f0d85886ae3cafaa616b6d733218c97e55a99ead6d87352334",
+  "script_sha": "3fadc412b057a877e32efbbe7eb026cb8233a6b8b55df821d01c3dd37c3edba1",
+  "rows": [
+    "fresh",
+    "extra"
+  ],
+  "y_axis": "signed logarithmic outside \u00b11 percentage point",
+  "comparison": "Paired fraction enclosed minus T, percentage points. Unshown overflow remains in every denominator. Positive means a smaller residual.",
+  "injection": "North response to 5 mas/yr times normalized east offset, concurrent 5 mas/yr east bulk injection. Density is number of tracks per cell.",
+  "support": {
+    "fresh": {
+      "visits": 5087,
+      "tracks": 1528,
+      "nights": 48,
+      "origins": 32,
+      "exposures": 247,
+      "peak_nights": 41,
+      "injection_beyond_range": 0
+    },
+    "extra": {
+      "visits": 742,
+      "tracks": 77,
+      "nights": 8,
+      "origins": 3,
+      "exposures": 29,
+      "peak_nights": 6,
+      "injection_beyond_range": 0
+    }
+  },
+  "columns": [
+    "held DECam visits",
+    "PM of affected joint tracks",
+    "injected PM difference"
+  ]
+}

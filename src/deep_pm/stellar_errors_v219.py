@@ -127,7 +127,7 @@ def common(a,b,keys,cols=('Je','Jn')):
         u['_id']=pd.util.hash_pandas_object(u[['stage','sid']],index=False)
         u=u.sort_values('_id')
         u['rank']=u.groupby(keys,observed=True).cumcount()
-        return u.set_index(keys+['rank'])
+        return u.set_index(keys+['rank'],drop=False)
     u,v=order(a),order(b)
     ids=u.index.intersection(v.index)
     def stats(f):

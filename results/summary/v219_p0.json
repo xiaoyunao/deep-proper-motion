@@ -1,0 +1,589 @@
+{
+  "release": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "code": "cb1f05b19dc6c1e1376f31974a15e0468d4e255775e6a5d9887c4182b14087b2",
+  "inputs": {
+    "production/reference.json": "2bd92533f55a85ee5be5836ece0f193464c479a3b4df8f7d33f40f69e990a6b8",
+    "production/private_state_manifest.json": "8623e0bda01faa20a03a0ce285faa6839734057438a4139d605c754ad5335b32",
+    "production/private_owners.json": "f658ef2862f262c4757b8031e12a5f3e439085d5ceab5cff911a0ca8cc27e94b",
+    "lock.json": "7aaa4eaff34eb9331b4b2a43277ab557416c74475b707c28b7782d33f6b97cec",
+    "adoption.json": "4b44867cf3d0bd8514db03cf25dc90b1e03caa70806108629d961269b1ee6a5d",
+    "summary.json": "43ec0a2dad59c7c9488b4b58d5b503b6db365b12d8aeb588c2b5170d9c2db300",
+    "applied.json": "5ad2cfd67eddd6d6ae4031d72e4c153b57bd687d1fc821c04dec565f1f96e29e",
+    "external.json": "e29f3a08b02479aef8a383897769940bdf258a8e0ae7602b7e56f7e17c064e6a",
+    "sky.json": "d5df137cad8c9dcd39dd95300c6686fc9afaea0c29a723adc509dd3e8cc6dc1f",
+    "pairs.json": "639ce27a86015d60864311a3131c90f3a368b39867ea7ca43c0a247587303503",
+    "variance.json": "b9aff08ce5e6528311a188e1abc40294739ae8dc2445b3cda1978f9a04d46baf",
+    "support.json": "4674984c048b8f80b23fc698fb5b5bf18016a457503fc967d1d76606bdf1a180",
+    "maps.json": "a798825fbf7dea9c98ad6d1991d28c3e8c92892c3ce6733cce976d1d83c54a49",
+    "gmaps.json": "a838ae174eaff8089894c79f1be6e8437a0c287f7811869d1d8810f0b3b37bd1",
+    "directions_final.json": "efb375973bbb161eb326c17dbad04924ab07118611ba81b9ae7d788a97dd9b55",
+    "stellar.json": "a915ae0357f5cf5bd12e16b4417bcc12bc08233a7541b6d4503e46d4a76e5314",
+    "production/cost.json": "ec8a482c67d8482e6683147d3bc1c6b9668298ce3ae922a3bff1ad44159aafc4"
+  },
+  "opportunities": {
+    "ngc5272": {
+      "centre": [
+        205.548417,
+        28.377278
+      ],
+      "radius": 0.44550533105676754,
+      "candidate_origins": 4,
+      "origin_pad_deg": 0.025,
+      "counts": [
+        {
+          "r": 19,
+          "on": {
+            "n": 10122,
+            "main": 10122,
+            "early": 1337,
+            "joint": 1337,
+            "colour": 1270,
+            "test": 395
+          },
+          "off": {
+            "n": 581,
+            "main": 581,
+            "early": 524,
+            "joint": 524,
+            "colour": 459,
+            "test": 30
+          },
+          "cells": [
+            {
+              "r": 19.0,
+              "colour_min": 0.2,
+              "on": 78,
+              "off": 5
+            },
+            {
+              "r": 19.5,
+              "colour_min": 0.2,
+              "on": 87,
+              "off": 9
+            },
+            {
+              "r": 20.0,
+              "colour_min": 0.4,
+              "on": 139,
+              "off": 8
+            },
+            {
+              "r": 20.5,
+              "colour_min": 0.4,
+              "on": 91,
+              "off": 8
+            }
+          ],
+          "excess": 365,
+          "poisson_proxy": 17.705100627652307,
+          "counts_pass": true
+        },
+        {
+          "r": 21,
+          "on": {
+            "n": 14324,
+            "main": 14324,
+            "early": 1871,
+            "joint": 1871,
+            "colour": 1567,
+            "test": 265
+          },
+          "off": {
+            "n": 2116,
+            "main": 2116,
+            "early": 1364,
+            "joint": 1363,
+            "colour": 1109,
+            "test": 66
+          },
+          "cells": [
+            {
+              "r": 21.0,
+              "colour_min": 0.6,
+              "on": 104,
+              "off": 13
+            },
+            {
+              "r": 21.5,
+              "colour_min": 0.8,
+              "on": 84,
+              "off": 20
+            },
+            {
+              "r": 22.0,
+              "colour_min": 1.0,
+              "on": 61,
+              "off": 21
+            },
+            {
+              "r": 22.5,
+              "colour_min": 1.2,
+              "on": 16,
+              "off": 12
+            }
+          ],
+          "excess": 199,
+          "poisson_proxy": 10.938029227593322,
+          "counts_pass": true
+        }
+      ],
+      "n": 52291,
+      "main": 52291,
+      "joint": 15151
+    },
+    "ngc5904": {
+      "centre": [
+        229.638417,
+        2.081028
+      ],
+      "radius": 0.44550533105676754,
+      "candidate_origins": 4,
+      "origin_pad_deg": 0.025,
+      "counts": [
+        {
+          "r": 19,
+          "on": {
+            "n": 11179,
+            "main": 11179,
+            "early": 2344,
+            "joint": 2344,
+            "colour": 2195,
+            "test": 610
+          },
+          "off": {
+            "n": 973,
+            "main": 973,
+            "early": 838,
+            "joint": 838,
+            "colour": 699,
+            "test": 57
+          },
+          "cells": [
+            {
+              "r": 19.0,
+              "colour_min": 0.4,
+              "on": 144,
+              "off": 14
+            },
+            {
+              "r": 19.5,
+              "colour_min": 0.4,
+              "on": 196,
+              "off": 11
+            },
+            {
+              "r": 20.0,
+              "colour_min": 0.6,
+              "on": 165,
+              "off": 18
+            },
+            {
+              "r": 20.5,
+              "colour_min": 0.8,
+              "on": 105,
+              "off": 14
+            }
+          ],
+          "excess": 553,
+          "poisson_proxy": 21.412245512114428,
+          "counts_pass": true
+        },
+        {
+          "r": 21,
+          "on": {
+            "n": 14040,
+            "main": 14040,
+            "early": 3181,
+            "joint": 3181,
+            "colour": 2432,
+            "test": 358
+          },
+          "off": {
+            "n": 2888,
+            "main": 2888,
+            "early": 1745,
+            "joint": 1745,
+            "colour": 1288,
+            "test": 89
+          },
+          "cells": [
+            {
+              "r": 21.0,
+              "colour_min": 1.0,
+              "on": 124,
+              "off": 26
+            },
+            {
+              "r": 21.5,
+              "colour_min": 1.2,
+              "on": 115,
+              "off": 24
+            },
+            {
+              "r": 22.0,
+              "colour_min": 1.4,
+              "on": 87,
+              "off": 26
+            },
+            {
+              "r": 22.5,
+              "colour_min": 1.4,
+              "on": 32,
+              "off": 13
+            }
+          ],
+          "excess": 269,
+          "poisson_proxy": 12.723263408706817,
+          "counts_pass": true
+        }
+      ],
+      "n": 71236,
+      "main": 71236,
+      "joint": 20891
+    },
+    "cosmos": {
+      "centre": [
+        150.12,
+        2.2
+      ],
+      "radius": 0.62,
+      "candidate_origins": 4,
+      "origin_pad_deg": 0.025,
+      "counts": [
+        {
+          "lo": 20,
+          "hi": 21,
+          "finite": 4585,
+          "main_joint": 3850
+        },
+        {
+          "lo": 21,
+          "hi": 22,
+          "finite": 9281,
+          "main_joint": 7347
+        },
+        {
+          "lo": 22,
+          "hi": 23,
+          "finite": 17922,
+          "main_joint": 6355
+        },
+        {
+          "lo": 22,
+          "hi": 22.5,
+          "finite": 7503,
+          "main_joint": 4222
+        },
+        {
+          "lo": 22.5,
+          "hi": 23,
+          "finite": 10419,
+          "main_joint": 2133
+        },
+        {
+          "lo": 23,
+          "hi": 23.5,
+          "finite": 15329,
+          "main_joint": 431
+        }
+      ],
+      "n": 64872,
+      "main": 64872,
+      "joint": 22100
+    }
+  },
+  "ordinary": [
+    {
+      "rows": 29284,
+      "finite": 15068,
+      "status": {
+        "finite": 15068,
+        "insufficient_time_rank": 13107,
+        "no_valid_astrometry": 1109
+      },
+      "mode": {
+        "joint_multi_epoch": 10503,
+        "nsc_only": 3670,
+        "sdss_only": 130,
+        "joint_two_epoch": 765,
+        "position_only": 14216
+      },
+      "missing_r": 12125,
+      "mag_status": {
+        "available": 17159,
+        "unusable_r": 11,
+        "no_associated_r": 12112,
+        "ambiguous_r_identity": 2
+      },
+      "fit_visits": 119128,
+      "pm_cross_nonzero": 15068,
+      "training": 1146,
+      "held_flag": 520,
+      "response_pointlike": 3765,
+      "outside_nominal_parent_owner": 0,
+      "outside_nominal_J_owner": 0,
+      "transferred": 14,
+      "both_roles": 0,
+      "flow": {
+        "main_joint": 11232,
+        "known_r": 11232,
+        "types6_class08": 1897,
+        "no_competition": 1896,
+        "not_training": 1896,
+        "ten_years": 1896,
+        "error10_both": 1827
+      },
+      "seen_before": 0,
+      "fit_seen_before": 0
+    },
+    {
+      "rows": 39620,
+      "finite": 27262,
+      "status": {
+        "finite": 27262,
+        "insufficient_time_rank": 11711,
+        "no_valid_astrometry": 647
+      },
+      "mode": {
+        "joint_multi_epoch": 19845,
+        "nsc_only": 6754,
+        "joint_two_epoch": 631,
+        "sdss_only": 32,
+        "position_only": 12358
+      },
+      "missing_r": 9254,
+      "mag_status": {
+        "available": 30366,
+        "unusable_r": 6,
+        "no_associated_r": 9243,
+        "ambiguous_r_identity": 5
+      },
+      "fit_visits": 222000,
+      "pm_cross_nonzero": 27262,
+      "training": 3061,
+      "held_flag": 1273,
+      "response_pointlike": 6542,
+      "outside_nominal_parent_owner": 41,
+      "outside_nominal_J_owner": 87,
+      "transferred": 151,
+      "both_roles": 0,
+      "flow": {
+        "main_joint": 20476,
+        "known_r": 20476,
+        "types6_class08": 3702,
+        "no_competition": 3699,
+        "not_training": 3699,
+        "ten_years": 3699,
+        "error10_both": 3639
+      },
+      "seen_before": 0,
+      "fit_seen_before": 0
+    },
+    {
+      "rows": 45804,
+      "finite": 29645,
+      "status": {
+        "finite": 29645,
+        "insufficient_time_rank": 15821,
+        "no_valid_astrometry": 338
+      },
+      "mode": {
+        "nsc_only": 14443,
+        "joint_multi_epoch": 14550,
+        "joint_two_epoch": 591,
+        "sdss_only": 61,
+        "position_only": 16159
+      },
+      "missing_r": 21487,
+      "mag_status": {
+        "available": 24317,
+        "unusable_r": 6,
+        "no_associated_r": 21477,
+        "ambiguous_r_identity": 4
+      },
+      "fit_visits": 206150,
+      "pm_cross_nonzero": 29645,
+      "training": 1322,
+      "held_flag": 534,
+      "response_pointlike": 14671,
+      "outside_nominal_parent_owner": 5,
+      "outside_nominal_J_owner": 5,
+      "transferred": 77,
+      "both_roles": 0,
+      "flow": {
+        "main_joint": 14967,
+        "known_r": 14967,
+        "types6_class08": 7037,
+        "no_competition": 7035,
+        "not_training": 7035,
+        "ten_years": 7035,
+        "error10_both": 6534
+      },
+      "seen_before": 0,
+      "fit_seen_before": 0
+    },
+    {
+      "rows": 38572,
+      "finite": 28247,
+      "status": {
+        "finite": 28247,
+        "insufficient_time_rank": 9700,
+        "no_valid_astrometry": 625
+      },
+      "mode": {
+        "joint_multi_epoch": 20085,
+        "nsc_only": 7652,
+        "joint_two_epoch": 473,
+        "sdss_only": 37,
+        "position_only": 10325
+      },
+      "missing_r": 6798,
+      "mag_status": {
+        "available": 31774,
+        "unusable_r": 1,
+        "no_associated_r": 6789,
+        "ambiguous_r_identity": 8
+      },
+      "fit_visits": 203901,
+      "pm_cross_nonzero": 28247,
+      "training": 2938,
+      "held_flag": 1258,
+      "response_pointlike": 5803,
+      "outside_nominal_parent_owner": 5,
+      "outside_nominal_J_owner": 21,
+      "transferred": 128,
+      "both_roles": 0,
+      "flow": {
+        "main_joint": 20558,
+        "known_r": 20558,
+        "types6_class08": 3246,
+        "no_competition": 3246,
+        "not_training": 3246,
+        "ten_years": 3224,
+        "error10_both": 3165
+      },
+      "seen_before": 0,
+      "fit_seen_before": 0
+    },
+    {
+      "rows": 39653,
+      "finite": 21572,
+      "status": {
+        "finite": 21572,
+        "insufficient_time_rank": 17766,
+        "no_valid_astrometry": 315
+      },
+      "mode": {
+        "joint_multi_epoch": 12016,
+        "nsc_only": 9432,
+        "joint_two_epoch": 121,
+        "sdss_only": 3,
+        "position_only": 18081
+      },
+      "missing_r": 17766,
+      "mag_status": {
+        "available": 21887,
+        "no_associated_r": 17756,
+        "ambiguous_r_identity": 10
+      },
+      "fit_visits": 241079,
+      "pm_cross_nonzero": 21572,
+      "training": 2095,
+      "held_flag": 882,
+      "response_pointlike": 5274,
+      "outside_nominal_parent_owner": 8,
+      "outside_nominal_J_owner": 20,
+      "transferred": 134,
+      "both_roles": 0,
+      "flow": {
+        "main_joint": 12137,
+        "known_r": 12137,
+        "types6_class08": 2443,
+        "no_competition": 2443,
+        "not_training": 2443,
+        "ten_years": 2443,
+        "error10_both": 2360
+      },
+      "seen_before": 0,
+      "fit_seen_before": 0
+    },
+    {
+      "rows": 28567,
+      "finite": 16192,
+      "status": {
+        "finite": 16192,
+        "insufficient_time_rank": 11565,
+        "no_valid_astrometry": 810
+      },
+      "mode": {
+        "joint_multi_epoch": 11117,
+        "nsc_only": 4236,
+        "joint_two_epoch": 795,
+        "sdss_only": 44,
+        "position_only": 12375
+      },
+      "missing_r": 11667,
+      "mag_status": {
+        "available": 16900,
+        "unusable_r": 6,
+        "no_associated_r": 11661
+      },
+      "fit_visits": 126643,
+      "pm_cross_nonzero": 16192,
+      "training": 1320,
+      "held_flag": 577,
+      "response_pointlike": 4003,
+      "outside_nominal_parent_owner": 0,
+      "outside_nominal_J_owner": 0,
+      "transferred": 122,
+      "both_roles": 0,
+      "flow": {
+        "main_joint": 11910,
+        "known_r": 11910,
+        "types6_class08": 2143,
+        "no_competition": 2143,
+        "not_training": 2143,
+        "ten_years": 2143,
+        "error10_both": 2000
+      },
+      "seen_before": 0,
+      "fit_seen_before": 0
+    }
+  ],
+  "errors": {},
+  "eligible": 12215,
+  "motion": {
+    "rows": 5000,
+    "finite": 5000,
+    "status": {
+      "finite": 5000
+    },
+    "mode": {
+      "joint_multi_epoch": 5000
+    },
+    "missing_r": 0,
+    "mag_status": {
+      "available": 5000
+    },
+    "fit_visits": 108845,
+    "pm_cross_nonzero": 5000,
+    "training": 4,
+    "held_flag": 1,
+    "response_pointlike": 4711,
+    "outside_nominal_parent_owner": 1,
+    "outside_nominal_J_owner": 1,
+    "transferred": 577,
+    "both_roles": 0,
+    "flow": {
+      "main_joint": 4992,
+      "known_r": 4992,
+      "types6_class08": 4361,
+      "no_competition": 4361,
+      "not_training": 4361,
+      "ten_years": 4211,
+      "error10_both": 4208
+    },
+    "seen_before": 0,
+    "fit_seen_before": 0
+  }
+}

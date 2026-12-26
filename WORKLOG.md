@@ -1,3 +1,9 @@
+# 2026-12-26 · v2.17 J 锚定局部残差检验预登记
+
+- 从 a22a9dc 恢复历史。git fetch、squeue、sacct、iris、showquota 与生产 J 签名核对，未发现冲突。只读历史和生产。
+- docs/protocol_v217.md 冻结 T、接缝及空间判据。v217-submit、worker 与 stellar_fresh_v217 复用预选及实际曝光夜，旧 136 块保留为诊断。
+- 已运行 py_compile 和小样本选择检查。普通区和 S82 先锁档，再做 J/L/T 同测量比较。CPU 预算 0.60 计费节点小时，含终验预留 0.06。
+
 # 2026-12-26 · v2.16 同源终验与交付
 
 - 解决三架锚星路径读列缺少 observation_time 的错误。stellar_solve_v216 先校验旧签名和结果，再复用已完成的纯星系分片。失败分配与后续补跑都进入 v216_ledger。

@@ -1,3 +1,7 @@
+## v2.17 · J 锚定的连续局部参考
+
+依照[预登记](docs/protocol_v217.md)在冻结测量上分开评估接缝、空间相关、暗端零点和独立支持。先签名选区和复用 J/L，再用共同星系解计算一次 T，进行条件误差传播和配对复核。J 仍是唯一生产表，不更新全域、不清理历史。
+
 ## 2026-12-26 · v2.16 局部参考网、空间误差与星团验证完成
 
 [科学报告](reports/experiment_A_v2.16_local_frame.md) · [验收表](reports/v216_science_tables.md) · [实际方法](docs/method_v216.md) · [登记](docs/protocol_v216.md) · [资源](results/summary/v216_ledger.json)

@@ -1,0 +1,1545 @@
+{
+  "sign": {
+    "source": "e8dc35118d74184f1879ac3af4ad6de7b133b9cc33b20d63e48974a90cae10d8",
+    "protocol": "2a9fa3754b01ef041a1d1946e8fc0d8a258a746bb62b22c67c253b6564f03c4f",
+    "base": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+    "worker": "a6a721e25c00fed04839ca9ff04e293f50a92a8722e2b6ba50ff307330e694f7",
+    "pilot": "569176f9f22823cc27b8ad6daad202af62e409b9ffe179012bb4db33eaa690e0",
+    "members": "007822198d0f8dc2a3dea2b534a6c31a5500b012e37d07626b857295333fd01a"
+  },
+  "list": "f9981c756cb2f7e338c3b0be6f6ae99112965128245cf47ee8d71a39310ceb94",
+  "flow": {
+    "input": 41918,
+    "novel": 41918,
+    "joint": 41200,
+    "excluded": {},
+    "held_checked": 4225,
+    "active_reference_matches": 0,
+    "novel_support": {
+      "GPS1+": {
+        "run": 8328,
+        "night": 2140,
+        "exposure": 11215,
+        "independent": 1253,
+        "faint": 1048
+      },
+      "HLC": {
+        "run": 0,
+        "night": 0,
+        "exposure": 0,
+        "independent": 0,
+        "faint": 636
+      },
+      "QSO": {
+        "run": 2029,
+        "night": 822,
+        "exposure": 2724,
+        "independent": 657,
+        "faint": 739
+      },
+      "held": {
+        "run": 2230,
+        "night": 900,
+        "exposure": 3022,
+        "independent": 687,
+        "faint": 0
+      },
+      "test": {
+        "run": 2873,
+        "night": 708,
+        "exposure": 3740,
+        "independent": 593,
+        "faint": 0
+      }
+    },
+    "after_old": 41200,
+    "after_v2.9": 40994,
+    "after_v2.10": 40994,
+    "after_v2.11": 40994,
+    "after_v2.12": 40994
+  },
+  "counts": {
+    "GPS1+": {
+      "0-100": {
+        "n": 11012,
+        "novel": {
+          "identity": 6439,
+          "early": 4488,
+          "late": 64,
+          "both": 21
+        },
+        "blocks": 6,
+        "components": {
+          "0": 11012
+        },
+        "runs": 21,
+        "nights": 91,
+        "exp": 183,
+        "span": 15.249544970830659,
+        "support": {
+          "origin": [
+            6,
+            5.769394990703437
+          ],
+          "early": [
+            21,
+            12.277643040385646
+          ],
+          "late": [
+            56,
+            16.384788042729244
+          ]
+        },
+        "both": {
+          "origin": [
+            2,
+            1.0997506234413965
+          ],
+          "early": [
+            3,
+            1.3404255319148937
+          ],
+          "late": [
+            3,
+            2.110047846889952
+          ]
+        }
+      },
+      "20-21": {
+        "n": 2706,
+        "novel": {
+          "identity": 1531,
+          "early": 1171,
+          "late": 4
+        },
+        "blocks": 6,
+        "components": {
+          "0": 2706
+        },
+        "runs": 21,
+        "nights": 91,
+        "exp": 182,
+        "span": 15.271300256320437,
+        "support": {
+          "origin": [
+            6,
+            5.594770782396088
+          ],
+          "early": [
+            21,
+            11.811523695841533
+          ],
+          "late": [
+            38,
+            12.857115766850914
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "21-22": {
+        "n": 5291,
+        "novel": {
+          "identity": 3235,
+          "early": 2020,
+          "late": 30,
+          "both": 6
+        },
+        "blocks": 6,
+        "components": {
+          "0": 5291
+        },
+        "runs": 21,
+        "nights": 91,
+        "exp": 183,
+        "span": 15.249541796020916,
+        "support": {
+          "origin": [
+            6,
+            5.819486594656239
+          ],
+          "early": [
+            19,
+            12.26865617351176
+          ],
+          "late": [
+            50,
+            14.867766453114353
+          ]
+        },
+        "both": {
+          "origin": [
+            2,
+            1.3846153846153846
+          ],
+          "early": [
+            2,
+            1.3846153846153846
+          ],
+          "late": [
+            3,
+            2.5714285714285716
+          ]
+        }
+      },
+      "22-23": {
+        "n": 1022,
+        "novel": {
+          "identity": 557,
+          "early": 422,
+          "late": 29,
+          "both": 14
+        },
+        "blocks": 6,
+        "components": {
+          "0": 1022
+        },
+        "runs": 21,
+        "nights": 76,
+        "exp": 136,
+        "span": 15.222170790324101,
+        "support": {
+          "origin": [
+            6,
+            5.693438137080685
+          ],
+          "early": [
+            20,
+            12.34381204500331
+          ],
+          "late": [
+            39,
+            9.824150190936624
+          ]
+        },
+        "both": {
+          "origin": [
+            1,
+            1.0
+          ],
+          "early": [
+            2,
+            1.3243243243243243
+          ],
+          "late": [
+            2,
+            1.849056603773585
+          ]
+        }
+      },
+      "22-22.5": {
+        "n": 911,
+        "novel": {
+          "identity": 498,
+          "early": 375,
+          "late": 26,
+          "both": 12
+        },
+        "blocks": 6,
+        "components": {
+          "0": 911
+        },
+        "runs": 21,
+        "nights": 76,
+        "exp": 136,
+        "span": 15.222170332506794,
+        "support": {
+          "origin": [
+            6,
+            5.672385157440759
+          ],
+          "early": [
+            18,
+            12.10697457293323
+          ],
+          "late": [
+            39,
+            9.949540239531009
+          ]
+        },
+        "both": {
+          "origin": [
+            1,
+            1.0
+          ],
+          "early": [
+            2,
+            1.180327868852459
+          ],
+          "late": [
+            2,
+            1.945945945945946
+          ]
+        }
+      },
+      "22.5-23": {
+        "n": 111,
+        "novel": {
+          "identity": 59,
+          "early": 47,
+          "late": 3,
+          "both": 2
+        },
+        "blocks": 6,
+        "components": {
+          "0": 111
+        },
+        "runs": 21,
+        "nights": 44,
+        "exp": 74,
+        "span": 15.249447531273768,
+        "support": {
+          "origin": [
+            6,
+            5.507822977201609
+          ],
+          "early": [
+            20,
+            12.235352532274081
+          ],
+          "late": [
+            15,
+            8.230460921843687
+          ]
+        },
+        "both": {
+          "origin": [
+            1,
+            1.0
+          ],
+          "early": [
+            2,
+            2.0
+          ],
+          "late": [
+            1,
+            1.0
+          ]
+        }
+      },
+      "23-23.5": {
+        "n": 7,
+        "novel": {
+          "identity": 4,
+          "early": 3
+        },
+        "blocks": 3,
+        "components": {
+          "0": 7
+        },
+        "runs": 5,
+        "nights": 11,
+        "exp": 16,
+        "span": 14.263676240761322,
+        "support": {
+          "origin": [
+            3,
+            2.8823529411764706
+          ],
+          "early": [
+            3,
+            2.8823529411764706
+          ],
+          "late": [
+            5,
+            4.454545454545454
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      }
+    },
+    "HLC": {
+      "0-100": {
+        "n": 17850,
+        "novel": {
+          "identity": 17850
+        },
+        "blocks": 5,
+        "components": {
+          "0": 17850
+        },
+        "runs": 54,
+        "nights": 130,
+        "exp": 560,
+        "span": 19.062957503968804,
+        "support": {
+          "origin": [
+            5,
+            3.9700147742401066
+          ],
+          "early": [
+            27,
+            4.885514983395942
+          ],
+          "late": [
+            43,
+            4.3827354426016365
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "20-21": {
+        "n": 4619,
+        "novel": {
+          "identity": 4619
+        },
+        "blocks": 5,
+        "components": {
+          "0": 4619
+        },
+        "runs": 54,
+        "nights": 129,
+        "exp": 549,
+        "span": 19.062958759528918,
+        "support": {
+          "origin": [
+            5,
+            4.011203271056591
+          ],
+          "early": [
+            16,
+            4.626125976688491
+          ],
+          "late": [
+            27,
+            4.149420203857813
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "21-22": {
+        "n": 4078,
+        "novel": {
+          "identity": 4078
+        },
+        "blocks": 5,
+        "components": {
+          "0": 4078
+        },
+        "runs": 54,
+        "nights": 129,
+        "exp": 548,
+        "span": 19.062956903462805,
+        "support": {
+          "origin": [
+            5,
+            3.942715922469953
+          ],
+          "early": [
+            18,
+            5.000362020773498
+          ],
+          "late": [
+            28,
+            4.074652749702917
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22-23": {
+        "n": 634,
+        "novel": {
+          "identity": 634
+        },
+        "blocks": 5,
+        "components": {
+          "0": 634
+        },
+        "runs": 54,
+        "nights": 123,
+        "exp": 511,
+        "span": 18.099301312069795,
+        "support": {
+          "origin": [
+            5,
+            3.7536513391356316
+          ],
+          "early": [
+            22,
+            5.100058365265054
+          ],
+          "late": [
+            24,
+            6.3867420871996945
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22-22.5": {
+        "n": 495,
+        "novel": {
+          "identity": 495
+        },
+        "blocks": 5,
+        "components": {
+          "0": 495
+        },
+        "runs": 54,
+        "nights": 121,
+        "exp": 502,
+        "span": 18.12666595318883,
+        "support": {
+          "origin": [
+            5,
+            3.6669959143357427
+          ],
+          "early": [
+            13,
+            4.613972318990679
+          ],
+          "late": [
+            23,
+            6.4641867827463395
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22.5-23": {
+        "n": 139,
+        "novel": {
+          "identity": 139
+        },
+        "blocks": 5,
+        "components": {
+          "0": 139
+        },
+        "runs": 52,
+        "nights": 109,
+        "exp": 396,
+        "span": 17.168801968773266,
+        "support": {
+          "origin": [
+            5,
+            3.8930082611323797
+          ],
+          "early": [
+            21,
+            6.226554946825653
+          ],
+          "late": [
+            15,
+            5.810827067669173
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "23-23.5": {
+        "n": 2,
+        "novel": {
+          "identity": 2
+        },
+        "blocks": 2,
+        "components": {
+          "0": 2
+        },
+        "runs": 15,
+        "nights": 36,
+        "exp": 52,
+        "span": 17.987499934340974,
+        "support": {
+          "origin": [
+            2,
+            2.0
+          ],
+          "early": [
+            2,
+            2.0
+          ],
+          "late": [
+            2,
+            2.0
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      }
+    },
+    "QSO": {
+      "0-100": {
+        "n": 3877,
+        "novel": {
+          "identity": 2344,
+          "early": 1314,
+          "late": 116,
+          "both": 103
+        },
+        "blocks": 33,
+        "components": {
+          "0": 3877
+        },
+        "runs": 140,
+        "nights": 372,
+        "exp": 1440,
+        "span": 16.082214150245868,
+        "support": {
+          "origin": [
+            33,
+            26.995028833841285
+          ],
+          "early": [
+            114,
+            47.039750767507144
+          ],
+          "late": [
+            174,
+            41.925145667084124
+          ]
+        },
+        "both": {
+          "origin": [
+            20,
+            9.514798206278027
+          ],
+          "early": [
+            32,
+            17.59369817578773
+          ],
+          "late": [
+            40,
+            23.01301518438178
+          ]
+        }
+      },
+      "20-21": {
+        "n": 967,
+        "novel": {
+          "identity": 570,
+          "early": 387,
+          "both": 7,
+          "late": 3
+        },
+        "blocks": 33,
+        "components": {
+          "0": 967
+        },
+        "runs": 140,
+        "nights": 360,
+        "exp": 1308,
+        "span": 16.082212444228173,
+        "support": {
+          "origin": [
+            33,
+            29.030113936232965
+          ],
+          "early": [
+            71,
+            41.79168715083799
+          ],
+          "late": [
+            94,
+            40.4537746052347
+          ]
+        },
+        "both": {
+          "origin": [
+            3,
+            1.8148148148148149
+          ],
+          "early": [
+            4,
+            2.5789473684210527
+          ],
+          "late": [
+            4,
+            3.2666666666666666
+          ]
+        }
+      },
+      "21-22": {
+        "n": 1624,
+        "novel": {
+          "identity": 941,
+          "early": 599,
+          "both": 49,
+          "late": 35
+        },
+        "blocks": 32,
+        "components": {
+          "0": 1624
+        },
+        "runs": 139,
+        "nights": 357,
+        "exp": 1337,
+        "span": 16.079378417044317,
+        "support": {
+          "origin": [
+            32,
+            29.169350557423463
+          ],
+          "early": [
+            84,
+            45.89933867037939
+          ],
+          "late": [
+            145,
+            41.419983038602886
+          ]
+        },
+        "both": {
+          "origin": [
+            14,
+            5.87041564792176
+          ],
+          "early": [
+            21,
+            10.671111111111111
+          ],
+          "late": [
+            28,
+            21.24778761061947
+          ]
+        }
+      },
+      "22-23": {
+        "n": 678,
+        "novel": {
+          "identity": 445,
+          "early": 121,
+          "late": 69,
+          "both": 43
+        },
+        "blocks": 32,
+        "components": {
+          "0": 678
+        },
+        "runs": 137,
+        "nights": 293,
+        "exp": 861,
+        "span": 16.162407164703517,
+        "support": {
+          "origin": [
+            32,
+            15.194156144642031
+          ],
+          "early": [
+            96,
+            32.68980230408192
+          ],
+          "late": [
+            120,
+            25.475726003103524
+          ]
+        },
+        "both": {
+          "origin": [
+            17,
+            13.902255639097744
+          ],
+          "early": [
+            25,
+            17.60952380952381
+          ],
+          "late": [
+            20,
+            12.578231292517007
+          ]
+        }
+      },
+      "22-22.5": {
+        "n": 470,
+        "novel": {
+          "identity": 283,
+          "early": 97,
+          "late": 57,
+          "both": 33
+        },
+        "blocks": 32,
+        "components": {
+          "0": 470
+        },
+        "runs": 136,
+        "nights": 287,
+        "exp": 825,
+        "span": 16.191578160429835,
+        "support": {
+          "origin": [
+            32,
+            19.34325744308231
+          ],
+          "early": [
+            79,
+            35.52589256995819
+          ],
+          "late": [
+            109,
+            31.63849899742194
+          ]
+        },
+        "both": {
+          "origin": [
+            17,
+            14.917808219178083
+          ],
+          "early": [
+            24,
+            20.547169811320753
+          ],
+          "late": [
+            17,
+            12.811764705882354
+          ]
+        }
+      },
+      "22.5-23": {
+        "n": 208,
+        "novel": {
+          "identity": 162,
+          "early": 24,
+          "late": 12,
+          "both": 10
+        },
+        "blocks": 28,
+        "components": {
+          "0": 208
+        },
+        "runs": 98,
+        "nights": 170,
+        "exp": 474,
+        "span": 16.104862799652686,
+        "support": {
+          "origin": [
+            28,
+            8.45
+          ],
+          "early": [
+            66,
+            18.975438596491227
+          ],
+          "late": [
+            53,
+            14.092508143322476
+          ]
+        },
+        "both": {
+          "origin": [
+            7,
+            5.555555555555555
+          ],
+          "early": [
+            6,
+            4.166666666666667
+          ],
+          "late": [
+            8,
+            6.25
+          ]
+        }
+      },
+      "23-23.5": {
+        "n": 61,
+        "novel": {
+          "identity": 55,
+          "late": 4,
+          "early": 2
+        },
+        "blocks": 11,
+        "components": {
+          "0": 61
+        },
+        "runs": 53,
+        "nights": 92,
+        "exp": 283,
+        "span": 16.08695888614503,
+        "support": {
+          "origin": [
+            11,
+            5.56203288490284
+          ],
+          "early": [
+            32,
+            13.63003663003663
+          ],
+          "late": [
+            21,
+            11.738170347003155
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      }
+    },
+    "held": {
+      "0-100": {
+        "n": 4222,
+        "novel": {
+          "identity": 2663,
+          "early": 1495,
+          "late": 38,
+          "both": 26
+        },
+        "blocks": 39,
+        "components": {
+          "0": 4222
+        },
+        "runs": 157,
+        "nights": 618,
+        "exp": 2434,
+        "span": 15.440828256557321,
+        "support": {
+          "origin": [
+            39,
+            29.32600455388989
+          ],
+          "early": [
+            135,
+            58.42363259740941
+          ],
+          "late": [
+            183,
+            49.553770196488344
+          ]
+        },
+        "both": {
+          "origin": [
+            9,
+            5.540983606557377
+          ],
+          "early": [
+            14,
+            10.903225806451612
+          ],
+          "late": [
+            12,
+            9.38888888888889
+          ]
+        }
+      },
+      "20-21": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "21-22": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22-23": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22-22.5": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22.5-23": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "23-23.5": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      }
+    },
+    "test": {
+      "0-100": {
+        "n": 4033,
+        "novel": {
+          "identity": 2132,
+          "early": 1818,
+          "both": 68,
+          "late": 15
+        },
+        "blocks": 39,
+        "components": {
+          "0": 4033
+        },
+        "runs": 151,
+        "nights": 417,
+        "exp": 1450,
+        "span": 15.296161790242493,
+        "support": {
+          "origin": [
+            39,
+            34.43228636328033
+          ],
+          "early": [
+            89,
+            51.88375104867444
+          ],
+          "late": [
+            156,
+            51.30311728210094
+          ]
+        },
+        "both": {
+          "origin": [
+            6,
+            1.2383502945902518
+          ],
+          "early": [
+            9,
+            2.4234800838574424
+          ],
+          "late": [
+            10,
+            2.8972431077694236
+          ]
+        }
+      },
+      "20-21": {
+        "n": 44,
+        "novel": {
+          "identity": 24,
+          "early": 20
+        },
+        "blocks": 26,
+        "components": {
+          "0": 44
+        },
+        "runs": 58,
+        "nights": 201,
+        "exp": 321,
+        "span": 15.517267657287526,
+        "support": {
+          "origin": [
+            26,
+            21.043478260869566
+          ],
+          "early": [
+            30,
+            25.473684210526315
+          ],
+          "late": [
+            30,
+            20.166666666666668
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "21-22": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22-23": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22-22.5": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "22.5-23": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      },
+      "23-23.5": {
+        "n": 0,
+        "novel": {},
+        "blocks": 0,
+        "components": {},
+        "runs": 0,
+        "nights": 0,
+        "exp": 0,
+        "span": null,
+        "support": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        },
+        "both": {
+          "origin": [
+            0,
+            null
+          ],
+          "early": [
+            0,
+            null
+          ],
+          "late": [
+            0,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "n": 40994
+}

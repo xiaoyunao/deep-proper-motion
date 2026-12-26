@@ -6,6 +6,10 @@ def call(*args):
 def hours(t):
     d,_,s=t.rpartition('-')
     return int(d or 0)*24+sum(float(x)*60**(i-2) for i,x in enumerate(reversed(s.split(':'))))
+def within(cap,spent,running,request,final=False,pilot=False):
+    if any(not math.isfinite(a) or a<0 for a in [cap,spent,running,request]):return False
+    if cap>.80 or (pilot and request>.05):return False
+    return spent+running+request<=cap*(1 if final else .85)
 def main():
     os.umask(0o077)
     label='219'
@@ -37,7 +41,7 @@ def main():
             i,user,t,n,*_=row.split('|')
             if i in queued: continue
             queued.add(i)
-            bound=hours(t)*int(n)*(2 if _[0]=="high" else 1)
+            bound=hours(t)*int(n)*(4 if "premium" in _[0] else 2 if _[0]=="high" else 1)
             project-=bound
             if user==os.environ['USER']:mine-=bound
             if i in jobs:running+=bound*(int(_[2])/256 if _[0] in ("shared","shared_interactive") else 1)
@@ -47,8 +51,8 @@ def main():
             i,user,sec,n,state,*_=row.split('|')
             if i not in queued and state not in ['RUNNING','PENDING','CONFIGURING','COMPLETING']:
                 queued.add(i)
-                project-=int(sec)*int(n or 0)/3600*(2 if _[0]=="high" else 1)
-                if user==os.environ['USER']:mine-=int(sec)*int(n or 0)/3600*(2 if _[0]=="high" else 1)
+                project-=int(sec)*int(n or 0)/3600*(4 if "premium" in _[0] else 2 if _[0]=="high" else 1)
+                if user==os.environ['USER']:mine-=int(sec)*int(n or 0)/3600*(4 if "premium" in _[0] else 2 if _[0]=="high" else 1)
         if jobs:
             for row in call('sacct','-X','-nP','-j',','.join(jobs),'-o','jobid,account,qos,elapsedraw,alloctres,state,timelimitraw,restarts').splitlines():
                 i,account,qos,elapsed,tres,state,joblimit,restarts=row.split('|')
@@ -78,7 +82,7 @@ def main():
             minutes,cores=map(int,sys.argv[2:4])
             ratio={'gpu':.25,'interactive':cores/128,'shared':cores/128,'regular':1,'debug':1}[mode]
             assert 1<=cores<=128 and 1<=minutes<=60
-            assert spent+running+ratio*minutes/60<=min(cap-(0 if sys.argv[4] in ('final','readout','proof') else .15*cap),1.0 if not (path/'extension.json').exists() else cap)
+            assert within(cap,spent,running,ratio*minutes/60,sys.argv[4]=='final' and 'open' in sys.argv,not jobs)
             assert mode=='interactive' and cores<=48
         with open(path/'private_audit.jsonl','a') as f:
             print(json.dumps([call('date','-Iseconds'),q,lines,history,log]),file=f)

@@ -1,3 +1,9 @@
+# 2026-12-27 · v2.19 盲期
+
+- 39 块元数据封存，核对历史检测和角色，隔离 40,994 条。两主档整轨新 QSO 49、43，按既有宽度模拟不足。只补 v2.9–12 同组敏感性，不换样本。
+- v219-submit 的 seal、fresh、check、batch 成功。核对 226,500 条 J，四批 357,983 条轨迹重放点值与两轴误差差 0。Gaia 曝光差分未改善外部位置。新增版本化 P0–3 模块，py_compile 与 pytest tests/*v219*.py 22 通过。
+- 上限守卫补充 premium 上界和首批限制，现场无 premium。等待经验表及一次固定代码开封。
+
 # 2026-12-27 · v2.19 终验隔离
 
 - 从 bb3d50e 核查 git、J 入口摘要、iris、squeue、sacct -X 与配额。新增独立提交器及 stellar_seal_v219，冻结 docs/protocol_v219.md。

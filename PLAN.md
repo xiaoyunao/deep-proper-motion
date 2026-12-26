@@ -1,3 +1,7 @@
+## 2026-12-27 · v2.19 终验
+
+按 [预登记](docs/protocol_v219.md) 先隔离新样本，再做 J 论文对账、单源覆盖、空间及群体运动和 Gaia 差分，最后一次开封 T。独立支持不足即 J 定稿，历史、生产表和论文不动。
+
 ## 2026-12-27 · v2.18 固定 T 的误差与暗星检验完成
 
 [科学报告](reports/experiment_A_v2.18_fixed_T.md) · [三组科学图](reports/v218_figure_facts.md) · [验收表](reports/v218_science_tables.md) · [同场暗星对照](reports/v218_faint_tables.md) · [方法](docs/method_v218.md) · [预登记](docs/protocol_v218.md) · [资源](results/summary/v218_ledger.json)

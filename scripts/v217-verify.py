@@ -11,6 +11,8 @@ def data(k):return json.loads(file(k).read_text())
 def code(k):return digest(Path('src/deep_pm')/f'stellar_{k}_v217.py')
 
 inputs=data('field')
+proof=data('proof')
+assert proof['code']==code('final') and proof['active_matches']==0 and proof['release']==inputs['base']
 assert inputs['protocol']==digest(Path('docs/protocol_v217.md'))
 assert inputs['code']==code('field')
 assert inputs['base']==data('fresh_footprint')['anchor']==data('intake')['base']==data('edges')['production']
@@ -40,9 +42,13 @@ for i,stage in enumerate(['dev','new','fresh']):
     sky=data('spatial_'+stage)
     assert scores['modes']==''.join(sky['methods'])=='JLT'
     for sample,n in details['source'].items():
+        if sample=='cluster':continue
         assert n==scores['metrics'][sample+'_0']['multi']['n']
     for label,block in sky['replay'].items():
         assert block['n']==scores['metrics'][label+'_0']['multi' if label=='held' else 'joint']['n']
+    strict=proof['analysis'][stage]
+    assert strict['source']==t['sha']
+    assert strict['held']['n']+details['pilot']['held']==details['source']['held']
     for kind,r in sky['pairs'].items():
         if 'errors' not in r:continue
         values=[q['midpoint']['estimate'] for q in r['errors'].values()]

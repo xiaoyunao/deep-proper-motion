@@ -35,7 +35,7 @@ $$
 
 ## 私有环境复现顺序
 
-在既有 PScratch 项目中，从不同的只读代码快照调用 `scripts/v217-submit.py`，由其核对个人、项目及在途预算并在 Slurm 分配内启动 `scripts/v217-worker.sh`。依次运行 `fresh`、`field` 和 `fit`。最后按父分配执行 `scripts/v217-ledger.py` 核算。只同步允许的汇总。公开图表命令见交付说明。无生产分片写入，无全天参考重解，无原始数据下载。
+在既有 PScratch 项目中，从不同的只读代码快照调用 `scripts/v217-submit.py`，由其核对个人、项目及在途预算并在 Slurm 分配内启动 `scripts/v217-worker.sh`。依次运行 `fresh`、`field`、`fit` 和 `final`。最后按父分配执行 `scripts/v217-ledger.py` 核算。只同步允许的汇总。公开图表命令见交付说明。无生产分片写入，无全天参考重解，无原始数据下载。
 
 在 T 最终稳健权上，另将新增位置改变量乘自行影响矩阵，分别累加 SDSS 与 NSC 贡献，和完整 T−J 的差值反映重加权等非线性影响。该分解只回答改变的来源，不能用来调整各端系数。
 
@@ -48,3 +48,7 @@ python -m deep_pm.stellar_plots_v217 --stage fresh
 python scripts/v217-tables.py
 python scripts/v217-verify.py
 ```
+
+### 签名与独立性复查
+
+[终核](../src/deep_pm/stellar_final_v217.py) 额外比对原生产活动星系索引、旧点响应训练源与逐次检测。检测有交集时整条星系轨迹从敏感性子样本退出，严格复查共模、覆盖及条件方差。主读出保留预设全部对象。此复查不回写拟合。脚本、预算及汇总的复现对应本仓库本次提交，私有作业的精确时间、Slurm 标识和账务原件保留在 NERSC。

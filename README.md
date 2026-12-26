@@ -8,6 +8,8 @@ The locked QSO control shows a systematic field amplitude of 1.329 → 1.018 mas
 
 [Science](reports/experiment_A_v2.12_unified_calibration.md) · [Figures](reports/v212_figure_facts.md) · [Coefficients](reports/v212_terms.md) · [Tables](reports/v212_science_tables.md) · [Access and method](docs/method_v212.md) · [Manifest](results/summary/v212_release.json) · [Previous decision](reports/experiment_A_v2.11_final_chromatic.md)
 
+[Latest local validation (v2.17)](reports/experiment_A_v2.17_anchored_local.md) · [Figures](reports/v217_figure_facts.md) · [Paired results](reports/v217_science_tables.md). The anchored local field is an experimental candidate. The signed production catalogue is unchanged.
+
 **Paper preparation:** [assistant-authored manuscript draft](paper/manuscript.md) · [evidence and figure record](paper/README.md) · [references](paper/references.bib).
 
 The draft predates v2.9. The paper author retains responsibility for manuscript revisions. See the [completed task](docs/current_task.md) and [registered protocol](docs/protocol_v212.md).

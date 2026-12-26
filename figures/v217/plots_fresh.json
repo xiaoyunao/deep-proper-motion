@@ -1,0 +1,206 @@
+{
+  "stage": "fresh",
+  "code": "f77ddfc9f9ae2b5352919990276bd0138de8419c92874d371f6e50acd18735dd",
+  "inputs": {
+    "spatial": "1511bc7fb333109d05c2759be2454af0f9e936c20f3fb80cf2dc15d7430f3b50",
+    "metrics": "83610460945a6d9a17ad869b2532b77d962741166d08967f2542785823e882b3"
+  },
+  "02_angular": {
+    "primary_deg": [
+      0.05,
+      0.5
+    ],
+    "edges_deg": [
+      0.0,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "stage": "fresh",
+    "method_order": [
+      "J",
+      "L",
+      "T"
+    ],
+    "limits": ">=50 pairs and >=5 origins; >=3 bins",
+    "error": "paired 95% delete-origin intervals; delta is signed, relative to J",
+    "units": "(mas/yr)^2",
+    "masks": {
+      "QQ": {
+        "shown": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pairs": [
+          2210,
+          6149,
+          36549,
+          91264,
+          130220,
+          19675,
+          81342,
+          225488
+        ],
+        "groups": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          13,
+          25
+        ],
+        "pooled_pairs": 133962
+      },
+      "Qgal": {
+        "shown": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pairs": [
+          4542,
+          13231,
+          81368,
+          206754,
+          299206,
+          46848,
+          229317,
+          619820
+        ],
+        "groups": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          16,
+          29
+        ],
+        "pooled_pairs": 301353
+      },
+      "QGaia": {
+        "shown": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "pairs": [
+          5410,
+          15013,
+          89930,
+          223626,
+          319521,
+          37150,
+          174337,
+          634684
+        ],
+        "groups": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          14,
+          29
+        ],
+        "pooled_pairs": 328569
+      }
+    }
+  },
+  "03_qso": {
+    "stage": "fresh",
+    "sample": "strict joint_multi_epoch QSOs in zone 3",
+    "range_r": [
+      20.0,
+      23.5
+    ],
+    "denominator": 6218,
+    "density_mode": "T",
+    "methods": [
+      "J",
+      "L",
+      "T"
+    ],
+    "shown_by_axis": [
+      6172,
+      6165
+    ],
+    "count_scale": [
+      1,
+      24.0
+    ],
+    "colour": "Spectral_r LogNorm",
+    "density_bins": [
+      70,
+      80
+    ],
+    "pm_range": [
+      -24.0,
+      24.0
+    ],
+    "trend": "all members including overflow; bars P16\u2013P84, sigma68=(P84-P16)/2",
+    "median_band_mas_per_yr": [
+      -0.3,
+      0.3
+    ],
+    "gain": "100*(1-radial P68/production P68)",
+    "threshold": 20,
+    "trend_centres": [
+      20.125,
+      20.375,
+      20.625,
+      20.875,
+      21.125,
+      21.375,
+      21.625,
+      21.875,
+      22.125,
+      22.375,
+      22.625,
+      22.875,
+      23.125,
+      23.375
+    ],
+    "counts_shown": [
+      265,
+      401,
+      431,
+      524,
+      587,
+      648,
+      612,
+      657,
+      620,
+      544,
+      422,
+      305,
+      170,
+      32
+    ]
+  }
+}

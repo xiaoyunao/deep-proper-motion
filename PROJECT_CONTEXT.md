@@ -1,3 +1,11 @@
+## 2026-12-26 · v2.17 统一参考架与局部位移检验完成
+
+[科学报告](reports/experiment_A_v2.17_anchored_local.md) · [三组科学图](reports/v217_figure_facts.md) · [同源验收表](reports/v217_science_tables.md) · [方法](docs/method_v217.md) · [预登记](docs/protocol_v217.md) · [资源](results/summary/v217_ledger.json)
+
+唯一生产主表继续为 v2.12 J。下一版首选候选为 T。J 固定大尺度参考，T 在共同天球节点上加入星系局部残差和 0.45° 保护带。12 场移窗通过，44 块新样本中 21–22、22–23 等 QSO 的 P68 相对 J 降低 15.50%、4.70%，主尺度 QQ 相关由 6.83 降到 0.60 (mas/yr)²。两档零点点估计在目标范围，区间仍越界，23 等以暗和外部恒星未通过。亮端误差偏宽。使用 0.129861 计费 CPU 节点小时，无在途、无全域更新、无历史数据删除。
+
+如继续，冻结 T 点值，先检查独立扫描及夜下的条件误差和留出星系、恒星的差别。另寻观测独立且暗端支持足够的验证，避免在已披露样本上选参。下文是历史记录。
+
 ## 2026-12-26 · v2.16 局部参考网、空间误差与星团验证完成
 
 [科学报告](reports/experiment_A_v2.16_local_frame.md) · [验收表](reports/v216_science_tables.md) · [实际方法](docs/method_v216.md) · [登记](docs/protocol_v216.md) · [资源](results/summary/v216_ledger.json)

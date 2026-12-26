@@ -1,3 +1,11 @@
+## 2026-12-27 · v2.18 固定 T 的误差与暗星检验完成
+
+[科学报告](../reports/experiment_A_v2.18_fixed_T.md) · [三组科学图](../reports/v218_figure_facts.md) · [验收表](../reports/v218_science_tables.md) · [同场暗星对照](../reports/v218_faint_tables.md) · [方法](method_v218.md) · [预登记](protocol_v218.md) · [资源](../results/summary/v218_ledger.json)
+
+保留 v2.12 J 为唯一生产入口，T 暂不全域采用。三批 180,029 条 T 的自行和协方差复现无差异。追加 36 块、177,954 条轨迹。QSO 21–22 等 P68 改善 8.89%，22–23 等仅 0.80% 且区间跨零。HLC 双侧 22.5–23 等 889 星北差 J +2.24、T +2.69 mas/yr，双方都在 23–23.5 等的外表配对为零。亮星等效底噪可解释部分误差偏宽，统一底噪与同夜项均未通过。CPU 计费 0.108767 节点小时，GPU 0，队列为空。
+
+下一步如获安排，优先检验同曝光空间公共误差的跨区可预测性，并寻找独立早期位置和同场暗星零点对照。当前四批均已披露，不能再作新调参后的独立验收。保留历史、原生产参考及缓存。以下为历史记录。
+
 ## 2026-12-26 · v2.17 统一参考架与局部位移检验完成
 
 [科学报告](../reports/experiment_A_v2.17_anchored_local.md) · [三组科学图](../reports/v217_figure_facts.md) · [同源验收表](../reports/v217_science_tables.md) · [方法](method_v217.md) · [预登记](protocol_v217.md) · [资源](../results/summary/v217_ledger.json)

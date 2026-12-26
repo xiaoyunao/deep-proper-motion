@@ -1,0 +1,56 @@
+{
+  "sign": {
+    "stage": "new",
+    "source": "52a188b11eafdb8c946f5bf7f25996e7aa562ddb9dc62b136cd07dda59cf03aa",
+    "base": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+    "field": "31c52fe120a093de199134feb8f0d75a6a149d3cf382766b83f93097fb5dfe1f",
+    "protocol": "b133d7547e78ebd5f3c226862d22fe6faa8ec4deb7b60d7cdab89b5e7a87396a",
+    "code": [
+      "f4316be5f3a1938a7b127a4f07eee49096f3cbdeee0a2b01c44ecfa92a46fca5",
+      "f38233bfb140d8baa21de984eed64659457996732aa4db25aa79ede40852ad8b",
+      "e7208d461e1695b889b55c6efdb33f140705d1ac8a9a40942b5c3ffb92eb2455",
+      "4d82c6c9415fce5fcb730d17062222cefb22cdb12453b63c6e394bdf25407120",
+      "610a507882daaa2b114eb69c707ae1deccd20a4f291f7a0987499e3ceffb10fb",
+      "f62f64b6dff658de9bf4827604b80dd7239b9320fe2d667d044f1f26c7150049"
+    ],
+    "control": "8eda37140cddfe0a333eed6bbb0177d622b7a38ccff396835b83573082b2ff8a",
+    "pilot": "569176f9f22823cc27b8ad6daad202af62e409b9ffe179012bb4db33eaa690e0",
+    "members": "88646282f0df93e51a3fb2be621aeb9887daf090c773668056f80af7a54852a5"
+  },
+  "sha": [
+    "badf38858e539057c5e12476961badff0da6dbbc8b0d6474e135c34639f9690f",
+    "699f429a892c92678d59a0a94db842787882884e24a8cb030fba296918b151b4"
+  ],
+  "flow": {
+    "input": 68316,
+    "joint": 64944,
+    "excluded": {
+      "held": 3
+    },
+    "tasks": {
+      "nsc": {
+        "HLC": 30296,
+        "QSO": 8838,
+        "held": 16279,
+        "test": 9480
+      },
+      "pm": {
+        "HLC": 30301,
+        "QSO": 8855,
+        "held": 16300,
+        "test": 9485
+      },
+      "sdss": {
+        "HLC": 30272,
+        "QSO": 5790,
+        "held": 10527,
+        "test": 6841
+      }
+    },
+    "visits": 2632054,
+    "origins": 54,
+    "tracks": 64941,
+    "max_dpm": 0.0,
+    "max_dcov": 0.0
+  }
+}

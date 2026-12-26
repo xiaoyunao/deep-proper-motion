@@ -1,0 +1,99 @@
+{
+  "sign": {
+    "stage": "extra",
+    "source": "fc94cb39ce88042b03abd2a2d77c4e97d6fb4ae45fe1b9f610d6c81898c6ed6c",
+    "base": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+    "field": "94ba1cced2dc709cceb9781bb467982f721338573dbe83f61df7859674e273e7",
+    "protocol": "b133d7547e78ebd5f3c226862d22fe6faa8ec4deb7b60d7cdab89b5e7a87396a",
+    "code": [
+      "f4316be5f3a1938a7b127a4f07eee49096f3cbdeee0a2b01c44ecfa92a46fca5",
+      "f38233bfb140d8baa21de984eed64659457996732aa4db25aa79ede40852ad8b",
+      "e7208d461e1695b889b55c6efdb33f140705d1ac8a9a40942b5c3ffb92eb2455",
+      "4d82c6c9415fce5fcb730d17062222cefb22cdb12453b63c6e394bdf25407120",
+      "610a507882daaa2b114eb69c707ae1deccd20a4f291f7a0987499e3ceffb10fb",
+      "f62f64b6dff658de9bf4827604b80dd7239b9320fe2d667d044f1f26c7150049"
+    ],
+    "pilot": "569176f9f22823cc27b8ad6daad202af62e409b9ffe179012bb4db33eaa690e0",
+    "members": "f17f950d5087002839586cbe182f4fc14969ab38859e5feaed4b7981dd990141"
+  },
+  "sha": [
+    "7e41b359d4fef5729b8ae8ffe4840024af99f451e73853c8a2b88f51a4b1c197",
+    "007b657cb7f25c84365839b6d095315951b657e29f5e78472c00f9e60d849cdf"
+  ],
+  "flow": {
+    "input": 182851,
+    "novel": 182851,
+    "joint": 177955,
+    "excluded": {
+      "held": 1
+    },
+    "held_checked": 7146,
+    "active_reference_matches": 0,
+    "novel_support": {
+      "GPS1+": {
+        "run": 22706,
+        "night": 5804,
+        "exposure": 36868,
+        "independent": 4573,
+        "faint": 5785
+      },
+      "HLC": {
+        "run": 0,
+        "night": 0,
+        "exposure": 1157,
+        "independent": 0,
+        "faint": 6295
+      },
+      "QSO": {
+        "run": 471,
+        "night": 176,
+        "exposure": 1175,
+        "independent": 87,
+        "faint": 224
+      },
+      "held": {
+        "run": 1315,
+        "night": 558,
+        "exposure": 2578,
+        "independent": 349,
+        "faint": 0
+      },
+      "test": {
+        "run": 1356,
+        "night": 240,
+        "exposure": 2528,
+        "independent": 212,
+        "faint": 0
+      }
+    },
+    "max_relative_J": 3.8285153962060965e-09,
+    "tasks": {
+      "nsc": {
+        "GPS1+": 36753,
+        "HLC": 129699,
+        "QSO": 1319,
+        "held": 7137,
+        "test": 2856
+      },
+      "pm": {
+        "GPS1+": 36868,
+        "HLC": 129736,
+        "QSO": 1344,
+        "held": 7146,
+        "test": 2860
+      },
+      "sdss": {
+        "GPS1+": 15855,
+        "HLC": 129546,
+        "QSO": 742,
+        "held": 4981,
+        "test": 1441
+      }
+    },
+    "visits": 7797771,
+    "origins": 36,
+    "tracks": 177954,
+    "max_dpm": null,
+    "max_dcov": null
+  }
+}

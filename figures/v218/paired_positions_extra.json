@@ -1,0 +1,123 @@
+{
+  "stage": "extra",
+  "source": "a59592da655fb500b8fef07b3b798a7c56d0a7a4599d3cf29a6b4c47082742b3",
+  "code": "33845a9ec44a2854bb3ff45a219abda8ecc4d4ec01f4842aae4b0f3cd341e564",
+  "edges_deg": [
+    0.0,
+    0.025,
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5
+  ],
+  "units": "mas^2",
+  "display": ">=50 pair-filters and >=5 origins in >=3 bins",
+  "estimator": "median matched difference across origins; 95% bootstrap, fixed star pairs",
+  "masks": {
+    "sdss_group_run": {
+      "shown": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "origins": [
+        23,
+        25,
+        27,
+        28,
+        28,
+        27
+      ],
+      "pair_filters": [
+        219,
+        662,
+        2454,
+        6823,
+        8132,
+        6021
+      ]
+    },
+    "nsc_exposure_night": {
+      "shown": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "origins": [
+        24,
+        25,
+        29,
+        28,
+        31,
+        31
+      ],
+      "pair_filters": [
+        1179,
+        3686,
+        13980,
+        46107,
+        92601,
+        91507
+      ]
+    },
+    "nsc_exposure_same_night": {
+      "shown": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "origins": [
+        23,
+        22,
+        27,
+        25,
+        27,
+        26
+      ],
+      "pair_filters": [
+        193,
+        688,
+        2980,
+        9749,
+        17728,
+        17278
+      ]
+    },
+    "nsc_night": {
+      "shown": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "origins": [
+        23,
+        22,
+        28,
+        26,
+        29,
+        29
+      ],
+      "pair_filters": [
+        188,
+        730,
+        3521,
+        15377,
+        41177,
+        51956
+      ]
+    }
+  }
+}

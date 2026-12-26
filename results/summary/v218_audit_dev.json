@@ -1,0 +1,59 @@
+{
+  "sign": {
+    "stage": "dev",
+    "source": "724e4c4b4d0ba55727a8d1d94753212cde4417091aaee525da9049b784eb03dc",
+    "base": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+    "field": "31c52fe120a093de199134feb8f0d75a6a149d3cf382766b83f93097fb5dfe1f",
+    "protocol": "b133d7547e78ebd5f3c226862d22fe6faa8ec4deb7b60d7cdab89b5e7a87396a",
+    "code": [
+      "f4316be5f3a1938a7b127a4f07eee49096f3cbdeee0a2b01c44ecfa92a46fca5",
+      "f38233bfb140d8baa21de984eed64659457996732aa4db25aa79ede40852ad8b",
+      "e7208d461e1695b889b55c6efdb33f140705d1ac8a9a40942b5c3ffb92eb2455",
+      "4d82c6c9415fce5fcb730d17062222cefb22cdb12453b63c6e394bdf25407120",
+      "610a507882daaa2b114eb69c707ae1deccd20a4f291f7a0987499e3ceffb10fb",
+      "f62f64b6dff658de9bf4827604b80dd7239b9320fe2d667d044f1f26c7150049"
+    ],
+    "control": "dcf94a6b23f2e0d29368492a353a131bda7b95c392adfe00caf92a2dc1c173e7",
+    "pilot": "569176f9f22823cc27b8ad6daad202af62e409b9ffe179012bb4db33eaa690e0",
+    "members": "a5b6195e55c30c5844ef33c1e3d87e23fff4fcf7a7c6f49f81376c51d21b70ef"
+  },
+  "sha": [
+    "9f6ca10e524f35955df3a5eb2379d6148e490f9b6ec78e17e2bf5c2d0f101cce",
+    "471e3f7ed30888c9102086f8b24af38d281fad5c0309337ab2d35779f8f65410"
+  ],
+  "flow": {
+    "input": 85444,
+    "joint": 78348,
+    "excluded": {
+      "held": 2
+    },
+    "tasks": {
+      "nsc": {
+        "GPS1+": 20930,
+        "HLC": 16124,
+        "QSO": 9742,
+        "held": 16936,
+        "test": 14484
+      },
+      "pm": {
+        "GPS1+": 20987,
+        "HLC": 16124,
+        "QSO": 9747,
+        "held": 16952,
+        "test": 14536
+      },
+      "sdss": {
+        "GPS1+": 6415,
+        "HLC": 16122,
+        "QSO": 4639,
+        "held": 7604,
+        "test": 6533
+      }
+    },
+    "visits": 3024198,
+    "origins": 80,
+    "tracks": 78346,
+    "max_dpm": 0.0,
+    "max_dcov": 0.0
+  }
+}

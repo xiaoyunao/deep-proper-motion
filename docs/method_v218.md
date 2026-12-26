@@ -30,16 +30,36 @@ $$\mathrm{median}\left( |x|/\sqrt{v+b^2} \right)=0.67449.$$
 
 自行水平与变化按来源、最早 run、末夜分别重抽 240 次。固定同源比较，径向 P68 不减中位偏差，尾为超过 20 mas/yr。分组差分先在每个来源取各类中位数，要求每类至少 3 条，再等权平均共同来源的差，按来源、早扫描或末夜删一组估计区间。少于 5 组或移除某组后不再可算只作描述。不同重采样口径不是彼此独立的试验。统计稀少的格不画线。
 
+## 同夜零边界的补充诊断
+
+开发数据的同夜和异夜差都触及尺度零下界。为排除不同恒星和滤光片构成造成的假象，额外读一次紧凑亮星残差表，不读原始测量，不变更冻结参数。每颗星固定测量 A，取同夜另一曝光 B 和另一晚与 B 同仪器同滤光片的 C，按身份与曝光散列各选一组三元组。分别看 A、B 同带和异带。比较差值 A−B 与 A−C，均按不加底噪、保留其余传播项的理论标准差归一，再取绝对值中位数除以 0.67449。按来源成对重抽 240 次。此项在训练读出后增加，仅用于辨识边界原因，不是新的采用检验。
+
 ## 复现
 
-从本次提交和已有签名缓存，在项目的私有快照内按顺序执行。提交器检查个人及项目余额、队列和已计费记录，每次只用一个共享 CPU 分配。首次运行前确认私有输入依赖、其余授权与上下文相同。已存在的签名检查点在原环境内复用。
+从本次提交和已有签名缓存，在项目的私有快照内按顺序执行，使用已有项目环境中的 DPM_ACCOUNT 与 PSCRATCH。提交器检查个人及项目余额、队列和已计费记录，每次只用一个共享 CPU 分配。首次运行前确认私有输入依赖、其余授权与上下文相同。已存在的签名检查点在原环境内复用。
 
 ```sh
 # NERSC，当前目录是保留源码和所需公共输入的快照
 python3 scripts/v218-submit.py interactive 31 40 fresh
-# 后续分配见资源记录。run 依次准备追加节点、恢复影响矩阵并读出结果
+# run 依次准备追加节点、恢复影响矩阵并读出结果
+python3 scripts/v218-submit.py interactive 39 38 run
+python3 scripts/v218-submit.py interactive 12 4 scores
 # 结束后仅对 Slurm 母分配结账
 python3 scripts/v218-ledger.py
 ```
 
 Mac 只接收限定的去标识 JSON，在本地生成图表。逐条测量、拟合、观测组、身份和完整日志均留在个人 PScratch。
+
+```sh
+# 项目根目录，已有公开汇总与绘图依赖
+export PYTHONPATH=src
+python3 -m deep_pm.stellar_plot_v218
+python3 -m deep_pm.stellar_pairs_v218 --stage extra
+python3 -m deep_pm.stellar_external_plot_v218
+python3 scripts/v218-tables.py
+python3 scripts/v218-faint.py
+python3 scripts/v218-proof.py
+python3 -m pytest -q tests/*v21[678]*.py
+```
+
+科学数值依赖去标识汇总。重建 PDF 时字体、渲染器和生成时间会改变文件字节，校验记录对应本次归档的图件。

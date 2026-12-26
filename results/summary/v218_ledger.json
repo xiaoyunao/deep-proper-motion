@@ -1,0 +1,56 @@
+{
+  "allocations": [
+    {
+      "phase": "fresh",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 744,
+      "units": 80,
+      "charged": 0.06458333333333334,
+      "raw": 0.20666666666666667,
+      "physical": 8.266666666666667,
+      "card": 0.0,
+      "peak_gib": 84.12530517578125
+    },
+    {
+      "phase": "run",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 512,
+      "units": 76,
+      "charged": 0.042222222222222223,
+      "raw": 0.14222222222222222,
+      "physical": 5.404444444444445,
+      "card": 0.0,
+      "peak_gib": 63.65510559082031
+    },
+    {
+      "phase": "scores",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 226,
+      "units": 8,
+      "charged": 0.0019618055555555556,
+      "raw": 0.06277777777777778,
+      "physical": 0.2511111111111111,
+      "card": 0.0,
+      "peak_gib": 0.1637420654296875
+    }
+  ],
+  "cpu": {
+    "charged": 0.10876736111111111,
+    "raw": 0.4116666666666667,
+    "physical": 13.922222222222222,
+    "card": 0.0
+  },
+  "gpu": {
+    "charged": 0,
+    "raw": 0,
+    "physical": 0,
+    "card": 0
+  },
+  "prior_cpu": 76.96037760416665,
+  "regular_remaining": 6.363595920138886,
+  "conditional_remaining": 10.300833333333333,
+  "open": 0
+}

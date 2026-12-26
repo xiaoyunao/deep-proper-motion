@@ -1,0 +1,112 @@
+{
+  "source": "d7e57eb5ac8baa8f55b4dce17339800d4154fc86e67cc858cb000d942ae419f2",
+  "code": "a9ba85e10f9236b03761162d58eb5827fe36046f7d0a741742d54f16353840b0",
+  "support": {
+    "QSO": {
+      "20": {
+        "n": 344,
+        "origins": 10,
+        "shown": true
+      },
+      "21": {
+        "n": 587,
+        "origins": 10,
+        "shown": true
+      },
+      "22a": {
+        "n": 160,
+        "origins": 10,
+        "shown": true
+      },
+      "22b": {
+        "n": 50,
+        "origins": 10,
+        "shown": true
+      },
+      "23": {
+        "n": 14,
+        "origins": 2,
+        "shown": false
+      }
+    },
+    "HLC": {
+      "20": {
+        "n": 29667,
+        "origins": 16,
+        "shown": true
+      },
+      "21": {
+        "n": 27572,
+        "origins": 16,
+        "shown": true
+      },
+      "22a": {
+        "n": 4478,
+        "origins": 16,
+        "shown": true
+      },
+      "22b": {
+        "n": 889,
+        "origins": 15,
+        "shown": true
+      },
+      "23": {
+        "n": 0,
+        "origins": 0,
+        "shown": false
+      }
+    },
+    "GPS1+": {
+      "20": {
+        "n": 7258,
+        "origins": 9,
+        "shown": true
+      },
+      "21": {
+        "n": 15087,
+        "origins": 10,
+        "shown": true
+      },
+      "22a": {
+        "n": 2224,
+        "origins": 10,
+        "shown": true
+      },
+      "22b": {
+        "n": 0,
+        "origins": 0,
+        "shown": false
+      },
+      "23": {
+        "n": 0,
+        "origins": 0,
+        "shown": false
+      }
+    }
+  },
+  "bins": {
+    "20": [
+      20,
+      21
+    ],
+    "21": [
+      21,
+      22
+    ],
+    "22a": [
+      22,
+      22.5
+    ],
+    "22b": [
+      22.5,
+      23
+    ],
+    "23": [
+      23,
+      23.5
+    ]
+  },
+  "selection": "extra; QSO observed r, external stars observed AND external r in bin; n>=20 and >=5 origins",
+  "series": "T median E,N; |median T| minus |median J| E,N; P68(T); 100*(P68(T)/P68(J)-1)",
+  "intervals": "95% paired origin resampling; empty and under-supported bins omitted"
+}

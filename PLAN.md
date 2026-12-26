@@ -1,3 +1,7 @@
+## 2026-12-27 · v2.18 固定 T，检验误差和暗星
+
+[预登记](docs/protocol_v218.md)。复用签名轨迹，先冻结训练样本、误差与同夜项，再用新来源复查暗星与 QSO。目标是对是否可进入全域生产作出判断。J 唯一，历史只读，本轮不全域重算。以下为历史。
+
 ## 2026-12-26 · v2.17 统一参考架与局部位移检验完成
 
 [科学报告](reports/experiment_A_v2.17_anchored_local.md) · [三组科学图](reports/v217_figure_facts.md) · [同源验收表](reports/v217_science_tables.md) · [方法](docs/method_v217.md) · [预登记](docs/protocol_v217.md) · [资源](results/summary/v217_ledger.json)

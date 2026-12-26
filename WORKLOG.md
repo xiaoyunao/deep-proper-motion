@@ -1,3 +1,9 @@
+# 2026-12-27 · 固定 T 的验证设计
+
+- git status、fetch、log 与记录确认 f7df2f6 同步。squeue、iris、showquota 和 release 签名检查通过。无在途，CPU 可用约 120.4，PScratch 15.18 TiB / 20 TiB。
+- docs/protocol_v218.md 和 v218-* 限 CPU 0.45 计费节点小时，GPU 0。训练只用旧开发亮星，预选新区域只用支持与外表星等。无删除，J 和 T 固定。
+- 下一步核对轨迹复现、按组留出、严谨分开恒星外表差与绝对零点。
+
 # 2026-12-26 · v2.17 独立复查与交付
 
 - 运行 Slurm fresh、field、fit、final。v217 汇总、三组图及 experiment_A_v2.17_anchored_local 报告覆盖 188,464 条试验轨迹、4,648 个边界样本与 44 个新来源块。接缝与小尺度相关通过，零点区间和覆盖未通过。保持生产 J。

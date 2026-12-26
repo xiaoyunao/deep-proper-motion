@@ -61,7 +61,7 @@ def cluster(total,by,base=0):
 def sum_primary(x):
     return np.concatenate([x,x[...,PRIMARY,:].sum(axis=-2,keepdims=True)],axis=-2)
 
-def main_blocks(r,labels,gindex=None):
+def main_blocks(r,labels,gindex=None,comparison='G',midpoint=None):
     """Delete both endpoints for angular-pair group uncertainty."""
     result={}
     for key,p in labels.items():
@@ -69,7 +69,16 @@ def main_blocks(r,labels,gindex=None):
         result[key]=dict(main={k:v[-1] for k,v in out.items()},bins={k:v[:-1] for k,v in out.items()})
         if gindex is not None:
             alt=cluster(sum_primary(r)[-1:],sum_primary(p)[:, -1:],gindex)
-            result[key]['vs_G']={k:v[-1] for k,v in alt.items()}
+            result[key]['vs_'+comparison]={k:v[-1] for k,v in alt.items()}
+        if midpoint is not None:
+            # Always take a paired linear contrast inside the delete-group estimate.
+            def contrast(z):
+                main=sum_primary(z)[...,-1:,:]
+                left,other,target=np.moveaxis(main[...,1:][...,list(midpoint)],-1,0)
+                return np.stack([main[...,0],target-.5*(left+other)],axis=-1)
+            v=contrast(r)
+            result[key]['midpoint']=dict(estimate=div(v[0,1],v[0,0]).item(),
+                                         ci=cluster(v,contrast(p))['ci'][0,0])
     return result
 
 def prepare(f,modes):
@@ -129,7 +138,7 @@ def pairchunks(x,y,auto,rng,limit):
         if rate<1.:good&=rng.random(len(i))<rate
         yield i[good],j[good],np.searchsorted(CHORD,u[good],side='right')-1,total,rate
 
-def pairs(x,y,auto,seed,limit=1500000,gindex=None,keep=False):
+def pairs(x,y,auto,seed,limit=1500000,gindex=None,keep=False,*,comparison='G',midpoint=None):
     k=x['y'].shape[1]
     rng=np.random.default_rng(seed)
     shuffle=x['z'][rng.permutation(len(x['z']))]
@@ -188,9 +197,9 @@ def pairs(x,y,auto,seed,limit=1500000,gindex=None,keep=False):
     parallel,perpendicular,centered,shuffle_avg=[div(a,n[:,None]) for a in np.split(q[:,:4*k],4,axis=1)]
     east=q[:,4*k:5*k]
     ne=q[:,5*k,None]
-    parts=main_blocks(total,by,gindex)
+    parts=main_blocks(total,by,gindex,comparison,midpoint)
     centered_total=np.c_[total[:,0],extra[:,2*k:3*k]]
-    centered_origin=main_blocks(centered_total,center_by,gindex)['origin']
+    centered_origin=main_blocks(centered_total,center_by,gindex,comparison,midpoint)['origin']
     scan=sum_primary(scan)
     ns=q[:,-2,None]
     answer=dict(possible=nall,probability=p,weight=1/p,n=n.astype(int),raw=f,
@@ -279,7 +288,7 @@ def split(x,seed):
                 summary[key+'_delta']=np.percentile(rep-rep[:,[0]],[2.5,97.5],axis=0)
     return summary
 
-def run(df,modes,stage):
+def run(df,modes,stage,*,comparison='G',midpoint=None):
     """Main input has passed strict complete member support; joint all plus held."""
     modes=list(modes)
     assert modes[0]=='J' and df.sid.is_unique and not df[['ra','dec']].isna().any().any()
@@ -313,7 +322,7 @@ def run(df,modes,stage):
         if a not in data or b not in data:return name,{'possible':0}
         x,y=data[a],data[b]
         ans,by=pairs(x,y,a==b,SEED+j,keep=True,limit=1500000 if j<3 else 500000,
-                  gindex=modes.index('G') if 'G' in modes else None)
+                  gindex=modes.index(comparison) if comparison in modes else None,comparison=comparison,midpoint=midpoint)
         if a==b:ans['population']=populations(x,ans,by)
         return name,ans
     ncpu=int(os.environ.get('SLURM_CPUS_PER_TASK','16'))

@@ -169,11 +169,11 @@ def frame_density(g,modes):
     return dict(n=len(t),x=edges,y=limits,h=H.reshape(len(modes),2,len(edges)-1,-1),trend=trends)
 
 
-def run(df,modes,stage):
+def run(df,modes,stage,*,pair_names=PAIRS):
     """Input contains supported targets, residuals include subtraction of external motion."""
     if not df.sid.is_unique:raise ValueError('Physical source identity duplicated')
     modes=''.join(modes)
-    names=[s for s in PAIRS if all(m in modes for m in s)]
+    names=[s for s in pair_names if all(m in modes for m in s)]
     ix=np.array([[modes.index(m) for m in s] for s in names])
     jobs=[]
     density={}

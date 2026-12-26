@@ -1,3 +1,9 @@
+# 2026-12-26 · v2.17 新测量与配对实现
+
+- stellar_fresh_v217 完成 44 块、4,529,273 条缓存测量，L 的 7,715 组中 688 组末步大于 0.1 mas。保留全部，另作稳定性分层。
+- stellar_field、edges、fit、check、scores 与 v216 统计接口实现按完整静止轨迹扣除 J、固定球面节点、核支持、48 次同步抽样、配对自举和边界试验。详见 docs/method_v217.md。
+- python3 -m py_compile 加 pytest v213–217 相关 62 项通过。旧天区已读出，另报重用观测与试验的有效独立性。后续检查真值身份、覆盖和零点。
+
 # 2026-12-26 · v2.17 J 锚定局部残差检验预登记
 
 - 从 a22a9dc 恢复历史。git fetch、squeue、sacct、iris、showquota 与生产 J 签名核对，未发现冲突。只读历史和生产。

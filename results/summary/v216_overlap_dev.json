@@ -1,0 +1,387 @@
+{
+  "GPS1+": {
+    "all": {
+      "n": 20990,
+      "sky": 13,
+      "components": 1,
+      "local": 7,
+      "scans": 40,
+      "nights": 97,
+      "bins": [
+        9303,
+        2358,
+        4
+      ],
+      "camcols_new": 9290,
+      "exposures_new": 12678
+    },
+    "early": {
+      "n": 6263,
+      "sky": 7,
+      "components": 1,
+      "local": 4,
+      "scans": 10,
+      "nights": 41,
+      "bins": [
+        2528,
+        853,
+        2
+      ],
+      "camcols_new": 6263,
+      "exposures_new": 5359
+    },
+    "late": {
+      "n": 42,
+      "sky": 1,
+      "components": 1,
+      "local": 1,
+      "scans": 4,
+      "nights": 1,
+      "bins": [
+        23,
+        3,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 42
+    },
+    "both": {
+      "n": 0,
+      "sky": 0,
+      "components": 0,
+      "local": 0,
+      "scans": 0,
+      "nights": 0,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 0
+    },
+    "neither": {
+      "n": 14685,
+      "sky": 12,
+      "components": 1,
+      "local": 6,
+      "scans": 34,
+      "nights": 85,
+      "bins": [
+        6752,
+        1502,
+        2
+      ],
+      "camcols_new": 3027,
+      "exposures_new": 7277
+    }
+  },
+  "HLC": {
+    "all": {
+      "n": 16124,
+      "sky": 12,
+      "components": 1,
+      "local": 1,
+      "scans": 31,
+      "nights": 67,
+      "bins": [
+        3525,
+        502,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 305
+    },
+    "early": {
+      "n": 0,
+      "sky": 0,
+      "components": 0,
+      "local": 0,
+      "scans": 0,
+      "nights": 0,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 0
+    },
+    "late": {
+      "n": 0,
+      "sky": 0,
+      "components": 0,
+      "local": 0,
+      "scans": 0,
+      "nights": 0,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 0
+    },
+    "both": {
+      "n": 0,
+      "sky": 0,
+      "components": 0,
+      "local": 0,
+      "scans": 0,
+      "nights": 0,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 0
+    },
+    "neither": {
+      "n": 16124,
+      "sky": 12,
+      "components": 1,
+      "local": 1,
+      "scans": 31,
+      "nights": 67,
+      "bins": [
+        3525,
+        502,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 305
+    }
+  },
+  "QSO": {
+    "all": {
+      "n": 9758,
+      "sky": 54,
+      "components": 1,
+      "local": 14,
+      "scans": 130,
+      "nights": 224,
+      "bins": [
+        3501,
+        2674,
+        286
+      ],
+      "camcols_new": 2503,
+      "exposures_new": 6097
+    },
+    "early": {
+      "n": 714,
+      "sky": 15,
+      "components": 1,
+      "local": 5,
+      "scans": 10,
+      "nights": 49,
+      "bins": [
+        245,
+        224,
+        22
+      ],
+      "camcols_new": 714,
+      "exposures_new": 579
+    },
+    "late": {
+      "n": 1,
+      "sky": 1,
+      "components": 1,
+      "local": 1,
+      "scans": 1,
+      "nights": 1,
+      "bins": [
+        1,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 1
+    },
+    "both": {
+      "n": 0,
+      "sky": 0,
+      "components": 0,
+      "local": 0,
+      "scans": 0,
+      "nights": 0,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 0
+    },
+    "neither": {
+      "n": 9043,
+      "sky": 52,
+      "components": 1,
+      "local": 14,
+      "scans": 124,
+      "nights": 216,
+      "bins": [
+        3255,
+        2450,
+        264
+      ],
+      "camcols_new": 1789,
+      "exposures_new": 5517
+    }
+  },
+  "held": {
+    "all": {
+      "n": 16954,
+      "sky": 80,
+      "components": 1,
+      "local": 20,
+      "scans": 215,
+      "nights": 277,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 4253,
+      "exposures_new": 9181
+    },
+    "early": {
+      "n": 1706,
+      "sky": 29,
+      "components": 1,
+      "local": 10,
+      "scans": 27,
+      "nights": 111,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 1706,
+      "exposures_new": 1423
+    },
+    "late": {
+      "n": 6,
+      "sky": 1,
+      "components": 1,
+      "local": 1,
+      "scans": 1,
+      "nights": 1,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 6
+    },
+    "both": {
+      "n": 0,
+      "sky": 0,
+      "components": 0,
+      "local": 0,
+      "scans": 0,
+      "nights": 0,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 0,
+      "exposures_new": 0
+    },
+    "neither": {
+      "n": 15242,
+      "sky": 76,
+      "components": 1,
+      "local": 18,
+      "scans": 200,
+      "nights": 265,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 2547,
+      "exposures_new": 7752
+    }
+  },
+  "test": {
+    "all": {
+      "n": 14540,
+      "sky": 79,
+      "components": 1,
+      "local": 20,
+      "scans": 126,
+      "nights": 261,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 4236,
+      "exposures_new": 9566
+    },
+    "early": {
+      "n": 1709,
+      "sky": 18,
+      "components": 1,
+      "local": 7,
+      "scans": 17,
+      "nights": 67,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 1709,
+      "exposures_new": 1516
+    },
+    "late": {
+      "n": 27,
+      "sky": 4,
+      "components": 1,
+      "local": 2,
+      "scans": 5,
+      "nights": 4,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 2,
+      "exposures_new": 27
+    },
+    "both": {
+      "n": 8,
+      "sky": 1,
+      "components": 1,
+      "local": 1,
+      "scans": 2,
+      "nights": 1,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 8,
+      "exposures_new": 8
+    },
+    "neither": {
+      "n": 12796,
+      "sky": 75,
+      "components": 1,
+      "local": 18,
+      "scans": 116,
+      "nights": 248,
+      "bins": [
+        0,
+        0,
+        0
+      ],
+      "camcols_new": 2517,
+      "exposures_new": 8015
+    }
+  }
+}

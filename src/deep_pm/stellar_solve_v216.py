@@ -6,6 +6,10 @@ from .stellar_graph_v214 import direct_j
 from .unified_fit_v212 import apply
 import sys
 
+# Earlier projection did not include observation_time required by apply for Gaia.
+# Reuse only independent galaxy-only checkpoints made with identical input columns.
+PURE='b4517309508682314ecc53b4c45a75474d9d26b1e54ba5ba6addc363d11a062b'
+
 def setup_targets(g):
     g['prole']=np.where(g.pointlike,'point','galaxy')
     g['dc']=(g.obs_gi-.7).fillna(0.)
@@ -35,7 +39,9 @@ def part(task):
     note=file.with_suffix('.json')
     if note.exists():
         q=read_summary(note)
-        assert q['sign']==SIGN and digest(file)==q['sha']
+        allowed=[SIGN]
+        if mode in 'LG':allowed.append(SIGN[:3]+[PURE]+SIGN[4:])
+        assert q['sign'] in allowed and digest(file)==q['sha']
         return q['out']
     f=F.iloc[IX[label]]
     f=f[f['sample'].eq('anchor' if mode=='A' else 'ref')] if mode!='H' else f
@@ -84,7 +90,7 @@ def graph(stage):
     from .stellar_frames_v213 import GP
     fields=('sample sid physical_id kind group component prole gi0 sigma_east_mas sigma_north_mas '
          'a0 a1 a2 a3 cx cy dxe dxn jx jy ra_deg dec_deg p22 magnitude_error_median magok '
-         'pointlike r obs_gi sec_z ze zn chrom origin').split()+GP
+         'pointlike r obs_gi sec_z ze zn chrom origin observation_time').split()+GP
     f=pd.read_parquet(src,columns=fields,filters=[('sample','in',['anchor','ref'])])
     a=f[f['sample']=='anchor']
     f=peel(f[f['sample']=='ref']).reset_index(drop=True)
@@ -116,6 +122,13 @@ def graph(stage):
         SIGN=[sha,BASE,modes,digest(Path(__file__)),digest(Path(ker.__file__))]
         TMP=D/('parts-'+stage+'-'+modes+'-'+SIGN[3][:8])
         TMP.mkdir(exist_ok=True)
+        if TMP.name.endswith(PURE[:8]):raise RuntimeError("old snapshot")
+        for ll in labels:
+            for mm in set(modes)&set('LG'):
+                p=TMP/(str(ll)+'-'+mm+'.parquet')
+                old=TMP.with_name(TMP.name[:-8]+PURE[:8])/p.name
+                if not p.exists() and old.with_suffix('.json').is_file():
+                    for q in (p,p.with_suffix('.json')):q.symlink_to(old.with_suffix(q.suffix))
         tasks=[(i,m) for i in labels for m in modes]
         with ProcessPoolExecutor(12,mp_context=get_context('fork')) as pool:
             z=list(pool.map(part,tasks))

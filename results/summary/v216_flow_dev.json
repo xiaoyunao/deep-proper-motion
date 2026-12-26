@@ -1,0 +1,322 @@
+{
+  "signature": [
+    "724e4c4b4d0ba55727a8d1d94753212cde4417091aaee525da9049b784eb03dc",
+    "85a76a8a6b47d0e4c28564646228d8e4530905c0718ca2bd4b97278749ff23e5",
+    "cfcfd82e9250a215b35c87f096db970bca249a8c970d8f829e0428185aeeedfc",
+    "2cc8ca04535037a012febe4a4fa0cbabeae99524d31ceb01ea558343243bb937",
+    "f38233bfb140d8baa21de984eed64659457996732aa4db25aa79ede40852ad8b",
+    "4d82c6c9415fce5fcb730d17062222cefb22cdb12453b63c6e394bdf25407120"
+  ],
+  "flow": {
+    "GPS1+": {
+      "all": {
+        "n": 21567,
+        "visits": 531422,
+        "nights": 362,
+        "groups": 1044,
+        "blocks": 13,
+        "runs": 181,
+        "late": 278,
+        "joint": 21058,
+        "bins": [
+          9517,
+          2527,
+          13
+        ]
+      },
+      "fresh": {
+        "n": 21567,
+        "visits": 531422,
+        "nights": 362,
+        "groups": 1044,
+        "blocks": 13,
+        "runs": 181,
+        "late": 278,
+        "joint": 21058,
+        "bins": [
+          9517,
+          2527,
+          13
+        ]
+      },
+      "JL": {
+        "n": 21523,
+        "visits": 530139,
+        "nights": 361,
+        "groups": 1043,
+        "blocks": 13,
+        "runs": 181,
+        "late": 277,
+        "joint": 21014,
+        "bins": [
+          9490,
+          2524,
+          13
+        ]
+      },
+      "joint_frame": {
+        "n": 21523,
+        "visits": 530139,
+        "nights": 361,
+        "groups": 1043,
+        "blocks": 13,
+        "runs": 181,
+        "late": 277,
+        "joint": 21014,
+        "bins": [
+          9490,
+          2524,
+          13
+        ]
+      }
+    },
+    "HLC": {
+      "all": {
+        "n": 17229,
+        "visits": 1259551,
+        "nights": 353,
+        "groups": 2309,
+        "blocks": 12,
+        "runs": 440,
+        "late": 261,
+        "joint": 17227,
+        "bins": [
+          3722,
+          525,
+          0
+        ]
+      },
+      "fresh": {
+        "n": 17229,
+        "visits": 1259551,
+        "nights": 353,
+        "groups": 2309,
+        "blocks": 12,
+        "runs": 440,
+        "late": 261,
+        "joint": 17227,
+        "bins": [
+          3722,
+          525,
+          0
+        ]
+      },
+      "JL": {
+        "n": 16126,
+        "visits": 1189314,
+        "nights": 348,
+        "groups": 2170,
+        "blocks": 12,
+        "runs": 434,
+        "late": 256,
+        "joint": 16124,
+        "bins": [
+          3525,
+          502,
+          0
+        ]
+      },
+      "joint_frame": {
+        "n": 1821,
+        "visits": 126063,
+        "nights": 184,
+        "groups": 404,
+        "blocks": 5,
+        "runs": 45,
+        "late": 141,
+        "joint": 1821,
+        "bins": [
+          319,
+          36,
+          0
+        ]
+      }
+    },
+    "QSO": {
+      "all": {
+        "n": 12195,
+        "visits": 368050,
+        "nights": 920,
+        "groups": 5859,
+        "blocks": 55,
+        "runs": 567,
+        "late": 733,
+        "joint": 9968,
+        "bins": [
+          3902,
+          3752,
+          832
+        ]
+      },
+      "fresh": {
+        "n": 12195,
+        "visits": 368050,
+        "nights": 920,
+        "groups": 5859,
+        "blocks": 55,
+        "runs": 567,
+        "late": 733,
+        "joint": 9968,
+        "bins": [
+          3902,
+          3752,
+          832
+        ]
+      },
+      "JL": {
+        "n": 11885,
+        "visits": 356566,
+        "nights": 898,
+        "groups": 5588,
+        "blocks": 54,
+        "runs": 542,
+        "late": 716,
+        "joint": 9769,
+        "bins": [
+          3799,
+          3661,
+          820
+        ]
+      },
+      "joint_frame": {
+        "n": 11283,
+        "visits": 328468,
+        "nights": 834,
+        "groups": 4932,
+        "blocks": 53,
+        "runs": 393,
+        "late": 688,
+        "joint": 9199,
+        "bins": [
+          3598,
+          3490,
+          778
+        ]
+      }
+    },
+    "held": {
+      "all": {
+        "n": 17062,
+        "visits": 556466,
+        "nights": 1050,
+        "groups": 8899,
+        "blocks": 80,
+        "runs": 933,
+        "late": 823,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "n": 17062,
+        "visits": 556466,
+        "nights": 1050,
+        "groups": 8899,
+        "blocks": 80,
+        "runs": 933,
+        "late": 823,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "JL": {
+        "n": 17028,
+        "visits": 554985,
+        "nights": 1048,
+        "groups": 8782,
+        "blocks": 80,
+        "runs": 930,
+        "late": 821,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_frame": {
+        "n": 14224,
+        "visits": 403316,
+        "nights": 984,
+        "groups": 6728,
+        "blocks": 74,
+        "runs": 632,
+        "late": 781,
+        "joint": 0,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "test": {
+      "all": {
+        "n": 17391,
+        "visits": 541634,
+        "nights": 1034,
+        "groups": 8011,
+        "blocks": 79,
+        "runs": 759,
+        "late": 810,
+        "joint": 15344,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "n": 17391,
+        "visits": 541634,
+        "nights": 1034,
+        "groups": 8011,
+        "blocks": 79,
+        "runs": 759,
+        "late": 810,
+        "joint": 15344,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "JL": {
+        "n": 16179,
+        "visits": 497543,
+        "nights": 1011,
+        "groups": 7495,
+        "blocks": 79,
+        "runs": 723,
+        "late": 791,
+        "joint": 14587,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_frame": {
+        "n": 15991,
+        "visits": 489728,
+        "nights": 973,
+        "groups": 6683,
+        "blocks": 74,
+        "runs": 632,
+        "late": 770,
+        "joint": 14401,
+        "bins": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

@@ -100,7 +100,7 @@ def curves(s,output):
                 a.set_ylabel('Radial RMS '+UNIT)
             a.set_yscale('log')
             a.tick_params(which='both',top=True,right=True)
-            a.text(.95,.93,[r'$18 \leq r_0 < 21$',r'$21 \leq r_0 < 23$'][j],transform=a.transAxes,
+            a.text(.95,.52 if i else .93,[r'$18 \leq r_0 < 21$',r'$21 \leq r_0 < 23$'][j],transform=a.transAxes,
                 ha='right',va='top',bbox=dict(fc='white',alpha=.9,lw=0,pad=1))
     axes[1,0].set_xticks(sorted({z['n'] for z in rows}),labels=sorted({z['n'] for z in rows}))
     axes[1,0].set_xlabel(r'$N$ per half ($R_{\rm max}=0.21^\circ$)')

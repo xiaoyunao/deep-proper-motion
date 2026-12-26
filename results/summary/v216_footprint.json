@@ -1,0 +1,76 @@
+{
+  "fields": {
+    "ngc5466": {
+      "blocks": 4,
+      "scans": 5,
+      "nights": 20,
+      "registered": 4,
+      "all": 28505,
+      "joint": 13746,
+      "mag": [
+        453,
+        1078,
+        2603,
+        4708,
+        4166
+      ],
+      "neighbor2arcsec": 51,
+      "span": [
+        13.755115509033203,
+        13.785183906555176,
+        13.839895248413086
+      ]
+    },
+    "ngc5272": {
+      "blocks": 4,
+      "scans": 5,
+      "nights": 22,
+      "registered": 4,
+      "all": 52281,
+      "joint": 15141,
+      "mag": [
+        621,
+        1555,
+        3132,
+        4833,
+        4224
+      ],
+      "neighbor2arcsec": 96,
+      "span": [
+        13.752386093139648,
+        14.776164054870605,
+        14.778877258300781
+      ]
+    },
+    "ngc5904": {
+      "blocks": 4,
+      "scans": 8,
+      "nights": 49,
+      "registered": 4,
+      "all": 71225,
+      "joint": 20880,
+      "mag": [
+        1286,
+        2586,
+        3987,
+        5726,
+        5897
+      ],
+      "neighbor2arcsec": 250,
+      "span": [
+        16.97966957092285,
+        17.211912155151367,
+        18.03076171875
+      ]
+    }
+  },
+  "candidates": {
+    "hlc": 48,
+    "gps": 0,
+    "fresh": 40
+  },
+  "blocks": 56,
+  "cluster": 1874,
+  "cluster_blocks": 2,
+  "cluster_sha": "a9086a582da011b3f40a8c0927d5e173ce65f27f3d26a0bf14ef4fbe6cfda8c2"
+}

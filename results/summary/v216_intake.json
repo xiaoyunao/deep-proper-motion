@@ -1,0 +1,45 @@
+{
+  "rows": 9061383,
+  "samples": {
+    "HLC": {
+      "size": 1859203,
+      "nunique": 31284
+    },
+    "QSO": {
+      "size": 210788,
+      "nunique": 9923
+    },
+    "anchor": {
+      "size": 342586,
+      "nunique": 15604
+    },
+    "cluster": {
+      "size": 16092,
+      "nunique": 1868
+    },
+    "dev": {
+      "size": 113986,
+      "nunique": 5196
+    },
+    "held": {
+      "size": 449242,
+      "nunique": 16857
+    },
+    "ref": {
+      "size": 5377065,
+      "nunique": 200464
+    },
+    "test": {
+      "size": 231715,
+      "nunique": 10252
+    },
+    "train": {
+      "size": 460706,
+      "nunique": 20592
+    }
+  },
+  "sha": "52a188b11eafdb8c946f5bf7f25996e7aa562ddb9dc62b136cd07dda59cf03aa",
+  "selection": "0dc5c90d910627230dbcbb702e2f2355d9dc5db0bd43b8feb356561605930850",
+  "blocks": 56,
+  "base": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b"
+}

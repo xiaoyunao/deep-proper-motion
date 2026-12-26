@@ -1,3 +1,11 @@
+# 2026-12-26 · v2.16 同源终验与交付
+
+- 解决三架锚星路径读列缺少 observation_time 的错误。stellar_solve_v216 先校验旧签名和结果，再复用已完成的纯星系分片。失败分配与后续补跑都进入 v216_ledger。
+- stellar_finish、diagnosis、final、proof 与 v216 图表脚本完成早晚传播、参考边界、角相关、误差、三架和 NGC 5466 读出。整扫描 / 整夜十折仅重估底噪。预排序的历史夜标签与日期类型不同，已披露，最终按相同实际标签复核，无双端新样本。
+- 新样本 21–23 等 QQ 和 Q×星系共同项下降。L 暗档北偏、接缝及覆盖不合格。NGC 5466 亮暗差变化 −0.042 [−0.116,+0.016] mas/yr。保留 J，不再扩展本轮模型。
+- py_compile、pytest v213–216 相关 41 项通过，v216-verify.py 核对汇总签名及 8 对图。J 原签名及 128,683 条小范围查询通过。sacct、squeue、iris、showquota 终核 CPU 0.377986，GPU 0，无在途。私有盘点交付，零删除。
+- 详见[阶段报告](reports/experiment_A_v2.16_local_frame.md)。若有后续，只在独立组与统一边界约束下检验，不重用本批作盲测。
+
 # 2026-12-26 · v2.16 开工、取样及盲读登记
 
 - git status/fetch/log、iris、sacct、squeue、showquota、df、worktree 核对 v2.15 和 J。两端只读盘点，先交私有清单。无删除，GPU 不申请。

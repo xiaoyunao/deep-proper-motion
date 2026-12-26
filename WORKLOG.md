@@ -1,3 +1,9 @@
+# 2026-12-27 · 外表深度与误差检验
+
+- Slurm fresh 完成，36 块共 8,003,402 条位置，缺失 0。既有配对外表中 GPS1+ 无 r≥23，HLC 在 23–23.5 只有两条。新增块主表该档匹配在外表均更亮。
+- stellar_*_v218、tests 与 docs/method_v218.md 实现冻结影响回放、整组留出、亮星训练、协方差和外表配对。py_compile 与 pytest tests/*v218*.py 16 项通过，含协方差交叉项及同夜隔离。
+- 第二次共享分配执行 run。下一步核对签名、训练外覆盖和暗端支持。
+
 # 2026-12-27 · 固定 T 的验证设计
 
 - git status、fetch、log 与记录确认 f7df2f6 同步。squeue、iris、showquota 和 release 签名检查通过。无在途，CPU 可用约 120.4，PScratch 15.18 TiB / 20 TiB。

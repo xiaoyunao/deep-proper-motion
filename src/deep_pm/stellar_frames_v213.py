@@ -162,6 +162,7 @@ def solve(f,names,idx,mode,model,draws=True,*,extra=None,prior=False,matrix_free
                 assert len(weight)==len(f) and np.isfinite(weight).all() and np.all(weight>0)
     for it in range(start,limit):
         offsets,r,blocks,apply=step(weight)
+        if hasattr(extra,"step"):extra.step(it,offsets,r,w0,weight)
         if it:
             peak=abs(offsets-old).max(1)
             change=peak.max()

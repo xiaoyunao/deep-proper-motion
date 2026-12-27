@@ -37,7 +37,7 @@ def remote(root):
     batches=[]
     for f in sorted(d.glob('*.jsonl')):
         prefix,_,group=f.stem.rpartition('-')
-        if f.stem=='spill':prefix,group='spill',''
+        if f.stem in ('spill','pending'):prefix,group=f.stem,''
         load=lambda p:gate.record(p)['body'] if prefix else gate.record(p)
         sep=prefix+'-' if prefix else ''
         suffix='-'+group if group else ''

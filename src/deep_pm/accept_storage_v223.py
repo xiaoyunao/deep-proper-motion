@@ -158,7 +158,7 @@ def inspect_inventory(base):
     for loc in ['scratch','home']:
         d=base/('v2.23/private_inventory_'+loc)
         meta=read(d/'inventory.json')
-        expected=base if loc=='scratch' else Path.home()/'projects/deep-proper-motion'
+        expected=base if loc=='scratch' else Path.home().resolve(strict=True)/'projects/deep-proper-motion'
         require(expected==Path(meta['root']),'inventory scope')
         # Concurrent receipts outside the audited tree may have changed
         # during the first enumeration. Keep those paths and review them.

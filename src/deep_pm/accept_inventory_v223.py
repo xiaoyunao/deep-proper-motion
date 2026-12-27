@@ -63,8 +63,10 @@ def inventory(root,out,threads):
 if __name__=='__main__':
     assert os.environ.get('SLURM_JOB_ID')
     base=Path(os.environ['PSCRATCH'])/'deep-proper-motion'
-    for tag,root in [('scratch',base),('home',Path.home()/'projects/deep-proper-motion')]:
+    for tag,root in [('scratch',base),('home',Path.home().resolve(strict=True)/'projects/deep-proper-motion')]:
         out=base/'v2.23'/('private_inventory_'+tag)
         if (out/'inventory.json').exists():continue
-        out.mkdir()
+        if out.exists():
+            assert out.resolve()==out and out.stat().st_uid==os.getuid() and not any(out.iterdir())
+        else:out.mkdir()
         inventory(root,out,14 if tag=='scratch' else 3)

@@ -53,6 +53,11 @@ def visits(cat,rows):
             del f['origin']
         out.append(ordered(t,f))
     v=pd.concat(out,ignore_index=True)
+    # The historical CSV decoder emits numeric flags on ordinary inputs,
+    # while the motion native archive stores text. Preserve both with an
+    # explicit type tag for lossless, re-readable private extracts.
+    v['flag_type']=v.quality_flags.map(lambda x:type(x).__name__)
+    v['quality_flags']=v.quality_flags.map(lambda x:repr(x) if not isinstance(x,str) else x)
     assert v.detection_id.is_unique
     return v
 

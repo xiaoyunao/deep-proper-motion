@@ -49,8 +49,8 @@ with Catalogue(p) as c:
 - `passes` 从最低位到第 6 位，权为 1、2、4、8、16、32、64。依次为已知 r<23.5、sd6、star≥0.8、明确无竞争、非训练、span_years≥10、双轴 σ≤10 mas/yr。空条件不通过。保留原列用于区分缺测与不通过。require 只要求指定位同时通过。与任何推荐层无关的样本仍在 all。
 - `span_years` 为联合时基，sdss_runs 为实际扫描数，nsc_nights 为观测夜数，nsc_seasons 为观测季数。nfit 是拟合成员数，同夜不当作多个独立基线。run 与 night 取序列中首个早扫和首个 NSC 物理组对应的台址夜作为分组代理，缺键不填值。cam 与 bands 为仪器、波段集合，用竖线分隔。dominant_group 和 maximum_group_leverage 给出最大斜率杠杆来源与数值，reduced_mahalanobis 是拟合诊断。
 - `component` 为 0–3，reference_used、holdout_reference、reference_count 为真实参考角色，held 表示原签发的单一留出身份。n_core 为核心响应曝光数，k/l/m 分别为实际使用 DCR、静态颜色及星等响应的次数，可重叠。参数、物理几何和无支持规则见[签发方法](method_v212.md)。SDSS r 不增加额外 DCR。
-- `ve,cen,vn` 为两轴自行方差、协方差和北向方差，单位 (mas/yr)²。pmra_error、pmdec_error 取正平方根，rho 为相关系数。major/minor 为一倍标准差的主轴长，pa_from_east_deg 从东向北为正。二维 68% 和 95% 区域分别乘 √[−2 ln(1−p)]。无解均为空。cov_roundoff 保留数值舍入标志。
-- 详细模式的 cov4 为行优先的 E、μα*、N、μδ，位置单位 mas。DuckDB 用 6、16 和 8、14，Python 重排为 (4,4) 后取索引 [1,3] 子矩阵。ind_e、ind_n 累加 sdss_var、nsc_var、floor_var、photometric_var。公共分量为 shared_reference_var + direct_coefficient_var + reference_coefficient_cross，交叉项带符号。common_e/common_n 由总量减独立量得出。共同训练自包含项有条件限制。单行协方差无法恢复跨源完整协方差。
+- `ve,cen,vn` 为东向自行方差、东北协方差和北向自行方差，单位 (mas/yr)²。pmra_error、pmdec_error 取正平方根，rho 为相关系数。major/minor 为一倍标准差的主轴长，pa_from_east_deg 从东向北为正。二维 68% 和 95% 区域分别乘 √[−2 ln(1−p)]。无解均为空。cov_roundoff 保留数值舍入标志。
+- 详细模式的 cov4 为行优先的 E、μα*、N、μδ，位置单位 mas。DuckDB 用 6、16 和 8、14，Python 重排为 (4,4) 后取子矩阵 `C[np.ix_([1,3],[1,3])]`。ind_e、ind_n 累加 sdss_var、nsc_var、floor_var、photometric_var。公共分量为 shared_reference_var + direct_coefficient_var + reference_coefficient_cross，交叉项带符号。common_e/common_n 由总量减独立量得出。共同训练自包含项有条件限制。单行协方差无法恢复跨源完整协方差。
 - 详细模式还返回 ids、fit_ids 和 groups 的原顺序，lineage、native_flag_words、fit_member_sha、source_checkpoint_sha、source_flags、光度来源、参考分量签名和支持。native_* 数值为同一签发文件回读核对列。查历史全字段可在独立会话使用 `unified_release_v212.open_master`。预查完整版本链，尤其是运动修订，避免缺失时退回原表。不要将 production/readout 视为全表，也不要在登录节点运行大连接。
 
 ## 群体示例
@@ -108,4 +108,4 @@ print(raw[["member_index", "survey", "band", "observation_time", "time_scale"]])
 - 正式读取依赖 v2.12 签发和四分量、v2.9/adopted 中 v2.8 运动修订、v2.7 原始身份文件和本版质量分区。旧 `open_master` 的 v2.11、v2.10、v2.9 的 trial、applicability、scope、decision、父库持久视图及其绝对外链都保留。运动提案中原生位置的并集来自原 v2.8 与 adopted 两处 native。普通检测依赖 v2.4 登记的实际 source 与 `detections.csv`，缺失原生误差时依赖已核签的扫描或对象表。重建测光项还要保留原始 field、颜色表、时刻、组映射及原始参考实现。不能单独迁移 `release.json`。
 - 验收依赖光谱、单一星系留出、DR3、HLC、GPS1+、原 CMD、v2.21 观测和 v2.22 面板真实目标。表图的聚合副本足以重建公开图，不足以重做外配。受保护文件以私有 `private_dependencies.json`、原签发分片列表、外配签名、SQL 反查、面板链接和物理输入回执为准。历史辅助分析目录也不能按版本整树删。
 - 父表重复检测先按检测身份分桶，检查同一声明内重复、过密声明和所有两两重合。对冲突的两方不同时收录。运动修订先收回被替换身份再增加新身份，旧归属通过 previous_id → adopted_id 留痕。验收以签发的冲突账和修订成员、当前全量物理与数字键为证。原始全巡天去混叠能力无法由这个检查证明。
-- E0 完整矩阵复核见[回执](../results/summary/v223_verification.json)。17,836 个分片的 518,647,598 份矩阵对角均正且有限。归一后最大不对称 2.9233 × 10⁻¹³。Cholesky 不通过的批按对称化本征值复查，24 例最低值非正且 ≥ −10⁻¹⁰。此数是该回退路径的计数，不等于全部协方差舍入标志。未删行或改误差。
+- E0 完整矩阵复核见[回执](../results/summary/v223_verification.json)。17,836 个分片的 518,647,598 份矩阵对角均正且有限。归一后最大不对称 2.9232 × 10⁻¹³。Cholesky 不通过的批按对称化本征值复查，24 例最低值非正且 ≥ −10⁻¹⁰。此数是该回退路径的计数，不等于全部协方差舍入标志。未删行或改误差。

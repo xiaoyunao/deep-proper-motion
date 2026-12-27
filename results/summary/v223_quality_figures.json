@@ -1,0 +1,189 @@
+{
+  "receipts": {
+    "join": "6f9b9c5039509201d0955747541a335267ba407080f02b65319c722d53b94a7e",
+    "held": "048f38aecbfb65a9759fb3f84d3bf26858ded367fa7a22f021384e79bf161f4e",
+    "qso": "3c2ee21df9d7df9bfe4addc46bdde29b6400f4b034d437b53ad4559fc26b54a0",
+    "maps": "4f82456dc500af81492e3aec6db0de93315ca7e6d03b0b5d0a23f85512c33d10",
+    "nsc_two": "f6d7c10325ce32fb257b6887906e97f3c39e4c6f52de2bee8c07dc5d79c6d281"
+  },
+  "source": "f11e812472df1eaad7cb6a8397cf2697ecbb3a57482d383aa738fac9432e37ec",
+  "data": "J/W/E0; project r; mas/yr; 21<=r<23 for group fields; components east, north",
+  "maps": {
+    "nside": 32,
+    "ordering": "RING",
+    "minimum": 10,
+    "limits": [
+      -5,
+      5
+    ],
+    "nmad_limits": [
+      0,
+      18
+    ],
+    "coordinate": "ICRS",
+    "center": 270
+  },
+  "figures": {
+    "03b_qso_colour.png": "483243ceb41b08db373125183d42ce4923bca0a31835114596649010b72b737e",
+    "03b_qso_colour.pdf": "1dbb4a7ffa56bee0590aa99ba0ae72ffdef5c200a1dfbe8730da777113778844",
+    "03c_confirmed_zero.pdf": "e86fea2d22cd90bcf93115d340211a76665ee841f408d83d07f6fe41855adef6",
+    "03c_confirmed_zero.png": "d62e8f23e54d822a25cce150a9e04f6fa018ee427014419d3329b9c784efb920",
+    "03e_confirmed_scatter.pdf": "7c812c2ff5f965ae5b54dab02146d5ba50b91dacc24bc9e34fe98bb6634624e9",
+    "03e_confirmed_scatter.png": "5594a3d4488346cf21197f11cb2a521bd953fa3975edb82074fa02d975288d5a",
+    "07a_coverage.pdf": "03cb26c4cdba00fecdbd50eb57fe2a31cc0f8657f71860436d7250d17dde2b59",
+    "07a_coverage.png": "9fbebae1492c0697d3977268a732951dfde8ca730aceb3ad2c70ab40c703855c",
+    "07b_fields.pdf": "b10ce58e0e93ad329e1eb12ad017d435506d40fc6946536488b171e51ec2105c",
+    "07b_fields.png": "7545c95557cbf05684622de6c2d31a89d63ccd1760eadd7102fce1367ab52d1c",
+    "03f_held_scatter.pdf": "75ef90855f0f288448fbc2a665fa44fb96a26002aca52a9968bc7f9434057a3d",
+    "03a_qso_r.pdf": "fe6fb112fda202e2ff33c16e938f238a4b5715784af869097503e3f164593fd9",
+    "03a_qso_r.png": "3ea1cbd6f14c5066d9cbeaab4b272fb766fb51aaff96ab03e2fd2c64f88f8feb",
+    "03f_held_scatter.png": "ac9247163cb4ed4fba635eae819a1bed1bef54af3a21d8850636e7991bf88843",
+    "03d_held_zero.pdf": "77a7ed9887789f66957ec738e59335c3acfc225bccae1211092e10940352b6c0",
+    "04_qso_paired.pdf": "44c432f7fbd2b65dde92f2e0f9d218ad03570cc92f9e57e0ee3adc59688786e4",
+    "04_qso_paired.png": "e9d74978eadea34f2b38aac1ea35826df054b220b61cd23c457f43ca63e67a5c",
+    "03d_held_zero.png": "25a83dad879f6bcff86fbec35a5f1c798b260aa0cf63b5b61965222bc17953e1"
+  },
+  "values": {
+    "N04": [
+      [
+        "xiao",
+        "joint_multi_epoch",
+        "21",
+        840852,
+        422302
+      ],
+      [
+        "xiao",
+        "joint_multi_epoch",
+        "22",
+        505907,
+        55735
+      ],
+      [
+        "xiao",
+        "joint_multi_epoch",
+        "23",
+        44213,
+        170
+      ],
+      [
+        "nsc",
+        "joint_multi_epoch",
+        "21",
+        876488,
+        443685
+      ],
+      [
+        "nsc",
+        "joint_multi_epoch",
+        "22",
+        523147,
+        57318
+      ],
+      [
+        "nsc",
+        "joint_multi_epoch",
+        "23",
+        49138,
+        198
+      ],
+      [
+        "xiao",
+        "joint_two_epoch",
+        "21",
+        6031,
+        null
+      ],
+      [
+        "xiao",
+        "joint_two_epoch",
+        "22",
+        16984,
+        null
+      ],
+      [
+        "xiao",
+        "joint_two_epoch",
+        "23",
+        933,
+        null
+      ],
+      [
+        "nsc",
+        "joint_two_epoch",
+        "21",
+        68,
+        null
+      ],
+      [
+        "nsc",
+        "joint_two_epoch",
+        "22",
+        88,
+        null
+      ],
+      [
+        "nsc",
+        "joint_two_epoch",
+        "23",
+        6,
+        null
+      ]
+    ],
+    "N03": {
+      "r": [
+        122021,
+        122021
+      ],
+      "obs_gi": [
+        121626,
+        121624
+      ]
+    },
+    "N07": {
+      "confirmed": {
+        "bright": 16096,
+        "20": 29531,
+        "21": 46537,
+        "22": 27488,
+        "23": 2475
+      },
+      "held": {
+        "bright": 2675221,
+        "20": 5669990,
+        "21": 5022779,
+        "22": 122158,
+        "23": 275
+      }
+    }
+  },
+  "N_confirm": 122127,
+  "N_held_cache_by_mode": {
+    "joint_multi_epoch": 13501393,
+    "joint_two_epoch": 7806
+  },
+  "N_held_ledger": {
+    "strict": {
+      "multi": 13501382,
+      "two": 7806
+    },
+    "total": 13509188,
+    "registered_overlap": 11,
+    "main_overlap": 10963,
+    "multi_overlap": 10959,
+    "two_overlap": 4,
+    "evaluated": 13490423
+  },
+  "labels": [
+    "21\u201322",
+    "22\u201323",
+    "23\u201323.5"
+  ],
+  "figure_inputs": {
+    "03ab": "qso.hist",
+    "03cdef": "qso.confirmations and held.all pixels",
+    "04": "qso.comparisons paired",
+    "07a": "qso.confirmations, held.all: E0",
+    "07b": "qso, held: fields"
+  }
+}

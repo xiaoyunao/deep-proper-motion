@@ -14,9 +14,13 @@ export NCPU=$((SLURM_CPUS_PER_TASK/2))
 if [[ $1 == storage ]]; then
     squeue -rh -u "$USER" -o '%i|%j|%T|%Z' > "$root/$SLURM_JOB_ID.queue"
     sacct -XPn -j "$(awk '{print $1}' "$root/private_jobs.txt" | paste -sd,)" -o jobid,jobname,state,restarts > "$root/$SLURM_JOB_ID.acct"
-    if [[ ${2:-} == spill ]]; then
+    if [[ ${2:-} == spill || ${2:-} == cohort ]]; then
         ids=$(python3 -c 'import json,sys;print(",".join(json.load(open(sys.argv[1]))["replacements"]))' "$root/private_oldjobs.json")
         SLURM_TIME_FORMAT=%s sacct -XPn -j "$(paste -sd, "$base/v2.5/private_allocations.txt"),$ids" -o jobid,jobname,state,restarts,start,end,submitline%1200 > "$root/$SLURM_JOB_ID.oldacct"
+    fi
+    if [[ ${2:-} == pending || ${2:-} == cohort ]]; then
+        ids=$(python3 -c 'import json,sys;print(",".join(json.load(open(sys.argv[1])).values()))' "$root/private_earlyjobs.json")
+        SLURM_TIME_FORMAT=%s sacct -nP -j "$ids" -o jobid,jobname,state,start,end,exitcode > "$root/$SLURM_JOB_ID.earlyacct"
     fi
     date +%s > "$root/$SLURM_JOB_ID.checked"
 fi
@@ -24,13 +28,27 @@ if [[ $1 == storage && ${2:-} == mapped ]]; then
     set -- replay B
 fi
 module=deep_pm.accept_${1}_v223
+if [[ $1 == retention ]]; then module=deep_pm.retention_v223; fi
 if [[ $1 == maps && ${2:-} == camera ]]; then module=deep_pm.accept_camera_v223; fi
+if [[ $1 == storage && ${2:-} == cohort ]]; then
+    module=deep_pm.cohort_v223
+    shift
+fi
+if [[ $module == deep_pm.cohort_v223 || $1 == replay || ( $1 == storage && ${3:-} == B ) ]]; then
+    export MPLCONFIGDIR="$TMPDIR/mpl"
+    mkdir "$MPLCONFIGDIR"
+    cp -p "$root/mpl/fontlist-v330.json" "$MPLCONFIGDIR/"
+fi
 if [[ $1 == storage && ${2:-} == aux ]]; then
     module=deep_pm.auxsafe_v223
     shift
 fi
 if [[ $1 == storage && ${2:-} == spill ]]; then
     module=deep_pm.spillsafe_v223
+    shift
+fi
+if [[ $1 == storage && ${2:-} == pending ]]; then
+    module=deep_pm.pending_v223
     shift
 fi
 exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$HOME/.conda/envs/desi_env/bin/python" -um "$module" "${@:2}"

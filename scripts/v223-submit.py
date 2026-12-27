@@ -16,12 +16,24 @@ def main():
     path=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.23'
     if sys.argv[1]!='status':
         assert sys.argv[1] in ('interactive','debug','shared','regular')
-        assert sys.argv[4] in ('pilot','index','qsafe','quality','motion','verify','inventory','external','area','stars','maps','final','checks','storage','nsc2','members')
+        assert sys.argv[4] in ('pilot','index','qsafe','quality','motion','verify','inventory','external','area','stars','maps','final','checks','storage','nsc2','members','retention')
     anchor=Path(__file__).resolve().parents[1]
     lock=open(path/'private.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX)
     mode=sys.argv[1]
     stage=mode!='status'
+    if stage:
+        import time
+        # salloc may return while its epilog still owns the name. Never
+        # resubmit a live job. Only wait for a terminating parent to leave.
+        expected='dpm'+label+'-'+sys.argv[4]
+        for attempt in range(12):
+            queued=[r.split('|') for r in call('squeue','-hu',os.environ['USER'],'-o','%j|%T').splitlines()]
+            match=[q for n,q in queued if n==expected]
+            if not match:break
+            if set(match)!={'COMPLETING'}:raise RuntimeError('stage is active')
+            time.sleep(5)
+        else:raise RuntimeError('epilog still active')
     accounts=os.environ['DPM_ACCOUNT']
     pools=[accounts,accounts+'_g']
     ids=path/'private_jobs.txt'

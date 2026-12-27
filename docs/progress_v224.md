@@ -14,3 +14,56 @@
 |终验|新进程重建、六组图和科学表、八问、签发与两地资源、脱敏推研究分支|0.07|
 
 2026-12-27 07:51 PST。个人/项目 CPU 117.888/30671.754，安全约111.213/27836.49；GPU 999.964/7441.964，安全约999.964/4571.38。有效期未显示，个人无在途。普通账 4.98275390625，保留 2，条件 10.300833 封存。上界1.20只降，终验及P2保留0.24，GPU 0。HOME 已用39.76/40 GiB，PScratch 15.32/20 TiB、9.15/10 M，CFS 共享，未证持久副本。Mac 可用12,478,480 KiB。
+
+## 最终交接 · 2026-12-28 北京时间
+
+**完成并冻结。** 科学结论见[总报告](../reports/experiment_A_v2.24_zero_point.md)与[数表](../reports/v224_science_tables.md)。没有新校准产品或待跑分片。上方为开工时的清单，以下为终态。Git 固定点 dc810e0 → 36a544e（预登记）→ f198847（折外统计）→ 本次交接。最终提交由包含[完整摘要](../results/summary/v224_manifest.json)的研究分支提交唯一定位，避免把提交自己的 SHA 写入其内容。
+
+- [x] 开工与先导。核对原签发、33 区与七项窄输入。普通、密、目标、修订读片分别 100,549、100,066、1,609、1,600 行，指定列解压/压缩约 1.34、1.34、1.40、1.37 倍，非文件系统总传输量。读片及前置检查约 3.11 秒，进程 RSS 约 255 MiB，独占临时目录实查 0 字节。[先导](../results/summary/v224_preflight.json)。
+- [x] P0。核对角色、七位质量、官方入口与留出。先从历史汇总再从私有索引重建 611 格。开发端天顶、正交、静态项、投影符号、响应及秩已核。分母、剔除和外检缺口见[选择](../reports/v224_selection.md)及[物理](../reports/v224_physics.md)。
+- [x] P1。身份签名后封存五折预测再评分，严格互斥、置换、同组抽验、外部注入。局部空间改善未达主终点，低阶及局部均未通过恒星转移。[配对裁决](../reports/v224_validation.md)。
+- [x] P2。独立投影、星团八层、旁场、同步、真实组和外场均已读回。旧星团缓存未含所需的全部控制，追加读取原历元，不动原 J。没有按运动重选。独立暗星不足处只报一致性。[星团](../reports/v224_cluster.md)及[场均](../reports/v224_fields.md)。
+- [x] 终验。另一 Slurm 父分配启动干净进程核对 33 区回执与长度。两个签发根及七输入摘要相同，原 36,065 项文件状态表全同。原完整验签覆盖 36,096 文件，本次不重新哈希全部字节。逐值抽验 19 人（18 个运动、208 个不同成员，含修订、边缘、双历元、四分量），检查 PM、协方差、选择及参考角色。复算推荐层、611 格、折 2（97,970 QSO、405 亮星、57,349 外表、37,355 候选），星团 1,609 人与旁场在内的 54 个配对检查最大差 0，位置重放最大差 3×10⁻⁹。另验 32 星的运动、投影、协方差、48 份带符号响应与注入。五个预测文件核签。见[独立复核](../results/summary/v224_audit.json)。
+- [x] 在新目录单独重建 611 格、5 份生成数表或分报告、6 组 14 幅图，每幅 PDF、PNG 与交付逐字节一致。独立目录第一次缺少 v20 的星团光度摘要，接入原有公开输入后完成。24 个针对性测试通过。仅向研究分支提交聚合与程序，不发布星表。
+
+## 分配和存储终账
+
+[父分配记录](../results/summary/v224_ledger.json) · [两池与两地](../results/summary/v224_resources.json) · [站点政策](https://docs.nersc.gov/jobs/policy/) · [临时存储政策](https://docs.nersc.gov/filesystems/perlmutter-scratch/)
+
+|2026-12-27 08:28 PST 节点小时|个人 / 项目显示余额|扣在途最大后|再保守扣近期可能挂账后|
+|---|---:|---:|---:|
+|CPU|117.780 / 30,661.876|117.780 / 28,508.859|110.717 / 27,925.60|
+|GPU|999.964 / 7,435.663|999.964 / 5,119.247|999.964 / 4,555.72|
+
+余额来自 iris，未显示到期日。安全数按 squeue、sacct -X 保守扣减，可能包含重复预留，非实际支出。每次分配重查。按个人与项目较小安全数的 10%、普通账减 2、硬限 1.20 三者较小值锁定，只降不升，最后 20% 保留。CPU 共享交互，父分配秒数 × billing / (256 × 3600)，不重复计步。16 次中 13 成功、3 失败，零重排、零在途、零剩余承诺。先导含失败 0.00078125。合计 **0.0342100694** 计费 CPU 节点小时，父分配墙钟和 0.31833 节点小时、4.37889 物理核时、8.75778 分配线程时。峰值步骤 RSS 约 89.25 GiB（内存与临时磁盘分账）。以 16 个 CPU 物理核为例，CPU 共享占 1/8 节点；单 GPU 共享占 GPU 节点 1/4。分区窄读、连接和小矩阵没有已验证的端到端 GPU 路线，未测 GPU 吞吐，也未用卡配额跑纯 CPU。GPU 计费和卡时均 0。
+
+普通账从 4.98275390625 减至 4.94854383681，保留 2 后可用 2.94854383681。条件生产账 10.300833 继续封存。历史已耗部分未重复扣。三次失败均按父分配结算。
+
+|失败阶段|根因及恢复|防止影响|
+|---|---|---|
+|先导|字符串路径取 suffix，改用 Path|读回签名后才开角色|
+|选择|原窄表缺 star，按物理身份回接|重用已验片，重做同格核对|
+|共组控制|静止控制与原 CMD 身份交叠触发互斥断言|保留独立角色，整源排除 6 个 QSO 与 3 个星系重叠身份（69 个共享检测），复核 19,015 次控制测量。未更改 P1 预测|
+
+PScratch 15.34/20 TiB、9.15/10 百万文件，仍余约 4.66 TiB 和 85 万 inode。独立 v2.24 目录在终账约 4,219,269 KiB、133 个普通文件、含目录 160 项，约 4.02 GiB，已含窄索引与预测。作业中每 20 秒抽查，观测值低于 50 GiB 和 5,000 项，非连续峰值。没有复制旧全表索引。HOME 39.76/40 GiB，482.5 千/百万文件，不存新大表。CFS 共享余 41,620,672,020,480 KiB、1,402,064,570 inode，不计入私人授权空间。Mac 可用 12,539,736 KiB、125,397,360 可用 inode，变更工作文件约 20 MiB，原件和聚合工作副本约 10 MiB。未删除本轮或历史资料。
+
+**持久化风险仍在。** 签发查询所需文件本轮未发现新缺失。没有能验证为可单独恢复的全套持久副本。按[既有验签](../results/summary/v223_deep.json)和[跨版本依赖](catalogue_v223.md)，文件状态清单内仅逻辑长度即 735,246,696,574 B（约 685 GiB），另需按需读取的原始检测、扫描、运动修订、参考实现、外表与运行环境。不要将该下限当完整备份报价。优先在已授权的长期介质保全签名、身份及修订映射、四分量及同步响应、实际源文件、质量分区与唯一配对，再按原始检测清单补齐并离线冷读验签。完整所需字节尚无去重清单。未转移唯一副本、占用共享归档或规避清理。
+
+## 复验入口
+
+NERSC 私有目录在 `$PSCRATCH/deep-proper-motion/v2.24`。保留 private_jobs.txt、private_audit.jsonl、各分配的日志、源摘要和空间记录。先核 `v2.23/release.json`、`v2.12/release.json` 与 [plan](../results/summary/v224_plan.json)，再对照 preflight、roles、predict、audit、ledger。预测在 private_*_predictions.parquet，控制边在 private_edges_*，只读诊断。顺序 preflight → roles → 开发 physics 与 selection → predict → physheld 和 evaluate → cluster、外场 physics、fields、evidence 及 clustercontrols → audit。只有在恢复有证据的中断时，先查签名与状态，再在原私有 run 下使用 `python3 scripts/v224-submit.py status` 对账。已完成任务无须重交。未安排自动重跑。
+
+公开仓库可从根目录独立执行以下复核。重画使用原绘图环境的 NumPy、SciPy、Matplotlib、healpy 等，环境差异可能改变字体和文件摘要。先验证原件，重画请用干净工作副本。
+
+```bash
+export PYTHONPATH=src
+python3 scripts/v224-verify.py
+python3 -m pytest -q tests/test_*_v224.py
+for step in selection-cells selection-report physics-tables science-tables fields-report cluster-report selection-figures physics-figures validation-figures cluster-figures
+do
+  python3 "scripts/v224-$step.py"
+done
+python3 scripts/v224-verify.py
+```
+
+机器表及图源以 v224_ 开头，历史依赖保留 v20_ngc_photometry_summary、v27_reference_spectral_classes_summary、v212、v220 和 v223 对应聚合。图 1/2、3、4/6、5 的输入签名和说明分别见 [selection](../results/summary/v224_selection_figures.json)、[physics](../results/summary/v224_physics_figure.json)、[validation](../results/summary/v224_validation_figures.json)、[cluster](../results/summary/v224_cluster_figures.json)。清单只绑定本期科学产物、程序和依据，不绑定以后还会追加的项目日志。

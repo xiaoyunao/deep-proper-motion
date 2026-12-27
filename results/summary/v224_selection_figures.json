@@ -1,0 +1,113 @@
+{
+  "inputs": {
+    "v224_cells.json": "a06ce7aa9d6133fbab489341de188ff66a0cdc905185e69d605581ebc22b54cc",
+    "v224_selection.json": "09d12cf709c7438fcee39afcb87e1322b6491cf1f0878fa69db83afab566165a",
+    "v223_quality_qso.json": "3c2ee21df9d7df9bfe4addc46bdde29b6400f4b034d437b53ad4559fc26b54a0"
+  },
+  "code": "2c541aa1edf47ccc0220d0c13ed3297bf1788fadd58b71457f4ba9ea2b0242d0",
+  "style": "a6e430a885f1c5072407327557483dc738bc13bb4e0e6da60a5017485abaee14",
+  "release": "J/W/E0 v2.23 finite joint_multi_epoch scan_zone=3",
+  "axes": "E=pmra incl cos(dec); N=pmdec; mas/yr; project observed r left closed, right open",
+  "median": "v224_selection.results.confirmation.bins.trend / conditions. Filled n>=30, vertical 95% envelope delete RING16, representative early run, late night. Hollow n>=10 sparse or missing interval. n<10 blank.",
+  "density": "v223_quality_qso.data.hist.r logarithmic; vertical black NMAD on parent. \u00b130 display.",
+  "spatial": "v224_cells.confirmations.10.map NSIDE 32 RING; all four counts>=10; fainter minus brighter; fixed +/-5; jets saturate; unsupported blank",
+  "counts": [
+    28284,
+    21441,
+    989970,
+    23859
+  ],
+  "balance": "v224_selection.results.matching.both. RING 32, at least 10/class per cell. RING 8 paired delete-group 95% t. Counts per group among displayed cells.",
+  "n_magnitude": {
+    "all": [
+      15,
+      59,
+      151,
+      387,
+      931,
+      2177,
+      4457,
+      7911,
+      12434,
+      17097,
+      21889,
+      24648,
+      17612,
+      9876,
+      2475
+    ],
+    "recommended": [
+      5,
+      37,
+      108,
+      298,
+      736,
+      1773,
+      3637,
+      6275,
+      9759,
+      12681,
+      13871,
+      10464,
+      2890,
+      251,
+      11
+    ]
+  },
+  "colors_n": {
+    "21": {
+      "star": [
+        66,
+        141,
+        265,
+        372,
+        706,
+        1537,
+        2487,
+        4143,
+        9056,
+        27764
+      ],
+      "obs_gi": [
+        113,
+        2167,
+        24311,
+        14834,
+        3649,
+        992,
+        239,
+        74,
+        30,
+        10
+      ]
+    },
+    "22": {
+      "star": [
+        14,
+        36,
+        57,
+        169,
+        1399,
+        7069,
+        6056,
+        5443,
+        5157,
+        2088
+      ],
+      "obs_gi": [
+        354,
+        2501,
+        11444,
+        9152,
+        2796,
+        781,
+        227,
+        72,
+        22,
+        8
+      ]
+    }
+  },
+  "display": "01a density \u00b130, medians \u00b11.65 (down triangles on clipped CI); 01b medians \u00b16. All computed before display cuts.",
+  "command": "PYTHONPATH=src python scripts/v224-selection-figures.py"
+}

@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-27T08:28:25-08:00",
+  "units": "node h. Iris, queue-deducted and additional conservative safety debit include other workloads. Distinct from internal authorization.",
+  "cpu": {
+    "iris": [
+      117.78,
+      30661.875556
+    ],
+    "less_queue": [
+      117.78,
+      28508.858889
+    ],
+    "safe": [
+      110.717,
+      27925.6
+    ]
+  },
+  "gpu": {
+    "iris": [
+      999.964167,
+      7435.663333
+    ],
+    "less_queue": [
+      999.964167,
+      5119.246667
+    ],
+    "safe": [
+      999.964,
+      4555.72
+    ]
+  },
+  "order": [
+    "personal",
+    "project"
+  ],
+  "expiration": null,
+  "own_pending": 0,
+  "own_inflight": 0,
+  "pilot_cpu": 0.00078125,
+  "charged_limit": 1.2,
+  "conditional_sealed": true,
+  "quota": {
+    "scratch_TiB": [
+      15.34,
+      20
+    ],
+    "scratch_M_files": [
+      9.15,
+      10
+    ],
+    "home_GiB": [
+      39.76,
+      40
+    ],
+    "home_K_files": [
+      482.5,
+      1000
+    ],
+    "shared_free_KiB": 41620672020480,
+    "shared_free_inodes": 1402064570,
+    "local_free_KiB": 12539736,
+    "local_free_inodes": 125397360
+  },
+  "private_space": {
+    "allocated_KiB": 4219269,
+    "files": 133,
+    "entries_including_root": 160,
+    "sampled_20s": true,
+    "exclusive_tmp": true,
+    "all_time_peak_known": false
+  },
+  "durable_copy_verified": false
+}

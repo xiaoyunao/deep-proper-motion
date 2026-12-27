@@ -1,3 +1,7 @@
+# v2.24 | 2026-12-28
+
+[暗端零点与星团验收](reports/experiment_A_v2.24_zero_point.md) · [同源数表](reports/v224_science_tables.md) · [终核](docs/progress_v224.md)。入口与 J/W/E0 不变。推荐层的零点随筛选、权重和区域改变。独立 QSO 局部预测能降低空间 RMS，22–23 等未达 10% 门槛，亮星及星团也不支持将其用于恒星。NGC 5466 的共同东偏部分随早端空间位置变化，北向亮暗差未得到物理解释。不得把试算量挂入正式查询或将本轮公开样本再视为全新盲测。
+
 # v2.23 | 2026-12-27
 
 [目录](docs/catalogue_v223.md) · [科学验收](reports/experiment_A_v2.23_catalogue_acceptance.md) · [分母](reports/v223_science_tables.md) · [沿革](reports/v223_experiment_history.md)。方法为 v2.22 决定的 J/W/E0，原签发运动取 v2.12。统一从 v2.23/release.json 查母表和质量层。判据、两轴误差和同场公共项共同决定适用范围。多历元的总体精度优势不能外推到双历元、相同采样条件或最暗端群体。以下为历史上下文。

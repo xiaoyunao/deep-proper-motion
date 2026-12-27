@@ -16,7 +16,7 @@ def main():
     path=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.24'
     if sys.argv[1]!='status':
         assert sys.argv[1] in ('interactive','debug','shared','regular')
-        assert sys.argv[4] in 'preflight roles selection physics physheld predict evaluate cluster fields audit'.split()
+        assert sys.argv[4] in 'preflight roles selection physics physheld evidence clustercontrols predict evaluate cluster fields audit'.split()
     anchor=Path(__file__).resolve().parents[1]
     lock=open(path/'private.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX)

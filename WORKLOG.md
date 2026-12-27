@@ -1,3 +1,9 @@
+# 2026-12-28 · v2.24 独立终核与交接
+
+- 新增 v224 的选择、物理响应、星团、外场、复核代码、六组图、[总报告](reports/experiment_A_v2.24_zero_point.md)与[终账](docs/progress_v224.md)。执行 cluster、physics external、fields、evidence、clustercontrols、audit。辅助控制与 CMD 有 9 个重复身份，整源剔除，封签预测不变。
+- 只读 Slurm 核验 33 区及 19 个样例、611 格、折 2 和同步误差。py_compile、pytest 24 项、独立重画 14 幅 PDF/PNG 均通过。16 次父分配合计 CPU 0.0342101，GPU 0，在途 0。正式 J 保留。星团东偏只能局部解释，暗减亮北差未闭合。
+- 研究阶段结束。只读保全旧签发与汇总，PScratch 持久副本未核实。原论文与历史文件不动。
+
 # 2026-12-28 · v2.24 冻结预测与配对验收
 
 - P0–P1 新增 *v224 模块、Slurm 分配账、测试和独立样本记录。py_compile、pytest、preflight、roles、physics、selection、predict、evaluate。两次技术失败分别为 Path 类型错误、历史列缺 star，修复后复用已签收片。获 17,364,337 个唯一身份，无缺失。开发 4,472 个天体。611 格北向双差 +0.767 mas/yr。

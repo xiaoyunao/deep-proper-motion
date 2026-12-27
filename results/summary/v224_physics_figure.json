@@ -1,0 +1,355 @@
+{
+  "input": "v224_physics_support.json",
+  "sha256": "6341e7a773e2978d6bef54bd30a153d54b68697abac01fc8cd6d427afd4a044c",
+  "script": "96b4a5f5fcd7b95c4d81cc576dd909f943715f4fd3718930dad6fa4d0e8c55a8",
+  "key": "v2.20 dev QSO. J v2.12. Physical members frozen.",
+  "rules": "pointlike is the signed response branch. Same colour, magnitude and geometry support for zenith and orthogonal components. Empty means no panel with 15 distinct sources. Red triangles show medians, black bars show NMAD. All members in medians, panel clipping only.",
+  "units": "Single positions mas, E/N motion mas/yr. x is observed SDSS g-i minus 0.7 times tan(z) or observed project r. No dereddening.",
+  "bins": "03a count bins on saved 48 x 72 mesh, min 30 visits per 0.3 mag trend bin. 03b 56 x 64, min 20 sources per 0.5 mag. Source components sum before median.",
+  "03a_zenith": {
+    "panels": [
+      {
+        "key": [
+          "APO/r",
+          true,
+          "parallel"
+        ],
+        "measurements": 3754,
+        "sources": 1703,
+        "plotted": 3615
+      },
+      {
+        "key": [
+          "APO/r",
+          true,
+          "cross"
+        ],
+        "measurements": 3754,
+        "sources": 1703,
+        "plotted": 3586
+      },
+      {
+        "key": [
+          "APO/r",
+          false,
+          "parallel"
+        ],
+        "measurements": 1169,
+        "sources": 516,
+        "plotted": 1050
+      },
+      {
+        "key": [
+          "APO/r",
+          false,
+          "cross"
+        ],
+        "measurements": 1169,
+        "sources": 516,
+        "plotted": 1063
+      },
+      {
+        "key": [
+          "DECam/g",
+          true,
+          "parallel"
+        ],
+        "measurements": 11364,
+        "sources": 1700,
+        "plotted": 11278
+      },
+      {
+        "key": [
+          "DECam/g",
+          true,
+          "cross"
+        ],
+        "measurements": 11364,
+        "sources": 1700,
+        "plotted": 11287
+      },
+      {
+        "key": [
+          "DECam/g",
+          false,
+          "parallel"
+        ],
+        "measurements": 3328,
+        "sources": 509,
+        "plotted": 3225
+      },
+      {
+        "key": [
+          "DECam/g",
+          false,
+          "cross"
+        ],
+        "measurements": 3328,
+        "sources": 509,
+        "plotted": 3250
+      },
+      {
+        "key": [
+          "DECam/r",
+          true,
+          "parallel"
+        ],
+        "measurements": 9696,
+        "sources": 1701,
+        "plotted": 9653
+      },
+      {
+        "key": [
+          "DECam/r",
+          true,
+          "cross"
+        ],
+        "measurements": 9696,
+        "sources": 1701,
+        "plotted": 9644
+      },
+      {
+        "key": [
+          "DECam/r",
+          false,
+          "parallel"
+        ],
+        "measurements": 2890,
+        "sources": 515,
+        "plotted": 2830
+      },
+      {
+        "key": [
+          "DECam/r",
+          false,
+          "cross"
+        ],
+        "measurements": 2890,
+        "sources": 515,
+        "plotted": 2851
+      },
+      {
+        "key": [
+          "DECam/z",
+          true,
+          "parallel"
+        ],
+        "measurements": 9395,
+        "sources": 1659,
+        "plotted": 9292
+      },
+      {
+        "key": [
+          "DECam/z",
+          true,
+          "cross"
+        ],
+        "measurements": 9395,
+        "sources": 1659,
+        "plotted": 9316
+      },
+      {
+        "key": [
+          "DECam/z",
+          false,
+          "parallel"
+        ],
+        "measurements": 2417,
+        "sources": 476,
+        "plotted": 2351
+      },
+      {
+        "key": [
+          "DECam/z",
+          false,
+          "cross"
+        ],
+        "measurements": 2417,
+        "sources": 476,
+        "plotted": 2343
+      },
+      {
+        "key": [
+          "DECam/i",
+          true,
+          "parallel"
+        ],
+        "measurements": 11608,
+        "sources": 1638,
+        "plotted": 11496
+      },
+      {
+        "key": [
+          "DECam/i",
+          true,
+          "cross"
+        ],
+        "measurements": 11608,
+        "sources": 1638,
+        "plotted": 11494
+      },
+      {
+        "key": [
+          "DECam/i",
+          false,
+          "parallel"
+        ],
+        "measurements": 3121,
+        "sources": 492,
+        "plotted": 3045
+      },
+      {
+        "key": [
+          "DECam/i",
+          false,
+          "cross"
+        ],
+        "measurements": 3121,
+        "sources": 492,
+        "plotted": 3048
+      }
+    ],
+    "normalization": [
+      "log",
+      1,
+      102
+    ],
+    "sha256": {
+      "png": "177aac6c07704094463a188385522b9dbcd4745527249c5787845db1c858888b",
+      "pdf": "a4c240358cbc8cd4356fb61aef8814f14c459e0463a910cac05b5bf8e599ca93"
+    }
+  },
+  "03b_early_late": {
+    "panels": [
+      {
+        "key": [
+          "SDSS",
+          "se",
+          true
+        ],
+        "measurements": 1739,
+        "sources": 1739,
+        "plotted": 1717
+      },
+      {
+        "key": [
+          "SDSS",
+          "sn",
+          true
+        ],
+        "measurements": 1739,
+        "sources": 1739,
+        "plotted": 1717
+      },
+      {
+        "key": [
+          "SDSS",
+          "se",
+          false
+        ],
+        "measurements": 535,
+        "sources": 535,
+        "plotted": 520
+      },
+      {
+        "key": [
+          "SDSS",
+          "sn",
+          false
+        ],
+        "measurements": 535,
+        "sources": 535,
+        "plotted": 518
+      },
+      {
+        "key": [
+          "NSC",
+          "le",
+          true
+        ],
+        "measurements": 1739,
+        "sources": 1739,
+        "plotted": 1739
+      },
+      {
+        "key": [
+          "NSC",
+          "ln",
+          true
+        ],
+        "measurements": 1739,
+        "sources": 1739,
+        "plotted": 1738
+      },
+      {
+        "key": [
+          "NSC",
+          "le",
+          false
+        ],
+        "measurements": 535,
+        "sources": 535,
+        "plotted": 533
+      },
+      {
+        "key": [
+          "NSC",
+          "ln",
+          false
+        ],
+        "measurements": 535,
+        "sources": 535,
+        "plotted": 535
+      },
+      {
+        "key": [
+          "Joint",
+          "e",
+          true
+        ],
+        "measurements": 1739,
+        "sources": 1739,
+        "plotted": 1705
+      },
+      {
+        "key": [
+          "Joint",
+          "n",
+          true
+        ],
+        "measurements": 1739,
+        "sources": 1739,
+        "plotted": 1691
+      },
+      {
+        "key": [
+          "Joint",
+          "e",
+          false
+        ],
+        "measurements": 535,
+        "sources": 535,
+        "plotted": 513
+      },
+      {
+        "key": [
+          "Joint",
+          "n",
+          false
+        ],
+        "measurements": 535,
+        "sources": 535,
+        "plotted": 505
+      }
+    ],
+    "normalization": [
+      "log",
+      1,
+      23
+    ],
+    "sha256": {
+      "png": "f8dc98a50678b713748ffbd3bda1151d0c0bba38a30a4010b34230ccfb58cb02",
+      "pdf": "bdef5e4221e2e1122b16737cb1c571c156fd27f09ed0d38efb5b0bf11559d99a"
+    }
+  }
+}

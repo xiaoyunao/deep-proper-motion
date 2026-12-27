@@ -1,0 +1,83 @@
+{
+  "J": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "release": "fdb7c28ddf349289f12520011c61a8a4456e4ee272a9f53412003f357d3e278b",
+  "partitions": 33,
+  "nfiles": 36096,
+  "bound_bytes": 735246696574,
+  "matched": 36065,
+  "examples": {
+    "rows": 19,
+    "pm": 18,
+    "cov_nonzero": 18,
+    "distinct_members": 208,
+    "components": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "revised": 1,
+    "edges": 1,
+    "two": 1,
+    "selection": 4,
+    "multi": 11,
+    "ordered": "e40eeb589ace121548546e65577e9508004a7cad10d3baf0d5f2c1c3c1064c99"
+  },
+  "reproduction": {
+    "cells": 611,
+    "dd": [
+      0.238140905,
+      0.766618343
+    ]
+  },
+  "cluster": {
+    "members": 1609,
+    "visits": 14467,
+    "groups": [
+      6,
+      19
+    ],
+    "supported": 1608,
+    "local": 947,
+    "checked_pairs": 54,
+    "max_pair_error": 0.0,
+    "max_replay_error": 3e-09,
+    "control_visits": 19015,
+    "static_error": 0.0,
+    "gaia": 511
+  },
+  "stellar": {
+    "n": 32,
+    "max_error": {
+      "J_PM": 0.0,
+      "projected_residual": 0.0,
+      "full_E0_plus_Gaia": 0.0,
+      "signed_48": 0.0,
+      "constant": 3.888e-06,
+      "unchanged_constant": 0.0,
+      "gradient": 2.81e-07,
+      "unchanged_gradient": 0.0
+    }
+  },
+  "prediction_fold2": {
+    "qso": 97970,
+    "gaia": 405,
+    "stars": 57349,
+    "candidates": 37355
+  },
+  "files": {
+    "cluster.json": "a6410776d677cbeea887ac65d1b66d7eb9fcac4151b66a11d42956942eb7f0f8",
+    "cluster_controls.json": "a1e898bc3ddbb09aa9a45d120faaeefb69b7fb9481673acb4caf4a7cd18b8b43",
+    "dependence.json": "d092b6e089445f265a41f70d89674785b8e08a2c11c57039d9435a85f3a75fc4",
+    "evaluate.json": "5c0783e74b513c1ec83f8c8da9e4d88f1a53fb6007c361d20a828b201a773c44",
+    "fields.json": "2f03a5d8a597b594ee5d7b57b7a94296bcf12a8353c1b50ee0e2ea1299e735da",
+    "physics_auxiliary.json": "bbf9145fddae758a94419c024f61850eb6ff13153736d53b65c0bc839aa9dd03",
+    "physics_development.json": "03e3145a833e76d67b58ffd6057f48c47b2dd13530c6062c232fe195b4a008ce",
+    "physics_external.json": "20a63dc741676d8b1610e28acdfe8052c637c49dd2039d3287af3d5a8f034f64",
+    "physics_support.json": "6341e7a773e2978d6bef54bd30a153d54b68697abac01fc8cd6d427afd4a044c",
+    "predict.json": "53b3498525759a316a5c7b2e588816610f4dca4f2ea33f703b37bcd52f435983",
+    "preflight.json": "b26ca95040c3ba404ea8525b0ab89ada87b906b87ef57a27a11c18539683b77c",
+    "roles.json": "f9386d7966abdfab22482c86667ee77e55db8b427868901281a223f18908fb40",
+    "selection.json": "09d12cf709c7438fcee39afcb87e1322b6491cf1f0878fa69db83afab566165a"
+  }
+}

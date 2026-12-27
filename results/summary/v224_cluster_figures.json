@@ -1,0 +1,17 @@
+{
+  "source": "fbd73a99dbcaaf61f728c09f488b286bb23690efbe063b0b1589c5f888576190",
+  "inputs": {
+    "v224_cluster.json": "a6410776d677cbeea887ac65d1b66d7eb9fcac4151b66a11d42956942eb7f0f8",
+    "v224_cluster_controls.json": "a1e898bc3ddbb09aa9a45d120faaeefb69b7fb9481673acb4caf4a7cd18b8b43"
+  },
+  "style": "a6e430a885f1c5072407327557483dc738bc13bb4e0e6da60a5017485abaee14",
+  "outputs": {
+    "05a_cluster_sky.pdf": "54abc71aa4683716cd9d7fee21c84227d157dcbc392d1306d83aad1e377bbde6",
+    "05a_cluster_sky.png": "1be4f92c566693e85a40ba89f02126f47d320ea7e83b969aa5f42ae676c509e8",
+    "05b_cluster_response.pdf": "bf00321bb255dbfea4c79ea26492461daddb3c23074d2b0a9ba74db33ec6595a",
+    "05b_cluster_response.png": "d7836774a43785959fe34b3193eb57643960a7e525161cf5d0ad52576a449928"
+  },
+  "units": "ICRS J2015.5 E,N in mas/yr; east includes cos(dec); east left on map",
+  "map": "Azimuthal equidistant field and detail, 0.5/0.125 deg bins, >=10 objects, saturation only at \u00b15. Occupied visit cells >=5, size half the PM bins.",
+  "contrast": "Only ring groups. Gaia position projection needs >=5 test stars, deletion requires >=5 affected surviving members. Signed offset errors are conditional 95%."
+}

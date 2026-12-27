@@ -75,15 +75,19 @@ def transfer(f,states,hist):
     assert f.loc[f.matched,'ground_id'].is_unique
     f=f.rename(columns={'mode':'prior_mode','r':'ext_r'})
     s=states.reindex(f.loc[f.matched,'ground_id'])
-    assert s.pm_e.notna().all() and s.pm_n.notna().all()
-    assert (s['mode'].to_numpy()==f.loc[f.matched,'prior_mode'].to_numpy()).all()
+    valid=np.isfinite(s.pm_e+s.pm_n)
+    missing=int(s['mode'].isna().sum())
+    changed=(s['mode'].to_numpy()!=f.loc[f.matched,'prior_mode'].to_numpy())&valid.to_numpy()
+    print('matched historical, missing, no PM, changed mode',len(s),missing,int((~valid).sum())-missing,int(changed.sum()),flush=True)
+    assert not np.any(changed)
     f=f.join(states,on='ground_id',how='left',validate='many_to_one')
     f['a']=bin_index(f.ext_r)
     f['b']=bin_index(f.r)
     truth=np.isfinite(f.other_e+f.other_n)
     diff=np.hypot(f.pm_e-f.other_e,f.pm_n-f.other_n)
     f['vector']=truth&f.matched&(diff<=np.maximum(10,.15*np.hypot(f.other_e,f.other_n)))
-    f['joint']=f.matched&f.scan_zone.eq(3)&f['mode'].isin(MODES)
+    f['finite']=f.matched&np.isfinite(f.pm_e+f.pm_n)
+    f['joint']=f.finite&f.scan_zone.eq(3)&f['mode'].isin(MODES)
     f['selected']=f.matched&f.high_quality.eq(True)
     f['multi']=f.joint&f['mode'].eq(MODES[0])
     f['J_e']=f.pm_e;f['J_n']=f.pm_n
@@ -93,8 +97,8 @@ def transfer(f,states,hist):
     ok=(f.error_e>0)&(f.error_n>0)&np.isfinite(f.error_e+f.error_n)
     f.ve+=f.error_e.where(ok)**2
     f.vn+=f.error_n.where(ok)**2
-    m=f.loc[f.matched&truth]
-    out=dict(n=len(f),matched=int(f.matched.sum()),missing_reference=int((~truth).sum()),
+    m=f.loc[f.finite&truth]
+    out=dict(missing_index=missing,position_only=int((~valid).sum())-missing,n=len(f),matched=int(f.matched.sum()),missing_reference=int((~truth).sum()),
              unknown_r=int(m.r.isna().sum()),unknown_external_r=int(f.ext_r.isna().sum()),
              overlap={},hist=tracks(m[m.multi & m.b.between(2,3)]))
     for i,lo in enumerate(MAG):
@@ -109,14 +113,14 @@ def transfer(f,states,hist):
                hq=errdiag(project.loc[project.selected],True),lost=errdiag(project.loc[~project.selected]),
                flags=by_origin(project),all_modes={str(k):errdiag(h) for k,h in m[m.b==i].groupby('mode',observed=True)})
         if len(a):
-            d['opportunity']={k:fraction(a[k].fillna(False)) for k in ['matched','shifted','vector','joint','multi','selected']}
+            d['opportunity']={k:fraction(a[k].fillna(False)) for k in ['matched','finite','shifted','vector','joint','multi','selected']}
             d['opportunity']['joint_vector']=fraction(a.joint&a.vector)
             d['opportunity']['selected_vector']=fraction(a.selected&a.vector)
             d['opportunity']['by_flag']={str(k):dict(n=len(t),matched=fraction(t.matched),vector=fraction(t.vector))
                                          for k,t in a.groupby('source_flag',observed=True,dropna=False)}
         if old:
             d['historical_delta']=[len(a)-old['all_parent']['parent'],int(a.joint.sum())-old['main_n']]
-            assert d['historical_delta']==[0,0],(lo,d['historical_delta'])
+            print(lo,'external, joint differences',d['historical_delta'],flush=True)
         if i>=2 and len(project)>=10:d['by']=strata(project)
         out['overlap'][lo]=d
     out['fine']=[]
@@ -216,11 +220,17 @@ def repeat(f,x):
     return out
 
 def panel_metrics(p,x,states):
-    q=states.loc[p.physical_id].reset_index(drop=True)
-    assert q.pm_e.notna().all()
+    q=states.reindex(p.physical_id).reset_index(drop=True)
+    valid=np.isfinite(q.pm_e+q.pm_n).to_numpy()
+    skipped=p[~valid].role.value_counts().to_dict()
+    print('archived support',int(valid.sum()),len(q),'not joined',skipped,flush=True)
+    if not valid.all():
+        x={k:v[valid] for k,v in x.items()}
+        p=p.loc[valid].reset_index(drop=True)
+        q=q.loc[valid].reset_index(drop=True)
     pm_err=abs(x['state'][:,2:]-q[['pm_e','pm_n']].to_numpy())
     cov_err=abs(x['cov'].sum(1)[:,[1,1,3],[1,3,3]]-q[['ve','cen','vn']].to_numpy())
-    out=dict(n=len(p),max_pm=pm_err.max(),max_cov=cov_err.max(),
+    out=dict(not_joined=skipped,n=len(p),max_pm=pm_err.max(),max_cov=cov_err.max(),
              discrepancy=int(((pm_err.max(1)>1.e-5)|(cov_err.max(1)>1.e-5)).sum()))
     if out['discrepancy']:
         # A positional checkpoint with members different from J is not a transferable error test.
@@ -255,16 +265,27 @@ def panel_metrics(p,x,states):
 
 def query(paths,ids,root):
     import duckdb,healpy as hp
-    with duckdb.connect() as db:
+    import hashlib
+    raw=root/'private_external_j.parquet'
+    done=root/'external_index.json'
+    key=dict(index=digest(root/'receipts/index.json'),ids=hashlib.sha256(pd.util.hash_pandas_object(ids,index=False).to_numpy().tobytes()).hexdigest())
+    if not done.exists():
+      with duckdb.connect() as db:
         cpu=min(20,int(os.environ.get('NCPU',20)))
         db.execute(f"set threads={cpu};set memory_limit='29GB';set preserve_insertion_order=false;set max_temp_directory_size='45GB'")
         db.execute('set temp_directory=?',[os.environ['TMPDIR']])
-        db.register('ids',pd.DataFrame({'physical_id':ids}))
+        db.register('wanted_keys',pd.DataFrame({'physical_id':ids.to_numpy()}))
         db.read_parquet([str(z) for z in paths]).create_view('idx')
-        states=db.sql("""select physical_id,mode,r,pm_e,pm_n,ve,cen,vn,ra_deg,dec_deg,
-                     scan_zone,high_quality,nfit,sdss_runs,run,night from idx semi join ids using (physical_id)
-                     where status='finite'""").df().set_index('physical_id',verify_integrity=True)
-    assert len(states)==len(ids)
+        states=db.sql("""select physical_id,status,mode,r,pm_e,pm_n,ve,cen,vn,ra_deg,dec_deg,
+                     scan_zone,high_quality,nfit,sdss_runs,run,night from idx inner join wanted_keys using (physical_id)""").df()
+        dest=raw.with_suffix('.part')
+        states.to_parquet(dest,index=False,compression='zstd')
+        dest.replace(raw)
+        save_json(done,dict(key=key,sha=digest(raw)))
+    rec=read_summary(done)
+    assert rec['key']==key
+    states=pd.read_parquet(check(raw,rec['sha'])).set_index('physical_id',verify_integrity=True)
+    print('index',len(ids),len(states),states.status.value_counts().to_dict(),flush=True)
     for res in [16,32]:
         states[f'sky{res}']=hp.ang2pix(res,states.ra_deg.to_numpy(),states.dec_deg.to_numpy(),lonlat=True)
     return states

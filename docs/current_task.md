@@ -1,3 +1,7 @@
+# v2.23 · 2026-12-27
+
+按[阶段清单](progress_v223.md)和[预定口径](protocol_v223.md)执行。J/W/E0 冻结。先读签名、在途状态与清理回执，禁止重复执行删除。
+
 # 2026-12-27 | v2.22 定版并关闭
 
 [中文报告](../reports/experiment_A_v2.22_final_choice.md) · [复算](method_v222.md) · [最终配置](../results/summary/v222_solution.json)。P0/P1/P2 与重放已结束。保留 J/W/E0。无本轮作业在途，不追加选型、同类样本或全域计算，不改论文。

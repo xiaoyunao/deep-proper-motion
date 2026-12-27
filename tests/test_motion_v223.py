@@ -36,7 +36,9 @@ def test_floor_epoch_and_tie():
             def read_parquet(self,path):return db.table('test')
             execute=db.execute
             sql=db.sql
-        a=m.states(View(),'unused')
+        db.register('frozen_dr3',pd.DataFrame({'seed':['A']}))
+        assert db.sql("select count(*) from unique_visit semi join frozen_dr3 using(seed) where trial='actual'").fetchone()==(3,)
+        a=m.states(View(),'unused',registered=True)
         assert a.route.tolist()==['mixed']
 
 
@@ -95,6 +97,8 @@ def test_held_rank_and_population(monkeypatch):
         for n in (False,True,False,False)]))
     records=m.opportunity(dict(native=None,held='held',eligible='eligible'),hit)
     assert records.native.all()
+    halo=pd.concat([hit,hit.assign(seed='DR3:14')])
+    assert m.opportunity(dict(native=None,held='held',eligible='eligible'),halo).index.tolist()==[a]
     hit.loc[0,'hits']=3
     with pytest.raises(ValueError,match='hit replay'):
         m.opportunity(dict(native=None,held='held',eligible='eligible'),hit)

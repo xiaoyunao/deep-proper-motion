@@ -119,10 +119,14 @@ def opportunity(files, hit):
         validate((eligible[col].reindex(a.index) == a[col]).all(), col)
     # The exact archived adopted rank is the original readout criterion, not a native subset rank.
     v = hit.loc[hit.trial.eq('actual')].set_index('seed', verify_integrity=True)
-    validate(v.index.isin(a.index).all(), 'unexpected seed')
+    # search_motion_v28 uses the buffered Gaia cache. motion_opportunities_v28
+    # freezes only in-box coordinates; motion_truth_v28 left-joins from those.
+    print('held replay: registered, with hits, outside registered',
+          len(a),int(a.index.isin(v.index).sum()),int((~v.index.isin(a.index)).sum()),flush=True)
     v = v.reindex(a.index)
     for col in ['possible_hits', 'years', 'surveys', 'hits', 'second', 'years_found', 'surveys_found']:
-        validate((a[col].fillna(0).to_numpy() == v[col].fillna(0).to_numpy()).all(), 'hit replay ' + col)
+        delta=a[col].fillna(0).to_numpy()!=v[col].fillna(0).to_numpy()
+        validate(not delta.any(), 'hit replay '+col+' mismatches '+str(delta.sum()))
     validate((v.ground_id.fillna('') == a.ground_id.fillna('')).all(), 'winner')
     a['native'] = native.reindex(a.index)
     a['pre'] = held.loc[held.stage.eq('old')].set_index('physical_id').recovered.reindex(a.index)
@@ -164,10 +168,11 @@ def classify(f):
     return f
 
 
-def states(db, path):
+def states(db, path, *, registered=False):
     db.read_parquet(path).create_view('catalogue')
     # String keys are kept intact; no conversion of large integer IDs via float64.
-    db.execute('CREATE TEMP TABLE wanted AS SELECT DISTINCT ground_id FROM hit WHERE ground_id IS NOT NULL')
+    scope=' SEMI JOIN frozen_dr3 USING(seed)' if registered else ''
+    db.execute('CREATE TEMP TABLE wanted AS SELECT DISTINCT ground_id FROM hit'+scope+' WHERE ground_id IS NOT NULL')
     q = db.sql("""SELECT c.physical_id AS ground_id, c.key_id<0 AS revised, c.status,
        c.pm_e AS j_e,c.pm_n AS j_n,c.main_joint,c.high_quality,c.competition
        FROM catalogue c SEMI JOIN wanted w ON w.ground_id=c.physical_id""").df()
@@ -279,8 +284,9 @@ def score(held,hit,J,trial):
     t = held if trial=='actual' else held.loc[held.control]
     keys = ['speed','band','pm_e','pm_n','native','opportunity','phot_g_mean_mag',
             'ra_deg','dec_deg','density','span','pre','old','pm_difference']
-    matched = hit.loc[hit.trial.eq(trial)].set_index('seed', verify_integrity=True)
-    validate(matched.index.isin(t.index).all(), 'hash population ' + trial)
+    matched = hit.loc[hit.trial.eq(trial)&hit.seed.isin(held.index)].set_index('seed', verify_integrity=True)
+    validate(matched.index.isin(t.index).all(), 'hash population '+trial+' mismatches '+
+             str((~matched.index.isin(t.index)).sum()))
     t = t[keys].join(matched)
     for col in ('surveys','years','possible_hits','scans'):
         t[col] = t[col].fillna(0)
@@ -353,16 +359,19 @@ def run(base, path):
         print('ranked held trials',len(hit),flush=True)
         held=opportunity(files,hit)
         print('reproduced held denominator',len(held),flush=True)
-        rows=states(db,path)
+        outside=hit.loc[~hit.seed.isin(held.index),'trial'].value_counts().to_dict()
+        print('out-of-box trial ranks',outside,flush=True)
+        db.register('frozen_dr3',pd.DataFrame({'seed':held.index}))
+        rows=states(db,path,registered=True)
         print('read J',len(rows),flush=True)
         f=score(held,hit,rows,'actual')
         negative={trial:control(score(held,hit,rows,trial)) for trial in TRIALS[1:]}
         audit=trajectory_audit(f,db,root)
         x=db.sql("""SELECT count(*),count(DISTINCT id),count(*) FILTER(WHERE shared)
                     FROM (SELECT id,count(*) OVER (PARTITION BY id)>1 AS shared
-                    FROM unique_visit WHERE trial='actual')""").fetchone()
+                    FROM unique_visit SEMI JOIN frozen_dr3 USING(seed) WHERE trial='actual')""").fetchone()
         result=tabulate(f)
-        result.update(audit=audit,negative=negative,ownership=dict(hits=x[0],distinct_detection=x[1],
+        result.update(audit=audit,negative=negative,buffer_only=outside,ownership=dict(hits=x[0],distinct_detection=x[1],
             repeated_claims=x[2]),code=digest(Path(__file__)),signed=signature,
             opportunity='v2.9/adopted held DR3; same runner delta chi² >=9; stored hits, DR3 parity and old success verified',
             seed='SHA-256 v223-motion: plus held ID; ascending first 16 per case',

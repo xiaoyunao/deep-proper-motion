@@ -72,6 +72,27 @@ def mount(fd):
     return os.fstat(fd).st_dev
 
 
+def persistent_parents(ancestors):
+    """Bind the persistent mount, not a namespace-local Linux mount number.
+
+    Each live traversal still has to stay on one numeric mnt_id. Across Slurm
+    allocations also require a matching device, root, mount point, filesystem
+    type and source, in addition to each pinned directory's inode and owner.
+    """
+    if not sys.platform.startswith('linux'):
+        return ancestors
+    ident=ancestors[0][-1]
+    with open('/proc/self/mountinfo',encoding='ascii',errors='surrogateescape') as f:
+        for row in f:
+            head,tail=row.split(' - ',1)
+            fields=head.split()
+            if int(fields[0])==ident:
+                fs=fields[2:5]+tail.split()[:2]
+                require(len(fs)==5 and all(a[-1]==ident for a in ancestors),'inconsistent mount')
+                return [a[:-1]+[fs] for a in ancestors]
+    raise Refused('persistent Linux mount identity unavailable')
+
+
 def check_shared_tmp(root, rel):
     # The sole exception for a shared, non-user-owned directory is the
     # direct parent of two families of duplicated Mac summary files.
@@ -129,13 +150,14 @@ def _inspect(root, rel, expected=None, *, execute=False):
         def entry():
             return identity(os.stat(leaf,dir_fd=pfd,follow_symlinks=False))
         meta=entry()
+        stable=persistent_parents(ancestors)
         is_dir=stat.S_ISDIR(meta['mode'])
         require(meta['uid']==os.getuid() and meta['dev']==ancestors[0][0], 'root-device or owner mismatch')
         if root=='/private/tmp':
             require(stat.S_ISREG(meta['mode']) and meta['links']==1,'temporary JSON must be a single-link regular file')
         require((stat.S_ISREG(meta['mode']) and meta['links']==1) or is_dir, 'not single-link file or directory')
         if expected is not None:
-            require(all(meta[k]==expected[k] for k in meta) and ancestors==expected['parents'],
+            require(all(meta[k]==expected[k] for k in meta) and stable==expected['parents'],
                     'object or parent changed')
         fd=os.open(leaf, DIR if is_dir else FILE, dir_fd=pfd)
         try:
@@ -151,11 +173,12 @@ def _inspect(root, rel, expected=None, *, execute=False):
             else:
                 for chunk in iter(lambda:os.read(fd,4*1024**2),b''):
                     h.update(chunk)
-            obj=dict(**meta,rel=rel,sha=h.hexdigest(),parents=ancestors,kind='dir' if is_dir else 'file')
+            obj=dict(**meta,rel=rel,sha=h.hexdigest(),parents=stable,kind='dir' if is_dir else 'file')
             if expected is not None:
                 require(expected==obj, 'changed manifest identity')
             with parent(root,rel) as (_,_,now):
-                require(now==ancestors and identity(os.fstat(fd))==meta and entry()==meta,
+                require(now==ancestors and persistent_parents(now)==stable and
+                        identity(os.fstat(fd))==meta and entry()==meta,
                         'pathname or inode changed')
                 if execute:
                     require(expected is not None, 'no manifest')

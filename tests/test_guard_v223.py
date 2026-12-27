@@ -216,3 +216,20 @@ def test_shared_root_synthetic_leaf_kinds(fixture,monkeypatch):
     os.link(f,fixture/'alias')
     with pytest.raises(guard.Refused):
         guard._inspect('/private/tmp',f.name)
+
+def test_linux_mount_stable_across_nodes_and_live_crossing_forbidden(monkeypatch):
+    import io
+    monkeypatch.setattr(guard.sys,'platform','linux')
+    def state(n,mount='/scratch'):
+        record=f"{n} 8 0:767 / {mount} rw - lustre disk rw\n"
+        monkeypatch.setattr(guard,'open',lambda *a,**kw:io.StringIO(record),raising=False)
+    def chain(m):
+        return [[17,8,23,16832,m],[17,9,23,16832,m]]
+    state(100)
+    expected=guard.persistent_parents(chain(100))
+    state(92)
+    assert expected==guard.persistent_parents(chain(92))
+    with pytest.raises(guard.Refused):
+        guard.persistent_parents([chain(92)[0],chain(91)[1]])
+    state(92,'/unrelated')
+    assert expected!=guard.persistent_parents(chain(92))

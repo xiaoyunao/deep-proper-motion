@@ -32,3 +32,13 @@ def test_limits():
     assert not b.within(3.,2.2,.1,.2)
     assert b.within(3.,2.2,.1,.2,True)
     for k in [-.1,float('nan'),float('inf')]:assert not b.within(3.,k,.1,.02)
+
+def test_covariance():
+    from deep_pm.accept_checks_v223 import covariance
+    import numpy as np
+    x=np.eye(4)[None,...]
+    assert covariance(x)==(1,0,0)
+    x[0,0,1]=5
+    with pytest.raises(AssertionError):covariance(x)
+    x[0,1,0]=5
+    with pytest.raises(AssertionError):covariance(x)

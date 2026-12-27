@@ -129,6 +129,9 @@ def side():
     save_json(D/'side.json',clean(dict(blocks=info,stars=len(stars),removed=bad.sum())))
 if __name__=='__main__':
     for name in sys.argv[1:]:
+        if name=="identity":
+            from .stellar_identity_v222 import run
+            run()
         if name=='scope':
             from .stellar_scope_v222 import eligibility as screen
             old.prod.setup(B);screen()

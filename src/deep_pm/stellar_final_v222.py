@@ -125,6 +125,9 @@ def resolve():
 if __name__=='__main__':
     for stage in sys.argv[1:]:
         if stage=='open':continue
+        if stage=='stable':
+            from .stellar_repair_v222 import run as fix
+            fix();continue
         if stage=='audit':
             from .stellar_error_v222 import run
             for a in ('dev','eval','inside','outside'):run(a)

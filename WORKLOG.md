@@ -1,3 +1,9 @@
+# 2026-12-27 · v2.22 位置与误差定版
+
+- d55785a 后完成 lock scope/identity、eval、final open numerical audit 和 stable。更新 stellar_eval/final/identity/lock/repair_v222、复算脚本、公开表图、方法与报告。外测留夜索引转数组。自由星网有一分量消元不稳，逐源居中和缩放后重放 305+147，保留失败记录。
+- A/B 四表 34,393 条，独立重放 1,789 条零失败。56 个候选块无合格 C，旧块正控 463。T 增益在最暗档区间跨零，覆盖和群体保护未通过，最终 J/W/E0。无全域生产。
+- python3 -m py_compile、v222-choice/manifest/overview/tables、pytest 三组 18 项通过。13 笔分配共 0.032522 CPU 计费节点小时，GPU 0，无在途。暗端绝对群体零点未认证。按协议结束选型，无后续排队任务。
+
 # 2026-12-27 · v2.22 配对与开发冻结
 
 - b98916a 接续。iris、squeue、sacct -X、showquota、J 与旧账 SHA 核平。bc21678 预登记，bb9c6d2 固定 A/B 身份签名。v222-submit pilot、work、lock、stats、checks。stellar_*v222、v222-choice、tests/test_choice_v222。

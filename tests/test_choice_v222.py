@@ -57,3 +57,33 @@ def test_resource():
     assert not within(.8,.65,.02,.05)
     assert within(.8,.65,.02,.05,final=True)
     assert not within(.8,.7,.08,.03,final=True)
+
+def test_release_and_aliases():
+    record=data('solution')
+    ids=data('identity')
+    assert ids['A']==[5995,5995] and ids['B']==[1634,1634] and not ids['gaia_shared']
+    assert ids['possible'][-1]==0 and ids['prior'][-1]==463
+    assert record['selected']=='J' and record['errors']=='E0'
+    assert record['independent_C']=={'21':0,'22':0}
+    assert record['master']==data('scope')['release']
+    assert sum(data('proof_'+k)['first'] for k in record['products'])==1789
+    for k,v in record['products'].items():
+        proof=data('proof_'+k)
+        assert not proof['failures'] and proof['prior']['cov4']<1e-9
+        assert proof['index']==v['index'] and proof['prior']['weight']==0
+        assert data('audit_'+k)['point_delta']==0
+        assert all(max(g['fd'])<1e-5 for group in data(k)['frames'] for g in group['accepted'])
+    for name,sha in record['receipts'].items():
+        assert ops['digest'](R/'results/summary'/name)==sha
+    assert not data('ledger')['open'] and data('ledger')['cpu']['charged']<.45
+
+def test_confirmation_gates():
+    for label in ['T10','Hfree','HGaia']:
+        c=dict(candidate=label,active=True,independent=True,position=True,error=True,
+               motion=True,stellar=True,representative=True,noninferior=True,
+               gain={'J':1,'T':2,'gal':3})
+        assert ops['confirm'](label,True,c)==label
+        assert ops['confirm'](label,False,c)=='J'
+        c['noninferior']=False
+        c['gain']['gal']=0
+        assert ops['confirm'](label,True,c)=='J'

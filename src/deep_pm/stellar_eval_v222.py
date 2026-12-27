@@ -103,9 +103,9 @@ def trial(arg):
     X=(j@design(g,model['terms']))[:,:,KL]
     y,n,p=dict(layers(g,k,{},['J']))['J']
     sd=g.kind.eq('APO/r').values
-    runs=g.group.str.rsplit(':',n=1).str[0].values
+    runs=g.group.str.rsplit(':',n=1).str[0].to_numpy()
     keys=pd.util.hash_pandas_object(g.physical_id,index=False).values
-    nights=g.night.values
+    nights=g.night.to_numpy()
     ok=g.role.eq('test')&g.kind.isin(BANDS)&g.pointlike&g.chrom&g.geom
     pos=g.loc[ok,'sid group kind dc dm ze zn fwhm ra_deg dec_deg night'.split()].copy()
     first=g.drop_duplicates('sid')
@@ -113,7 +113,8 @@ def trial(arg):
     src['early']=runs[first.index]
     src['late']=g.groupby('sid').night.last().values
     src['visits']=g.groupby('sid').size().values
-    src['allruns']=src.early;src['allnights']=src.late
+    src['allruns']=g[sd].group.groupby(g.sid).apply(lambda x:','.join(sorted(set(t.rsplit(':',1)[0] for t in x)))).values
+    src['allnights']=g[~sd].night.groupby(g.sid).apply(lambda x:','.join(sorted(set(map(str,x))))).values
     for label in LABELS:
         model0=PARAM['QSOall' if label=='Q' else 'trainall']
         use=np.repeat([a['n']>=100 and a['night']>=5 and model0['rank']==6 for a in model0['support']],2)
@@ -134,7 +135,13 @@ def trial(arg):
 
 def run():
     global F
-    ids,dets,gids=train()
+    global PARAM
+    if (D/'colour.json').exists():
+        PARAM=read_summary(D/'colour.json')['modes']
+        x=base.panel('dev')
+        x=x[x.role.isin(['train','QSO'])]
+        ids,dets,gids=set(x.physical_id),set(x.detection_id),set(x.gid.dropna())-{''}
+    else:ids,dets,gids=train()
     f=base.panel('eval')
     F=f[f.role.isin(['ordinary','test','cluster','QSO'])].copy()
     assert not F.physical_id.isin(ids).any() and not F.detection_id.isin(dets).any() and not F.gid.isin(gids).any()

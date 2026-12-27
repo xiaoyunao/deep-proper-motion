@@ -1,3 +1,7 @@
+# 2026-12-27 | v2.22 定版并关闭
+
+[中文报告](../reports/experiment_A_v2.22_final_choice.md) · [复算](method_v222.md) · [最终配置](../results/summary/v222_solution.json)。P0/P1/P2 与重放已结束。保留 J/W/E0。无本轮作业在途，不追加选型、同类样本或全域计算，不改论文。
+
 # 2026-12-27 | v2.21 结束
 
 [结论](../reports/experiment_A_v2.21_main_solution.md) · [明细](../reports/v221_science_tables.md) · [复算](method_v221.md)。四格、真实星团、外测、运动注入和选定样本核验已完成。J + W 保持，T 未通过替换保护。无在途本轮作业，无待启动全域更新。后续须另定范围。

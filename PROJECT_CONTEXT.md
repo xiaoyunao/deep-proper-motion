@@ -1,3 +1,7 @@
+# v2.22 | 2026-12-27
+
+[最终判断](reports/experiment_A_v2.22_final_choice.md) · [明细](reports/v222_science_tables.md) · [方法](docs/method_v222.md) · [签出](results/summary/v222_solution.json)。唯一主入口保持 v2.12 J，原 W，E0。局部收益主要来自早端。T10 未证明可以省掉晚端，H 与 E1 均不采用。独立 C 缺证据，冻结样本未计入生产增量。不要把单源散布改善解释为精密暗星群体零点。
+
 # v2.21 | 2026-12-27
 
 [主方案判断](reports/experiment_A_v2.21_main_solution.md) · [方法](docs/method_v221.md) · [配置](results/summary/v221_solution.json)。v2.12 J + W 为唯一签发主表。34,393 条是固定机制与补充验证轨迹，不能追加到全表。T 的主要改善来自在 SDSS 施加联合星系位移。原 7 场静止点源均值 RMS 3.06 → 1.67；最暗独立支持、覆盖和群体零点不足，保留 J。论文与生产暂缓。

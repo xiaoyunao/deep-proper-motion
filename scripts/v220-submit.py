@@ -16,7 +16,7 @@ def main():
     path=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.20'
     if sys.argv[1]!='status':
         assert sys.argv[1] in ('interactive','debug','shared','regular')
-        assert sys.argv[4] in ('work','pilot','lock','eval','dev','final')
+        assert sys.argv[4] in ('stats','work','pilot','lock','eval','dev','final')
     anchor=Path(__file__).resolve().parents[1]
     lock=open(path/'private.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX)

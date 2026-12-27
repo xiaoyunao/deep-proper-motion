@@ -4,7 +4,7 @@ import os,subprocess,json
 from collections import Counter
 base=Path(os.environ['PSCRATCH'])/'deep-proper-motion'/'v2.23'
 os.umask(0o077)
-roles={q[0]:q[5:] for q in [s.split() for s in (base/'private_jobs.txt').read_text().splitlines()]}
+roles={q[0]:[s for s in q[5:] if s.isalpha()] for q in [s.split() for s in (base/'private_jobs.txt').read_text().splitlines()]}
 raw=subprocess.check_output(['sacct','-nP','-j',','.join(roles),'-o','jobid,account,qos,elapsedraw,alloctres,state,timelimitraw,restarts,MaxRSS,reqtres,start,end'],text=True)
 (base/'private_allocations.txt').write_text(raw)
 jobs={}

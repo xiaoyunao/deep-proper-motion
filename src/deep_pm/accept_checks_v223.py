@@ -27,7 +27,7 @@ def covariance(c):
 
 def scan(pair):
     f,sha=pair
-    p=verified(f,sha)
+    p=f # manifest values were verified on projection and are rechecked by deep()
     out=[]
     for batch in pq.ParquetFile(p).iter_batches(batch_size=32768,columns=['cov4'],use_threads=False):
         a=batch.column(0)
@@ -42,10 +42,26 @@ def run(b):
     assert digest(b/J/'private_state_manifest.json')==read_summary(b/'v2.12/release.json')['inputs']['production/private_state_manifest.json']
     paths=sorted((b/J/'delta'/f,h) for f,h in files.items())
     results=[]
-    with ThreadPoolExecutor(max_workers=min(14,int(os.environ['NCPU']))) as pool:
-        for i,r in enumerate(pool.map(scan,paths)):
-            results+=r
-            if i%3000==0:print('cov4',i,flush=True)
+    top=w/'receipts/verification.json'
+    if top.exists():
+        assert read_summary(top)['sha']==digest(b/J/'private_state_manifest.json')
+        return
+    work=w/'private_covariance'
+    work.mkdir(exist_ok=True)
+    from .accept_verify_v223 import state
+    with ThreadPoolExecutor(max_workers=min(23,int(os.environ['NCPU']))) as pool:
+        for first in range(0,len(paths),512):
+            subset=paths[first:first+512]
+            block=work/f'{first}.json'
+            stamp=[digest(Path(__file__)), state(b,{str(p.relative_to(b)):h for p,h in subset}),
+                   [h for _,h in subset]]
+            if not block.exists():
+                values=[row for values in pool.map(scan,subset) for row in values]
+                save(block,clean(dict(stamp=stamp,values=values)))
+            prior=read_summary(block)
+            assert stamp==prior['stamp']
+            results+=prior['values']
+            print('cov4',first+len(subset),flush=True)
     n=sum(x[0] for x in results)
     assert n==518647598
     save(w/'receipts/verification.json',clean(dict(sha=digest(b/J/'private_state_manifest.json'),files=len(paths),

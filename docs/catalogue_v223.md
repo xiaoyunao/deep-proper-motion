@@ -56,3 +56,40 @@ with Catalogue(p) as c:
 ## 群体示例
 
 NGC 5466 的固定成员、背景及 48 份实现位于本版本私有 cluster 检查点，重放见 `accept_final_v223.cluster`。按光度和空间层固定成员，用同序号实现计算 Σwᵢdᵢ，不同源的公共项不能各自平方后除以样本量。均值的独立项取 Σwᵢ²Vᵢ，公共项取上述加权实现的样本方差。若取亮暗差，在同一计算中让亮组权重和为 −1，暗组为 +1。没有逐源响应时只能使用同天区控制及分半经验统计。
+
+## 区域研究、群体与异常的读法
+
+```python
+# 在上例 with Catalogue(p) as c: 内使用
+cone_box = (210.0, 213.0, 27.0, 30.0)
+stars = c.query('stars', cone_box)
+print(stars.project("r, pm_e, pm_n, pmra_error, pmdec_error, rho").limit(5).df())
+# 星团周围先读未按形态、竞争和运动剪裁的样本。需另配光度成员与背景。
+field = c.query('all', cone_box)
+print(field.aggregate("mode, count(*) n, count_if(high_quality) kept", "mode").df())
+# 高运动检索与修订身份分开，保留候选、速度向量及误差
+fast = c.query('solved', cone_box).filter('pm_e*pm_e+pm_n*pm_n >= 10000')
+print(fast.project('physical_id, key_id<0 as revised, competition, span_years, pm_e, pm_n').limit(5).df())
+```
+
+矩形只是读法示例。群体要求独立光度、足迹、旁场和同向公共项。用自行剪裁成员会使零点和散布自证。快速目标查询受关联选择影响，不能仅按本表建无偏速度函数。
+
+### 组合条件和辅助关系
+
+`require` 位权从低到高为 1 已知观测 r 且 r<23.5，2 原类型列表 [6]，4 星性中位≥0.8，8 无竞争，16 非训练，32 跨度≥10 yr，64 双轴误差均≤10 mas/yr。将需同时成立的位相加，应用于所选的 kind。未知值不会满足相应条件。保留原始连续字段和空值。完整质量检查另用以下列和关系，不把所有概念塞进同一整数。
+
+|物理量或用途|查询与限制|
+|---|---|
+|运动修订、重复身份|key_id<0 是修订，别名对应修订前身份。辅助提名来源见 details 的 lineage，不能从负号推断来源、显著性或完整度|
+|实际时刻与季|nfit、sdss_runs、nsc_nights、nsc_seasons、span_years、details 的 groups。nfit 不是独立时刻数。run、night 是成员列表中首个可寻址代表，非全套时刻|
+|时间集中与质量|maximum_group_leverage、dominant_group、reduced_mahalanobis、cov_roundoff 分开使用。两时刻组无法单独检验线性。无解的拟合统计无定义|
+|参考角色与相机|reference_used、holdout_reference、reference_count、held、component、cam、bands。按角色选留出且未训练并仅一个参考。pointlike 为响应类型，与恒星选择不同|
+|校准|每一项 k、l、m 各自与 n_core 比。n_core=0 无可用核心波段，>0 时项为 0 表示无直接应用，正且小于 n_core 为部分，等于 n_core 为全部。无解为空|
+|局部质量|以 floor(ra_deg % 360) + 360 × min(119, floor(60(1+sin δ))) 接 sky.cell。nprim<10 不作该格均值推断。独立 QSO 另用其验证表的天区及样本数，不向每颗星承诺绝对精度|
+|光谱和来源|光谱身份保存在私有 private_quality_frozen.parquet 的 physical_id、spec、trained、confirmed。仅涵盖本次可回接并通过原始机会选择的验证源。不命中不能判作恒星|
+
+### 恢复与回读
+
+入口 SHA256 由同级 release.sha256 验证。开放给查询的是指向已签发分片的只读关系。单次查询核对父签发、修订、参考、分区清单及长度。详细查询按需验原桶和 J 状态。完整逐文件验签另由 deep 执行。文件损坏应从同 SHA256 保留副本恢复，对比前后签名并从新进程回读。勿用历史查询中的回退入口绕过修订。新建副本若改变了设备、inode 或时间戳，要保留原始审计记录，重新核验后另存新证据，不能直接改签旧表。
+
+保留 v2.12 的 release、全部生产 delta、四分量 adopted、输入和所有者清单。v2.11 和 v2.10 的支持表与作用域、v2.9 的采用目录、其中 v2.8 修订库、v2.7 closure 与 origins、v2.4 登记和观测源以及运行环境仍是保留集。重建和检验还需运动原生、原标定与真实检测、光谱和外配身份、留出、历次光度锁表、同步响应及面板。运行依赖和独立复算依赖的范围不同。不要按版本号删目录。小型公开汇总只能恢复图表及统计解释，不能代替私有源表。

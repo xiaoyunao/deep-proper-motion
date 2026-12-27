@@ -1,0 +1,154 @@
+{
+  "master": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "parameters": "2bd92533f55a85ee5be5836ece0f193464c479a3b4df8f7d33f40f69e990a6b8",
+  "fit": {
+    "irls": 8,
+    "law": "min(1,6/(4+d2))",
+    "floor_mas": 50,
+    "draws": 48,
+    "full_covariance": true,
+    "gaia_target_prior": false,
+    "position": "SDSS independent run r, NSC all originally supported epochs",
+    "weight": "original W, native EN covariance with forward Jacobian",
+    "exposure_group": "run:camcol or NSC exposure",
+    "terms": [
+      "SDSS",
+      "NSC",
+      "joint_reference_and_coefficients",
+      "source_photometry"
+    ]
+  },
+  "roles": {
+    "frame": "stationary training galaxies",
+    "QSO": "historical point coefficients; withheld evaluation",
+    "Gaia": "external only in adopted estimator",
+    "NGC5466": "group test only"
+  },
+  "errors": "E0",
+  "approval": "current production retained, no new footprint release",
+  "axis_order": [
+    "east_mas",
+    "pmra_cosdec_masyr",
+    "north_mas",
+    "pmdec_masyr"
+  ],
+  "absolute_faint_group_certified": false,
+  "lock": "7aaa4eaff34eb9331b4b2a43277ab557416c74475b707c28b7782d33f6b97cec",
+  "decision": "d1c6a44fd4855c75af2a1e85c27d4248517b7d577359b062698e963b5735e0bb",
+  "protocol": "9743835bc460ae87c80a388316e447c485a661d3b3e9f84b0945aba8c6e99362",
+  "index": "6592053ecbd2cfd7b38fe1e1640c2fc01212ed9d3a42a23feb4ed6370f767ec7",
+  "terms": [
+    [
+      "DECam/g",
+      "dcr",
+      "point"
+    ],
+    [
+      "DECam/g",
+      "ce",
+      "point"
+    ],
+    [
+      "DECam/g",
+      "me",
+      "point"
+    ],
+    [
+      "DECam/g",
+      "mn",
+      "point"
+    ],
+    [
+      "DECam/r",
+      "dcr",
+      "point"
+    ],
+    [
+      "DECam/r",
+      "ce",
+      "point"
+    ],
+    [
+      "DECam/r",
+      "me",
+      "point"
+    ],
+    [
+      "DECam/r",
+      "mn",
+      "point"
+    ],
+    [
+      "DECam/z",
+      "dcr",
+      "point"
+    ],
+    [
+      "DECam/z",
+      "ce",
+      "point"
+    ],
+    [
+      "DECam/z",
+      "me",
+      "point"
+    ],
+    [
+      "DECam/z",
+      "mn",
+      "point"
+    ],
+    [
+      "DECam/g",
+      "dcr",
+      "galaxy"
+    ],
+    [
+      "DECam/r",
+      "dcr",
+      "galaxy"
+    ],
+    [
+      "DECam/z",
+      "dcr",
+      "galaxy"
+    ]
+  ],
+  "mask": "SDSS mean morphology score >0 or absent SDSS and NSC mean >0; DCR requires geometry and colour; L colour; M magnitude",
+  "comparison": "full equality including coefficient, noise, covariance, reference_shift and both parents",
+  "decision_receipts": 36,
+  "components": [
+    [
+      0,
+      166106,
+      161740
+    ],
+    [
+      1,
+      34,
+      24
+    ],
+    [
+      2,
+      18,
+      8
+    ],
+    [
+      3,
+      300,
+      294
+    ]
+  ],
+  "count": {
+    "rows": 902921192,
+    "bucket_ids": 902921192,
+    "bucket_keys": 902921192,
+    "bad": 0,
+    "solved": 518647598,
+    "main_joint": 270734256,
+    "multi": 262680024,
+    "hq": 73920227,
+    "revised": 258785,
+    "missing_night_key": 2624
+  }
+}

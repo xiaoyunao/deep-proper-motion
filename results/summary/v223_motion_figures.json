@@ -1,0 +1,46 @@
+{
+  "receipts": {
+    "v223_motion.json": "0586b9398004c5a38f9038eed46b80cf1201db7800648d6ac5dac403d6b48cdc",
+    "v29_control_rates.json": "4bde8fa2beb171896dea86edb68e0c3cbeb4c8246230d9e42f602a4b3e20a31e"
+  },
+  "source": "3139777c04cd78f3e140710972784430dd83343fc21bfd6f2fdf42d0b554e749",
+  "sample": "Held DR3 G<20; J/W/E0; no cut on project r except the high_quality mask",
+  "n": {
+    "all": 402911,
+    "opportunity": 275079,
+    "native": 270064
+  },
+  "unit": "mas/yr",
+  "bands": [
+    "50\u2013100",
+    "100\u2013300",
+    "300\u20131000",
+    "1000\u20132000"
+  ],
+  "intervals": "Wilson two-sided 95%, descriptive only; no grouping correction",
+  "mask": "Plot at least ten opportunities per point, C requires G>=12 on first three speed strata",
+  "inputs": {
+    "a": "curves.speed.all all/search/high",
+    "b": "curves.speed.one and multi search",
+    "c": "curves.G search",
+    "d": "v29_control_rates.strata pass_rate upper bound, non-actual trials"
+  },
+  "limits": {
+    "speed": [
+      47,
+      1900
+    ],
+    "G": [
+      11.9,
+      20.1
+    ],
+    "percent": [
+      -3,
+      105
+    ],
+    "control": [
+      1e-05,
+      0.5
+    ]
+  }
+}

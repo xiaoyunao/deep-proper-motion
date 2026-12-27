@@ -78,6 +78,30 @@ def test_memory_join():
         q.layered(f,'test')
         q.hists(f)
         q.fields(f)
+        from deep_pm import accept_qsafe_v223 as safe
+        from pathlib import Path
+        class Partition(Stub):
+            def read_parquet(self,x):
+                if isinstance(x,str):
+                    if x=='labels':return db.sql('select * from labels0')
+                    if x=='part':return db.sql('select * from part0')
+                return db.from_df(x)
+            def execute(self,stmt):
+                if stmt.startswith('copy labels'):
+                    assert "to 'v2.23/private_quality_parts/labels.part'" in stmt
+                    return db.execute('create temp table labels0 as select * from labels')
+                return super().execute(stmt)
+        target=Path('v2.23/private_quality_parts/labels.part')
+        for tab in ('labels','admission','val','tr'):db.execute(f'drop table {tab}')
+        for tab in ('spectra','identities','geometry','training','ix'):db.execute(f'drop view {tab}')
+        db.execute('alter table qa rename to oldqa')
+        meta=safe.labels(Partition(),dict(spectra=s,identities=g,geometry=g,training=a),target)
+        assert meta==o
+        db.execute('drop table labels')
+        db.register('part0',ix)
+        safe.project_part(Partition(),'part','labels','out')
+        assert db.sql('select count(*) from (select * from oldqa except all select * from qa)').fetchone()[0]==0
+        assert db.sql('select count(*) from qa').fetchone()[0]==len(s)
 
 
 def test_external_and_cold_replay():
@@ -129,4 +153,16 @@ def test_signed_group_response_and_single_scan():
     assert abs(r[5])<1.e-12 and r[6]==1.
     hold=e.repeat(g,x)
     assert hold['run']['one_dropped']==len(g) and hold['run']['available'][0]==0
+
+
+def test_complete_case_missing_keys():
+    from deep_pm.accept_qsafe_v223 import complete_case
+    x=np.c_[np.linspace(1,12,12),np.arange(12)]
+    night=np.r_[np.nan,np.arange(11)]
+    g={'sky16':np.arange(12),'night':night,'run':np.arange(12)}
+    result=complete_case(x,None,g)
+    np.testing.assert_allclose(result['value'],np.median(x,axis=0))
+    assert 'envelope' not in result and result['night']['missing']==1
+    assert result['available']['n']==11 and 'envelope' in result['available']
+    np.testing.assert_allclose(result['available']['value'],np.median(x[1:],axis=0))
 

@@ -16,4 +16,12 @@ if [[ $1 == storage ]]; then
     sacct -XPn -j "$(awk '{print $1}' "$root/private_jobs.txt" | paste -sd,)" -o jobid,jobname,state,restarts > "$root/$SLURM_JOB_ID.acct"
     date +%s > "$root/$SLURM_JOB_ID.checked"
 fi
-exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$HOME/.conda/envs/desi_env/bin/python" -um deep_pm.accept_"$1"_v223 "${@:2}"
+if [[ $1 == storage && ${2:-} == mapped ]]; then
+    set -- replay B
+fi
+module=deep_pm.accept_${1}_v223
+if [[ $1 == storage && ${2:-} == aux ]]; then
+    module=deep_pm.auxsafe_v223
+    shift
+fi
+exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$HOME/.conda/envs/desi_env/bin/python" -um "$module" "${@:2}"

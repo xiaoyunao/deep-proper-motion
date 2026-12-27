@@ -79,6 +79,7 @@ if [[ $1 == storage && ${2:-} == spill ]]; then
 fi
 if [[ $1 == storage && ${2:-} == pending ]]; then
     module=deep_pm.pending_v223
+    if [[ ${3:-} == dry || ${3:-} == C ]]; then module=deep_pm.lineage_v223; fi
     shift
 fi
 srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$HOME/.conda/envs/desi_env/bin/python" -um "$module" "${@:2}"

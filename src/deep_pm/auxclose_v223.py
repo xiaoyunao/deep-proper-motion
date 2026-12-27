@@ -1,6 +1,6 @@
 """Rehearse and execute only the signed projections, with the same reverse scan as joint B."""
 from pathlib import Path
-import os, sys, json, fcntl, re
+import os, sys, json, fcntl, re, time, subprocess
 from . import accept_guard_v223 as guard, accept_storage_v223 as gate, cohort_v223 as joint
 from .accept_guard_v223 import require, seal
 from .auxsafe_v223 import (NAMES,load,load_a,exact,current,activity,save,terminal)
@@ -25,9 +25,23 @@ def audit_state(b,audit,job,k=None):
     return a,r,graph,survey
 
 
+def wait_exclusive(job):
+    """Wait at most two minutes for unrelated short jobs. Recheck in activity()."""
+    for tick in range(9):
+        current=subprocess.check_output(['squeue','-rh','-u',os.environ['USER'],
+                  '-o','%i|%j|%T|%Z'],text=True,timeout=15)
+        if len(current.splitlines())==1:
+            gate.only_self(current,job)
+            return
+        if not tick:print('Competing allocation. Awaiting an exclusive interval.',flush=True)
+        if tick<8:time.sleep(15)
+    raise guard.Refused('no idle interval')
+
+
 def rehearse(b,audit,job,k,a,r,graph):
     p=a['plans'][k]
     protected=current(b,p,graph)
+    wait_exclusive(job)
     evidence=dict(retained=r['evidence']['graph'],current=activity(b,job,p),code=STAMP)
     checks=[a['checks'][k],r['checks'][k],
             guard.receipt('C',p,'fresh protected graph, allocations, process/file/mount checks',evidence)]

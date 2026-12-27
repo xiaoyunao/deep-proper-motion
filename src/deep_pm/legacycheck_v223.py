@@ -2,7 +2,7 @@
 import os, sys, fcntl
 from pathlib import Path
 from . import accept_storage_v223 as g, accept_replay_v223 as r
-from . import facade_v223 as sp, pending_v223 as early
+from . import facade_v223 as sp, lineage_v223 as early
 from .accept_guard_v223 import require, receipt, seal
 
 def scan(b,d,j,kinds):

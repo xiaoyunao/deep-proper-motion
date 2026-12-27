@@ -1,3 +1,7 @@
+# v2.21 | 2026-12-27
+
+[主方案判断](reports/experiment_A_v2.21_main_solution.md) · [方法](docs/method_v221.md) · [配置](results/summary/v221_solution.json)。v2.12 J + W 为唯一签发主表。34,393 条是固定机制与补充验证轨迹，不能追加到全表。T 的主要改善来自在 SDSS 施加联合星系位移。原 7 场静止点源均值 RMS 3.06 → 1.67；最暗独立支持、覆盖和群体零点不足，保留 J。论文与生产暂缓。
+
 ## 2026-12-27 · v2.20 同源校准核验已完成
 
 [中文报告与四组图](reports/experiment_A_v2.20_matched_calibration.md) · [完整数表](reports/v220_science_tables.md) · [可复算口径](docs/method_v220.md) · [账本](results/summary/v220_ledger.json)

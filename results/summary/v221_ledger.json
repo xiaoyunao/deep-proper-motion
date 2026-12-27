@@ -1,0 +1,140 @@
+{
+  "allocations": [
+    {
+      "phase": "pilot",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 43,
+      "units": 20,
+      "charged": 0.0009331597222222223,
+      "raw": 0.011944444444444445,
+      "physical": 0.11944444444444445,
+      "card": 0.0,
+      "peak_gib": 2.0256118774414062
+    },
+    {
+      "phase": "lock",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 58,
+      "units": 32,
+      "charged": 0.002013888888888889,
+      "raw": 0.01611111111111111,
+      "physical": 0.2577777777777778,
+      "card": 0.0,
+      "peak_gib": 4.882595062255859
+    },
+    {
+      "phase": "work_dev",
+      "pool": "cpu",
+      "state": "FAILED",
+      "seconds": 37,
+      "units": 36,
+      "charged": 0.0014453125,
+      "raw": 0.010277777777777778,
+      "physical": 0.185,
+      "card": 0.0,
+      "peak_gib": 5.531764984130859
+    },
+    {
+      "phase": "stats_+dev",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 95,
+      "units": 40,
+      "charged": 0.004123263888888889,
+      "raw": 0.02638888888888889,
+      "physical": 0.5277777777777778,
+      "card": 0.0,
+      "peak_gib": 6.242618560791016
+    },
+    {
+      "phase": "checks_dev",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 35,
+      "units": 24,
+      "charged": 0.0009114583333333333,
+      "raw": 0.009722222222222222,
+      "physical": 0.11666666666666667,
+      "card": 0.0,
+      "peak_gib": 0.0
+    },
+    {
+      "phase": "stats_+eval_+inside_+outside",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 180,
+      "units": 44,
+      "charged": 0.00859375,
+      "raw": 0.05,
+      "physical": 1.1,
+      "card": 0.0,
+      "peak_gib": 5.959178924560547
+    },
+    {
+      "phase": "final_open_inject_dev_eval_replay-dev_replay-eval",
+      "pool": "cpu",
+      "state": "FAILED",
+      "seconds": 51,
+      "units": 24,
+      "charged": 0.001328125,
+      "raw": 0.014166666666666666,
+      "physical": 0.17,
+      "card": 0.0,
+      "peak_gib": 2.172454833984375
+    },
+    {
+      "phase": "pair_eval_dev_inside_outside_final-dev_final-eval_final-inside_final-outside",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 64,
+      "units": 20,
+      "charged": 0.001388888888888889,
+      "raw": 0.017777777777777778,
+      "physical": 0.17777777777777778,
+      "card": 0.0,
+      "peak_gib": 3.2793655395507812
+    },
+    {
+      "phase": "eval",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 44,
+      "units": 24,
+      "charged": 0.0011458333333333333,
+      "raw": 0.012222222222222223,
+      "physical": 0.14666666666666667,
+      "card": 0.0,
+      "peak_gib": 2.5073623657226562
+    },
+    {
+      "phase": "final_open_J-dev_J-eval_J-inside_J-outside",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 56,
+      "units": 32,
+      "charged": 0.0019444444444444444,
+      "raw": 0.015555555555555555,
+      "physical": 0.24888888888888888,
+      "card": 0.0,
+      "peak_gib": 3.69732666015625
+    }
+  ],
+  "cpu": {
+    "charged": 0.023828125000000002,
+    "raw": 0.18416666666666667,
+    "physical": 3.0500000000000003,
+    "card": 0.0
+  },
+  "gpu": {
+    "charged": 0,
+    "raw": 0,
+    "physical": 0,
+    "card": 0
+  },
+  "prior_cpu": 77.18166449652776,
+  "regular_remaining": 5.797248263888886,
+  "conditional_remaining": 10.300833333333333,
+  "open": 0
+}

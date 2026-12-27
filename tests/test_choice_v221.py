@@ -46,3 +46,36 @@ def test_switch_and_motion():
     assert not st.gate(dict(test={},QSO21={},QSO22={}))['start']
     assert data('lock')['a']==data('pilot')['lock']['source']
     assert sum(x['v'] for x in data('lock')['roles'].values())==512680
+
+def test_release_and_sign():
+    cfg=runpy.run_path(str(base/'scripts/v221-manifest.py'))['build']()
+    assert cfg==data('solution') and cfg['tracks']==34393 and cfg['visits']==986547
+    for name in ['dev','eval']:
+        q=data('proof_'+name)
+        for k in ['J','T','SN','joint','badmix','old','oldstar']:
+            assert max(q['prior'][k])<1.e-8
+        for row in data(name)['records']:
+            assert row['linear']<1e-6 and max(row['add'])<1.e-6
+            for k,a in row['verify'].items():assert max(a[-3:])<1e-5
+        for v in data('inject_'+name)['motion'].values():
+            assert .98<=v['ci'][0][0]<=v['ci'][1][0]<=1.02
+            assert v['static']<1e-7
+    d=data('stats_eval')
+    assert d['positions']['APO/r']['changed'][5:9]==[3290,3290,3290,0]
+    assert all(t['bad'][:2]==[0,0] for t in data('numerical')['tests'].values())
+    assert all(t['failed']==0 for t in data('inject_eval')['fd'].values())
+    assert not data('choice')['eligible'] and data('choice')['candidate']=='T'
+    assert data('lock')['aliases_dropped']==0
+    assert data('ledger')['cpu']['charged']<=.45 and data('ledger')['open']==0
+    assert sum(a['charged'] for a in data('ledger')['allocations'])==pytest.approx(data('ledger')['cpu']['charged'])
+
+def test_aperture_and_motion():
+    d=data('pair_eval')
+    assert d['fixed21']['check']['fields']==7 and d['fixed22']['check']['fields']==15
+    assert max(abs(np.array(d['fixed21']['check']['gap'])))<1e-9
+    a=data('stats_eval')['cluster']['matched1']['diff']['mean']
+    np.testing.assert_allclose([a[0][1],a[3][1]],[1.219,1.094],atol=.001)
+    assert data('pilot')['lock']['n']==50298
+    for k in ['inside','outside']:
+        t=data('stats_'+k)['pm']
+        assert data('J_'+k)['n']==sum(t[w]['n'] for w in ['held','QSO','GPS1+','HLC','ordinary'])

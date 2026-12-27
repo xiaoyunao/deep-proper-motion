@@ -1,3 +1,9 @@
+# 2026-12-27 · v2.21 复验与签名样本交付
+
+- 6b47059 冻结后执行 stats +eval +inside +outside、final、pair、eval、final open J-*、ledger。stellar_eval/final/pair/release_v221、v221-manifest/tables、四组诊断与中文报告。B 外最暗 QSO 改善区间 −3.28% 至 47.88%。保留签发 J + W，34,393 条轨迹已在私有区单独输出。主入口不变。
+- 配平分母按错索引，改沿行对齐。宽口径 8/18 场漏了旧网支持与时基约束，同批重读恢复原 7/15 场。实图差分一次略超阈值，先投影掉任意源位置再核对，保留两组数字。未因此调整选型。NGC 北差 J +1.219、T +1.094，不能认证绝对群体精度。
+- 10 次分配含 2 次失败，共 0.023828 CPU 节点小时，GPU 0。1,789 轨独立重放，四份结果按签名核平。py_compile、pytest tests/test_choice_v221.py tests/test_matched_v220.py 12 项通过。四组 PNG/PDF 目检。无历史删除，未动正文。后续需真正独立暗星外参，当前停在选型。
+
 # 2026-12-27 · v2.21 样本与选择冻结
 
 - 从 38686b07 接续。查 iris、sacct、squeue、showquota，v221-submit pilot、lock、stats +dev、checks dev。签发 J SHA 核平。A 原 50,298 身份，B 增补 17,294。形态字符串误取中位导致第一次开发作业失败，改为只保留原标签。

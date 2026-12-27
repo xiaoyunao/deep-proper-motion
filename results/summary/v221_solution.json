@@ -1,0 +1,198 @@
+{
+  "version": "2.21",
+  "selected": "J",
+  "weights": "W",
+  "frozen": "6b47059",
+  "baseline": "38686b07",
+  "query": "deep_pm.unified_release_v212.open_master",
+  "master": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "parameters": "2bd92533f55a85ee5be5836ece0f193464c479a3b4df8f7d33f40f69e990a6b8",
+  "coefficients": "v2.12 production/reference.json via stellar_work_v220.old.prod.CTX[2]",
+  "epoch": 2015.5,
+  "sky": "ICRS",
+  "units": [
+    "deg",
+    "mas/yr",
+    "mas and mas/yr for covariance"
+  ],
+  "spatial": {
+    "global": "joint galaxy groups",
+    "SDSS_local": false,
+    "NSC_local": false
+  },
+  "response": {
+    "bands": [
+      "DECam/g",
+      "DECam/r",
+      "DECam/z"
+    ],
+    "point": [
+      "DCR",
+      "east_color",
+      "east_magnitude",
+      "north_magnitude"
+    ],
+    "galaxy": [
+      "DCR"
+    ],
+    "additional_SDSS_DCR": 0,
+    "pivot_gi": 0.7,
+    "pivot_r": 21,
+    "sec_z": [
+      1,
+      5
+    ],
+    "gi": [
+      -1,
+      4
+    ],
+    "r": [
+      16,
+      23.5
+    ],
+    "fallback": "no direct shift for unsupported terms; retain global group offset"
+  },
+  "fit": {
+    "irls": 8,
+    "law": "min(1,6/(4+d2))",
+    "floor_mas": 50,
+    "draws": 48,
+    "full_covariance": true,
+    "gaia_target_prior": false
+  },
+  "tracks": 34393,
+  "visits": 986547,
+  "products": {
+    "dev": {
+      "source": "a5bd3e71d66f8f7d6a054d2d12ff6594bececf0a3dd6fe508bdc2022f16023e6",
+      "stamp": "f0739d75666003f749d0765a43d260ff45293f6127a7bb2d43000b043781e7bf",
+      "n": 5828,
+      "visits": 195850,
+      "actual_error": 3.552713678800501e-15,
+      "covariance_error": 6.938893903907228e-18,
+      "signed": "6149ac2b5c110987df4bb4873c22756e5c307cab6c46cb011e38a5ef874331a3",
+      "repeated": {
+        "21": {
+          "parent": 47,
+          "n": 47,
+          "blocks": 5,
+          "P68": 2.0819300592517416
+        },
+        "22": {
+          "parent": 3,
+          "n": 3,
+          "blocks": 2,
+          "P68": null
+        },
+        "23": {
+          "parent": 0,
+          "n": 0,
+          "blocks": 0,
+          "P68": null
+        }
+      },
+      "sha": "9e57def3351c29cd798b2fa1a788c335b33618d82ec2dd8b50412b755332a23d"
+    },
+    "eval": {
+      "source": "a5bd3e71d66f8f7d6a054d2d12ff6594bececf0a3dd6fe508bdc2022f16023e6",
+      "stamp": "af18cebf17a9f4158dc5f38736cb98fb67c100c911b6027f4be7e05b8aa45f18",
+      "n": 11271,
+      "visits": 278017,
+      "actual_error": 7.105427357601002e-15,
+      "covariance_error": 3.469446951953614e-18,
+      "signed": "9658cd3bb5178fe36fc61ed5c7fcfdb92397174c5ee1a58640fb9dd3e2ba3d06",
+      "repeated": {
+        "21": {
+          "parent": 139,
+          "n": 59,
+          "blocks": 10,
+          "P68": 3.1775108876443428
+        },
+        "22": {
+          "parent": 34,
+          "n": 20,
+          "blocks": 6,
+          "P68": 9.414931020317052
+        },
+        "23": {
+          "parent": 0,
+          "n": 0,
+          "blocks": 0,
+          "P68": null
+        }
+      },
+      "sha": "9c84331027d3a4b896a63c61926d45c6484755296862b6c88887d986b9065957"
+    },
+    "inside": {
+      "source": "d5f35d0604f27b32745632cdd30f68d356c2be7f756d6e7a5d50c491d36c79df",
+      "stamp": "0c596e51ee63efe4d3bff20e500190431a6c522e30441a0bcba553cf267afd73",
+      "n": 10516,
+      "visits": 324646,
+      "actual_error": 1.0658141036401503e-14,
+      "covariance_error": 1.3877787807814457e-17,
+      "signed": "670a0d68d48465a78f3fbf5fbea18b64a35abc6e64676b6f7263f19cef63c86b",
+      "repeated": {
+        "21": {
+          "parent": 1462,
+          "n": 903,
+          "blocks": 12,
+          "P68": 3.0862348197990404
+        },
+        "22": {
+          "parent": 312,
+          "n": 136,
+          "blocks": 11,
+          "P68": 5.4857065856215845
+        },
+        "23": {
+          "parent": 1,
+          "n": 1,
+          "blocks": 1,
+          "P68": null
+        }
+      },
+      "sha": "a0b8c2a147286f9bb2174e110357212caeac3a552c61211b29180cce24709158"
+    },
+    "outside": {
+      "source": "d5f35d0604f27b32745632cdd30f68d356c2be7f756d6e7a5d50c491d36c79df",
+      "stamp": "e7e888d2a88dea25b829dd2741e286281af1559c7dee67cea2bb69e50e50cf59",
+      "n": 6778,
+      "visits": 188034,
+      "actual_error": 7.105427357601002e-15,
+      "covariance_error": 6.938893903907228e-18,
+      "signed": "b1a551caa229ce4a104156f1aa702ca57678d72df79c17adab8cf67aa0f45310",
+      "repeated": {
+        "21": {
+          "parent": 1723,
+          "n": 1210,
+          "blocks": 11,
+          "P68": 3.736729040221521
+        },
+        "22": {
+          "parent": 329,
+          "n": 203,
+          "blocks": 11,
+          "P68": 6.737135430800527
+        },
+        "23": {
+          "parent": 3,
+          "n": 3,
+          "blocks": 3,
+          "P68": null
+        }
+      },
+      "sha": "3137c91146dc276161c1cdf45a0a3809986b047f7ca44db66f5f9c4b08cadeb4"
+    }
+  },
+  "code": {
+    "stellar_checks_v221.py": "bb681b4929296ad31fc0b1ca3cb6756b6804ed93535c988fdec2f38ad83280f8",
+    "stellar_eval_v221.py": "0f2be59aed87b5a4f02cf5c0a2ea742e86ffcee3e8aba963f67628590e573a82",
+    "stellar_final_v221.py": "f860aa2f1fa4c3a53e3259679b419568ae9a22614b1492a6b990bd4bd16fe1d1",
+    "stellar_lock_v221.py": "ec8f3407ccaba635bd74ee0b3f1537c0d60f1bbb1edc979dae9d9dd97e1fd087",
+    "stellar_pair_v221.py": "66d8612a09dad5194230c80618a201cdc8bc67c7e084dd77031c19ee6e64a30a",
+    "stellar_pilot_v221.py": "adf657396434c6c98117ae1989affe815f434be093b2f72c3960fcbba8913743",
+    "stellar_release_v221.py": "41faba9c281a75fdf968cc4a6d9f5d29d249636d1b298e47cbda0beb3d7cb87b",
+    "stellar_stats_v221.py": "75585eb3ff812d31b7afa7b2ae04bc12ee20d9c4f058b280a974fe4c6548467c",
+    "stellar_work_v221.py": "8d3535ad3c51c662b34e18947aca09250ab650e1f3d694097de974ec7f26fd33"
+  }
+}

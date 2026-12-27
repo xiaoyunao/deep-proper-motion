@@ -1,3 +1,7 @@
+# 2026-12-27 | v2.21 结束
+
+[结论](../reports/experiment_A_v2.21_main_solution.md) · [明细](../reports/v221_science_tables.md) · [复算](method_v221.md)。四格、真实星团、外测、运动注入和选定样本核验已完成。J + W 保持，T 未通过替换保护。无在途本轮作业，无待启动全域更新。后续须另定范围。
+
 ## 2026-12-27 · v2.20 同源校准核验已完成
 
 [中文报告与四组图](../reports/experiment_A_v2.20_matched_calibration.md) · [完整数表](../reports/v220_science_tables.md) · [可复算口径](../docs/method_v220.md) · [账本](../results/summary/v220_ledger.json)

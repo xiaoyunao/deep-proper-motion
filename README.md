@@ -2,7 +2,11 @@
 
 Galaxy-referenced multi-epoch proper motions from SDSS and NSC DR2.
 
-The current **v2.12** research catalogue adopts model J. The full reference and source update preserves 902,921,192 identities, including 518,647,598 finite proper motions and 258,785 motion revisions. The common SDSS scan footprint includes 262,680,024 joint multi-epoch solutions. This is experimental research software. Local absolute precision and very short arcs require separate assessment.
+**[v2.23 catalogue access](docs/catalogue_v223.md)** · [Scientific acceptance](reports/experiment_A_v2.23_catalogue_acceptance.md) · [Evidence and limits](reports/v223_results_discussion_index.md) · [History](reports/v223_experiment_history.md)
+
+The private entry point is `v2.23/release.json` under the project scratch root. It indexes the signed v2.12 solution with its v2.22 J/W/E0 decision. The 73,920,227 recommended stellar candidates are a selection from the same table. The selection has no universal stellar-purity guarantee. Read the field and magnitude restrictions before interpreting population means. Source data and individual measurements are not distributed here.
+
+The **v2.12** research catalogue adopts model J. The full reference and source update preserves 902,921,192 identities, including 518,647,598 finite proper motions and 258,785 motion revisions. The common SDSS scan footprint includes 262,680,024 joint multi-epoch solutions. This is experimental research software. Local absolute precision and very short arcs require separate assessment.
 
 The locked QSO control shows a systematic field amplitude of 1.329 → 1.018 mas/yr. For strictly paired joint multi-epoch QSOs, P68 improves by 10.09%, 14.78% and 10.26% over Xiao2025 in the three bins from r=21 to 23.5. Two-epoch solutions do worse in all three bins. NSC-only solutions have a separate comparison.
 

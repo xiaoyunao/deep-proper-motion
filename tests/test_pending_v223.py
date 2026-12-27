@@ -116,3 +116,68 @@ def test_only_identical_siblings_qualify(tmp_path):
     p.guard_aliases(b,ok,{live,old/p.TICKET})
     (live/'science.parquet').write_bytes(b'changed after signing')
     assert not p.qualify(b,run,anchors,records,group)[0]
+
+
+def fixture_alias(tmp_path,relative=False):
+    b=tmp_path.resolve()
+    f=b/p.WRAPPER
+    f.parent.mkdir(parents=True)
+    real=b/p.ATTEMPT/p.CORE/p.PART
+    real.parent.mkdir(parents=True)
+    real.write_bytes(b'failed write')
+    f.symlink_to(Path('..')/p.CAT if relative else b/p.CAT,target_is_directory=True)
+    (b/'v2.23').mkdir()
+    (b/'home').mkdir()
+    census=dict(scratch=dict(root=str(b),parts=[dict(aliases=[[p.WRAPPER,str(b/p.CAT)]])]),
+                home=dict(root=str(b/'home'),parts=[]))
+    item=dict(p.guard.identity(real.stat()),rel=real.relative_to(b).as_posix(),kind='file')
+    return b,census,dict(items=[item])
+
+
+def test_one_census_alias_inspected_but_never_used_as_target(tmp_path):
+    b,census,plan=fixture_alias(tmp_path)
+    link=b/p.WRAPPER
+    rel=plan['items'][0]['rel']
+    verified=p.prove_alias(b,plan)
+    s=link.lstat()
+    row=[s.st_mode,s.st_uid,s.st_dev,s.st_ino,1,s.st_size,s.st_blocks*512,s.st_mtime_ns,s.st_ctime_ns,
+         os.readlink(link),str(link.resolve())]
+    p.verify_link_row(verified['wrapper'],row)
+    with pytest.raises(p.guard.Refused):
+        p.verify_link_row(verified['wrapper'],row[:3]+[s.st_ino+1]+row[4:])
+    item=verified['items'][rel]
+    assert item['real']==str(b/rel) and item['alternate']!=item['real']
+    assert item['inode']==[(b/rel).stat().st_dev,(b/rel).stat().st_ino]
+    assert len(item['parents'])==2
+    with pytest.raises(p.guard.Refused):
+        p.target(Path(item['alternate']).relative_to(b).as_posix())
+    with pytest.raises(p.guard.Refused):
+        p.prove_alias(b,plan,absent=True)
+    p.guard_aliases(b,[rel],p.aliases(b,census))
+    (b/'v2.23'/'extra').symlink_to(link)
+    with pytest.raises(p.guard.Refused):
+        p.guard_aliases(b,[rel],p.aliases(b,census))
+    census['scratch']['parts'][0]['aliases']=[]
+    with pytest.raises(p.guard.Refused):
+        p.aliases(b,census)
+    plan['items'][0]['ino']+=1
+    with pytest.raises(p.guard.Refused):
+        p.prove_alias(b,plan)
+
+
+def test_relative_link_rejected_even_if_target_matches(tmp_path):
+    b,census,plan=fixture_alias(tmp_path,True)
+    assert (b/p.WRAPPER).resolve()==b/p.CAT
+    with pytest.raises(p.guard.Refused):
+        p.prove_alias(b,plan)
+
+
+def test_reference_scan(tmp_path):
+    f=tmp_path/'query.sql'
+    f.write_text('select * from final_table')
+    p.exclude_references(f)
+    for target in (p.ATTEMPT,p.WRAPPER,p.CAT,'catalogue/index*',Path(p.ATTEMPT).name,
+                   p.WRAPPER.replace('/',r'\/')):
+        f.write_text(' '*(2**20-4)+target)
+        with pytest.raises(p.guard.Refused):
+            p.exclude_references(f)

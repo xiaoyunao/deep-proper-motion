@@ -1,3 +1,7 @@
+# v2.23 | 2026-12-27
+
+[目录](docs/catalogue_v223.md) · [科学验收](reports/experiment_A_v2.23_catalogue_acceptance.md) · [分母](reports/v223_science_tables.md) · [沿革](reports/v223_experiment_history.md)。方法为 v2.22 决定的 J/W/E0，原签发运动取 v2.12。统一从 v2.23/release.json 查母表和质量层。判据、两轴误差和同场公共项共同决定适用范围。多历元的总体精度优势不能外推到双历元、相同采样条件或最暗端群体。以下为历史上下文。
+
 # v2.22 | 2026-12-27
 
 [最终判断](reports/experiment_A_v2.22_final_choice.md) · [明细](reports/v222_science_tables.md) · [方法](docs/method_v222.md) · [签出](results/summary/v222_solution.json)。唯一主入口保持 v2.12 J，原 W，E0。局部收益主要来自早端。T10 未证明可以省掉晚端，H 与 E1 均不采用。独立 C 缺证据，冻结样本未计入生产增量。不要把单源散布改善解释为精密暗星群体零点。

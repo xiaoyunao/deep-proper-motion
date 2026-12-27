@@ -5,6 +5,43 @@ from . import accept_storage_v223 as g, accept_replay_v223 as r
 from . import auxsafe_v223 as aux, spillsafe_v223 as sp, pending_v223 as early
 from .accept_guard_v223 import require, receipt, seal
 
+def aux_graph(b,census):
+    # All leaf paths and parents are fixed within a scan. Membership in
+    # their union is equivalent to checking every parent chain for each alias.
+    blocked={x for n in aux.NAMES for x in [b/n,*(b/n).parents]}
+    def clear_alias(root,path):
+        require(root==b and Path(path) not in blocked,'wrapper covers projections')
+    graph=g.dependencies(b,census)
+    for k,val in aux.bindings(b).items():
+        if k in graph:
+            require(graph[k]==val,'signed output mismatch')
+        graph[k]=val
+    for scope in ('scratch','home'):
+        origin=census[scope]
+        for part in origin['parts']:
+            for rel,old in part['aliases']:
+                clear_alias(b,old)
+                f=Path(origin['root'])/rel
+                if f.is_symlink():
+                    clear_alias(b,f.resolve())
+    for root,dirs,files in os.walk(b/'v2.23',followlinks=False):
+        for name in dirs+files:
+            f=Path(root)/name
+            if f.is_symlink():
+                clear_alias(b,f.resolve())
+    token=Path(aux.DIR).name
+    for key,(actual,_,stat) in graph.items():
+        clear_alias(b,key)
+        clear_alias(b,actual)
+        path=Path(key)
+        if path.suffix=='.json':
+            if stat[3]<100*2**20 or path.name in ('private_dependencies.json','private_sql.json','release.json'):
+                require(token not in path.read_text(),'upstream projection dependency')
+        elif path.suffix=='.py' and path!=aux.SELF and path.name!='accept_qsafe_v223.py':
+            require(token not in path.read_text(),'active code refers to projections')
+    return graph
+
+
 def scan(b,d,j,kinds):
     out={}
     for kind in kinds:
@@ -21,7 +58,7 @@ def scan(b,d,j,kinds):
         elif kind=='aux':
             a,c=aux.load_a(b,d,j)
             aux.exact(b,aux.NAMES)
-            graph=aux.dependencies(b,c)
+            graph=aux_graph(b,c)
             plans=a['plans']
             for p in plans.values():aux.current(b,p,graph)
             require(sorted(q['rel'] for p in plans.values() for q in p['items'])==list(aux.NAMES),'incomplete union')

@@ -10,7 +10,9 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import sys
+import time
 import zlib
 
 from . import accept_guard_v223 as guard
@@ -21,6 +23,8 @@ from .accept_guard_v223 import require,seal
 SELF=Path(__file__)
 STAMP=gate.sha(SELF)
 ATTEMPT='v2.2/catalogue/index-materialized-attempt-98e6439'
+CAT='v2.2/catalogue'
+WRAPPER='v2.2-ngc-admission/catalogue'
 INDEX='v2.2/catalogue/index'
 CORE='w130_090_00_00'
 PARQUET=('science.parquet','claims.parquet','old.parquet')
@@ -186,13 +190,14 @@ def census_items(b,survey):
     from concurrent.futures import ThreadPoolExecutor
     root=b/'v2.23/private_inventory_scratch'
     require(survey['root']==str(b) and gate.sha(root/'inventory.json')==survey['stamp'] and
-            not any(ATTEMPT in str(x) for x in survey['retained_errors']),'missing census')
+            not any(CAT in str(x) or WRAPPER in str(x) for x in survey['retained_errors']),'missing census')
     def collect(section):
         token=(ATTEMPT+'/').encode()
         p=root/section['path']
         require(p.resolve()==p and gate.sha(p)==section['sha'],'changed inventory')
         with gzip.open(p,'rb') as fp:
-            return [json.loads(z) for z in fp if token in z]
+            link=('["'+WRAPPER+'",').encode()
+            return [json.loads(z) for z in fp if token in z or z.startswith(link)]
     with ThreadPoolExecutor(max_workers=min(8,int(os.environ['NCPU']))) as pool:
         rows=[r for group in pool.map(collect,survey['parts']) for r in group]
     found={r[0]:r[1:] for r in rows}
@@ -282,29 +287,105 @@ def qualify(b,proof,anchors,found,group):
     return passed,rejected,keep if passed else {}
 
 
+def directory_id(d,dev):
+    s=d.lstat()
+    require(stat.S_ISDIR(s.st_mode) and s.st_uid==os.getuid() and s.st_dev==dev
+            and not s.st_mode&0o002,'unverified directory')
+    return [s.st_dev,s.st_ino,s.st_uid,s.st_mode]
+
+
+def wrapper(b):
+    """The only admissible link is the original absolute directory alias."""
+    f=b/WRAPPER
+    dest=b/CAT
+    ident=guard.identity(f.lstat())
+    require(stat.S_ISLNK(ident['mode']) and ident['links']==1 and
+            ident['uid']==os.getuid() and ident['dev']==b.stat().st_dev and
+            f.parent.resolve(strict=True)==f.parent and dest.resolve(strict=True)==dest and
+            os.readlink(f)==str(dest) and f.resolve(strict=True)==dest,
+            'not the historical absolute directory alias')
+    roots={str(d):directory_id(d,ident['dev']) for d in (b,f.parent,dest.parent,dest,b/ATTEMPT)}
+    require(os.path.samestat(f.stat(),dest.lstat()),'alias points outside the catalogue')
+    return dict(link=str(f),target=str(dest),identity=ident,roots=roots)
+
+
+def verify_link_row(link,row):
+    s=link['identity']
+    require(row[:11]==[s['mode'],s['uid'],s['dev'],s['ino'],1,s['size'],512*s['blocks'],
+                        s['mtime'],s['ctime'],link['target'],link['target']],
+            'alias changed since census')
+
+
+def prove_alias(b,plan,absent=False):
+    """Read-only checks through a second spelling. Never pass it to the guard."""
+    link=wrapper(b)
+    items={}
+    for q in plan['items']:
+        rel=q['rel']
+        key,leaf=target(rel)
+        real=b/rel
+        alias=b/WRAPPER/Path(ATTEMPT).name/key/leaf
+        chain=[]
+        for d,e in [(real.parent,alias.parent),(real.parent.parent,alias.parent.parent)]:
+            identity=directory_id(d,q['dev'])
+            require(identity==directory_id(e,q['dev']) and e.resolve(strict=True)==d,
+                    'aliased parent changed')
+            chain.append([str(e),str(d),identity])
+        require(rel not in items and alias.resolve()==real and q['kind']=='file' and q['links']==1,
+                'bad candidate alias')
+        if absent:
+            for f in (alias,real):
+                try:f.lstat()
+                except FileNotFoundError:continue
+                raise guard.Refused('removed object still visible')
+        else:
+            s=real.lstat()
+            require(stat.S_ISREG(s.st_mode) and s.st_uid==os.getuid() and
+                    all(q[k]==v for k,v in guard.identity(s).items()) and
+                    guard.identity(alias.lstat())==guard.identity(s),'alias object identity')
+        items[rel]=dict(alternate=str(alias),real=str(real),inode=[q['dev'],q['ino']],parents=chain)
+    require(items and wrapper(b)==link,'wrapper changed during inspection')
+    return dict(wrapper=link,items=items)
+
+
 def aliases(b,census):
     known=set()
+    expected=wrapper(b)
+    hits=0
+    def inspect(f):
+        if f!=b/WRAPPER and f.is_symlink():
+            known.add(f.resolve())
     for loc in ('scratch','home'):
         sr=census[loc]
         for part in sr['parts']:
             for name,dest in part['aliases']:
-                known.add(Path(dest))
                 f=Path(sr['root'])/name
-                if f.is_symlink():known.add(f.resolve())
-    for p in (b,b/'v2.2',b/'v2.2/catalogue',Path.home()/'projects/deep-proper-motion'):
+                if f==b/WRAPPER:
+                    require(loc=='scratch' and name==WRAPPER and sr['root']==str(b) and
+                            dest==expected['target'],'different original wrapper')
+                    hits+=1
+                    continue
+                known.add(Path(dest))
+                inspect(f)
+    require(hits==1,'missing or repeated wrapper in inventory')
+    for p in (b,b/'v2.2',b/CAT,Path(census['home']['root'])):
         for f in p.iterdir():
-            if f.is_symlink():known.add(f.resolve())
-    for r,dirs,files in os.walk(b/'v2.23',followlinks=False):
-        for n in dirs+files:
-            f=Path(r)/n
-            if f.is_symlink():known.add(f.resolve())
+            inspect(f)
+    def fail(exc):
+        raise exc
+    for top in (b/'v2.23',(b/WRAPPER).parent,b/ATTEMPT):
+        for r,dirs,files in os.walk(top,followlinks=False,onerror=fail):
+            for n in dirs+files:
+                inspect(Path(r)/n)
+    require(wrapper(b)==expected,'alias changed during scan')
     return known
 
 
 def guard_aliases(b,rels,links):
     for rel in rels:
         p=b/rel
-        require(p not in links and links.isdisjoint(p.parents),'visible alias of attempt')
+        require(p not in links and links.isdisjoint(p.parents) and
+                (b/WRAPPER).parent not in links,'unrecognized alias of attempt or wrapper')
 
 
 def phase_a(b,d,job,survey_id):
@@ -314,6 +395,7 @@ def phase_a(b,d,job,survey_id):
     proof=terminal(b,job)
     all_items=paths(b)
     found=census_items(b,census['scratch'])
+    verify_link_row(wrapper(b),found[WRAPPER])
     kept={}
     anchors=binding(b,kept)
     verify_code(b,kept)
@@ -341,7 +423,10 @@ def phase_a(b,d,job,survey_id):
     elements=gate.assemble(b,sorted(passed))
     require(all(p['sha']==passed[p['rel']]['sha'] for p in elements),'changed during verification')
     plan=dict(root=str(b),guard=guard.GUARD,items=elements)
+    link=prove_alias(b,plan)
+    verify_link_row(link['wrapper'],found[WRAPPER])
     record=dict(survey=survey_id,census=seal(census),terminal=proof,verified=passed,retained=kept,
+                verified_alias=link,
                 unproven=refused,inventory=all_items,generator='98e6439',recovery='ba0838a',
                 historical_effect='Original index was interrupted during serialization. The successful '
                     'streamed replacement closed 2875 signed core receipts with unchanged source fits.')
@@ -356,6 +441,21 @@ def verify_code(b,kept):
     root=b/'v2.2/code-98e6439/src/deep_pm'
     retain(kept,root/'full_coordinate_catalogue.py',OLD_CODE)
     retain(kept,root/'full_coordinate_sources.py',WRITER)
+
+
+def exclude_references(p):
+    """Bounded memory scan of active text records including SQL and wildcard roots."""
+    tokens=[Path(ATTEMPT).name.encode(),Path(WRAPPER).parent.name.encode(),CAT.encode(),
+            b'catalogue/index*',b'catalogue/*']
+    prior=b''
+    with p.open('rb') as stream:
+        while True:
+            raw=stream.read(2**20)
+            if not raw:break
+            text=prior+raw
+            require(not any(t in text.replace(b'\\/',b'/') for t in tokens),
+                    'active reference to old tree '+p.name)
+            prior=text[-256:]
 
 
 def keep_graph(b,census,rels):
@@ -376,14 +476,18 @@ def keep_graph(b,census,rels):
             require(p==row[0] and sha in (None,row[1]) and stat==row[2],'retained graph conflict')
         graph[name]=row
     deny={str(b/t) for t in rels}
-    require(len(deny)==len(rels),'duplicate candidate')
+    deny.update(str(b/WRAPPER/Path(ATTEMPT).name/key/leaf) for key,leaf in map(target,rels))
+    require(len(deny)==2*len(rels),'duplicate candidate')
     guard_aliases(b,rels,aliases(b,census))
     for name,(resolved,_,stamp) in graph.items():
-        require(name not in deny and resolved not in deny,'retained object in cleanup path')
+        require(name not in deny and resolved not in deny and
+                WRAPPER not in name and WRAPPER not in resolved,'retained object in cleanup path')
         p=Path(name)
-        if p.suffix in ('.py','.json') and (stamp[3]<100*2**20 or p.name in
-                ('release.json','private_dependencies.json','private_sql.json')):
-            require(Path(ATTEMPT).name not in p.read_text(),'old attempt still referenced')
+        if p.suffix in ('.py','.json','.sql','.jsonl','.toml','.yaml','.txt','.sh'):
+            exclude_references(p)
+    for f in replay.EXTRA:
+        if f.endswith('.json'):
+            exclude_references(b/f)
     return graph,keep
 
 
@@ -398,6 +502,7 @@ def load_state(b,d,job):
     rels=[q['rel'] for q in p['items']]
     require(set(rels)==proof['verified'].keys() and p['root']==str(b) and
             p['guard']==guard.GUARD and rels,'scope mismatch')
+    require(prove_alias(b,p)==proof['verified_alias'],'alias binding changed before validation')
     graph,keep=keep_graph(b,census,rels)
     require(all(proof['retained'][name]==row for name,row in keep.items()),'different historical signature')
     protected={tuple(r[2][:2]) for r in graph.values()}
@@ -410,6 +515,17 @@ def load_state(b,d,job):
         replacement=b/INDEX/key/(MEMBERS if leaf==PART else leaf)
         require(str(replacement) in graph and graph[str(replacement)][1]==
                 proof['verified'][q['rel']]['replacement'],'missing independent replacement')
+        require(origin(proof['terminal'],q['mtime'])==proof['verified'][q['rel']]['step']
+                and q['sha']==proof['verified'][q['rel']]['sha'],'different history')
+    link=prove_alias(b,p)
+    require(link==proof['verified_alias'],'changed alias during validation')
+    doc=replay.mapping(b,graph,[b/r for r in rels])
+    masked=replay.ReadMap(doc,False)
+    for entry in link['items'].values():
+        require(masked.classify(os.path.realpath(entry['alternate']))=='excluded',
+                'alternate path would bypass absence replay')
+    save(d,'alias-'+job+'-'+str(time.time_ns()),dict(alias=seal(link),graph=seal(graph),
+         denied=seal(doc['denied']),active=activity(b,p,job)))
     return a,census,graph,protected
 
 
@@ -432,7 +548,11 @@ def phase_b(b,d,job):
 
 
 def activity(b,p,job):
-    active=gate.usage(b,p)
+    # Check handles and locks on the parent directories and the link too.
+    dirs={b/CAT,(b/WRAPPER).parent,b/WRAPPER,b/ATTEMPT}
+    dirs.update((b/q['rel']).parent for q in p['items'])
+    handles=[guard.identity(d.lstat()) for d in dirs]
+    active=gate.usage(b,dict(items=p['items']+handles))
     wanted={(q['dev'],q['ino']) for q in p['items']}
     for proc in Path('/proc').iterdir():
         if not proc.name.isdigit():
@@ -440,8 +560,9 @@ def activity(b,p,job):
         try:
             if proc.stat().st_uid!=os.getuid():continue
             cwd=(proc/'cwd').resolve()
-            require(cwd!=b/ATTEMPT and b/ATTEMPT not in cwd.parents and
-                    Path(ATTEMPT).name not in (proc/'cmdline').read_text(errors='replace'),
+            cmd=(proc/'cmdline').read_text(errors='replace')
+            require(cwd not in dirs and not dirs.intersection(cwd.parents) and
+                    not any(x in cmd for x in (Path(ATTEMPT).name,Path(WRAPPER).parent.name,CAT)),
                     'history consumer in use')
             for row in (proc/'maps').read_text(errors='replace').splitlines():
                 parts=row.split(maxsplit=5)
@@ -450,7 +571,8 @@ def activity(b,p,job):
                 require((os.makedev(x,y),int(ino)) not in wanted,'mapped candidate')
         except (FileNotFoundError,ProcessLookupError):
             continue
-    require(ATTEMPT not in Path('/proc/self/mountinfo').read_text(),'historical mount present')
+    mounts=Path('/proc/self/mountinfo').read_text()
+    require(CAT not in mounts and Path(WRAPPER).parent.name not in mounts,'historical mount present')
     return dict(scheduler=gate.scheduler(b/'v2.23',job),usage=active,filesystem=gate.snapshots(b))
 
 
@@ -475,6 +597,9 @@ def rehearse(b,d,job,token=None):
     require(old['job']!=job and token==seal(p)==old['dry']['batch'] and
             old['checks'][:2]==checks[:2] and gate.counts(dry)==gate.counts(old['dry']),
             'rehearsal changed')
+    require(prove_alias(b,p)==a['registration']['verified_alias'] and
+            paths(b)==a['registration']['inventory'],'historical paths changed before action')
+    guard_aliases(b,rels,aliases(b,census))
     now=activity(b,p,job)
     save(d,'C-'+job,dict(job=job,checks=checks,dry=dry,active=now))
     action=guard.run(b,p,checks,execute=True,dry=dry,**opts)
@@ -490,7 +615,8 @@ def rehearse(b,d,job,token=None):
     for r in rels:
         key,leaf=target(r)
         del expected[key][leaf]
-    require(expected==paths(b),'other objects changed')
+    require(expected==paths(b) and prove_alias(b,p,absent=True)==a['registration']['verified_alias'],
+            'other objects or alias changed after action')
     save(d,'post',dict(batch=token,journal=gate.sha(path),actual=action,before=now,after=after,
                        fs=gate.snapshots(b)))
     print('PENDING_POST_OK',after['result'],flush=True)

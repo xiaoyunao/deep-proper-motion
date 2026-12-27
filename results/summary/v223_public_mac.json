@@ -1,0 +1,70 @@
+{
+  "batches": [
+    {
+      "role": "pilot",
+      "allocated": 4096,
+      "files": 1,
+      "logical": 113,
+      "private_before": 4096,
+      "journals": [
+        {
+          "files": 1,
+          "logical": 113,
+          "allocated": 4096,
+          "stages": [
+            "f1daf46b22b69768cfb399d56d080dcea48a0fd04079bb213968586bd9cc2791",
+            "666f9f234ce8335ca74e2425c773e6b0830b82c9e0e70fb55fa4d81f917a3175",
+            "ef6f33f84c2953772e6d2917f6aa42b1f5d563be8b71187458c40ce32de3c1dc"
+          ],
+          "batch": "eab3cf458f0b16720b64885e8f7f03f1f604ec5e66b2ac22c88fc5961e5592e8",
+          "journal": "7bf910a6425627378b25d66299e74a291bab115e742b863c4bacbf1ab6da9e0c"
+        }
+      ]
+    },
+    {
+      "role": "remaining",
+      "allocated": 65863680,
+      "files": 132,
+      "logical": 56232059,
+      "private_before": 62533632,
+      "journals": [
+        {
+          "files": 18,
+          "logical": 10711141,
+          "allocated": 10756096,
+          "stages": [
+            "67512b04d7f104225e5e79931ca80f02c4d5aa5104c060e179d797cb569c6820",
+            "80472723c1540b11a575aaead5a5920d17196e129fb2e27310465d76a8f89db3",
+            "edaf2ef3f86a4610ce59f7db10a97de48db8d5b06dc831cbf4c84d0a0386e232"
+          ],
+          "batch": "a4fbf568481f7e9f53c687e6590476cf1bcca0f9e3798886f6781b1ccc972730",
+          "journal": "0c919d66b226f5e45cdb7c2c4815619f64e203196d87aafc28b89b44ff76761d"
+        },
+        {
+          "files": 86,
+          "logical": 37026327,
+          "allocated": 45510656,
+          "stages": [
+            "bcb214e2d755d80ee9a3a4ad62d9642ed415fc5b1ce6a7f30ae6aa66a0144910",
+            "10b5947136ec15c94663befc3360e9a8e7bca50d1d065199f1eaf40eb033e56c",
+            "94588ef0d7a83cd3e10fea6d80cee89ff546648ca7a2cf12c4692a717f1e9b27"
+          ],
+          "batch": "642d37163ce5eee15b666d2ad3a3367cd08aecdf5f39e98703685eeda6f8ec8c",
+          "journal": "30d340439dc2f0fb187753960d580f5f2b475e98cadd389b28d5dfdb328af1b3"
+        },
+        {
+          "files": 28,
+          "logical": 8494591,
+          "allocated": 9596928,
+          "stages": [
+            "4b6927ccfa8c29db9e6d2835046221480cd7cefa4928d6fa5e598ab8971db5e3",
+            "786dc54903565fc88172d63c2d01352ade3b6817927f999c9927eb43e53cbd11",
+            "d26d5fbbeed7fb0f0582c548d550a5c92616d3116236abcbc499d46dc5ec17f9"
+          ],
+          "batch": "2f6b6cdcd528a9ccfd0c96dda5c0b32601d0da4f55e56c072fead09398d8d163",
+          "journal": "fdcdca4f2c16c68d3ecbdba8d4acc9a1bc88f117a88bcb71d75137c621592f18"
+        }
+      ]
+    }
+  ]
+}

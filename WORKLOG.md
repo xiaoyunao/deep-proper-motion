@@ -1,3 +1,8 @@
+# 2026-12-27 · 隔离与首批清理
+
+- storage cohort 同时隔离 65 个目标，必需 v2.12 签发被隐藏时明确失败，108 个保留路径读取与基线相同。history A、Mac B、分批 C 及两地 post 复读。Mac 133 项和远端 32 项已核账。见 v223_audit。首次反查发现两类旧目录父链接，继续保留链接，逐个核对替代身份。
+- 更新 cohort、auxclose、facade、legacycheck、pending、worker 及测试。59 项通过。独立证据未通过的对象不能执行清理，恢复时先核 jsonl 和 verified/post 再查新批，不重放历史删除。
+
 # 2026-12-27 · 正式入口与八组科学图
 
 - Slurm final seal、members、inventory、storage。四分量、19 个样例、跨零度 7,697 条记录和 82 个推荐样例通过，128 个冲突桶及修订 5,729,597 次检测未见共享。旧标志跨表类型不同，按原值与类型同时存档，17 行实测回接通过。DECam 原生名回读成功。

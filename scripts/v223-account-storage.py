@@ -79,7 +79,12 @@ def mac(root):
 if __name__=='__main__':
     assert __debug__
     if sys.argv[1:]==['mac']:
-        result=mac(Path.home()/'.local/share/deep-proper-motion/v223')
+        d=Path.home()/'.local/share/deep-proper-motion/v223'
+        result=mac(d)
+        f=d/'public_mac.json'
+        if not f.exists():
+            with f.open('x') as o:json.dump(result,o,indent=2)
+        assert result==json.loads(f.read_text())
     elif sys.argv[1:]==['remote']:
         d=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.23'
         result=remote(d)

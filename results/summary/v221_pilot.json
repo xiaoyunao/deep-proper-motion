@@ -1,0 +1,267 @@
+{
+  "lock": {
+    "roles": {
+      "dev/HLC": {
+        "n": 325,
+        "v": 22058,
+        "blocks": 5,
+        "groups": 1131,
+        "nights": 189,
+        "runs": 79,
+        "hash": [
+          "5b8bfc871ac753493b328d3fbb518e228d93c17e40dc9278c54d357d1c0d9888",
+          "9d74e7d4ac1a9337642a3bdcf0ee885161677a3a94be70a1f059b30073cf0ad5",
+          "b3fd0474ef669d31099de891fccf884161a8179bd183bfc5a5bdfa63927516b8",
+          "7f83fc0f81dd75c9863b63b9b8dc5d72460eb4027827f85cc11a6ab6659c3214"
+        ]
+      },
+      "dev/QSO": {
+        "n": 2545,
+        "v": 75215,
+        "blocks": 17,
+        "groups": 1941,
+        "nights": 396,
+        "runs": 123,
+        "hash": [
+          "986757397fc78f0ce98e6111201e111badbb127dc8c99b766f836b3552551721",
+          "8498ae6effa8a77c949ea7713a316cec121d984c546317636e3932c3d6a6850a",
+          "6c1fcffcefc63eb66916005fa8512e612d380556881e01f1032b7e5a00c7abd6",
+          "eab55f39ba88ce72165c3df846b6af298d12487f522243cc98f646cfa13cbcf7"
+        ]
+      },
+      "dev/anchor": {
+        "n": 3699,
+        "v": 112773,
+        "blocks": 19,
+        "groups": 2039,
+        "nights": 416,
+        "runs": 126,
+        "hash": [
+          "fef67790fa3b336ecc6619f19e0a23c1fc6ddccabc49c5c192d1e55185150dc9",
+          "f21a7944b44d018598bb3b054afd91ceb06231aecd09874e192542696a63b541",
+          "1a6f9108d5cdd0e118ddef623afff762e3d5f02db7ed8c4911b5d7319c0a4022",
+          "6d96b0903e02cf252e0896825ee2eff50c5b3ac269b7dd910b2e9841d6c5cf03"
+        ]
+      },
+      "dev/held": {
+        "n": 1900,
+        "v": 60328,
+        "blocks": 19,
+        "groups": 2435,
+        "nights": 418,
+        "runs": 125,
+        "hash": [
+          "c8fe801b19202541eb84efde877d16a85e5b5f923a7b8325753aafdf6ff02d9b",
+          "17170681892709057beeba9d3344224d6155b9577c34e3419ad1df153f5d404a",
+          "a5c9423894d0e6cee0b325ab0650d3742b224a2cb13ed6f293aaa479116ca335",
+          "926a32fdd80684e23fc4c96469ce1be2b7514310be75a3df0ff35a75f4141795"
+        ]
+      },
+      "dev/ordinary": {
+        "n": 175,
+        "v": 11716,
+        "blocks": 5,
+        "groups": 959,
+        "nights": 185,
+        "runs": 79,
+        "hash": [
+          "dc96b1f7db71e9f9af6f25f2e372e3201e3710267118744a0c495675535d04a8",
+          "1c23f2b7893ad880a07eca21a2cd995974b825cceb7c9888d90b570498d0c947",
+          "72d1e488b5a41e85fe9778f8dcc374899ebff477ec8234b19708387196048494",
+          "28053faf8dfcc0c247ac8d9abf60d9de6781c7d9fa863208fc2c74e2e75235d1"
+        ]
+      },
+      "dev/ref": {
+        "n": 6650,
+        "v": 215486,
+        "blocks": 19,
+        "groups": 2676,
+        "nights": 428,
+        "runs": 125,
+        "hash": [
+          "c02308e720898b03d544380551b0ef7517e749966a38e7facc652303e3105904",
+          "dab9136374fe665ab9efa56bf5dc1d58012b899d1aeaa001d44f6c02ced7d285",
+          "f275d48e4a5f359d20a29aaeac364fda05f47881b3f50508cca4c0eb457ccd67",
+          "806d0fae0a91ecbc6b96f95eb4ec3c15832336ddc77caac8fdcd766f57d27960"
+        ]
+      },
+      "dev/repeat": {
+        "n": 500,
+        "v": 33264,
+        "blocks": 5,
+        "groups": 987,
+        "nights": 187,
+        "runs": 79,
+        "hash": [
+          "bfbe7ce79c7e4d906f724429a0049f82f0e1576852810dfb8abe183eae7fbc67",
+          "61d0e214e848e3118a5df712b689c5c74ff2f2e5279b61d37ea1fcbbc68078d9",
+          "194413cc9749b7e7b0b28e18096d3b7e5eca7a43d971a89d3bc1147f906270f6",
+          "b6287faa5de06f461bfd7147bfa25393a4b56f6e00a51c3ae6678e8c87a4b664"
+        ]
+      },
+      "dev/test": {
+        "n": 883,
+        "v": 26533,
+        "blocks": 18,
+        "groups": 1572,
+        "nights": 380,
+        "runs": 93,
+        "hash": [
+          "e537121dcb52d5d0ddf43b7b533b2a7a4c5d4ab1ef1738db6105cf20148cc7b2",
+          "79645a52de27fd70269beee71d04aec55040edb1027b00aa5009e37697e8e7b9",
+          "689645d9b34723413d8c75c1a4aced471967527a60259af0ac4431123f4e9414",
+          "cdac6e5176678736d964471b079dbb1832cc926ec2e06fe08865a9e3ef049f8a"
+        ]
+      },
+      "dev/train": {
+        "n": 2565,
+        "v": 79970,
+        "blocks": 19,
+        "groups": 1965,
+        "nights": 412,
+        "runs": 119,
+        "hash": [
+          "6e38cd775a8d6e304cebcb153821c9eb22060d0474d7d2b0febdb9661555d31c",
+          "6cd69636904fb685b319308f1154fd277772ebdc800a7c20217f8b0e11d21336",
+          "4266e05c38139a3c6a559196c02a010ad728a5c248e6b6ec244693f832b662a0",
+          "5ed05c1c18036c7a67fb035a90d6798175685ac6ef8050adcfc9c1568f11cba8"
+        ]
+      },
+      "eval/GPS1+": {
+        "n": 390,
+        "v": 10566,
+        "blocks": 6,
+        "groups": 421,
+        "nights": 179,
+        "runs": 16,
+        "hash": [
+          "eaa3b7ed98916abca838de1e20978df7093e1391d5988bd7052d0bb51f01cd88",
+          "9cca59db5b1de7111440c6a8608f4c52bb99bfe18dd6ac12fd160c9618f83f3b",
+          "d4fe6f762c2eacf5cc615fae5dc4d28e242dd19871161d1cdcc303fc7f16f89c",
+          "501e22bbbe3f061b8acc89a76a9edd8bf475752a02c5a0db062eb2a3de5bb160"
+        ]
+      },
+      "eval/HLC": {
+        "n": 390,
+        "v": 21694,
+        "blocks": 6,
+        "groups": 1059,
+        "nights": 196,
+        "runs": 109,
+        "hash": [
+          "37bb0ec96fa01da2f1b3c372d4ab2a14cef458dd8db4057a9703b3b62abe3569",
+          "ac5547286914d1cbde1cba7c3501ce2b428ed35b818b21c78a67edc4e9f81b40",
+          "c718f34a885ec93d179f4fc729c2387ab67ca720e1f21f200a753c0a54c7254d",
+          "188f02056ee7f4cbbc8e969125b1f880003af9f185cad78ef5c1c7e7513d087d"
+        ]
+      },
+      "eval/QSO": {
+        "n": 3450,
+        "v": 83885,
+        "blocks": 23,
+        "groups": 1800,
+        "nights": 342,
+        "runs": 116,
+        "hash": [
+          "da3b251464c455bac7ccca688e70530e2a28d73eae61ecc5863b9bd4c183918d",
+          "3d5a641b800946e7f5face1b3b84c409b0603dd3aaec6f596419a388ee4bf6ca",
+          "246733d69bcaa3aa49bf55a12574a5de6656e81b72a739486a044b0930bbf511",
+          "d0d15a119662423427d46a3add97bdbdf440f8e7dc865129e7697d0259b252e4"
+        ]
+      },
+      "eval/anchor": {
+        "n": 7185,
+        "v": 187509,
+        "blocks": 36,
+        "groups": 2917,
+        "nights": 502,
+        "runs": 175,
+        "hash": [
+          "d10b743e3745c5b669dc8dc31f132fefcc510d405bf2eca13a2816224adb561e",
+          "368c54962d5a7d81c34e52ea485bc0698727a731b37e711f3981c5dd720a0a9d",
+          "051b3a8bd61e93292fb4d93e86de1d277ff62278426c62cb330b2dc0bb01de19",
+          "65c4e4e2c9b813f8b3272a387494de378ce2ae1e0d3c1b534ff1621b925a5d79"
+        ]
+      },
+      "eval/cluster": {
+        "n": 1609,
+        "v": 14467,
+        "blocks": 2,
+        "groups": 25,
+        "nights": 13,
+        "runs": 4,
+        "hash": [
+          "f590970036de1aaf59e475ac093feb52a5fd30d6f1cb7e2ad3e72577ef56849e",
+          "117d2701bbca4f8b25ca3ee2c004c0377417d42c994aeaa43759739d3315bf0d",
+          "b9fadf3706e732882ac6b9426e80fc389f64c17ebefc4be1794bb8e1f7ddec65",
+          "a907bf5e4c00636bc740628a6daae887384e6053e6971d101a3b191293836415"
+        ]
+      },
+      "eval/held": {
+        "n": 3400,
+        "v": 86933,
+        "blocks": 34,
+        "groups": 3298,
+        "nights": 526,
+        "runs": 202,
+        "hash": [
+          "a31eff7e9b2946424902a255e640a3cd672c672097b8a3c1367732e1d0b1e38c",
+          "0f91e46654a1c9e58737d9eaaf6a729afd4755a0694d8ea0696687fdde6048dd",
+          "c93c58619e05ce45caf2f857c6e6ae9c953ebd3910c542016363fd5ae7107e49",
+          "46a77ed3e3b1843669d04ebe4241200f6063aee4136adb4a89527b87a98b13c6"
+        ]
+      },
+      "eval/ordinary": {
+        "n": 420,
+        "v": 17881,
+        "blocks": 12,
+        "groups": 1440,
+        "nights": 289,
+        "runs": 121,
+        "hash": [
+          "4ca60f6e1232404c5760344bd0cc94ffad02f6091536a990e74004bfb66a2d6d",
+          "b91ac3ddd4d3eaa578236114a734300ca084f75af648832e9019350b5dbb98cd",
+          "85440e67afe13a0c511eb2f73cd4f93f98b83f283c5bddf2b158df5903fa44e2",
+          "eff60c2f197ea26eae17d2f50b222a2338af7ebffc3f4aa375b083cb37400fec"
+        ]
+      },
+      "eval/ref": {
+        "n": 12600,
+        "v": 317768,
+        "blocks": 36,
+        "groups": 4515,
+        "nights": 705,
+        "runs": 208,
+        "hash": [
+          "f9e786a2319e7687c780896c2e2f956416270950e825a6dd7c43589bf4d11f27",
+          "f172c2afc666f501e2db9c86e6ea211bdc064451e1147e1ee204ebd31dd6de22",
+          "affa42470eafadaf11ad45b903160b6ea5196d0a3d2e9dad551465217e1535c3",
+          "27fd9d3b0ef6ab61b27beb09d2e2881b530f355374e30c109fb83adf17294886"
+        ]
+      },
+      "eval/test": {
+        "n": 1612,
+        "v": 42591,
+        "blocks": 34,
+        "groups": 2560,
+        "nights": 481,
+        "runs": 176,
+        "hash": [
+          "e74347fdc00db7fa7611b7091dae86e9259abbab16d592923a0317cc75f02ff4",
+          "cd85cf6f37c333df1cec61df6094366c331c4a0c28218b58125f5832b7058415",
+          "5c8fd6552a9c23388fd74aa58298182b0aa67f3fdd4a942972d1c9c30fb84407",
+          "18825d5781bcdd662c83fdbf8e25b959613f048b9c83cf238d0752b373d39ba1"
+        ]
+      }
+    },
+    "source": "a5bd3e71d66f8f7d6a054d2d12ff6594bececf0a3dd6fe508bdc2022f16023e6",
+    "rejected": 0,
+    "release": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+    "n": 50298,
+    "visits": 1420637
+  },
+  "seconds": 10.111720323562622,
+  "fit_seconds": 0.7689559459686279,
+  "fits": 412,
+  "rss_kib": 2172876
+}

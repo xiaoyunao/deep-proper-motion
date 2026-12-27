@@ -1,3 +1,7 @@
+# v2.21 冻结后一次评价
+
+- 依 docs/protocol_v221.md 检查 A 的 36 块、B 同场及异场。开发区未通过保护，保留 T 强对照，不另选候选。固定 J 正式入口，核对运动保真、早晚施加端、真实群体和预算。
+
 ## 2026-12-27 · v2.20 同源校准核验已完成
 
 [中文报告与四组图](reports/experiment_A_v2.20_matched_calibration.md) · [完整数表](reports/v220_science_tables.md) · [可复算口径](docs/method_v220.md) · [账本](results/summary/v220_ledger.json)

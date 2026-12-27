@@ -1,3 +1,8 @@
+# 2026-12-27 · v2.21 样本与选择冻结
+
+- 从 38686b07 接续。查 iris、sacct、squeue、showquota，v221-submit pilot、lock、stats +dev、checks dev。签发 J SHA 核平。A 原 50,298 身份，B 增补 17,294。形态字符串误取中位导致第一次开发作业失败，改为只保留原标签。
+- stellar_*v221、protocol_v221、v221-choice 和合成回归。开关与锚扰动分开。开发 T10 的三项改善下界均正，但对 T 的两档 P68 恶化上界 7.08%、7.24%，H 不启动。开发四个候选无一过全部保护，冻结 T 为强对照。后续只做旧区复验、B 评价、核验签发 J 与交付。
+
 # 2026-12-27 · v2.20 同源校准核验完成
 
 - 冻结后 36 块、11,271 条目标、278,017 次位置、24 行。stellar_final/checks/pair_v220、v220-tables/release、报告、方法和四图。执行 work eval、stats eval、final train/eval、checks、pair、v220-ledger。final train 首次缺 sys，补齐后成功。无项目 r 的留出星系单列，不把空分档当实测。

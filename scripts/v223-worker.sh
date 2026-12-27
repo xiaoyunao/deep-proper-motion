@@ -11,4 +11,9 @@ export PYTHONDONTWRITEBYTECODE=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NU
 export TMPDIR="$root/tmp/$SLURM_JOB_ID" MPLCONFIGDIR="$root/mpl"
 mkdir "$TMPDIR"
 export NCPU=$((SLURM_CPUS_PER_TASK/2))
+if [[ $1 == storage ]]; then
+    squeue -rh -u "$USER" -o '%i|%j|%T|%Z' > "$root/$SLURM_JOB_ID.queue"
+    sacct -XPn -j "$(awk '{print $1}' "$root/private_jobs.txt" | paste -sd,)" -o jobid,jobname,state,restarts > "$root/$SLURM_JOB_ID.acct"
+    date +%s > "$root/$SLURM_JOB_ID.checked"
+fi
 exec srun --mpi=none --resv-ports=0 --network=no_vni -N1 -n1 -c "$SLURM_CPUS_PER_TASK" "$HOME/.conda/envs/desi_env/bin/python" -um deep_pm.accept_"$1"_v223 "${@:2}"

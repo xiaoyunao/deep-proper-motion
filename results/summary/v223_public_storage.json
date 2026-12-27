@@ -1,0 +1,107 @@
+{
+  "cold": "970c712f9ca2443fd31624324d26b6627005561b660bfe45693b19bf65fbb47b",
+  "batches": [
+    {
+      "role": "aux-pilot",
+      "files": 1,
+      "logical": 27083,
+      "allocated": 28672,
+      "stages": [
+        "e76b6a02314cf218976a163c8cdf0b56914cefdfbb2ff13f5d0239e9ed0a3ed0",
+        "d6eed651ee48c92b092b182f216a1f49b3be0620ca55c440a4f8c232e43055ad",
+        "38c660a867e94949da3481d8fb6f7c40d2ddbdc8542867b87d1a525b0b7289ee"
+      ],
+      "batch": "4edb7cb62352da1fee68f25139af1974c6a0f8d793256ed63434e0a5ce83a858",
+      "journal": "4fb79ca2fc88f08ffecb2d6337738d8ba3de6c73c9553fba8bd3259dfc369ae2"
+    },
+    {
+      "role": "aux-rest",
+      "files": 32,
+      "logical": 2247575039,
+      "allocated": 2247667712,
+      "stages": [
+        "89eddca76c02bfaf13ae684055865d4281189bbb95273d847daac4d143c7e95c",
+        "75f792c46ce2e831be8f257b53ed225ca86647e6a49d65474df734c3b8a30acd",
+        "860a0f4897d04fabc1a9555427b6dc82200d804d63b60becbf68950764193d38"
+      ],
+      "batch": "eb8764e3d9056eff605fbe796d63c605f9bcf9dea644936c70ac435bf247410c",
+      "journal": "83de6dc8cb5e5c2414d92315fb52b3daa0e24aef9fd7a120ab9a736a242e0ccc"
+    },
+    {
+      "role": "pending",
+      "files": 596,
+      "logical": 751377202,
+      "allocated": 752627712,
+      "stages": [
+        "b5773487ac967f6bd65412310d9484f7f8578a7f3bffa4bce798013266bcf597",
+        "5a80f74172aafa867b86c7f59dc0097fc84f651b65f57c6e57544ad81a1721ec",
+        "5cdd0e48480488bdd155c31c4db5963c11b7f42756512482f599c80243e76948"
+      ],
+      "batch": "527aaa03d943cadf4b381a28a412370dd13bbb9358099b1833018636b5cac643",
+      "journal": "23d232cfe873f18409c693e3d79de5c417b7c05415e7c9b7ee29d13027ea36cf"
+    },
+    {
+      "role": "pilot",
+      "files": 1,
+      "logical": 1697324074,
+      "allocated": 1697329152,
+      "stages": [
+        "2476d3cd25afe3e5b85cedfa14973c5d558855dc2cf97d525405ec883c219908",
+        "45765ff0092bd5f903d9cc6752960d421c2e512fde01437b5f9b2f001e374b10",
+        "1fb1754886934200ebccb2af69c36e503fa2344251bf6ea2574b1fe0b5879db8"
+      ],
+      "batch": "e6e57d4a5df1a7aaeed66ccfd6ce6e04429ffc4af1470321da305187a95a669d",
+      "journal": "7c57c3c023fcb1ee65f5ad984e5e084d25444e84b6695dffa5a0ecf1b17b690c"
+    },
+    {
+      "role": "rest",
+      "files": 31,
+      "logical": 58269801006,
+      "allocated": 58270003200,
+      "stages": [
+        "08e14aee41720ad388c96b09abe973d2b7871375f62c06f0ac1e595c150c34b4",
+        "0d8882eae6442e7beda981a607457a1cc57d523a71fadc63d205552c2a9ca224",
+        "4066845dc317f42bd499aec186bc57d47df125cc2e78204e380b0071c7f211d5"
+      ],
+      "batch": "ac7e3e3e84085d1a14807fba30cc68ad58ce0ec1031d9ec35c5b1aa2873be355",
+      "journal": "7904e390c18daaf452bfda944bb6e75a84334b1094017767f8893f5479851873"
+    },
+    {
+      "role": "spill",
+      "files": 1,
+      "logical": 224657408,
+      "allocated": 224661504,
+      "stages": [
+        "c24f01f18fed835ffd602711eecbd86472c02a7543dbda0d83d823bda4e7177e",
+        "439cde74ee63f67cc58290a436ac95203d284bafc580299f643fa36e3526716f",
+        "d23592b9714647b696b82a0ad7440c8a442f3117914a8eac38f76bfefb0e9bdd"
+      ],
+      "batch": "c4f0ad563a87d662e6153e6b12cef3eb341729407f621431ae1edbe32623cac4",
+      "journal": "cf1ae8aaf75ccfd45bf00f7143d91a54193bf45163c424f50d134c0c48413e01"
+    }
+  ],
+  "root_counts": {
+    "scratch": {
+      "sha": "9b575b9decd4f65876179b0c43966d32ee9e1c9976e459d7b85532e3e92e7a13",
+      "total": [
+        10766313956864,
+        10752755873041,
+        5979964,
+        5998541
+      ],
+      "seconds": 723.0457943739602,
+      "errors": 0
+    },
+    "home": {
+      "sha": "603b08d27859c31d40e63ed9a11c00af50d69ae904f44b988db8117648fdaf97",
+      "total": [
+        3798272512,
+        3690099755,
+        47987,
+        47987
+      ],
+      "seconds": 121.2585794669576,
+      "errors": 0
+    }
+  }
+}

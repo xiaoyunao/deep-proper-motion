@@ -1,6 +1,6 @@
-# v2.23 · 2026-12-27
+# v2.23 · 2026-12-27 正式交付
 
-按[阶段清单](progress_v223.md)和[预定口径](protocol_v223.md)执行。J/W/E0 冻结。先读签名、在途状态与清理回执，禁止重复执行删除。
+[读取 v2.23/release.json](catalogue_v223.md) · [结果](../reports/experiment_A_v2.23_catalogue_acceptance.md) · [P0–P5 签收](progress_v223.md) · [复读与终账](../reports/v223_audit.md)。v2.12 签发 J / W / E0，v2.22 定版，v2.23 验收。已完成清理、终验及历史重建，当前只读，禁止自动重放旧操作或扩展新任务。未核实完整持久副本。以下保留历史决定。
 
 # 2026-12-27 | v2.22 定版并关闭
 

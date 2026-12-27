@@ -1,3 +1,9 @@
+# 2026-12-27 · v2.23 交付及清理后独立复验
+
+- P4 完成。storage spill C、pending C 及批后复读。Mac 133 个文件，PScratch 662 个，全部有独立 A/B/C 及终态记录。失败旧分片与保留库通过外链检查，目录链接未改。迟延复测与保留理由见 reports/v223_audit.md。
+- P5 完成。final deep open、members、v223-account-storage 和 v223-ledger。36,096 文件摘要、33 分区、跨界检索、原始成员、静止源、高自行和 NGC 5466 复读一致。CPU 0.451973，GPU 0，在途 0。保留 PScratch 唯一副本风险说明。
+- 更新主报告、交接、读取说明、进度表和脱敏终账。v223-history verify、history-supplement、v223-redraw-check 复核历史表图、18 对正式图、4 份分表和 3 份图源记录。重绘核验首次把第 5 组四图记成三图，按原图清单更正计数后全通过，未改图或数。59 项测试通过。下一步仅供查询，停止新增任务与旧删除重放。
+
 # 2026-12-27 · 验证旧库实际引用与外链
 
 - storage aux C、legacycheck、spill dry、pending dry。两批已合并的光谱副本分别 1、32 项清理后冷读一致。另一个短作业出现时首次核查拒绝执行，保留拒绝记录，等待调度表单独占用再重验。

@@ -1,3 +1,8 @@
+# 2026-12-28 · v2.24 冻结预测与配对验收
+
+- P0–P1 新增 *v224 模块、Slurm 分配账、测试和独立样本记录。py_compile、pytest、preflight、roles、physics、selection、predict、evaluate。两次技术失败分别为 Path 类型错误、历史列缺 star，修复后复用已签收片。获 17,364,337 个唯一身份，无缺失。开发 4,472 个天体。611 格北向双差 +0.767 mas/yr。
+- 五折含整格与一度缓冲。冻结 316,764 个光谱目标和独立恒星等预测，签收后评分。主空间改善 7.51% [6.24,8.77]，未达 10%。保留 J。下一步只读星团、外检、群体误差与关账，见 [清单](docs/progress_v224.md)。
+
 # 2026-12-27 · 启动 v2.24 并冻结协议
 
 核对 dc810e0 和 v2.12/23 签名。git fetch、iris、squeue、sacct、showquota 后无本轮作业。新增 [执行清单](docs/progress_v224.md)、[预登记](docs/protocol_v224.md) 和机读判据。只读 J/W/E0。先导后依次封存角色、开发归因、五折预测、外部评分与终验，不按评价追调。

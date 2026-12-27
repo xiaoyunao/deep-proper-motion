@@ -1,3 +1,9 @@
+# 2026-12-27 · v2.20 同源校准核验完成
+
+- 冻结后 36 块、11,271 条目标、278,017 次位置、24 行。stellar_final/checks/pair_v220、v220-tables/release、报告、方法和四图。执行 work eval、stats eval、final train/eval、checks、pair、v220-ledger。final train 首次缺 sys，补齐后成功。无项目 r 的留出星系单列，不把空分档当实测。
+- 开发与评价累计 17,099 条 J/T 与协方差核平。自由运动注入合格，外部失配梯度约 0.896。星网在亮星留夜位置有改善，额外场均与暗端收益不确证。原 J + W 保持不变。累计 CPU 0.030237 含 3 次失败，GPU 0，签发摘要不变。
+- py_compile、pytest tests/*v219.py tests/*v220.py 30 项通过，复绘 PNG/PDF。小于五源单元只公开分母。待作者核阅，不启动生产。
+
 # 2026-12-27 · v2.20 配对开发验收
 
 - 任务为只读位置分解和三项替换。stellar_work、stellar_stats、v220-submit 和 test_matched；执行 pilot、lock、work train/dev、stats dev。

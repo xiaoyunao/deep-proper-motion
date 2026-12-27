@@ -1,3 +1,9 @@
+## 2026-12-27 · v2.20 同源校准核验已完成
+
+[中文报告与四组图](reports/experiment_A_v2.20_matched_calibration.md) · [完整数表](reports/v220_science_tables.md) · [可复算口径](docs/method_v220.md) · [账本](results/summary/v220_ledger.json)
+
+在 19 个开发块和 36 个评价块完成固定成员比较。已有 g/r 折射项有用，改用恒星响应未取得可迁移自行收益。地基单独只能定两端相对星等响应。自由星网保留注入的真实运动，但相对同域星系重解的群体增益未分辨。当前采用 v2.12 J + W，保留历史 T 负结果。暗端零点和覆盖未达认证线。此次样本已披露。下一步仅供作者核阅，如需新验证优先独立暗星和更大孔径分半样本，不触发全域重算、正文修改或清理。
+
 ## 2026-12-27 · v2.19 正式 J + W 定稿
 
 [最终报告](reports/experiment_A_v2.19_release_review.md) · [论文数字](reports/v219_paper_changes.md) · [图件与分母](reports/v219_figure_facts.md) · [群体运动](reports/v219_groups.md) · [选用指南](reports/v219_user_guide.md) · [复核凭据](results/summary/v219_proof.json)

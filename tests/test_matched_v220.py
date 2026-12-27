@@ -60,3 +60,30 @@ def test_common_draws_guard():
     assert not ok(.8,.6,.05,.05)
     assert ok(.8,.6,.05,.05,final=True)
     assert not ok(.8,.79,.02,0,final=True)
+
+def test_actual_closure():
+    import json
+    root=Path(__file__).parents[1]/'results/summary'
+    def read(k):return json.loads((root/('v220_'+k+'.json')).read_text())
+    lock=read('lock')
+    assert lock['release']=='83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b'
+    assert sum(q['n'] for q in lock['roles'].values())==lock['n']
+    for split in ['dev','eval']:
+        record=read(split)
+        d=read('results_'+split)
+        assert d['order']==stats.C and record['jerror']<1.e-5
+        assert sum(x['n'] for x in d['archive'].values())==record['n']
+        for x in d['archive'].values():
+            assert max(x[k] for k in ('pm','jpm','cov','jcov'))<1.e-8
+        for name,v in d['flow'].items():
+            role=lock['roles'][split+'/'+name]
+            assert (role['n'],role['v'])==(v['n'],v['visits'])
+        for k in ['QSO/21','QSO/22']:
+            a=np.array(d['pm'][k]['estimate'])
+            np.testing.assert_allclose(a[0,:10],a[stats.C.index('SN'),:10])
+    for v in read('extra_eval')['injection'].values():
+        lo,hi=v['recovered']['ci']
+        assert .98<lo<=hi<1.02 and v['offset_after']<1.e-5
+    ledger=read('ledger')
+    assert ledger['open']==0 and ledger['cpu']['charged']<.45 and ledger['gpu']['charged']==0
+    assert sum(a['charged'] for a in ledger['allocations'])==pytest.approx(ledger['cpu']['charged'])

@@ -1,3 +1,7 @@
+# 2026-12-27 · v2.23 先导及协议
+
+- 8bb48aa 核对 fetch/status/ls-remote、iris、showquota、sacct、队列。v223-submit、worker、pilot 和协议。正式入口与参考签名符合，普通账保留 2，条件账封存。先导最密块进度慢，限定密区内存并按块存证。
+
 # 2026-12-27 · v2.22 位置与误差定版
 
 - d55785a 后完成 lock scope/identity、eval、final open numerical audit 和 stable。更新 stellar_eval/final/identity/lock/repair_v222、复算脚本、公开表图、方法与报告。外测留夜索引转数组。自由星网有一分量消元不稳，逐源居中和缩放后重放 305+147，保留失败记录。

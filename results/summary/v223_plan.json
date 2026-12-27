@@ -1,0 +1,45 @@
+{
+  "protocol": "9743835bc460ae87c80a388316e447c485a661d3b3e9f84b0945aba8c6e99362",
+  "master": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "model": "J",
+  "weight": "W",
+  "cov": "E0",
+  "r": [
+    20,
+    21,
+    22,
+    23,
+    23.5
+  ],
+  "pm": [
+    50,
+    100,
+    300,
+    1000,
+    2000
+  ],
+  "radius": [
+    0.1,
+    0.21,
+    0.5,
+    1,
+    2
+  ],
+  "members": [
+    5,
+    10,
+    20,
+    40
+  ],
+  "min_groups": 5,
+  "mask": [
+    "r<23.5",
+    "sdss_native_types=[6]",
+    "median_nsc_class_star>=0.8",
+    "not has_neighbour_competition",
+    "not reference_used",
+    "span_years>=10",
+    "cov4[6]<=100 and cov4[16]<=100"
+  ],
+  "seed": 223
+}

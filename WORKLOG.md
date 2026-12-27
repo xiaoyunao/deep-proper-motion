@@ -1,3 +1,9 @@
+# 2026-12-27 · v2.22 配对与开发冻结
+
+- b98916a 接续。iris、squeue、sacct -X、showquota、J 与旧账 SHA 核平。bc21678 预登记，bb9c6d2 固定 A/B 身份签名。v222-submit pilot、work、lock、stats、checks。stellar_*v222、v222-choice、tests/test_choice_v222。
+- A/B 四组重放，四位置对照逐值一致。外区原封存表没有训练星系，回接原参考缓存。拼接后布尔数组转 object，修复类型并只补外区。早到的汇总任务缺 outside.json，保留前三表。
+- 开发 T10 两档 P68 损失上界 7.08/7.24%，H 未过保护，锁 T 强对照。16 个定向测试通过。后续核查历史联合独立性、误差和数值例外并重放 J。
+
 # 2026-12-27 · v2.21 复验与签名样本交付
 
 - 6b47059 冻结后执行 stats +eval +inside +outside、final、pair、eval、final open J-*、ledger。stellar_eval/final/pair/release_v221、v221-manifest/tables、四组诊断与中文报告。B 外最暗 QSO 改善区间 −3.28% 至 47.88%。保留签发 J + W，34,393 条轨迹已在私有区单独输出。主入口不变。

@@ -166,3 +166,18 @@ def test_complete_case_missing_keys():
     assert result['available']['n']==11 and 'envelope' in result['available']
     np.testing.assert_allclose(result['available']['value'],np.median(x[1:],axis=0))
 
+
+
+def test_nsc_two_epoch_receipt_preserves_misses():
+    from deep_pm.accept_nsc2_v223 import stats
+    z=pd.DataFrame(dict(nsc_pm_e=[1002.,0.,30.],nsc_pm_n=[0.,999.,40.],
+                        nsc_se_e=2.,nsc_se_n=.2,deltamjd=[1.,np.nan,100.],ndet=[2.,np.nan,10.]))
+    a=stats(z)
+    assert a['n']==3 and a['archive']==2 and a['two']==1
+    assert a['special']==1 and a['over1000_under10d']==1
+    assert a['pm'][1]==999.
+    assert a['displacement_mas'][1]==pytest.approx((1002.+50.*100)/2/365.25)
+    z['deltamjd']=np.nan
+    b=stats(z)
+    assert b['archive']==0 and b['ndet'] is None and a['pm']==b['pm']
+

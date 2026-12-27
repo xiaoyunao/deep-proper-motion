@@ -53,6 +53,8 @@ def manifest(b):
     assert sum(q['n'] for q in m['status'] if q['scan_zone']==3)==739747331
     assert sum(q['n'] for q in m['status'] if q['scan_zone']==3 and q['status']=='finite')==445209089
     assert n['multi']['hq']==allrows[7]
+    assert n['multi']['training']+n['two']['training']==31512339
+    assert n['multi']['nheld']+n['two']['nheld']==13509188
     cov=read_summary(d/'receipts/verification.json')
     assert cov['n']==allrows[4] and cov['max_asymmetry']<=1.e-10
     assert files[J+'/private_state_manifest.json']==cov['sha']
@@ -69,7 +71,8 @@ def manifest(b):
     mot=read_summary(d/'receipts/motion.json')['signed']
     for role,rel in [('held',AMEND+'/science/private_held_dr3.parquet'),('eligible','v2.9/private_eligible.parquet')]:
         files[rel]=mot[role]
-    for p in ['receipts/verification.json','external_index.json','private_external_j.parquet','sky.parquet','quality_qso.json','quality_held.json','quality_join.json','external.json',
+    assert digest(d/'sky_catalogue.parquet')==read_summary(d/'receipts/cameras.json')['map']
+    for p in ['sky_catalogue.parquet','receipts/cameras.json','receipts/conditions.csv.gz','receipts/verification.json','external_index.json','private_external_j.parquet','sky.parquet','quality_qso.json','quality_held.json','quality_join.json','external.json',
               'private_dependencies.json','private_quality_frozen.parquet','private_cluster_check.parquet',
               'private_cluster_response.npy','private_motion.parquet','private_motion_audit.parquet',
               'private_motion_visits.parquet','receipts/area.json','receipts/area.csv.gz','receipts/cluster.json',
@@ -183,6 +186,14 @@ def cold(b,deep=False):
                      count_if(primary_sample),count_if(loose),count_if(high_quality),count_if(bad) from quality""").fetchone()
         assert list(counts)==[902921192,518647598,258785,270734256,262680024,m['loose'],m['hq'],0]
         print('counted',counts,flush=True)
+        db.read_parquet(str(d/'private_quality_frozen.parquet')).create_view('admitted')
+        role=db.sql('''select count_if(held),count_if(held and scan_zone=3),
+          count_if(held and scan_zone=3 and spec),count_if(held and scan_zone=1),
+          count_if(held and scan_zone=1 and not spec),
+          count_if(held and not spec and mode='joint_multi_epoch')
+          from admitted''').fetchone()
+        assert role[:5]==(13509199,13509188,10963,11,0),role
+        print('held closure',role,flush=True)
         a=examples(c)
         print('examples',a,flush=True)
         if deep or not (d/'private_wrap.parquet').exists():
@@ -197,7 +208,7 @@ def cold(b,deep=False):
                 select count(*) from g full outer join sky s using(cell) where g.n is distinct from s.n or
                 g.nprim is distinct from s.nprim or g.nhq is distinct from s.nhq""").fetchone()[0]
             assert not err
-    out=clean(dict(manifest=digest(d/'release.json'),counts=counts,examples=a,wrap=e,
+    out=clean(dict(manifest=digest(d/'release.json'),counts=counts,held_zone=role,examples=a,wrap=e,
                    cluster=cluster(d),qso=qso(b,first=True),motion=motion(b)))
     # Stable across thread counts, even at the last bit of group reductions.
     proof=d/'receipts/cold.json'

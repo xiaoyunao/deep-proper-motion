@@ -46,7 +46,7 @@ class Catalogue:
         if any(p.stat().st_size!=q['bytes'] for p,q in zip(self.fileset,self.meta['partitions'])):raise ValueError('truncated index')
         self.db.read_parquet([str(p) for p in self.fileset]).create_view('quality')
         self.db.execute('create temp view catalogue as select * exclude(bad),'+EXTRAS+' from quality')
-        self.db.read_parquet(str(self.b/'v2.23/sky.parquet')).create_view('sky')
+        self.db.read_parquet(str(self.b/'v2.23/sky_catalogue.parquet')).create_view('sky')
     def close(self):self.db.close()
     def __enter__(self):return self
     def __exit__(self,*args):self.close()

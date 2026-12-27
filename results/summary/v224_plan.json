@@ -1,0 +1,78 @@
+{
+  "version": "v2.24",
+  "anchor": "dc810e05367f38bf709f8f75d5183e22c37961ae",
+  "task": "71fb7497bc77f5f585d6ce1098e9fbcc4622465d2572c474fcfe9e6c5a7fbb0c",
+  "release": "fdb7c28ddf349289f12520011c61a8a4456e4ee272a9f53412003f357d3e278b",
+  "J": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "seed": 224,
+  "role": "distinct physical_id; no actual reference, ambiguous, spectral training or stellar target; historical confirmations evaluate except reserved and prior physical dev; nonconfirmed draw mod 10 from v223 fixed hash: 0..2 development,3..8 local control,9 supplemental evaluation; forced previous dev. masked training retained descriptive only",
+  "splits": {
+    "fold": "RING32 centre RA floor((RA + 36)%360 / 72)",
+    "buffer_deg": 1,
+    "NGC": [
+      211.3637,
+      28.5344,
+      2
+    ],
+    "external": "v220 evaluation role test, exclude NGC, 1deg buffer and Gaia eval origins from low-order fit and internal evaluation. external spectroscopy controls permitted",
+    "group": "RING8, run, night; t jackknife, minimum five, four-axis Bonferroni",
+    "r": [
+      20,
+      21,
+      22,
+      23,
+      23.5
+    ],
+    "caps": [
+      0.1,
+      0.21,
+      0.5,
+      1,
+      2
+    ],
+    "counts": [
+      5,
+      10,
+      20,
+      40
+    ]
+  },
+  "model": {
+    "low": "robust constant + (r-21) two axes dev, r in [18,23.5); empirical intercept separately. camera family x pointlike x 0.5-mag x colour support >=30 train; no extra slope",
+    "local": "<=0.50 deg within same fold, 21-22 for fainter, same or brigher for bright, up to 24 closest independent controls, minimum effective 5. radial clipped at 15 mas/yr, capped inverse E0 and shared proxy preference; shrink variance 4/(4+noise) per axis. fixed before outcomes. no support -> low or J",
+    "null": "other sky residual-vector permutation within camera/control/panel density, same weights; independent galaxies noise/control-count comparison",
+    "external": "HLC GPS1+ consistency; Gaia held test external. M3/M5 require external CMD and inner/outer joint rates within 10pp + coverage"
+  },
+  "criteria": {
+    "grid": "RING32 >=10; 22 bin primary",
+    "zero_joint": 0.3,
+    "ci": 0.95,
+    "gain": 0.1,
+    "paired_lower_gt": 0,
+    "p68_degrade_max": 0.03,
+    "tail_above": 20,
+    "tail_increase_max": 0.002,
+    "stellar_transfer_required": true,
+    "score_all_fallback": true
+  },
+  "budget": {
+    "pilot": 0.03,
+    "target": 0.6,
+    "cap": 1.2,
+    "live_fraction": 0.1,
+    "retain": 2,
+    "conditional_sealed": 10.300833,
+    "reserve_fraction": 0.2,
+    "gpu": 0,
+    "scratch_GiB": 50,
+    "files": 5000
+  },
+  "outputs": [
+    "J",
+    "low",
+    "local",
+    "permuted",
+    "galaxy diagnostic"
+  ],
+  "stop": "one fixed round; no new fit or association; diagnostics only unless all criteria met"
+}

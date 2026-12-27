@@ -1,3 +1,7 @@
+# 2026-12-27 · 启动 v2.24 并冻结协议
+
+核对 dc810e0 和 v2.12/23 签名。git fetch、iris、squeue、sacct、showquota 后无本轮作业。新增 [执行清单](docs/progress_v224.md)、[预登记](docs/protocol_v224.md) 和机读判据。只读 J/W/E0。先导后依次封存角色、开发归因、五折预测、外部评分与终验，不按评价追调。
+
 # 2026-12-27 · v2.23 交付及清理后独立复验
 
 - P4 完成。storage spill C、pending C 及批后复读。Mac 133 个文件，PScratch 662 个，全部有独立 A/B/C 及终态记录。失败旧分片与保留库通过外链检查，目录链接未改。迟延复测与保留理由见 reports/v223_audit.md。

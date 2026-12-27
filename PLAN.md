@@ -1,3 +1,7 @@
+# 2026-12-27 · v2.24 暗端零点归因、局部标定与星团验收
+
+核对 dc810e0 和 v2.12/23 签名。git fetch、iris、squeue、sacct、showquota 后无本轮作业。新增 [执行清单](docs/progress_v224.md)、[预登记](docs/protocol_v224.md) 和机读判据。只读 J/W/E0。先导后依次封存角色、开发归因、五折预测、外部评分与终验，不按评价追调。
+
 # v2.23 · 2026-12-27 已完成
 
 [终验清单](docs/progress_v223.md) · [科学交付](reports/experiment_A_v2.23_catalogue_acceptance.md) · [目录用法](docs/catalogue_v223.md) · [机时、清理与独立复验](reports/v223_audit.md)。J/W/E0 唯一正式入口已验证。普通账余 4.982754，条件额度封存。本轮无待处理批次。使用既有查询和汇总；暗端绝对群体运动未获认证，PScratch 持久化风险仍在。停止计算与清理，不重放旧作业。下列为历史记录。

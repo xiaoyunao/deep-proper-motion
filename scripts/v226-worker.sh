@@ -16,7 +16,7 @@ mkdir "$TMPDIR"
 sha256sum results/summary/v226_plan.json docs/protocol_v226.md src/deep_pm/*226.py scripts/v226-worker.sh > "$root/$SLURM_JOB_ID.source"
 (
   while sleep 10;do
-    size=$(du -sk "$root" |cut -f1)
+    size=$(du -sk "$root" 2>/dev/null |cut -f1) || continue
     n=$(find "$root" |wc -l)
     echo "$(date -Is) $size $n" >> "$root/$SLURM_JOB_ID.space"
     if ((size>48500000 || n>4960));then scancel "$SLURM_JOB_ID"; exit;fi

@@ -14,7 +14,14 @@ def expanded(block,raw):
     groups,models,model,_,_=prod.CTX
     v=fit.visits(block,raw)
     a=fit.geometry(v,groups,models)
-    assert a.detection_id.is_unique and a.night.notna().all()
+    if not a.night.notna().all():
+        from .unified_selection_v27 import observing_night
+        h=a.night.isna()
+        trace('site unavailable',a.loc[h,['instrument','kind','exposure_id']].head(3))
+        b=a[h].copy()
+        b['instrument']=b.exposure_id.str.extract('(?i)(c4d|k4m|ksb)',expand=False)
+        a.loc[h,'night']=observing_night(b)
+    assert a.detection_id.is_unique, a[a.detection_id.duplicated()].head()
     assert a.group.tolist()==block.groups.explode().tolist()
     if 'gi' not in a:
         a=a.join(fit.measured_colours(a.detection_id[a.survey.eq('SDSS')],fit.SDSS),on='detection_id')
@@ -28,9 +35,40 @@ def expanded(block,raw):
     a['quality_flags']=a.quality_flags.astype(str)
     return a['physical_id detection_id quality_flags flag_type ra_deg dec_deg observation_time time_scale sigma_east_mas sigma_north_mas survey exposure_id detector_id instrument group kind component gi0 night cx cy pointlike chrom geom magok ze zn dm dc p22 magnitude_error_median r obs_gi'.split()].copy()
 
+def sparse(src,e,ids):
+    """Signed CSV, first three fields are unquoted identifiers. Parse selected rows with the original dtypes."""
+    from io import BytesIO
+    marker=verified(src/'run_manifest.json',e['source_receipt_sha256'])
+    expected={k:v for h in read_summary(marker)['stages'].values() if h[-1]['state']=='completed'
+             for k,v in h[-1]['outputs'].items()}
+    want={i.encode() for i in ids}
+    state=hashlib.sha256()
+    with open(src/'detections.csv','rb',buffering=4*1024**2) as f:
+        head=f.readline()
+        if not head.startswith(b'survey,release,detection_id,'):return native(src,e,ids,indexed=True)
+        state.update(head)
+        buf=BytesIO();buf.write(head)
+        while True:
+            block=f.readlines(4*1024**2)
+            if not block:break
+            state.update(b''.join(block))
+            for row in block:
+                fields=row.split(b',',3)
+                if len(fields)==4 and fields[2] in want:buf.write(row)
+    assert state.hexdigest()==expected['detections.csv']
+    buf.seek(0)
+    cols=set(DETECTION_COLUMNS)|{'x','y','fwhm','airmass','color','psf_ri'}
+    a=pd.read_csv(buf,usecols=lambda c:c in cols,dtype={'exposure_id':str,'detector_id':str},low_memory=False)
+    if set(a.detection_id)!=ids:return native(src,e,ids,indexed=True)
+    raw_errors(a,src)
+    return a
+
 def recover(item):
     origin,f=item
     start=clock()
+    file=PER/ (hashlib.sha256(('v1/'+origin+'/'+','.join(map(str,f.physical_id))).encode()).hexdigest()+'.parquet')
+    if file.is_file():
+        return pd.read_parquet(file,use_threads=False),(origin,len(f),0,0,0,0)
     e=prod.REG[origin]
     p=B/ORIG/(origin+'.parquet')
     verified(p,FILES[ORIG+'/'+p.name])
@@ -39,8 +77,9 @@ def recover(item):
     assert len(f)==len(q)
     src=Path(e['source'])
     ids=set(q.fit_ids.explode())
-    raw=native(src,e,ids,indexed=True)
+    raw=sparse(src,e,ids)
     a=expanded(q,raw.set_index('detection_id'))
+    pack(a,file)
     return a,(origin,len(f),len(a),p.stat().st_size+(src/'detections.csv').stat().st_size,clock()-start,resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 def amended(cat,f):
     db=cat.db
@@ -61,10 +100,13 @@ def amended(cat,f):
         for k in ('sigma_east_mas','sigma_north_mas'):raw.loc[g.index,k]=u[k]
     return pd.concat([expanded(x,raw.set_index('detection_id')) for _,x in q.groupby('component')],ignore_index=True)
 def collect(f,out,parity=False):
-    global FILES
+    global FILES,PER
+    PER=D/"byorigin"
+    PER.mkdir(exist_ok=True)
     with Catalogue(W/'release.json') as cat:FILES=cat.files
     rows=[];measure=[]
     tasks=list(f[f.key_id>=0].groupby('origin'))
+    tasks.sort(key=lambda z: -(Path(prod.REG[z[0]]['source'])/'detections.csv').stat().st_size)
     with get_context('fork').Pool(min(len(tasks),N)) as pool:
         for a,b in pool.imap_unordered(recover,tasks):
             rows.append(a);measure.append(b)
@@ -155,12 +197,18 @@ def design():
     trace('metadata',u.groupby('chosen')[['dark','bright','n']].sum(),u.chosen.sum())
     return u
 
-def study():
+def study(extra=False):
     check()
-    out=D/'study'
+    out=D/('extra' if extra else 'study')
     out.mkdir(exist_ok=True)
     if not (out/'sample.json').exists():
         u=design()
+        if extra:
+            old=u.chosen.copy()
+            u['take']=np.minimum(u['size'],u['take']+np.ceil(.078*u['size']).astype(int))
+            u['prob']=u['take']/u['size']
+            u['chosen']=(u['rank']<=u['take'])&~old
+            u['batch']+=4
         frame=pack(u,out/'allocation.parquet')
         chosen=u[u.chosen]
         f=pd.read_parquet(D/'parent.parquet',filters=[('origin','in',chosen.origin.tolist())])
@@ -190,16 +238,27 @@ def study():
           counts=f.groupby(['stage','role',np.floor(f.r),f.pointlike]).size().to_dict(),
           strata=u.groupby(['fold','density','stripe','tier']).agg({'chosen':'sum','size':'first','prob':'first','dark':'sum'}).to_dict('index'))
         save_json(out/'sample.json',clean(info))
-        seal('sample',info)
+        seal('extra' if extra else 'sample',info)
     f=pd.read_parquet(verified(out/'population.parquet',read_summary(out/'sample.json')['sha']))
     trace('frozen population',len(f))
     prod.setup(B)
+    pending=f[~f.batch.isin([i for i in f.batch.unique() if (out/str(i)/'read.json').exists()])]
+    if not len(pending):return
+    d=out/'joint'
+    d.mkdir(exist_ok=True)
+    if not (d/'read.json').exists():
+        a,r=collect(pending,d)
+        record(d,pending,a,r)
+    a=pd.read_parquet(verified(d/'visits.parquet',read_summary(d/'read.json')['panel']))
     for i,q in f.groupby('batch'):
         d=out/str(i)
         d.mkdir(exist_ok=True)
         if not (d/'read.json').exists():
-            g,r=collect(q,d)
+            g=a[a.physical_id.isin(q.physical_id)].copy()
+            r=dict(panel=pack(g,d/'visits.parquet'),joint=digest(out/'joint/read.json'),visits=len(g),revised=int(q.key_id.lt(0).sum()))
             record(d,q,g,r)
             seal('read'+str(i),read_summary(d/'read.json'))
             del g
-if __name__=='__main__':study()
+if __name__=='__main__':
+    import sys
+    study('extra' in sys.argv)

@@ -165,8 +165,9 @@ def restrict(p,keys):
 
 
 def shared(shape,kind='f8'):
-    import multiprocessing as mp
-    return np.frombuffer(mp.RawArray('d' if kind=='f8' else 'f',int(np.prod(shape))),dtype=kind).reshape(shape)
+    import mmap
+    n=int(np.prod(shape))*np.dtype(kind).itemsize
+    return np.frombuffer(mmap.mmap(-1,n),dtype=kind).reshape(shape)
 
 
 def component(k,t):
@@ -211,8 +212,9 @@ def component(k,t):
     assert (length>=2).all()
     START=np.zeros(len(rid)+1,dtype='int64')
     tasks=[]
-    for lo in range(0,len(rid),2400):
-        hi=min(lo+2400,len(rid))
+    cursor=length.cumsum()
+    cuts=np.unique(np.r_[0,1+np.searchsorted(cursor,np.arange(40000,cursor[-1],40000)),len(rid)])
+    for lo,hi in zip(cuts[:-1],cuts[1:]):
         ids=rid[lo:hi]
         count=length[lo:hi]
         starts=np.cumsum(count)-count
@@ -224,10 +226,14 @@ def component(k,t):
     ETA=np.empty((len(rid),48),dtype='f4')
     for i in range(48):
         ETA[:,i]=rng.exponential(size=len(PTR)-1)[rid]
+    # In-memory anonymous shared arrays; never spill a draw cube to scratch.
+    bound=START[-1]*455+len(KEYS)*480+len(rid)*290+45*2**30
+    print('estimated bytes',bound,flush=True)
+    assert bound<.86*int(os.environ['NCPU'])*3810*2**20
     DATA=shared((START[-1],5))
     DRAW=shared((START[-1],48,2),'f4')
     cores=int(os.environ['SLURM_CPUS_PER_TASK'])//2
-    parallel(references,tasks,min(22,max(2,cores//2)))
+    parallel(references,tasks,min(46,max(2,cores-8)))
     del ROBUST,VALUES,PREC,GROUPS
     print('residuals complete',flush=True)
     RA,DEC=PHOT.ra.to_numpy(),PHOT.dec.to_numpy()
@@ -237,7 +243,7 @@ def component(k,t):
     NODES=shared((len(KEYS),49,2),'f4')
     SUPPORT=shared((len(KEYS),3))
     STRENGTH=shared((len(KEYS),))
-    parallel(evaluate,sorted(np.flatnonzero(USE),key=lambda g:BREAKS[g]-BREAKS[g+1]),min(24,cores))
+    parallel(evaluate,sorted(np.flatnonzero(USE),key=lambda g:BREAKS[g]-BREAKS[g+1]),min(48,cores))
     assert np.isfinite(NODES).all()
     files=[D/f'private_{k}_{x}.npy' for x in ('keys','nodes')]
     for f,y in zip(files,(KEYS,NODES)):np.save(f,y)

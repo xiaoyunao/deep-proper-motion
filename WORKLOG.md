@@ -1,3 +1,8 @@
+# 2026-12-29 · v2.26　大样本位置输入
+
+- 执行 v226-submit intake 和 intake extra。汇总 v226_read0–7，已签发 4907980 次输入测量。缺仪器的行只复原物理夜，既有 J 缺支持分支不改。补常规块以增加 control 支持，方案见 protocol_v226。输入分片恢复、归属核对、匿名共享数组防磁盘溢写。
+- 新增 assemble/replay/motion/metrics/weights 等。py_compile 和模拟解析轨迹通过，真实网格与外检待验。申请大共享分配未获启动，改为较小分配。
+
 # 2026-12-29 · v2.26　完整 T 预登记与新片先导
 
 - 核对 9320c76、任务书逐字摘要和账本。执行 v225-verify、v226-submit roster/pilot。修复 worker 摘要通配符、模块搜索路径和导入；移除大视图列检查，限制 DuckDB 至 6 线程，解决启动时内存不足。失败计费。

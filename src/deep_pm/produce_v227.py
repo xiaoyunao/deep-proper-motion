@@ -33,18 +33,52 @@ def obtain(path,f,parity):
         assert len(v)==f.nfit.sum()
         save_json(receipt,clean(dict(input=sign,**m)))
     m=read_summary(receipt)
-    assert m['input']==sign
+    assert m['input']==sign and m['visits']==f.nfit.sum()
+    verified(path/'cost.parquet',m['cost'])
     return m
-def network(dest,paths,probe):
+def _lane(work, cores, lane):
+    # One DuckDB scratch directory per reader. No shared connection after fork.
+    import pyarrow
+    # Restrict temporary writes independently in each child.
+    class Limited(Catalogue):
+        def __init__(self,p):
+            super().__init__(p)
+            self.db.execute("set max_temp_directory_size='256MiB'")
+    ingest.Catalogue=Limited
+    ingest.N=cores
+    os.environ['NCPU']=str(cores)
+    pyarrow.set_cpu_count(min(4,cores))
+    pyarrow.set_io_thread_count(2)
+    tmp=Path(os.environ['TMPDIR'])/str(lane)
+    tmp.mkdir()
+    os.environ['TMPDIR']=str(tmp)
+    for path,a,probe in work:
+        obtain(path,a,probe)
+        trace('reader',lane,path.name,at())
+
+def read_all(groups,paths,f):
+    lanes=2 if N>=40 and len(groups)>1 else 1
+    if lanes==1:return
+    procs=[]
+    for lane in range(lanes):
+        work=[(paths[i],f[f.owner_cell.isin(groups[i])],i==0)
+              for i in range(lane,len(groups),lanes) if not (paths[i]/'read.json').exists()]
+        if work:
+            p=get_context('fork').Process(target=_lane,args=(work,N//lanes-1,lane))
+            p.start();procs.append(p)
+    for p in procs:p.join()
+    if any(p.exitcode!=0 for p in procs):
+        raise RuntimeError('incomplete reader; recover signed panels only')
+def network(dest,paths,probe,component=0,wide=False):
     # Only request missing knots. Include an ordered overlap with the prior network.
     def load(out):
-        rec=read_summary(out/'component_0.json')
-        return tuple(np.load(verified(out/f'private_0_{name}.npy',sha),mmap_mode='r')
+        rec=read_summary(out/f'component_{component}.json')
+        return tuple(np.load(verified(out/f'private_{component}_{name}.npy',sha),mmap_mode='r')
                for name,sha in zip(['keys','nodes','support'],rec['sha']+[rec['support']]))
-    sets=[r.CACHE[0]]
-    for p in sorted(ROOT.glob('*/complete.json')):
-        if p.parent!=dest and (p.parent/'component_0.json').is_file():
-            assert digest(p.parent/'component_0.json')==read_summary(p)['network']
+    sets=[r.CACHE[component]] if component in r.CACHE else []
+    for p in ([] if wide else sorted(ROOT.glob('[0-9]*/complete.json'))):
+        if p.parent!=dest and (p.parent/f'component_{component}.json').is_file():
+            assert digest(p.parent/f'component_{component}.json')==read_summary(p)['network']
             sets.append(load(p.parent))
     key=[]
     for d in paths:
@@ -74,19 +108,19 @@ def network(dest,paths,probe):
         # component() forms KEYS using corners only once before full reference reconstruction.
         # Feed the exact pre-unioned request, not a new interpolation grid.
         gi=np.unique(wanted//grid.STRIDE)
-        request=pd.DataFrame(dict(group=prod.CTX[1][0][1].to_numpy()[gi],gi0=gi,ra_deg=0.,dec_deg=0.))
-        if not (dest/'component_0.json').is_file():
+        request=pd.DataFrame(dict(group=prod.CTX[1][component][1].to_numpy()[gi],gi0=gi,ra_deg=0.,dec_deg=0.))
+        if not (dest/f'component_{component}.json').is_file():
             corners=grid.corners
             grid.D=dest
             try:
                 grid.corners=lambda *args:[(wanted,None)]
-                grid.component(0,request)
+                grid.component(component,request)
             finally:grid.corners=corners
         s=load(dest)
         np.testing.assert_array_equal(s[0],wanted)
         ntest=fill(s)
     assert got.all()
-    r.CACHE[0]=(keys,out,sup)
+    r.CACHE[component]=(keys,out,sup)
     trace('network',len(keys),hit,len(cold),ntest)
     return dict(total=len(keys),hot=int(hit),cold=len(cold),overlap=int(ntest))
 def chunk(x):
@@ -199,6 +233,13 @@ def publish():
         warnings=['local residuals','no absolute stellar group certification','conditional covariance'],
         dependency=read('v227_plan'),parent=digest(OUT/'parent.json'),parts=parts,
         batches={p.parent.name:digest(p) for p in sorted(ROOT.glob('*/complete.json'))},n=sum(q['n'] for q in parts.values()))
+    layer={k:sum(p[k] for p in parts.values()) for k in ('n','b','c','single','visits','amended')}
+    release.update(completed=layer,unprocessed=dict(A=262680024-layer['n'],B=73920227-layer['b'],C=23542832-layer['c']),
+        next_offset=len(cells),ownership='parent J2015.5 equal area order; filter final positions within these rows',
+        coverage='public/parent.json',dictionary='run/docs/catalogue_v227.md',reader='run/src/deep_pm/catalogue_v227.py',
+        usage='Use public/score.json, groups.json and audit.json only with matching release digest. Known magnitude-dependent shifts. No subtraction.',
+        recovery='Use part table and signed read.json, visits, component grids with the three parent anchors. Costs by allocation in ledger.json.',
+        dispersion=['early centroid','late centroid','floor','synchronous reference + coefficients','photometry'])
     save_json(U/'release.json',clean(release))
     tmp=U/'new.sha256';tmp.write_text(digest(U/'release.json')+'\n');tmp.replace(U/'release.sha256')
     write('production',dict(signature=digest(U/'release.json'),n=release['n'],batches=[{k:v for k,v in b.items() if k not in ('allocation','origins')} for b in batches]))
@@ -241,6 +282,8 @@ def main(lo,hi,probe=False):
     paths=[];sources=[];size=0
     for i,cs in enumerate(groups):
         path=dest/str(i);path.mkdir(exist_ok=True);paths.append(path)
+    read_all(groups,paths,f)
+    for i,(cs,path) in enumerate(zip(groups,paths)):
         a=f[f.owner_cell.isin(cs)]
         m=obtain(path,a,i==0)
         sources.append(digest(path/'read.json'));size+=m['bytes']

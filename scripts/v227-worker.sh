@@ -14,13 +14,14 @@ export PYTHONDONTWRITEBYTECODE=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NU
 export XDG_CACHE_HOME="$root/cache" NUMBA_CACHE_DIR="$root/numba"
 export TMPDIR="$root/tmp/$SLURM_JOB_ID" MPLCONFIGDIR="$root/mpl" NCPU=$((SLURM_CPUS_PER_TASK/2))
 mkdir "$TMPDIR"
+export WIDE_DEADLINE=$(( $(date +%s) + 60*${DPM_INTERACTIVE%% *} - 90 ))
 sha256sum results/summary/v227_plan.json docs/protocol_v227.md src/deep_pm/*227.py scripts/v227-worker.sh > "$root/$SLURM_JOB_ID.source"
 (
   while sleep 10;do
     size=$(du -sk "$root" 2>/dev/null |cut -f1) || continue
     n=$(find "$root" |wc -l)
     echo "$(date -Is) $size $n" >> "$root/$SLURM_JOB_ID.space"
-    if ((size>48500000 || n>4960));then scancel "$SLURM_JOB_ID"; exit;fi
+    if ((size>1650000000 || n>97000));then scancel "$SLURM_JOB_ID"; exit;fi
   done
 ) &
 watch=$!

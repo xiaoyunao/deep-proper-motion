@@ -35,3 +35,17 @@ def test_weighted():
     assert bootquant(x,np.arange(3),w[None,:])[0]==2
     a=np.array([[1.,3.],[6.,2.],[0.,2.]])
     assert stat(a)['centered']==stat(a-[3.,5.])['centered']
+
+from deep_pm.catalogue_v226 import skybox,mean_covariance
+import pandas as pd
+def test_scoped():
+    a=pd.DataFrame({'ra':[0.,3.,359.9,10.],'dec':[0.]*4})
+    assert list(skybox(a,[359,3,-1,1]))==[True,False,True,False]
+    draws=np.arange(48.)-23.5
+    v=np.tile(draws[:,None],(1,4))
+    p=np.zeros((5,4,4));p[0]=np.eye(4)
+    q=pd.DataFrame(dict(physical_id=[1,2],parts=[p.ravel()]*2,response=[v.ravel()]*2))
+    for w in ([.5,.5],[1,-1]):
+        c,d=mean_covariance(q,w)
+        assert np.allclose(c,np.eye(2)*np.sum(np.square(w)))
+        assert np.allclose(d,np.var(draws,ddof=1)*sum(w)**2)

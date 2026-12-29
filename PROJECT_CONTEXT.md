@@ -1,3 +1,7 @@
+# v2.26 | 2026-12-29
+
+[完整 T 的独立测量](reports/experiment_A_v2.26_final_measurement.md) · [同源数表](reports/v226_science_tables.md) · [查询](docs/catalogue_v226.md)。两档 35640 / 18511 个独立点源 QSO，空间 RMS 改善 37.9% / 22.6%，P68 为 5.62 / 9.46。采用 T/W0 与重复测量报告方差，附加零点为零。最暗档东向精度不足，星团北向亮暗差仍在。实算范围研究表与正式 J 入口并存，冻结评价，不自动扩区。
+
 # v2.25 | 2026-12-29
 
 [位置分解与群体验收](reports/experiment_A_v2.25_position_calibration.md) · [使用边界](reports/v225_decision.md) · [复验](docs/progress_v225.md)。沿用 v2.23 入口、v2.12 J/W/E0。亮星的早端局部处理有收益，NGC 5466 仍有共同东偏且北向亮暗差未过线。暗端空间有效格和独立锚不足。D 为预置证伪，未进入生产。所有已评分身份保留已见标记。

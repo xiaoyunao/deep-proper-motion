@@ -31,7 +31,7 @@ def main():
         expected='dpm'+label+'-'+sys.argv[4]
         for attempt in range(12):
             queued=[r.split('|') for r in call('squeue','-hu',os.environ['USER'],'-o','%j|%T').splitlines()]
-            match=[q for n,q in queued if n==expected]
+            match=[q for n,q in queued if n.startswith("dpm226-")]
             if not match:break
             if set(match)!={'COMPLETING'}:raise RuntimeError('stage is active')
             time.sleep(5)

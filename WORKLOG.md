@@ -1,3 +1,8 @@
+# 2026-12-29 · v2.25　冻结预测
+
+- 核对 51f5090、两池与 33 区签名。Slurm preflight / lock / selection / prepare / predict。补 SID 后重试身份投影，未改筛选。题设五折反号重现，加入 star 首次反号。
+- 单曝光历史面板无旧 test。沿 v219 签名和 v224 身份回接 1331 个测试 QSO。新代码在 src/deep_pm/*v225.py。斜率候选与空间图只作证伪。1317918 次预测，下一步固定评分。
+
 # 2026-12-28 · v2.24 独立终核与交接
 
 - 新增 v224 的选择、物理响应、星团、外场、复核代码、六组图、[总报告](reports/experiment_A_v2.24_zero_point.md)与[终账](docs/progress_v224.md)。执行 cluster、physics external、fields、evidence、clustercontrols、audit。辅助控制与 CMD 有 9 个重复身份，整源剔除，封签预测不变。

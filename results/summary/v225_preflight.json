@@ -1,0 +1,43 @@
+{
+  "samples": {
+    "ordinary": [
+      100549,
+      6712695,
+      8969870,
+      0.18980579893104732
+    ],
+    "dense": [
+      100066,
+      6678746,
+      8961127,
+      0.054633298073895276
+    ],
+    "target": [
+      1609,
+      110693,
+      154666,
+      0.007462606066837907
+    ],
+    "revision": [
+      1600,
+      112674,
+      154370,
+      0.08394349901936948
+    ]
+  },
+  "release": "fdb7c28ddf349289f12520011c61a8a4456e4ee272a9f53412003f357d3e278b",
+  "J": "83bcffaa47fc3a3d709cdef079d667d6f3b52e6932fe8413bec2f8b23810758b",
+  "hashes": {
+    "20": "a5bd3e71d66f8f7d6a054d2d12ff6594bececf0a3dd6fe508bdc2022f16023e6",
+    "21": "d5f35d0604f27b32745632cdd30f68d356c2be7f756d6e7a5d50c491d36c79df",
+    "index": "c8dcf0111e4df34545c6d25841f482998c2ae6cee82bb2879425573d3b30fbe2",
+    "roles": "e76e174201b36f8a3484e23a85134a5ca2eeb6787463a1cbb2cb973081053531",
+    "cluster_visits": "9dbf1ffb7bc76007501f6d013f5f929670d0a2e10f8ee8bb89a2d592643567fc",
+    "control_visits": "68f844d12be0a7b988065c5aeab80d268836f445855c033581479abfaa588007",
+    "physical_visits": "fe704ddc53043f0049e906d94cfe71a9f48c221a06ddf224d20d57dc390cbaff",
+    "gaia": "55fb14df709e6a9653664844208705fe820a38539514748075af721e9f940432",
+    "qso_predictions": "276e3354fe7a75baa08e5a7a3de4183c4264df258c33cdd7dacb44e738c53e7e"
+  },
+  "seconds": 9.683195961988531,
+  "kib": 400680
+}

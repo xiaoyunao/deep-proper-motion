@@ -1,3 +1,8 @@
+# 2026-12-29 · v2.26　完整 T 预登记与新片先导
+
+- 核对 9320c76、任务书逐字摘要和账本。执行 v225-verify、v226-submit roster/pilot。修复 worker 摘要通配符、模块搜索路径和导入；移除大视图列检查，限制 DuckDB 至 6 线程，解决启动时内存不足。失败计费。
+- 新增 *v226、协议和进度。旧设计按推荐位和点源核准。9 个新块含修订对拍，347 人 4186 次通过双端位置与整轨回读；先导累计约 0.01225。按观测支持扩展，不查看目标结果。
+
 # 2026-12-29 · v2.25　验收与交付
 
 - 在 aeb3f8d 预测上执行 score、supplement、evidence、project、audit、repair、closure、readout。113 片同源，NGC 5466、亮星、HLC/GPS1+ 与五折见[报告](reports/experiment_A_v2.25_position_calibration.md)。不升级 J。

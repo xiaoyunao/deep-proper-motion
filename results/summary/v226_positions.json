@@ -1,0 +1,232 @@
+{
+  "parts": {
+    "0": {
+      "panel": "d76424737aeb21388ff97ea365f62c324fb09b0be43d45561da5642a5374b616",
+      "cost": "30be09f26dc23c2608d159ffcf8d06f8ece729597474eebc62d6dc63e1e3ff4e",
+      "visits": 506766,
+      "bytes": 36462336029,
+      "workers": {
+        "n": {
+          "0.5": 137.0,
+          "0.95": 175.3,
+          "1.0": 186.0
+        },
+        "visits": {
+          "0.5": 1597.0,
+          "0.95": 6837.6,
+          "1.0": 19282.0
+        },
+        "size": {
+          "0.5": 105200010.5,
+          "0.95": 372559876.94999963,
+          "1.0": 2571588365.0
+        },
+        "time": {
+          "0.5": 9.32869436,
+          "0.95": 21.756884411,
+          "1.0": 203.54105657
+        },
+        "rss": {
+          "0.5": 1468808.0,
+          "0.95": 1549151.4,
+          "1.0": 2084544.0
+        }
+      },
+      "revised": 19,
+      "n": 28699,
+      "origins": 218,
+      "targets": "17513c9c9dd530783183ddc2024259c81ec272c56b7bf2cc9769c1c3645e0d2d"
+    },
+    "1": {
+      "panel": "17e070aab30ea2b0aa85f387a345e584f046fff08f66e101a617369cc48362ef",
+      "joint": "07f706b15cd3af129122e7acb14ecb9b3b54b5ad7ee049401a65aa2487f6b196",
+      "visits": 501268,
+      "revised": 11,
+      "n": 29799,
+      "origins": 217,
+      "targets": "da2ae74639d00cdf1b5254e0b7960ebf9b5712eca14f05a713b31bb4b6ddddaa"
+    },
+    "2": {
+      "panel": "5a3149cb0732b25ee80ee69ab99746461490c1065ee87ffd507f8a8d1b3129c6",
+      "joint": "07f706b15cd3af129122e7acb14ecb9b3b54b5ad7ee049401a65aa2487f6b196",
+      "visits": 478230,
+      "revised": 11,
+      "n": 28919,
+      "origins": 215,
+      "targets": "01de10315bf1bba5e54e6aec7a1c5e0a6abe486b1cb265e15935b9df9d571a74"
+    },
+    "3": {
+      "panel": "45daa05dd3dd307df934ab68e38bf698fcd3cfb058b661377a1c32d31505a151",
+      "joint": "07f706b15cd3af129122e7acb14ecb9b3b54b5ad7ee049401a65aa2487f6b196",
+      "visits": 1125442,
+      "revised": 12,
+      "n": 30889,
+      "origins": 230,
+      "targets": "038ec1ab13b07d777a58b430e828b4a38bba8a215188f247b03228e9577197aa"
+    },
+    "4": {
+      "panel": "0cacbab64348371467fa1b2cf2ea379ca5d53a1fdfa2ee65e2c3974c1022cd0e",
+      "joint": "9be6ca06eb12e4e36cff1e0e3ee746a92919e93c5e1658875a13949455bc8321",
+      "visits": 496741,
+      "revised": 21,
+      "n": 32360,
+      "origins": 299,
+      "targets": "ea106d32d24135e91a8b0842a33d7ce18288dcf68e28e76de41a286055a00ca6"
+    },
+    "5": {
+      "panel": "eb6e8de23ffc7dd6e4a6024de784ad22a5e2cb7a12d4eaaa7e946ab6bafc94cc",
+      "joint": "9be6ca06eb12e4e36cff1e0e3ee746a92919e93c5e1658875a13949455bc8321",
+      "visits": 475822,
+      "revised": 16,
+      "n": 31581,
+      "origins": 302,
+      "targets": "7aa9b5a6d5b1187c6d69b457c7a648392eb1e3894b37cf1e2750b22f4ff70ab7"
+    },
+    "6": {
+      "panel": "b9f965b2e20185ad784c1305b3e2fe814868129c7c4bce82e194f6477118c66a",
+      "joint": "9be6ca06eb12e4e36cff1e0e3ee746a92919e93c5e1658875a13949455bc8321",
+      "visits": 727259,
+      "revised": 23,
+      "n": 30635,
+      "origins": 304,
+      "targets": "a9392e459abbb6dc6b66caf81177467fa2b04de1cba401d6c00447b9883b96f5"
+    },
+    "7": {
+      "panel": "9f232905ebf9c610ca467007c8332bac71f50736b531db2f320841913bda2d85",
+      "joint": "9be6ca06eb12e4e36cff1e0e3ee746a92919e93c5e1658875a13949455bc8321",
+      "visits": 596452,
+      "revised": 16,
+      "n": 29632,
+      "origins": 293,
+      "targets": "a9060bac67849697140c1e2f75f44aaaaf377b999c67ddebc2b1588ec51d6d8d"
+    }
+  },
+  "history": {
+    "panel": "94fb89c1b0ae47054b1b1df5fdf83230e8ce0f6d1884a2ec76c85f34fa83453c",
+    "n": 786287
+  },
+  "knots": {
+    "0": {
+      "sha": [
+        "e4b28e5679f8f626e6bc0a0a71ae13a3f9c7a96b44e1d43c3c1520036f5e2a06",
+        "969dd3c467347fa05045b9dad8b525cd1f210c5d5d45c8e67c977a6b50a32ff1"
+      ],
+      "reference": "495d73362c2762fe99c774edb3b63ca4a27d5f5fb37f74b4858c6239935e3fed",
+      "weight": "22e591e3bd5a9b5a72f2e5f861fad853f1e98bfefa5901b6513a698b0a9fcc96",
+      "nref": 13795857,
+      "nref_visits": 265344925,
+      "groups": 88437,
+      "knots": 6286018,
+      "no_support": 1206,
+      "shrinkage": [
+        0.637059901,
+        0.941207601,
+        0.976473993
+      ],
+      "offset_mas": [
+        6.240720272,
+        23.722200203,
+        44.412834663
+      ],
+      "se_mas": [
+        [
+          2.852573276,
+          2.913466215
+        ],
+        [
+          6.549835014,
+          6.558270669
+        ]
+      ],
+      "support": "bf1cc1fab6c1b3727a85c5b029c94a52fc6d54ac22abb1e9bf5d462f1229109c",
+      "support_p": [
+        [
+          106.0,
+          45.221354906,
+          0.007264843
+        ],
+        [
+          389.0,
+          171.90656386,
+          0.015379832
+        ],
+        [
+          739.0,
+          323.529434824,
+          0.059668208
+        ]
+      ]
+    },
+    "3": {
+      "sha": [
+        "266ab2d6aff48a2ae5a234207d99b773fc893f1ba1b11983554ac84500c67b8a",
+        "6bfa1a1f51c6c9a40d26861566939191d13e0529a1d524c106d530783dc9a616"
+      ],
+      "reference": "bc9296416d12d846a653c7f92444f2b1e2b250741c2ce5093286e36d20dd7806",
+      "weight": "e96d8008c7aee2e23f43dc1950bf40918953ee1710f66665f780c5b7a611c5e7",
+      "nref": 1310,
+      "nref_visits": 8150,
+      "groups": 54,
+      "knots": 768,
+      "no_support": 0,
+      "shrinkage": [
+        0.231534906,
+        0.631748018,
+        0.883302109
+      ],
+      "offset_mas": [
+        5.531844139,
+        14.036730862,
+        20.335970325
+      ],
+      "se_mas": [
+        [
+          3.809152603,
+          3.808477998
+        ],
+        [
+          7.500838351,
+          7.120867991
+        ]
+      ],
+      "support": "d2306b29471599f3400d0207d2133d2489238370a63243eac3c21875c6605617",
+      "support_p": [
+        [
+          17.35,
+          9.187623447,
+          0.030881589
+        ],
+        [
+          53.0,
+          28.321094943,
+          0.073570774
+        ],
+        [
+          119.0,
+          70.48360066,
+          0.195013948
+        ]
+      ]
+    }
+  },
+  "overlap": {
+    "(0, False)": {
+      "n": 48,
+      "early": 24,
+      "offset": 0.0,
+      "noise": 0.0
+    },
+    "(0, True)": {
+      "n": 16,
+      "early": 8,
+      "offset": 0.0,
+      "noise": 0.0
+    }
+  },
+  "missing_before": 0,
+  "sources": [
+    "98fb1149615e414e6da0a04d6a87f503f21fb90610dad8a69216fd3038ed4cb8",
+    "200bdd9a024352e366d67d68b3086d831dbcea0be1699411c5dc271107c722ea",
+    "6ef3e1b5bfcf7a9563f8b8d177100497bbc992b5df662a0891be3e2e1e1223ed"
+  ]
+}

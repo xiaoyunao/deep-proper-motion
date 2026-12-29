@@ -210,13 +210,18 @@ def run(path,g,hist=False,coef=None,repeats='none',cache=True,error=None):
             old.grid.prepare_lookup(k)
         z=x.physical_id.ne(x.physical_id.shift()).cumsum()
         boundary=np.flatnonzero(np.r_[True,np.diff(z.to_numpy())!=0])
-        cost=(z.to_numpy()[boundary]-1)/240+boundary/14000
+        cost=(z.to_numpy()[boundary]-1)/70+boundary/1800
         ix=np.r_[boundary[np.r_[True,np.diff(cost.astype(int))>0]],len(x)]
         tasks.extend((x.index[a:b].to_numpy(),hist,repeats) for a,b in zip(ix[:-1],ix[1:]))
     if hist:old.grid.LOOKUP.clear()
     trace('fit',path.name,len(F),len(tasks))
     with get_context('fork').Pool(max(1,N-2)) as pool:
-        seq=list(pool.imap(solve,tasks))
+        # Long runs have many leave-outs. Dispatch the longest first,
+        # restore canonical row order before serialisation.
+        ranks=sorted(range(len(tasks)),key=lambda i:-len(tasks[i][0]))
+        seq=[None]*len(tasks)
+        for i,arr in zip(ranks,pool.imap(solve,[tasks[i] for i in ranks])):
+            seq[i]=arr
     files={};sizes={}
     for name,arr in zip(['ground','influence','splits','held'],zip(*seq)):
         f=pd.concat(arr,ignore_index=True)

@@ -9,7 +9,7 @@ def hours(t):
 def within(cap,spent,running,request,final=False,pilot=False):
     if any(not math.isfinite(a) or a<0 for a in [cap,spent,running,request]):return False
     if cap>1.20 or (pilot and request>.03):return False
-    return spent+running+request<=cap*(1 if final else (.85 if sys.argv[4] in ("intake","field","assemble","calibrate","science","group") else .45))
+    return spent+running+request<=cap*(1 if final else (.85 if sys.argv[4] in ("intake","field","assemble","resolve","calibrate","science","group") else .45))
 def main():
     os.umask(0o077)
     label="226"

@@ -1,0 +1,2024 @@
+{
+  "allocations": [
+    {
+      "phase": "split",
+      "pool": "cpu",
+      "state": "FAILED",
+      "seconds": 58,
+      "units": 24,
+      "charged": 0.0015104166666666666,
+      "raw": 0.01611111111111111,
+      "physical": 0.19333333333333333,
+      "card": 0.0,
+      "peak_gib": 0.384185791015625,
+      "limit_min": 8,
+      "cores": 12,
+      "bound": 0.0125,
+      "excess_seconds": 0,
+      "peak_kib": 2861,
+      "peak_items": 53,
+      "source": "2630a99f84a3058d5f2bfecd640b48e081c17e82e9da4e60bd4b36bc6498cec6"
+    },
+    {
+      "phase": "split",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 214,
+      "units": 24,
+      "charged": 0.005572916666666667,
+      "raw": 0.059444444444444446,
+      "physical": 0.7133333333333334,
+      "card": 0.0,
+      "peak_gib": 6.40582275390625,
+      "limit_min": 8,
+      "cores": 12,
+      "bound": 0.0125,
+      "excess_seconds": 0,
+      "peak_kib": 3749,
+      "peak_items": 62,
+      "source": "06ddf148e8102cbdff14d848b81524635c515eb37ee74aad88ed7c87b3d9c891"
+    },
+    {
+      "phase": "count",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 79,
+      "units": 48,
+      "charged": 0.004114583333333333,
+      "raw": 0.021944444444444444,
+      "physical": 0.5266666666666666,
+      "card": 0.0,
+      "peak_gib": 76.71108627319336,
+      "limit_min": 10,
+      "cores": 24,
+      "bound": 0.03125,
+      "excess_seconds": 0,
+      "peak_kib": 799911,
+      "peak_items": 131,
+      "source": "06ddf148e8102cbdff14d848b81524635c515eb37ee74aad88ed7c87b3d9c891"
+    },
+    {
+      "phase": "pilot",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 161,
+      "units": 40,
+      "charged": 0.0069878472222222225,
+      "raw": 0.04472222222222222,
+      "physical": 0.8944444444444445,
+      "card": 0.0,
+      "peak_gib": 25.419986724853516,
+      "limit_min": 10,
+      "cores": 20,
+      "bound": 0.026041666666666668,
+      "excess_seconds": 0,
+      "peak_kib": 935868,
+      "peak_items": 154,
+      "source": "b0962f8f28ac79a854d9c037af0a1ddc80a0b64379486e9d63fe171aaabb5323"
+    },
+    {
+      "phase": "produce_0_1_5_58",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 790,
+      "units": 72,
+      "charged": 0.06171875,
+      "raw": 0.21944444444444444,
+      "physical": 7.9,
+      "card": 0.0,
+      "peak_gib": 55.985809326171875,
+      "limit_min": 31,
+      "cores": 36,
+      "bound": 0.1453125,
+      "excess_seconds": 0,
+      "peak_kib": 4592595,
+      "peak_items": 318,
+      "source": "7704579e888eff06a9c824d2844f97476b64a834cf479ccadbd31a750d30be17"
+    },
+    {
+      "phase": "produce_58_174",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 939,
+      "units": 80,
+      "charged": 0.08151041666666667,
+      "raw": 0.2608333333333333,
+      "physical": 10.433333333333334,
+      "card": 0.0,
+      "peak_gib": 57.0452995300293,
+      "limit_min": 50,
+      "cores": 40,
+      "bound": 0.2604166666666667,
+      "excess_seconds": 0,
+      "peak_kib": 12451138,
+      "peak_items": 624,
+      "source": "9293df668c58069fd2a34919ac65dafbb415e57c67e984b7cf0ebac58207a71b"
+    },
+    {
+      "phase": "produce_174_286",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 1278,
+      "units": 96,
+      "charged": 0.133125,
+      "raw": 0.355,
+      "physical": 17.04,
+      "card": 0.0,
+      "peak_gib": 58.70219802856445,
+      "limit_min": 55,
+      "cores": 48,
+      "bound": 0.34375,
+      "excess_seconds": 0,
+      "peak_kib": 22330685,
+      "peak_items": 907,
+      "source": "dc9a5fae32bc199e9bdb298ad6c1a92eaf2364ace000ff91951f631597555cea"
+    },
+    {
+      "phase": "wideindex",
+      "pool": "cpu",
+      "state": "CANCELLED",
+      "seconds": 0,
+      "units": 0,
+      "charged": 0.0,
+      "raw": 0.0,
+      "physical": 0.0,
+      "card": 0.0,
+      "peak_gib": 0.0,
+      "limit_min": 32,
+      "cores": 128,
+      "bound": 0.5333333333333333,
+      "excess_seconds": 0,
+      "peak_kib": 0,
+      "peak_items": 0
+    },
+    {
+      "phase": "wideindex",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 167,
+      "units": 128,
+      "charged": 0.023194444444444445,
+      "raw": 0.04638888888888889,
+      "physical": 2.968888888888889,
+      "card": 0.0,
+      "peak_gib": 186.26971817016602,
+      "limit_min": 45,
+      "cores": 64,
+      "bound": 0.375,
+      "excess_seconds": 0,
+      "peak_kib": 44209307,
+      "peak_items": 1390,
+      "source": "739c0fb05111870314e715f10dfb97fd13e47910eb321182ae96bad75a010333"
+    },
+    {
+      "phase": "wide_1_small",
+      "pool": "cpu",
+      "state": "FAILED",
+      "seconds": 20,
+      "units": 88,
+      "charged": 0.0019097222222222222,
+      "raw": 0.005555555555555556,
+      "physical": 0.24444444444444444,
+      "card": 0.0,
+      "peak_gib": 0.0,
+      "limit_min": 30,
+      "cores": 44,
+      "bound": 0.171875,
+      "excess_seconds": 0,
+      "peak_kib": 44723780,
+      "peak_items": 1396,
+      "source": "dca61fcd9f3caaf9d0e294760255a33631c5149ade1d064e50a5e74ee4c764e7"
+    },
+    {
+      "phase": "wide_1_small",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 290,
+      "units": 88,
+      "charged": 0.02769097222222222,
+      "raw": 0.08055555555555556,
+      "physical": 3.5444444444444443,
+      "card": 0.0,
+      "peak_gib": 25.583099365234375,
+      "limit_min": 30,
+      "cores": 44,
+      "bound": 0.171875,
+      "excess_seconds": 0,
+      "peak_kib": 45567870,
+      "peak_items": 1465,
+      "source": "10bb88784be7f65e8dfcbdda4c041a59ccdf56811d0db2a0670f358e51859a60"
+    },
+    {
+      "phase": "wide_3_all",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 2437,
+      "units": 5632,
+      "charged": 14.892777777777777,
+      "raw": 14.892777777777777,
+      "physical": 1906.2755555555555,
+      "card": 0.0,
+      "peak_gib": 153.0920524597168,
+      "limit_min": 90,
+      "cores": 2816,
+      "bound": 33.0,
+      "excess_seconds": 0,
+      "peak_kib": 780757870,
+      "peak_items": 19785,
+      "source": "e63827edd3ac003b4144d5c0f28b23c748e63e3686a62e49ae98e5ac1a1f781c"
+    },
+    {
+      "phase": "seal",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 414,
+      "units": 256,
+      "charged": 0.115,
+      "raw": 0.115,
+      "physical": 14.72,
+      "card": 0.0,
+      "peak_gib": 295.3826446533203,
+      "limit_min": 60,
+      "cores": 128,
+      "bound": 1.0,
+      "excess_seconds": 0,
+      "peak_kib": 781704968,
+      "peak_items": 19804,
+      "source": "f9638a0d096064b71c17bc6617c0d50e7b0fa1db7999c5586a48997d45808ae5"
+    },
+    {
+      "phase": "widegroups",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 40,
+      "units": 48,
+      "charged": 0.0020833333333333333,
+      "raw": 0.011111111111111112,
+      "physical": 0.26666666666666666,
+      "card": 0.0,
+      "peak_gib": 0.0,
+      "limit_min": 30,
+      "cores": 24,
+      "bound": 0.09375,
+      "excess_seconds": 0,
+      "peak_kib": 783764116,
+      "peak_items": 20065,
+      "source": "ab64a1afc25663fe9a94c4c4955b451d383fb0466bbc9755a36f8b5e177bee5a"
+    },
+    {
+      "phase": "wideaudit",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 622,
+      "units": 128,
+      "charged": 0.08638888888888889,
+      "raw": 0.17277777777777778,
+      "physical": 11.057777777777778,
+      "card": 0.0,
+      "peak_gib": 97.57852554321289,
+      "limit_min": 60,
+      "cores": 64,
+      "bound": 0.5,
+      "excess_seconds": 0,
+      "peak_kib": 783993140,
+      "peak_items": 22338,
+      "source": "ab64a1afc25663fe9a94c4c4955b451d383fb0466bbc9755a36f8b5e177bee5a"
+    },
+    {
+      "phase": "widescore",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 998,
+      "units": 96,
+      "charged": 0.10395833333333333,
+      "raw": 0.2772222222222222,
+      "physical": 13.306666666666667,
+      "card": 0.0,
+      "peak_gib": 132.6960563659668,
+      "limit_min": 60,
+      "cores": 48,
+      "bound": 0.375,
+      "excess_seconds": 0,
+      "peak_kib": 783993936,
+      "peak_items": 22343,
+      "source": "ab64a1afc25663fe9a94c4c4955b451d383fb0466bbc9755a36f8b5e177bee5a"
+    },
+    {
+      "phase": "nights",
+      "pool": "cpu",
+      "state": "COMPLETED",
+      "seconds": 109,
+      "units": 64,
+      "charged": 0.007569444444444445,
+      "raw": 0.03027777777777778,
+      "physical": 0.9688888888888889,
+      "card": 0.0,
+      "peak_gib": 71.81108093261719,
+      "limit_min": 38,
+      "cores": 32,
+      "bound": 0.15833333333333333,
+      "excess_seconds": 0,
+      "peak_kib": 783996864,
+      "peak_items": 22349,
+      "source": "23f2296cad7c4573cd47e3d307ea4042cb95287456e9874d1993b8e36bd498f4"
+    }
+  ],
+  "cpu": {
+    "charged": 15.55511284722222,
+    "raw": 16.609166666666667,
+    "physical": 1991.0544444444442,
+    "card": 0.0
+  },
+  "gpu": {
+    "charged": 0,
+    "raw": 0,
+    "physical": 0,
+    "card": 0
+  },
+  "prior_cpu": 78.06679470486108,
+  "regular_spent": 0.29453993055555555,
+  "additional_authorized": 50,
+  "additional_spent": 15.260572916666666,
+  "additional_remaining": 34.73942708333333,
+  "regular_remaining": 3.0222395833333295,
+  "conditional_remaining": 10.300833333333333,
+  "reserve_unassigned": 0.0,
+  "open": 0,
+  "cap": 51.2,
+  "original_cap": 1.2,
+  "delivery_hold": 7.68,
+  "limit_free": 35.644887152777784,
+  "expansion_free": 27.964887152777784,
+  "sizes": {
+    "0000": {
+      "order": 3,
+      "assignment": "pilot",
+      "items": 17,
+      "bytes": 74656633,
+      "timing": 123.493938462
+    },
+    "0001": {
+      "order": 4,
+      "assignment": "produce_0_1_5_58",
+      "items": 22,
+      "bytes": 280505946,
+      "timing": 141.127116183
+    },
+    "0005": {
+      "order": 4,
+      "assignment": "produce_0_1_5_58",
+      "items": 125,
+      "bytes": 3428540215,
+      "timing": 609.46241675
+    },
+    "0058": {
+      "order": 5,
+      "assignment": "produce_58_174",
+      "items": 291,
+      "bytes": 8049225057,
+      "timing": 903.714815855
+    },
+    "0174": {
+      "order": 6,
+      "assignment": "produce_174_286",
+      "items": 277,
+      "bytes": 10114173205,
+      "timing": 1234.745394732
+    },
+    "W0000": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3833225478,
+      "timing": 511.330737611
+    },
+    "W0001": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3269018388,
+      "timing": 493.684219629
+    },
+    "W0002": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3259518434,
+      "timing": 486.641009858
+    },
+    "W0003": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3540856780,
+      "timing": 523.11608239
+    },
+    "W0004": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3541704382,
+      "timing": 527.381733631
+    },
+    "W0005": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 4066726667,
+      "timing": 604.471918418
+    },
+    "W0006": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 3759834055,
+      "timing": 517.979539877
+    },
+    "W0007": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 3777653312,
+      "timing": 631.808449334
+    },
+    "W0008": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3305815913,
+      "timing": 624.979792643
+    },
+    "W0009": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2595817392,
+      "timing": 523.99421908
+    },
+    "W0010": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3558069126,
+      "timing": 410.457612405
+    },
+    "W0011": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4170590528,
+      "timing": 629.528098499
+    },
+    "W0012": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3707492252,
+      "timing": 594.926781955
+    },
+    "W0013": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3146070173,
+      "timing": 500.253119826
+    },
+    "W0014": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2816224735,
+      "timing": 511.052145328
+    },
+    "W0015": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 1466919932,
+      "timing": 518.44282181
+    },
+    "W0016": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 1539948480,
+      "timing": 537.644722585
+    },
+    "W0017": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 43,
+      "bytes": 839873468,
+      "timing": 459.332924481
+    },
+    "W0018": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 1800469245,
+      "timing": 905.490720512
+    },
+    "W0019": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 29,
+      "bytes": 461098663,
+      "timing": 239.813974758
+    },
+    "W0020": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 1568606831,
+      "timing": 848.61753524
+    },
+    "W0021": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 120,
+      "bytes": 2382924839,
+      "timing": 1533.172622523
+    },
+    "W0022": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 1914705732,
+      "timing": 640.975383474
+    },
+    "W0023": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3468670440,
+      "timing": 654.424703799
+    },
+    "W0024": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4378798873,
+      "timing": 571.352901381
+    },
+    "W0025": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 2639236207,
+      "timing": 559.773298898
+    },
+    "W0026": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4236867068,
+      "timing": 563.950833276
+    },
+    "W0027": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3084195111,
+      "timing": 594.287370197
+    },
+    "W0028": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 4072304075,
+      "timing": 703.848949199
+    },
+    "W0029": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3485334128,
+      "timing": 601.344484287
+    },
+    "W0030": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2649999475,
+      "timing": 698.229544369
+    },
+    "W0031": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2945959788,
+      "timing": 1217.27031606
+    },
+    "W0032": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2346823735,
+      "timing": 959.380963053
+    },
+    "W0033": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2455060512,
+      "timing": 1093.631846911
+    },
+    "W0034": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2717865671,
+      "timing": 1175.954945161
+    },
+    "W0035": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2347404479,
+      "timing": 1117.617125438
+    },
+    "W0036": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2348860865,
+      "timing": 1231.186150919
+    },
+    "W0037": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2064863534,
+      "timing": 947.484138038
+    },
+    "W0038": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2182173297,
+      "timing": 1144.620849057
+    },
+    "W0039": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 1946681208,
+      "timing": 1129.861239604
+    },
+    "W0040": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2309073502,
+      "timing": 1456.700291283
+    },
+    "W0041": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2521623715,
+      "timing": 1481.341516999
+    },
+    "W0042": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 4025459998,
+      "timing": 847.46680478
+    },
+    "W0043": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4239988284,
+      "timing": 647.951725171
+    },
+    "W0044": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 1707649999,
+      "timing": 548.822616822
+    },
+    "W0045": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 1496250137,
+      "timing": 421.229396486
+    },
+    "W0046": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 1662471357,
+      "timing": 657.32022696
+    },
+    "W0047": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2302169210,
+      "timing": 620.141005768
+    },
+    "W0048": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2265387872,
+      "timing": 528.609623179
+    },
+    "W0049": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 2139416153,
+      "timing": 627.070633747
+    },
+    "W0050": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 2401785156,
+      "timing": 623.078667391
+    },
+    "W0051": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2440408567,
+      "timing": 585.4623529
+    },
+    "W0052": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3475836034,
+      "timing": 631.851833155
+    },
+    "W0053": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2424779939,
+      "timing": 571.698902505
+    },
+    "W0054": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 2887181475,
+      "timing": 589.173859502
+    },
+    "W0055": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 2781272454,
+      "timing": 673.247472217
+    },
+    "W0056": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 3528289067,
+      "timing": 621.24534322
+    },
+    "W0057": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2328289523,
+      "timing": 644.701486558
+    },
+    "W0058": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2720260177,
+      "timing": 610.316597781
+    },
+    "W0059": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4330851113,
+      "timing": 687.030590926
+    },
+    "W0060": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 4360385853,
+      "timing": 1043.195290148
+    },
+    "W0061": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 3393137960,
+      "timing": 1411.987907249
+    },
+    "W0062": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 1646559297,
+      "timing": 671.909769284
+    },
+    "W0063": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 50,
+      "bytes": 1157310882,
+      "timing": 560.417731389
+    },
+    "W0064": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2589105412,
+      "timing": 1128.122990801
+    },
+    "W0065": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 3169774162,
+      "timing": 1117.122710801
+    },
+    "W0066": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2774801896,
+      "timing": 1078.356041836
+    },
+    "W0067": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2487903995,
+      "timing": 1204.231465424
+    },
+    "W0068": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2732930324,
+      "timing": 1108.249938883
+    },
+    "W0069": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2943579595,
+      "timing": 1047.658004037
+    },
+    "W0070": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 2199854038,
+      "timing": 827.937248458
+    },
+    "W0071": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2272120942,
+      "timing": 971.465147355
+    },
+    "W0072": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 2722750986,
+      "timing": 1223.588898325
+    },
+    "W0073": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2361554768,
+      "timing": 1036.023921948
+    },
+    "W0074": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2391602566,
+      "timing": 1358.893323704
+    },
+    "W0075": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2644279419,
+      "timing": 1435.775445247
+    },
+    "W0076": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2454252602,
+      "timing": 1522.825651877
+    },
+    "W0077": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 2060664233,
+      "timing": 1091.798595218
+    },
+    "W0078": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2527722002,
+      "timing": 1448.442397009
+    },
+    "W0079": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 3736698680,
+      "timing": 904.825532793
+    },
+    "W0080": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 3997464569,
+      "timing": 617.579395948
+    },
+    "W0081": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 2332611468,
+      "timing": 453.355460438
+    },
+    "W0082": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2233881477,
+      "timing": 642.506235305
+    },
+    "W0083": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3158302165,
+      "timing": 636.879613234
+    },
+    "W0084": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2429154897,
+      "timing": 609.817118737
+    },
+    "W0085": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 1456963452,
+      "timing": 482.365515046
+    },
+    "W0086": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 1883828987,
+      "timing": 645.10931137
+    },
+    "W0087": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2810383376,
+      "timing": 569.786028987
+    },
+    "W0088": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2655636422,
+      "timing": 639.32673056
+    },
+    "W0089": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4018517437,
+      "timing": 662.733335429
+    },
+    "W0090": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4074913766,
+      "timing": 672.869591046
+    },
+    "W0091": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2762809245,
+      "timing": 605.181635986
+    },
+    "W0092": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 106,
+      "bytes": 2704925400,
+      "timing": 620.234003452
+    },
+    "W0093": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3825228048,
+      "timing": 630.837834253
+    },
+    "W0094": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 3596684688,
+      "timing": 656.419366168
+    },
+    "W0095": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 4182418396,
+      "timing": 920.585789003
+    },
+    "W0096": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 3979418776,
+      "timing": 1260.698092452
+    },
+    "W0097": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 2101106984,
+      "timing": 761.923617326
+    },
+    "W0098": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 50,
+      "bytes": 1177349103,
+      "timing": 562.25912316
+    },
+    "W0099": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2194089108,
+      "timing": 995.16617948
+    },
+    "W0100": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 2953484750,
+      "timing": 970.25647982
+    },
+    "W0101": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 3018957211,
+      "timing": 1120.185210216
+    },
+    "W0102": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 2661421835,
+      "timing": 1290.607049538
+    },
+    "W0103": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3176338662,
+      "timing": 1556.792933557
+    },
+    "W0104": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3670033524,
+      "timing": 737.119727856
+    },
+    "W0105": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4147167369,
+      "timing": 617.602746749
+    },
+    "W0106": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 3933587926,
+      "timing": 496.112114223
+    },
+    "W0107": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3887861807,
+      "timing": 650.106656189
+    },
+    "W0108": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4350069916,
+      "timing": 627.212678961
+    },
+    "W0109": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 3513113091,
+      "timing": 546.342297735
+    },
+    "W0110": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 4319177923,
+      "timing": 579.974359829
+    },
+    "W0111": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4424578421,
+      "timing": 721.920232215
+    },
+    "W0112": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 3139687122,
+      "timing": 612.140334661
+    },
+    "W0113": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 3525748300,
+      "timing": 579.836965393
+    },
+    "W0114": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 2988343828,
+      "timing": 577.834415188
+    },
+    "W0115": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4036093917,
+      "timing": 601.991299351
+    },
+    "W0116": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3925242220,
+      "timing": 459.287214757
+    },
+    "W0117": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4016398250,
+      "timing": 523.279639397
+    },
+    "W0118": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3871385928,
+      "timing": 461.822908269
+    },
+    "W0119": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3966457420,
+      "timing": 448.845170722
+    },
+    "W0120": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 3753540154,
+      "timing": 511.476721596
+    },
+    "W0121": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4078167862,
+      "timing": 637.585773454
+    },
+    "W0122": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4490744706,
+      "timing": 631.010046763
+    },
+    "W0123": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4357007029,
+      "timing": 611.164559031
+    },
+    "W0124": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4103705740,
+      "timing": 575.589990269
+    },
+    "W0125": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4434314590,
+      "timing": 662.186191977
+    },
+    "W0126": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 3884602219,
+      "timing": 671.878651982
+    },
+    "W0127": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 3881115922,
+      "timing": 483.760299378
+    },
+    "W0128": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3578137175,
+      "timing": 435.226387462
+    },
+    "W0129": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 4029035454,
+      "timing": 579.515777291
+    },
+    "W0130": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3760242168,
+      "timing": 451.753070024
+    },
+    "W0131": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3854306427,
+      "timing": 523.540127766
+    },
+    "W0132": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3513578143,
+      "timing": 443.329150503
+    },
+    "W0133": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4287804709,
+      "timing": 631.330772123
+    },
+    "W0134": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 3714078133,
+      "timing": 613.816585086
+    },
+    "W0135": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4165030377,
+      "timing": 552.76766893
+    },
+    "W0136": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4025242520,
+      "timing": 524.548488704
+    },
+    "W0137": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 3990195750,
+      "timing": 533.647921845
+    },
+    "W0138": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 99,
+      "bytes": 4339598869,
+      "timing": 671.848884813
+    },
+    "W0139": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3823267782,
+      "timing": 499.034453648
+    },
+    "W0140": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3916359621,
+      "timing": 539.439432875
+    },
+    "W0141": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3672803136,
+      "timing": 435.98534081
+    },
+    "W0142": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 78,
+      "bytes": 4251665814,
+      "timing": 623.335955299
+    },
+    "W0143": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 3341722832,
+      "timing": 571.560152858
+    },
+    "W0144": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4274124642,
+      "timing": 616.27982893
+    },
+    "W0145": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3817714542,
+      "timing": 485.883630514
+    },
+    "W0146": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3989549474,
+      "timing": 515.707045033
+    },
+    "W0147": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3865707609,
+      "timing": 462.054913095
+    },
+    "W0148": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3861900545,
+      "timing": 507.309264838
+    },
+    "W0149": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3879509334,
+      "timing": 524.308629554
+    },
+    "W0150": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3858290209,
+      "timing": 454.741323234
+    },
+    "W0151": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 4029211197,
+      "timing": 453.323426878
+    },
+    "W0152": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4081526525,
+      "timing": 519.284442788
+    },
+    "W0153": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3859576697,
+      "timing": 461.59407926
+    },
+    "W0154": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3853009528,
+      "timing": 487.965587221
+    },
+    "W0155": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 85,
+      "bytes": 4328001985,
+      "timing": 633.374599317
+    },
+    "W0156": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 92,
+      "bytes": 4360208606,
+      "timing": 590.897666127
+    },
+    "W0157": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3816442418,
+      "timing": 492.286810391
+    },
+    "W0158": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3755779395,
+      "timing": 446.989748725
+    },
+    "W0159": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3768586212,
+      "timing": 463.81105739
+    },
+    "W0160": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3784541451,
+      "timing": 455.25444816
+    },
+    "W0161": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3904638696,
+      "timing": 524.453259785
+    },
+    "W0162": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3946983826,
+      "timing": 513.725935103
+    },
+    "W0163": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3719980402,
+      "timing": 430.523862982
+    },
+    "W0164": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3867709127,
+      "timing": 432.470720779
+    },
+    "W0165": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3973944041,
+      "timing": 493.838518309
+    },
+    "W0166": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3852560688,
+      "timing": 464.868712867
+    },
+    "W0167": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3811367353,
+      "timing": 453.495650369
+    },
+    "W0168": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4220428337,
+      "timing": 596.249392806
+    },
+    "W0169": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4131873127,
+      "timing": 519.651701347
+    },
+    "W0170": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3795086794,
+      "timing": 458.696855888
+    },
+    "W0171": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3834367757,
+      "timing": 442.926720324
+    },
+    "W0172": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3796765166,
+      "timing": 469.164523903
+    },
+    "W0173": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3834940907,
+      "timing": 504.095003931
+    },
+    "W0174": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3858530255,
+      "timing": 525.783748742
+    },
+    "W0175": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3697959194,
+      "timing": 434.870465012
+    },
+    "W0176": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3786348632,
+      "timing": 418.619185587
+    },
+    "W0177": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3852696148,
+      "timing": 473.388426024
+    },
+    "W0178": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3825718850,
+      "timing": 421.843200252
+    },
+    "W0179": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 71,
+      "bytes": 4128161603,
+      "timing": 531.564945202
+    },
+    "W0180": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 4073973146,
+      "timing": 541.431944214
+    },
+    "W0181": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3984254525,
+      "timing": 459.391102276
+    },
+    "W0182": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3967273002,
+      "timing": 471.976982017
+    },
+    "W0183": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3964485754,
+      "timing": 497.47815954
+    },
+    "W0184": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3871303168,
+      "timing": 517.877381198
+    },
+    "W0185": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3947767329,
+      "timing": 526.010434628
+    },
+    "W0186": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3712700574,
+      "timing": 438.951208227
+    },
+    "W0187": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3812107106,
+      "timing": 432.344867696
+    },
+    "W0188": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3825381529,
+      "timing": 518.893365642
+    },
+    "W0189": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 4045628316,
+      "timing": 557.82664885
+    },
+    "W0190": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3926893754,
+      "timing": 458.121577935
+    },
+    "W0191": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3885815210,
+      "timing": 461.266643472
+    },
+    "W0192": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3914669263,
+      "timing": 473.402412788
+    },
+    "W0193": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3972489006,
+      "timing": 504.199520621
+    },
+    "W0194": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 64,
+      "bytes": 3877409044,
+      "timing": 471.039504998
+    },
+    "W0195": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3734785879,
+      "timing": 465.246492387
+    },
+    "W0196": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3512853127,
+      "timing": 446.99188647
+    },
+    "W0197": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3646887804,
+      "timing": 534.720692906
+    },
+    "W0198": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3573459920,
+      "timing": 461.835340659
+    },
+    "W0199": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3502285171,
+      "timing": 436.248144885
+    },
+    "W0200": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3488501980,
+      "timing": 417.435913873
+    },
+    "W0201": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3440015929,
+      "timing": 436.018538224
+    },
+    "W0202": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3460881916,
+      "timing": 454.912437803
+    },
+    "W0203": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3431088834,
+      "timing": 442.57504934
+    },
+    "W0204": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3547034184,
+      "timing": 528.157684435
+    },
+    "W0205": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3463142537,
+      "timing": 428.201050378
+    },
+    "W0206": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3436049092,
+      "timing": 395.518363368
+    },
+    "W0207": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3440519889,
+      "timing": 427.456731888
+    },
+    "W0208": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3470461310,
+      "timing": 454.625513563
+    },
+    "W0209": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3470424416,
+      "timing": 425.49173408
+    },
+    "W0210": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3561206032,
+      "timing": 490.517771022
+    },
+    "W0211": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3455174481,
+      "timing": 416.886231629
+    },
+    "W0212": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3510838760,
+      "timing": 466.944298909
+    },
+    "W0213": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3489500994,
+      "timing": 431.142845776
+    },
+    "W0214": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3426330496,
+      "timing": 418.266056733
+    },
+    "W0215": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3337201230,
+      "timing": 428.750116151
+    },
+    "W0216": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3495530500,
+      "timing": 519.818246719
+    },
+    "W0217": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3298834815,
+      "timing": 429.704433062
+    },
+    "W0218": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3535253034,
+      "timing": 453.079894042
+    },
+    "W0219": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 57,
+      "bytes": 3428668693,
+      "timing": 422.013381728
+    },
+    "W0220": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 50,
+      "bytes": 3038501990,
+      "timing": 357.505521008
+    },
+    "W0221": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 36,
+      "bytes": 1963603615,
+      "timing": 251.406143963
+    },
+    "W0222": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 43,
+      "bytes": 2325824130,
+      "timing": 368.860825353
+    },
+    "W0223": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 43,
+      "bytes": 2559874323,
+      "timing": 422.388324896
+    },
+    "W0224": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 43,
+      "bytes": 2524830909,
+      "timing": 379.31241091
+    },
+    "W0225": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 43,
+      "bytes": 2314249331,
+      "timing": 295.64652869
+    },
+    "W0226": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 50,
+      "bytes": 2987952487,
+      "timing": 360.999164546
+    },
+    "W0227": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 22,
+      "bytes": 702537563,
+      "timing": 149.606660616
+    },
+    "W0228": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 22,
+      "bytes": 783030382,
+      "timing": 147.682475231
+    },
+    "W0229": {
+      "order": 11,
+      "assignment": "wide_3_all",
+      "items": 22,
+      "bytes": 698197612,
+      "timing": 162.13762637
+    },
+    "W0230": {
+      "order": 10,
+      "assignment": "wide_1_small",
+      "items": 22,
+      "bytes": 666619984,
+      "timing": 118.487374088
+    },
+    "W0231": {
+      "order": 10,
+      "assignment": "wide_1_small",
+      "items": 15,
+      "bytes": 87902305,
+      "timing": 63.556217053
+    },
+    "W0232": {
+      "order": 10,
+      "assignment": "wide_1_small",
+      "items": 15,
+      "bytes": 318018375,
+      "timing": 83.43025752
+    }
+  },
+  "at_kib": 783994808,
+  "items": 22351,
+  "peak_kib": 783996864,
+  "peak_items": 22351
+}

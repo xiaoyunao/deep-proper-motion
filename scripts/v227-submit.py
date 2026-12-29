@@ -16,7 +16,7 @@ def main():
     path=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.27'
     if sys.argv[1]!='status':
         assert sys.argv[1] in ('interactive','debug','shared','regular')
-        assert sys.argv[4] in 'count pilot split produce science groups validate audit wideindex wide seal widescore widegroups wideaudit'.split()
+        assert sys.argv[4] in 'count pilot split produce science groups validate audit wideindex wide seal widescore widegroups wideaudit nights'.split()
     anchor=Path(__file__).resolve().parents[1]
     lock=open(path/'private.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX)
@@ -101,7 +101,7 @@ def main():
         print(a,'reserve-adjusted',round(mine,3),round(project,2),'spent',round(spent,6),'open',running,'cap',cap)
         if stage and a==pools[int(mode=='gpu')]:
             minutes,cores=map(int,sys.argv[2:4])
-            final=sys.argv[4] in ('wideaudit','widegroups','widescore','seal','validate','science','groups','audit')
+            final=sys.argv[4] in ('nights','wideaudit','widegroups','widescore','seal','validate','science','groups','audit')
             total_nodes=(cores//128 if mode=='regular' else 1)
             # Wide reservation is incremental, with a second conservative stop in the worker.
             hi_gib,hi_files={'wideindex':(96,2400),'wide':(1380,78000),'wideaudit':(52,3600)}.get(sys.argv[4],(42,3000))

@@ -115,3 +115,30 @@ def test_examples(tmp_path):
     assert result['cross']['partitions']==2
     assert np.isclose(result['cross']['contrast']['weight'],0.)
     assert np.isclose(result['ordinary']['mean']['weight'],1.)
+
+
+def test_signed_prefix_and_actual_position(tmp_path):
+    from deep_pm.lookup_v227 import create
+    entry = _make(tmp_path)
+    info = json.loads(entry.read_bytes())
+    for i,part in enumerate(['a','b']):
+        path = tmp_path/info['parts'][part]['path']
+        frame = pd.read_parquet(path)
+        # Cross-partition collision in the first 48 bits, and a maximal key.
+        frame['physical_id'] = ['a'*63+part, 'f'*63+('f' if i else '0'), str(i)*64]
+        frame['actual_cell'] = (frame.ra.astype(int)+360*np.floor(60*(1+np.sin(np.radians(frame.dec))))).astype(int)
+        frame.to_parquet(path,index=False)
+        info['parts'][part]['sha256']=sha(path)
+    info['lookup']=create(tmp_path,info['parts'])
+    entry.write_text(json.dumps(info))
+    entry.with_suffix('.sha256').write_text(sha(entry))
+    cat=Catalogue(entry)
+    assert cat.query(physical_id='a'*64).partition.tolist()==['a']
+    assert cat.query(physical_id='f'*64).partition.tolist()==['b']
+    assert cat.query(physical_id='a'*63+'0').status.iat[0]=='not_processed'
+    assert len(cat.query(bounds=(359.,1.,10.,10.5)))==6
+    assert len(cat.query(bounds=(0.,1.,10.,10.5)))==3
+    path=tmp_path/info['lookup']['physical']['aa'][0]
+    path.write_bytes(path.read_bytes()+b'!')
+    with pytest.raises(ValueError,match='index checksum'):
+        cat.query(physical_id='a'*64)

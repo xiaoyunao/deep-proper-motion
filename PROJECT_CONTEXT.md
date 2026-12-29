@@ -1,3 +1,7 @@
+# v2.27 · 2026-12-30
+
+[正式全域 A](reports/experiment_A_v2.27_catalogue_production.md) · [使用判断](reports/v227_decision.md) · [统计表](reports/v227_science_tables.md) · [读取器](docs/catalogue_v227.md)。唯一新入口 v2.27/release.json，262,680,024 源，238 批 2,266 片，原母表和先前签发只读。固定双端 T、W0、repeat、星系参考，无附加平移。首次 T 点源 QSO 21–22 / 22–23 等 P68 为 5.81 / 9.71 mas/yr，空间 RMS 相对同成员 J 降低 23.5% / 13.0%。群体均值需要相关误差与局部外参。全域指联合多历元 A，不含单巡天和无解行。已完成，不自动扩展。
+
 # v2.26 | 2026-12-29
 
 [完整 T 的独立测量](reports/experiment_A_v2.26_final_measurement.md) · [同源数表](reports/v226_science_tables.md) · [查询](docs/catalogue_v226.md)。两档 35640 / 18511 个独立点源 QSO，空间 RMS 改善 37.9% / 22.6%，P68 为 5.62 / 9.46。采用 T/W0 与重复测量报告方差，附加零点为零。最暗档东向精度不足，星团北向亮暗差仍在。实算范围研究表与正式 J 入口并存，冻结评价，不自动扩区。

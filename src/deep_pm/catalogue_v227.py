@@ -65,7 +65,13 @@ class Catalogue:
                               - {'partition','epoch','pmra_error','pmdec_error','error_version','weight_version','zero_applied'})
             if 'pmra_error' in requested or 'pmdec_error' in requested:
                 readcols = sorted(set(readcols+['ve','vn']))
+        hit = None
+        if 'lookup' in self.meta and (physical_id is not None or bounds is not None):
+            from .lookup_v227 import select
+            hit = select(self.root,self.meta['lookup'],None if physical_id is None else take,bounds)
         for part in (sorted(self.records) if partitions is None else dict.fromkeys(map(str,partitions))):
+            if hit is not None and part not in hit:
+                continue
             path = self.bound(part)
             stream = pq.ParquetFile(path)
             for batch in stream.iter_batches(batch_size=batch_size,columns=readcols,use_threads=False):

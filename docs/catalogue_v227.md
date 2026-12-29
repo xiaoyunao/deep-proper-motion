@@ -1,6 +1,6 @@
 # v2.27　双端 T 分区目录的读取与误差使用
 
-本轮唯一新入口为 `$PSCRATCH/deep-proper-motion/v2.27/release.json`，配套 `release.sha256`。本入口发布的是已提交连续区域的 A 层及其子集 B、C。查询不到的坐标或身份不能用来推断全天缺测率。v2.23 正式 J 和 v2.26 历史面板仍单独只读。
+本轮唯一新入口为 `$PSCRATCH/deep-proper-motion/v2.27/release.json`，配套 `release.sha256`。请以入口 scope 和未处理计数为准。全域 A 指全部母表联合有限解，B、C 是其子集。NSC 单独解、SDSS 单独解和无有限解行留在旧母表。查不到某个对象不能直接推断漏检原因。v2.23 正式 J 和 v2.26 历史面板仍单独只读。
 
 ## 范围与完整性
 
@@ -11,7 +11,7 @@
 
 ## 在新的计算进程中读取
 
-在 NERSC 已分配的计算节点使用项目环境。入口读取只需要发布分片及读取代码。下列完整例子还读取旧签发的恒星外检和星团面板。逐源内容留在计算节点。示例输出为汇总，调用和正式验收相同的 [groups_v227.run](../src/deep_pm/groups_v227.py)，不写回目录。
+在 NERSC 已分配的计算节点使用项目环境。入口读取只需要发布分片及读取代码。下列完整例子还读取旧签发的恒星外检和星团面板。逐源内容留在计算节点。示例输出为汇总，调用和正式验收相同的 [widegroups_v227.run](../src/deep_pm/widegroups_v227.py)，不写回目录。
 
 ```sh
 export b="$PSCRATCH/deep-proper-motion"
@@ -22,14 +22,14 @@ export NUMBA_CACHE_DIR="$b/v2.27/numba" MPLCONFIGDIR="$b/v2.27/mpl"
 "$HOME/.conda/envs/desi_env/bin/python" - <<'PY'
 from pathlib import Path
 import os
-from deep_pm.groups_v227 import run
+from deep_pm.widegroups_v227 import run
 entry = Path(os.environ["b"]) / "v2.27/release.json"
 record = run(entry)
 print(record["release"])
 p = record["production"]
 # 1. 普通场内 21–23 等恒星候选，按 T 位置核对矩形
 print(p["sky_box"], p["ordinary"]["mean"]["motion"], p["ordinary"]["mean"]["se"])
-# 2. 生产区域内同一候选口径，实际单扫、多扫
+# 2. 首区 58 归属格同一候选口径，实际单扫、多扫
 print(p["candidates"], p["single"], p["multiple"])
 # 3. 跨片的同网条件误差
 for label in ("mean", "contrast"):
@@ -43,7 +43,7 @@ for label in ("matched1", "background1", "side"):
 PY
 ```
 
-1. 普通区使用主参考分量中候选数最多的来源，取候选天球方向的矢量平均中心。`sky_box` 的 RA、Dec 半宽各 0.1°。`ordinary` 独立取离中心最近的两个星等档各至多 24 人，均值计算的成员与矩形计数可以不同。
+1. 普通场、单双扫及跨片示例限冻结首区 58 个归属格、7 片、1,033,384 行。普通区使用主参考分量中候选数最多的来源，取候选天球方向的矢量平均中心。`sky_box` 的 RA、Dec 半宽各 0.1°。`ordinary` 独立取离中心最近的两个星等档各至多 24 人，均值计算的成员与矩形计数可以不同。
 2. `candidates(a)` 要求 sd6、star ≥ 0.8、点源分支，并排除竞争、训练参考、held 及留出参考。上述示例另排除 `spec`、限定观测星等并检查测量状态。候选样本未施加自行大小限制，也不保证个体恒星身份。单扫与多扫指实际 SDSS run 数。
 3. 跨片示例取主分量中最大分区与其余分区最近的一对候选的球面中点，按上述两档邻近选取，并保证边界两侧都有样本。输出半径、分区数和两档人数保存在 `cross`。差分与均值分别归一。普通恒星可能有真实运动，不能按均值偏离零评价绝对精度。
 4. NGC 5466 使用 v2.23 固定 CMD、消光改正、目标环与旁场掩膜及 v2.26 地基结果。`matched1` 为目标环八层空间配平，`background1` 为带面积比负权的旁场扣除，`side` 只看旁场。按历史东、北分量原定义计算。此项是历史回放，不增加生产面积。
@@ -110,3 +110,11 @@ print(delta["motion"], delta["se"])
 ```
 
 误差解释须结合[科学验收](../reports/experiment_A_v2.27_catalogue_production.md)。相邻源的零点或测量误差可以相关。同场差分宜配平颜色、亮度和观测条件。绝对群体均值仍需同等亮度和采样下的独立局部外参。不能把真实恒星的大自行直接当作错配剔除。
+
+### 全域查询索引
+
+`lookup.sky` 给每个分片实际 T 位置占用的格，筛候选片时保留纬度边界余量，最终仍查 T 的双精度坐标。按身份查时，`lookup.physical` 用前 8 位二进制选桶。每条小端 uint64 的高 48 位是成员哈希前缀，低 16 位给出分片在 `lookup.order` 中的序号。任何前缀碰撞完整保留所有候选片，实际按完整身份比对。身份索引与正式分片均按入口摘要核验。索引只加速查找，不能替代正式分片。运行四个示例时只查冻结区域。若需全 A 恒星候选分布，请按上面的迭代器逐块汇总，不把多亿行一次载入内存。
+
+### 夜数与早期发布统计
+
+`runs` 与 `sdss_runs` 全表一致。统计晚端请用 `nights`。对 159,482 个与 `nsc_nights` 不同的身份，旧仪器名缺失或不能映射时旧汇总不计该访次的站点夜。保留原值可重现全部差异。使用曝光标识里的 c4d、k4m、ksb 恢复站点，采用 TT 转 UTC 后的观测时刻按站点当地正午切分，逐条匹配已签发的站点夜。详见[只读复核](../results/summary/v227_nights.json)。这一步没有增加新曝光，也不改变原筛选位。

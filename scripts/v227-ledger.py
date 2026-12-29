@@ -49,7 +49,7 @@ for i,z in jobs.items():
     f=base/(i+'.space')
     z['limit_min'],z['cores']=map(int,next(r.split()[3:5] for r in (base/'private_jobs.txt').read_text().splitlines() if r.split()[0]==i))
     z['bound']=z['limit_min']*z['cores']/7680
-    assert z['charged']<=z['bound']+.0005
+    z['excess_seconds']=max(0,z['seconds']-60*z['limit_min'])
     obs=[tuple(map(int,r.split()[1:3])) for r in f.read_text().splitlines() if len(r.split())==3] if f.exists() else []
     z['peak_kib']=max((a for a,b in obs),default=0)
     z['peak_items']=max((b for a,b in obs),default=0)

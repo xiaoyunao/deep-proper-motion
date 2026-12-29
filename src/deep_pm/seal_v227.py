@@ -70,10 +70,15 @@ def publish():
         from parent where primary_sample) anti join solved using(physical_id,origin,key_id,passes,nfit,component,owner_cell)""").fetchone()[0]
     print('missing',diff,flush=True)
     assert diff==0
+    db.close()
+    from .lookup_v227 import create
+    lookup=create(U,entries)
+    assert lookup['n']==ans[0]
+    print('done lookup',lookup['n'],flush=True)
     total=Counter()
     for part in entries.values():total.update(part['states'])
     meta=seed.meta.copy()
-    meta.update(n=int(ans[0]),scope='All v2.23 primary_sample A, including B and C',parts=entries,
+    meta.update(lookup=lookup,n=int(ans[0]),scope='All v2.23 primary_sample A, including B and C',parts=entries,
         batches=summaries,completed=dict(n=ans[0],b=ans[2],c=ans[3],single=ans[4],visits=ans[6],moved=ans[7],origins=ans[8],statuses=total),
         unprocessed=dict(A=0,B=0,C=0),next_offset=None,coverage='public/wideplan.json',wideplan=first['plan'],
         dictionary='run/docs/catalogue_v227.md',reader='run/src/deep_pm/catalogue_v227.py',
@@ -93,7 +98,11 @@ def publish():
         assert digest(WIDE/'first_release.json')==first['prior']
     draft.replace(U/'release.json');tmp.replace(U/'release.sha256')
     assert Product(U/'release.json').signature==sign
-    write('production',dict(signature=sign,n=int(ans[0]),batches=profiles,totals=meta['completed'],
+    for row in profiles:
+        for rec in row['parts'].values():
+            rec.pop('path',None)
+            rec.pop('sky',None)
+    write('production',dict(index_bytes=lookup['n']*8,signature=sign,n=int(ans[0]),batches=profiles,totals=meta['completed'],
                              unmatched=int(diff),plan=first['plan']))
     print('signed all',sign,flush=True)
 if __name__=='__main__':publish()

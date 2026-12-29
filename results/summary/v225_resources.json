@@ -1,0 +1,63 @@
+{
+  "asof": "2026-12-28T22:27:27-08:00",
+  "units": "billed node hours, personal then project. Final reserve additionally subtracts prior 24 h upper bound.",
+  "cpu": {
+    "iris": [
+      115.954167,
+      29686.773056
+    ],
+    "after_queue": [
+      115.954167,
+      26927.973056
+    ],
+    "safe": [
+      113.702,
+      25490.07
+    ],
+    "limit": 1.2,
+    "target": 0.6,
+    "pilot_limit": 0.03,
+    "pilot": 0.001171875
+  },
+  "gpu": {
+    "iris": [
+      999.964167,
+      6888.261389
+    ],
+    "after_queue": [
+      999.964167,
+      5185.844722
+    ],
+    "safe": [
+      999.964,
+      4470.99
+    ],
+    "limit": 0
+  },
+  "terminal": {
+    "charged": 0.06452690972222222,
+    "raw": 0.3988888888888889,
+    "physical": 8.259444444444444,
+    "card": 0.0
+  },
+  "ordinary": 3.594850260416663,
+  "ordinary_hold": 2,
+  "conditional_locked": 10.300833333333333,
+  "expiry": null,
+  "workspace": {
+    "sampled_kib": 417693,
+    "sampled_files": 1256,
+    "final_kib": 418502,
+    "final_entries": 1291,
+    "tmp_kib": 80,
+    "period_s": 20,
+    "home_used_gib": 39.76,
+    "home_inodes_k": 482.5,
+    "scratch_used_tib": 15.35,
+    "scratch_inodes_M": 9.15,
+    "cfs_inodes_free": 1395167819,
+    "mac_free_kib": 30223340,
+    "mac_free_inodes": 302233400
+  },
+  "fail_cost": 0.01989583333333333
+}

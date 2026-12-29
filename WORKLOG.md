@@ -1,3 +1,9 @@
+# 2026-12-29 · v2.25　验收与交付
+
+- 在 aeb3f8d 预测上执行 score、supplement、evidence、project、audit、repair、closure、readout。113 片同源，NGC 5466、亮星、HLC/GPS1+ 与五折见[报告](reports/experiment_A_v2.25_position_calibration.md)。不升级 J。
+- 修正 evidence 的函数导入与形态字符串，独立审计查出旁场系数漏面积比，重建 9 项。readout 分组对象显式迭代。保留失败日志与原摘要，全部父分配计费 0.064527，普通余 3.594850。
+- 新增 *v225.py、scripts/v225-*、tests/test_v225_public.py、机读聚合与六图。独立核签 33 区、四格一折、星团及恒星场。执行 py_compile、v225-tables、v225-verify。终态与恢复见[过程](docs/progress_v225.md)。无后续生产排队。
+
 # 2026-12-29 · v2.25　冻结预测
 
 - 核对 51f5090、两池与 33 区签名。Slurm preflight / lock / selection / prepare / predict。补 SID 后重试身份投影，未改筛选。题设五折反号重现，加入 star 首次反号。

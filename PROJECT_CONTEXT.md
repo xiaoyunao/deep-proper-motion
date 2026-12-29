@@ -1,3 +1,7 @@
+# v2.25 | 2026-12-29
+
+[位置分解与群体验收](reports/experiment_A_v2.25_position_calibration.md) · [使用边界](reports/v225_decision.md) · [复验](docs/progress_v225.md)。沿用 v2.23 入口、v2.12 J/W/E0。亮星的早端局部处理有收益，NGC 5466 仍有共同东偏且北向亮暗差未过线。暗端空间有效格和独立锚不足。D 为预置证伪，未进入生产。所有已评分身份保留已见标记。
+
 # v2.24 | 2026-12-28
 
 [暗端零点与星团验收](reports/experiment_A_v2.24_zero_point.md) · [同源数表](reports/v224_science_tables.md) · [终核](docs/progress_v224.md)。入口与 J/W/E0 不变。推荐层的零点随筛选、权重和区域改变。独立 QSO 局部预测能降低空间 RMS，22–23 等未达 10% 门槛，亮星及星团也不支持将其用于恒星。NGC 5466 的共同东偏部分随早端空间位置变化，北向亮暗差未得到物理解释。不得把试算量挂入正式查询或将本轮公开样本再视为全新盲测。

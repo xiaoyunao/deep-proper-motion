@@ -4,7 +4,9 @@ umask 077
 b="$PSCRATCH/deep-proper-motion"
 root=$b/v2.25
 cd "$1"; shift
-echo "$SLURM_JOB_ID $DPM_ACCOUNT interactive $DPM_INTERACTIVE $*" >> "$root/private_jobs.txt"
+if [[ -n "${DPM_INTERACTIVE:-}" ]];then
+  echo "$SLURM_JOB_ID $DPM_ACCOUNT interactive $DPM_INTERACTIVE $*" >> "$root/private_jobs.txt"
+fi
 exec > "$root/$SLURM_JOB_ID.log" 2>&1
 export PYTHONPATH="$PWD/src:$b/v2.23/run/src:$b/v2.4/code:$b/v2.2/runtime:$b/v2.3/release-85e7040/src:$HOME/projects/deep-proper-motion/.runtime"
 export PYTHONDONTWRITEBYTECODE=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1

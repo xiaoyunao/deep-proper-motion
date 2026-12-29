@@ -16,7 +16,7 @@ def main():
     path=Path(os.environ['PSCRATCH'])/'deep-proper-motion/v2.25'
     if sys.argv[1]!='status':
         assert sys.argv[1] in ('interactive','debug','shared','regular')
-        assert sys.argv[4] in 'preflight selection lock prepare train predict score audit supplement'.split()
+        assert sys.argv[4] in 'preflight selection lock prepare train predict score audit readout closure repair project evidence supplement'.split()
     anchor=Path(__file__).resolve().parents[1]
     lock=open(path/'private.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX)
@@ -97,7 +97,7 @@ def main():
             ratio={'gpu':.25,'interactive':cores/128,'shared':cores/128,'regular':1,'debug':1}[mode]
             assert 1<=cores<=128 and 1<=minutes<=60
             assert within(cap,spent,running,ratio*minutes/60,sys.argv[4] in ('score','audit'),sys.argv[4]=='preflight')
-            assert mode=='interactive' and cores<=32
+            assert mode in ('interactive','shared') and cores<=32
             if sys.argv[4]=='preflight': assert used_probe+ratio*minutes/60<=.03
         with open(path/'private_audit.jsonl','a') as f:
             print(json.dumps([call('date','-Iseconds'),q,lines,history,log]),file=f)
@@ -111,6 +111,15 @@ def main():
     assert 'dpm'+label+'-'+sys.argv[4] not in call('squeue','-hu',os.environ['USER'],'-o','%j')
     gpu=mode=='gpu'
     a=pools[int(gpu)]
+    if mode=='shared':
+        # Record the parent on submission even if it never starts.
+        job=call('sbatch','--parsable','--no-requeue','-A',a,'-C','cpu','-q','shared',
+            '-t',str(minutes),'-N1','-n1','-c',str(cores*2),'-J','dpm'+label+'-'+sys.argv[4],
+            '-o',str(path/'%j.batch'),str(anchor/'scripts/v225-worker.sh'),str(anchor),*sys.argv[4:]).split(';')[0]
+        assert job.isdigit()
+        with ids.open('a') as fp: print(job,a,mode,minutes,cores,*sys.argv[4:],file=fp)
+        print('accepted',job)
+        return
     if mode=='interactive':
         assert cores<=64
         os.environ['DPM_INTERACTIVE']=str(minutes)+' '+str(cores)

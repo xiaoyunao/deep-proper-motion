@@ -1,5 +1,7 @@
-# 2027-01-01 · v2.30 同源天空统计
+# 2027-01-01 · v2.30 同源天空、暗端缺测与群体运动
 
+- 追加 scripts/v230、reports/v230_*、docs、results/plot_data/v230。执行 NERSC 访次回查、SQL、旁场替换、删组、独立场均预测和冷复验。修复可空布尔索引、非连续光谱键与整数位宽。高赤纬暗档少 59,021，未达局部修复门槛。NGC 5466 未通过，场级误差未获跨群体认证。
+- 运行 bash scripts/v230/public_check.sh 验证清单、分母与区间。9 个父单均终态，失败计费在内共 0.02502170 CPU 节点小时，GPU 0。三验回收 72+13 个临时件。见[结论](reports/v230_summary.md)与[核验](docs/reproduction_v230.md)。冻结 T，不自动启动下一阶段。
 - 先导、配对、签发读取及独立复算通过。scripts/v230，results/plot_data/v230，docs 与 reports/v230_sky.md。检查 check_v230.py --sky、audit_sky.py，19367 个格档，241 组独立核验。签发只读。
 
 # 2026-12-31 · v2.29 暗端与群体平均自行

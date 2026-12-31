@@ -21,6 +21,7 @@ if '--create' in sys.argv:
     files+=list((root/'reports').glob('v230*.md'))+list((root/'docs').glob('*v230.md'))
     prev=[line.split()[1] for line in (root/'scripts/v230/kit/baseline.sha256').read_text().splitlines()]
     prev+=['results/summary/v228/area/area32.csv.gz','scripts/v228/v228_pairs.py','results/plot_data/v229/06_training.csv','results/plot_data/v229/04_clusters_profile.json','results/plot_data/v229/05_ngc5466_geometry.json']
+    prev=sorted(set(prev)|set(json.loads((base/'clusters/v229_history.json').read_bytes())['files']))
     out=dict(baseline='da1519f080340b0168bf461ea493b9e39edebf58',version='v2.30',
              T='2ff18ee3bab1cd3da56ba26ff2d546a1869c5ac5bed87e5dc3c867b1ca1ecffa',
              known_inputs=[inventory(root/p) for p in prev],files=[inventory(p) for p in sorted(files)])

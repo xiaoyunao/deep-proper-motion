@@ -1,0 +1,22 @@
+{
+  "version": "v2.30",
+  "field_and_mask_dictionaries": {
+    "sky": "sky/definitions.json",
+    "yield": "yield/definitions.json",
+    "trace": "trace/definition.json",
+    "clusters": "clusters/definitions.json",
+    "fields": "fields/definitions.json"
+  },
+  "selectors": "README.md",
+  "frozen": "design_v230.json",
+  "manifest": "manifest.json",
+  "jobs": "jobs.csv",
+  "accounts": "account.json",
+  "cold_read": "runtime.json",
+  "temporary_files": "reclaim.json",
+  "rules": [
+    "Main T unchanged. All motions in mas/yr, E includes cos(dec).",
+    "No cross-joining or subtraction of different sample families. Missing or suppressed values are not zero. See individual dictionaries.",
+    "CSV column lists, record counts and input provenance in manifest. Sky and yield bins have different r sources."
+  ]
+}

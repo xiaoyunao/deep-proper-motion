@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "06_field_errors.csv": "437ed463e22a23579cb002cb908eb73ac03f45573ee6ded7b52dc8143116003a",
+    "06_training.csv": "16d66803826f9df8b8a7a3a40791457de5409340a5a96cc6fe2ea07dd7af54eb",
+    "04_clusters_gates.csv": "79627917ec5ebdb5fb0f3a5156c61afb7710021cb6c16739315914d1c1263ed6",
+    "04_clusters_motion.csv": "ba6c09065b063188ab539fb88b46910222b03bef88b3e0ed04aa192e560482c4",
+    "04_clusters_profile.json": "fd46b5ae3d186dbcd42b247ecff1813bc6a5f463e16e36f7e8c5246c1b22417f"
+  },
+  "base": "da1519f080340b0168bf461ea493b9e39edebf58",
+  "private_readback": {
+    "Gaia": {
+      "fields": 211,
+      "members": 11309
+    },
+    "galaxy": {
+      "fields": 1352,
+      "members": 69198
+    },
+    "Q_test": {
+      "fields": 59,
+      "members": 1770
+    }
+  }
+}

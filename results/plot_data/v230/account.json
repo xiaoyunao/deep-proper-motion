@@ -1,0 +1,246 @@
+{
+  "period": "Site PST 2026-12-31. UTC+8 2027-01-01. No future allocation assumed. Per-Iris groups in order CPU, GPU. Raw, q and recent ordered personal/project. q on full requested wall and nominal nodes, recent worst 24h. Only separate projects excluded from internal (not Iris) accounting.",
+  "opening": "2026-12-31T08:31:33-08:00",
+  "opening_limits": [
+    {
+      "raw": [
+        98.8372222222,
+        27379.5336111111
+      ],
+      "q": [
+        0,
+        1575.0333333333
+      ],
+      "recent": [
+        1.7783333333,
+        1131.055
+      ],
+      "safe": 97.0588888889
+    },
+    {
+      "raw": [
+        999.9641666667,
+        5997.3475
+      ],
+      "q": [
+        0,
+        2966.0333333333
+      ],
+      "recent": [
+        0,
+        400.9275
+      ],
+      "safe": 999.9641666667
+    }
+  ],
+  "last": "2026-12-31T08:56:31-08:00",
+  "last_limits": [
+    {
+      "raw": [
+        98.71000000000004,
+        27344.86249999999
+      ],
+      "q": [
+        0.7166666666666667,
+        1546.1000000000054
+      ],
+      "recent": [
+        2.000833333333332,
+        1141.5022222222265
+      ],
+      "safe": 95.99250000000004
+    },
+    {
+      "raw": [
+        999.9641666666666,
+        5977.630000000005
+      ],
+      "q": [
+        0.0,
+        2932.499999999997
+      ],
+      "recent": [
+        0.0,
+        401.8702777777775
+      ],
+      "safe": 999.9641666666666
+    }
+  ],
+  "internal_initial": 2.6837760416666625,
+  "initial_cap": 0.6837760416666625,
+  "locked_cap": 0.19869791666666248,
+  "held": 2.0,
+  "spent": 0.025021701388888894,
+  "cpu_physical_hours": 3.2027777777777784,
+  "remaining": 2.6587543402777736,
+  "gpu_card_hours": 0,
+  "gpu_node_hours": 0,
+  "active": 0,
+  "stage_snapshots": [
+    {
+      "time": "2026-12-31T08:31:33-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.0,
+      "kib": 4168,
+      "items": 47,
+      "spent": 0.0,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:34:59-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.0,
+      "kib": 6804,
+      "items": 55,
+      "spent": 0.0,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:36:07-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.000546875,
+      "kib": 14310,
+      "items": 93,
+      "spent": 0.000546875,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:37:41-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.000546875,
+      "kib": 368432,
+      "items": 171,
+      "spent": 0.0028862847222222224,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:44:33-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.000546875,
+      "kib": 944996,
+      "items": 962,
+      "spent": 0.020290798611111112,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:46:34-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.000546875,
+      "kib": 947254,
+      "items": 998,
+      "spent": 0.022217881944444445,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:48:17-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.000546875,
+      "kib": 947581,
+      "items": 1006,
+      "spent": 0.022400173611111112,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:50:19-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.000546875,
+      "kib": 947866,
+      "items": 1008,
+      "spent": 0.022400173611111112,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:52:15-08:00",
+      "cap": 0.6837760416666625,
+      "pilot": 0.000546875,
+      "kib": 948175,
+      "items": 1016,
+      "spent": 0.02252170138888889,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:54:59-08:00",
+      "cap": 0.19869791666666248,
+      "pilot": 0.000546875,
+      "kib": 654348,
+      "items": 959,
+      "spent": 0.02479600694444445,
+      "other": 0.485078125
+    },
+    {
+      "time": "2026-12-31T08:56:02-08:00",
+      "cap": 0.19869791666666248,
+      "pilot": 0.000546875,
+      "kib": 654740,
+      "items": 968,
+      "spent": 0.024917534722222228,
+      "other": 0.0
+    },
+    {
+      "time": "2026-12-31T08:56:31-08:00",
+      "cap": 0.19869791666666248,
+      "pilot": 0.000546875,
+      "kib": 654779,
+      "items": 974,
+      "spent": 0.025021701388888894,
+      "other": 0.0
+    }
+  ],
+  "space_units": "Used bytes, hard bytes, used items, hard items. Mac free KiB and df -i available; other work can affect counts. Staging allocation based on st_blocks.",
+  "scratch_start": [
+    17688544546816,
+    21990232555520,
+    9172314,
+    10000000
+  ],
+  "scratch_end": [
+    17689654231040,
+    21990232555520,
+    9175036,
+    10000000
+  ],
+  "home_unchanged": [
+    42686926848,
+    42949672960,
+    482499,
+    1000000
+  ],
+  "persistent_start": [
+    2673728120946688,
+    2858730232217600,
+    158413585,
+    180000000
+  ],
+  "persistent_end": [
+    2673728725598208,
+    2858730232217600,
+    158413718,
+    180000000
+  ],
+  "mac_available_begin": [
+    33140564,
+    331405640
+  ],
+  "mac_available_checkpoint": [
+    32820812,
+    328208120
+  ],
+  "remote_task_sampled_peak_KiB": 948504,
+  "remote_task_sampled_peak_items": 1024,
+  "remote_task_closing_KiB": 655081,
+  "remote_task_closing_items": 974,
+  "mac_cleanup": {
+    "files": 13,
+    "allocated": 13258752,
+    "logical": 13234741,
+    "audit": "271f0179a303ccb651c14f08b59e5dbe3d77537de637f4bfcfd5ae814ac4b920"
+  },
+  "remote_cleanup": {
+    "redundant_chunks": 36,
+    "files": 72,
+    "logical": 301018526,
+    "allocated": 301236224,
+    "retained_sha": "0394b5be636f52e83c772c77136d854e8b1a1d1a422851b3a0716dbb677f191f",
+    "private_log": "5884f982a4bef1d9769a99c88dc547417fe0cb7c59542d08c89989fcadbb063e"
+  }
+}

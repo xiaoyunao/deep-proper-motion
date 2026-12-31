@@ -1,0 +1,70 @@
+{
+  "schema": "fields-v230.1",
+  "scope": "P2 §4.4 only. Freeze T/W0/repeat, galaxy network, no shift or covariance change to the catalogue. Test transport of a field-level predictive covariance to signed target-minus-side contrasts with zero expected residual.",
+  "baseline": {
+    "repo": "xiaoyunao/deep-proper-motion",
+    "commit": "da1519f080340b0168bf461ea493b9e39edebf58",
+    "prefix": "results/plot_data/v229/",
+    "digests": "verified.json.inputs",
+    "roles": {
+      "06_field_errors.csv": "Historical parent fields and frozen test-fold S. Join exactly by (pop, field), verify block, fold and n=parent_n.",
+      "06_training.csv": "method=primary, lookup by (pop,fold). Original held RING8 blocks excluded in S training; nights and networks can overlap. No refitting.",
+      "04_clusters_gates.csv": "layer=native, passed=1; 13 templates.",
+      "04_clusters_motion.csv": "layer=native, variant=net, supplies effective, networks, first_run_peak only.",
+      "04_clusters_profile.json": "profiles[*].radius (deg) by cluster name."
+    },
+    "old_Gaia": {
+      "fields": 221,
+      "stars": 42534,
+      "blocks": 142,
+      "num68": [
+        57,
+        156
+      ],
+      "num95": [
+        118,
+        206
+      ],
+      "delta": -1.7897264286737589,
+      "area_factor": 3.1413106194094658
+    }
+  },
+  "parent": {
+    "Gaia": "Primary. Frozen Gaia DR3 bright-star control, observed 15<r<21. T minus propagated external expectation. No spectroscopic, competition, used-reference, held-reference or repeated physical IDs. 42,629 stars before 10-member minimum. Gaia and ground astrometry share upstream calibration.",
+    "galaxy": "Comparison. Strict held stationary galaxies in v229 preselected 200/2266 partitions, 244087 rows prior to field minimum. No spectroscopic role, old test, reserve, training, competition or reference membership. Disjoint identities can share calibration groups.",
+    "Q_test": "Comparison. First test point QSO role in same historical panel. 19300 rows before field minimum. No old test, reserve, training, competition or reference membership. Its historical S is zero in all folds.",
+    "all": "Disjoint object roles; populations sharing exposure or sky must not be pooled. Excluding a field with either arm n<10 is by geometry only, before scoring. Nominal comparison is the primary Gaia row. Controls use their own frozen S, never the Gaia matrix."
+  },
+  "units": {
+    "epoch": "J2015.5 ICRS; aggregated field directions not disclosed. E=μα*, N=μδ after parallel transport to T centroid. E/N, P68, P95, rms, nmad and med in mas/yr; covariance and ellipse area in (mas/yr)^2.",
+    "angles": "R, parentRadius, onRadius, offRadius in degrees. R is template radius, remaining columns give max parent and median on/off angular separation from the mean unit-vector centre of the complete parent field, respectively.",
+    "r": "Observed catalogue r, valid NSC median MAG_AUTO else SDSS r modelMag; no dereddening. Arm means exclude nonfinite values. No individual magnitudes.",
+    "missing": "Blank for unavailable measure, unsupported comparison or undefined statistic. Full early/late/night visit sets retrieved for Gaia only. A literal zero is measured or structurally required. No infilling."
+  },
+  "columns": {
+    "availability.csv": "All legacy fields with ≥10 members, one row per (pop,field). Field is old masked index for one origin × reference component. block is HEALPix NSIDE=8 RING pixel of historical mean J direction. fold = integer SHA256('229fold:' + decimal block) mod 5. parent_n is all members, choices counts supported templates, available=1 if any.",
+    "templates.csv": "n_on,n_off are native cluster target and side counts. alpha is effective area ratio. rho=alpha*n_off/n_on, effective=(n_on−alpha*n_off)^2/(n_on+alpha^2*n_off), first_run_peak=max absolute signed weight sum over first SDSS scans; networks=1.",
+    "support.csv": "For each population and template, attempted parent fields; short_on/off are overlapping counts of arms with <10 distinct members; supported requires both ≥10. Chosen means best template per usable field. Comparable counts only chosen templates passing the fixed proximity test. short_on and short_off overlap. Joint scarcity can be obtained by inclusion-exclusion.",
+    "signed.csv.gz": {
+      "key": "One row per (pop, field) with a supported template. Same parent keys and choices as availability.csv. cluster is a template; rows are field simulations using real positions and measurements, not star-cluster observations.",
+      "geometry": "Actual disjoint angular annuli [0.1R,R) and [1.6R,sqrt(3.55)R), clipped by parent footprint; n_on and n_off count real members. Arm weights imposed independently of motion. equivalent_alpha=rho*n_on/n_off is synthetic, not an area ratio. No extrapolation to masked edges or star-cluster contamination.",
+      "weights": "arm_on=1/(1-rho), arm_off=-rho/(1-rho). Equal weights within each arm. weight_sum=1, l1=sum|w|, maximum=max|w|, neff=1/sum(w²), peak=max_g |sum_(first run=g) w|. ratio=neff/template effective, peak_gap=absolute difference from template peak. Minimum distance=|ln ratio|+2*peak_gap wins, ties by name. comparable=1 iff 0.5≤ratio≤2 and peak_gap≤0.25. singleFrac=unweighted fraction of union with one physical SDSS scan. networks=1 throughout.",
+      "overlap": "For first registered run, early (any SDSS run), late (NSC exposure) and night (late-end night label), *_on, *_off, *_common count unique groups in each arm and their intersection. *_jaccard = intersection/union. Only first run for stationary samples.",
+      "location": "onE,onN,offE,offN are unweighted arm means, onMeanR and offMeanR are observed mean magnitudes. E,N are the net signed field means. No shift, clipping or demeaning.",
+      "covariance": "Packed EE,EN,NN. I=weighted independent variance with reference self contributions removed, X=external measurement variance (Gaia only), R=covariance of 48 synchronized signed draw sums with divisor 47. Ron/Roff and crossEE, EN, NE, NN are unit-weight arm-mean covariance and the full on × off cross block. R=a²Ron+b²Roff+ab(cross+crossᵀ), a=arm_on and b=arm_off. V=I+X+R. S=historical held-fold residual PSD covariance after subtracting predicted variance from training dispersion. No calibration or validation refit.",
+      "score": "base_ covariance V, plus_ V+S*(sum w)^2, arms_ V+S*independentFactor (a²+b²), upper_ V+S*maximumFactor (|a|+|b|)^2. Latter two are sensitivity cases. Unit correlation gives lower common-mode multiplier 1, zero gives independentFactor, −1 gives maximumFactor when arm marginals both equal S. D=Mahalanobis distance. nll=ln(2π)+0.5*(ln det covariance + D²). inside68/95=1 when D²≤−2 ln(1−p). area68/95=−2π ln(1−p) sqrt(det covariance). delta=plus_nll−base_nll. Negative favours the extra variance."
+    },
+    "blocks.csv": "One row per (pop,block,fold). fields plus sum_ of means, ΔNLL, model NLL, coverage counts and areas for the paired main contrast.",
+    "scores.csv": "Equal field weighting. primary=all supported, comparable=fixed proximity test. Descriptive cuts only: one/many split at singleFrac≥0.5 / <0.5. neff groups lt20, mid20 [20,50), mid50 [50,100), high100; R groups smallR<0.2, midR [0.2,0.35), largeR≥0.35 degrees. Secondary rows require ≥5 fields. Subsets overlap, no combined score. n=fields, n_on/off=total rows. blocks counts distinct RING8 units. eff=1/sum(block fractions²), max_share largest. rms, P68/P95 use norm from zero. nmad=1.4826 median |x−median x|. medE/N component medians. _min/_q25/_med/_q75/_max are field quantiles. Areas and scores are arithmetic field means, area_factor=ratio of 68% mean areas; _num integer successes. omit_block=largest by count then lowest RING ID, omit_* after dropping it; omit_delta_min/max span all leave-one-block-out ΔNLL. enough requires ≥30 fields, ≥10 blocks, 5 folds. improved iff delta_hi<0. pass68/95 require closer than V or interval covering nominal. meets requires all three and is missing below support. Decision uses primary only.",
+    "coverage.csv": "Descriptive curve by population and model for all supported and, where available, matched fields. nominal_pct in percent, count over fields, rate and lo/hi in fractions, area is arithmetic mean ellipse area. Includes the two pre-registered levels. No comparable row when zero jointly matched templates.",
+    "resolution.csv": "Block-bootstrap SEs for E, N, ΔNLL and corrected coverage. span95=1.96 SE. planning80=(1.96+0.842) SE approximates effect resolution under normal location shift at 5% two-sided and 80% power. Missing if SE is zero, e.g. identical S=0 forecasts. sparse marks <10 blocks, <30 fields or <5 folds. This diagnostic can be unstable, particularly for sparse or saturated coverage; it never selects a method. No rows for zero comparable templates; the detectable threshold in that regime is unknown.",
+    "verified.json": "Independent worker reading the private memberships and original responses, reporting masked field and member counts, old commit, input hashes only. Private field identities, footprints, visits and 48 draws withheld."
+  },
+  "resampling": "Paired whole RING8 blocks with replacement, sorted block IDs, 5000 multinomial draws with numpy.default_rng(230) restarted per subset, normalize by resampled field count. _lo/_hi and lo/hi are pointwise 2.5%/97.5% empirical quantiles, conditional on historical fold matrices. No independence across overlapping subsets or arms.",
+  "check": [
+    "python3 -B scripts/v230/signed_handoff.py results/plot_data/v230/fields <empty_output_directory>   # optional rebuild of coverage + resolution from aggregate rows",
+    "python3 -B scripts/v230/signed_check.py results/plot_data/v230/fields",
+    "python3 -B scripts/v230/signed_check.py results/plot_data/v230/fields results/plot_data/v229",
+    "python3 -B scripts/v230/signed_handoff.py results/plot_data/v230/fields"
+  ]
+}

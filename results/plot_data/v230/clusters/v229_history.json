@@ -1,0 +1,111 @@
+{
+  "commit": "da1519f080340b0168bf461ea493b9e39edebf58",
+  "files": {
+    "results/plot_data/v229/04_clusters_check.json": {
+      "bytes": 479,
+      "rows": null,
+      "sha256": "3e9f536d2a4b3c315d84eb53bbdbf7512818e7926c0d1b148527d745349fd680"
+    },
+    "results/plot_data/v229/04_clusters_cmd.json": {
+      "bytes": 217990,
+      "rows": null,
+      "sha256": "f412a3e38f4424707c28188b89b239ff1fe18c4cb712a9d7b9b5c2609d1983f8"
+    },
+    "results/plot_data/v229/04_clusters_comparison.json": {
+      "bytes": 55266,
+      "rows": null,
+      "sha256": "7ac4deb201adc6e75e693978288dd63854ce893b6b2431f66baac5d400a79314"
+    },
+    "results/plot_data/v229/04_clusters_counts.csv": {
+      "bytes": 77448,
+      "rows": 1635,
+      "sha256": "e445025ad09671795ce6a315283ddd7675c5767008e81d5715714a2be68082a0"
+    },
+    "results/plot_data/v229/04_clusters_fields.json": {
+      "bytes": 14379,
+      "rows": null,
+      "sha256": "c7193ae7928036e2f36053b7e303a79c042e7acdb709801bb344bcb24ade65eb"
+    },
+    "results/plot_data/v229/04_clusters_flow.csv": {
+      "bytes": 16491,
+      "rows": 270,
+      "sha256": "182649e55e22328f665fe00cb0663a4940cf65529baaf3208f6efc466ba372e2"
+    },
+    "results/plot_data/v229/04_clusters_gates.csv": {
+      "bytes": 9881,
+      "rows": 45,
+      "sha256": "79627917ec5ebdb5fb0f3a5156c61afb7710021cb6c16739315914d1c1263ed6"
+    },
+    "results/plot_data/v229/04_clusters_motion.csv": {
+      "bytes": 222803,
+      "rows": 192,
+      "sha256": "ba6c09065b063188ab539fb88b46910222b03bef88b3e0ed04aa192e560482c4"
+    },
+    "results/plot_data/v229/04_clusters_paired.csv": {
+      "bytes": 3521,
+      "rows": 26,
+      "sha256": "dbc8350dcc454e25c1bd0a6ddee8b3da8446e260d5d0633353edeae3c3728338"
+    },
+    "results/plot_data/v229/04_clusters_profile.json": {
+      "bytes": 6708,
+      "rows": null,
+      "sha256": "fd46b5ae3d186dbcd42b247ecff1813bc6a5f463e16e36f7e8c5246c1b22417f"
+    },
+    "results/plot_data/v229/04_clusters_sector.csv": {
+      "bytes": 11659,
+      "rows": 180,
+      "sha256": "da717212b594cdcfd1ffd5f772874390831ce3803bb74a7a9819624b6a0af79a"
+    },
+    "results/plot_data/v229/05_ngc5466_fields.json": {
+      "bytes": 4189,
+      "rows": null,
+      "sha256": "a946628246045c238e2ea155a32ac81c6d660f09acf950c8969c31920faad974"
+    },
+    "results/plot_data/v229/05_ngc5466_geometry.json": {
+      "bytes": 651,
+      "rows": null,
+      "sha256": "9830169e10321c22d61e0735acb0ef64bc2d14e28eb15b5a21f967b3bb9326db"
+    },
+    "results/plot_data/v229/05_ngc5466_leave.csv": {
+      "bytes": 8011,
+      "rows": 37,
+      "sha256": "b5653b679988e58eb5f708c209e5e9c69659f7d961c0e322a211eb3a052c50bc"
+    },
+    "results/plot_data/v229/05_ngc5466_models.csv": {
+      "bytes": 48823,
+      "rows": 81,
+      "sha256": "67c3ad64f8512dca6c7665fab84873f8a02db853b8adf10a18a19c43050b1839"
+    },
+    "results/plot_data/v229/05_ngc5466_support.csv": {
+      "bytes": 339,
+      "rows": 12,
+      "sha256": "6589e10eb4282341120e24054b09552399d63aaf983c9610ce905660ea84ce7d"
+    }
+  },
+  "profiles": {
+    "common": {
+      "X": "same",
+      "inside95": 3,
+      "n": 7,
+      "rms_T": 2.0366253425483207,
+      "rms_X": 4.525437246536866,
+      "smaller": 6
+    },
+    "native": {
+      "X": "paper",
+      "inside95": 5,
+      "n": 13,
+      "rms_T": 1.5160516824192092,
+      "rms_X": 2.3902418931338953,
+      "smaller": 11
+    },
+    "point": {
+      "X": "same",
+      "inside95": 6,
+      "n": 10,
+      "rms_T": 2.2556054009359703,
+      "rms_X": 3.683582319700934,
+      "smaller": 6
+    }
+  }
+}

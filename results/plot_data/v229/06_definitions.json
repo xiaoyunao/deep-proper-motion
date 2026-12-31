@@ -1,0 +1,47 @@
+{
+  "version": "v2.29",
+  "purpose": "以冻结 T 验证单源误差、同场均值、分半交叉协方差和一次性 V0+S 外推。不给目录增加平移或方差。",
+  "inputs": {
+    "commit": "8dcc5ee352a476fb60d4f8458c313d7ee937b113",
+    "release_sha256": "2ff18ee3bab1cd3da56ba26ff2d546a1869c5ac5bed87e5dc3c867b1ca1ecffa",
+    "gaia_anchor": "results/summary/v228/gaia/gaia.json",
+    "historical_repeat": ["results/summary/v227_audit.json", "figures/v228/05a_repeat.csv"],
+    "stationary": "v2.27 A，按 SHA256('229:'+分片键) 从小到大取前 200 片后用原身份表定角色。不是随机源样本，也未做足迹面积外推。"
+  },
+  "axes": {
+    "E_N": "ICRS μ_α* 向东、μ_δ 向北。J2015.5。残差=T−固定外参，静止对照的外参为0。每场把所有向量及其协方差沿最短大圆平移到该场 T 单位向量均值方向。单位 mas/yr。",
+    "covariance": "EE/EN/NN 为 2×2 对称阵上三角，单位 (mas/yr)^2。同一张非对称分半交叉表另含 NE。",
+    "r": "项目原观测 r，未消光改正，左闭右开。Gaia 历史母集 15<r<21。one 一扫，many 两扫及以上。角半径为度。",
+    "null": "空白是缺少适用条件或无足够样本。稀疏场不展示单星；少于 5 个可比较场不计算分布指标。无单源身份、访次、精确位置。",
+    "pop": {
+      "Gaia": "v2.28 DR3 测试星，按 T 地基成员及终权算出天球视运动与五参数协方差。不包含跨星 Gaia 系统共变。",
+      "XQT": "签发光谱源中有有限 Xiao2025 地基两轴者，与 J、T 同人。包括曾见角色，不是独立验收层。",
+      "Q_test": "v2.28 fresh_point，光谱 test 未被 v2.25/26 使用、点状、排除竞争/自身参考/训练/保留。",
+      "Q_ctrl": "与 Q_test 同门槛的 control，角色不同。",
+      "galaxy": "严格留出星系 role=galaxy，排除 spec/竞争/自身参考/训练/保留/v2.25 或 v2.26 已见身份。",
+      "HLC": "v2.28 实测真星 HLC 对照，可能共享早期 SDSS。",
+      "GPS1+": "v2.28 GPS1+ 对照，重叠测量和标定使残差具条件性。"
+    }
+  },
+  "06_field_errors.csv": {
+    "key": "pop、field。field 仅此样本内编号。原场=origin×参考分量，样本内≥10源。子集限制来源于预选分片或历史外检范围。与其他样本的编号没有一一对应。",
+    "field": "n 实际人数，singleFrac 单早扫比例，block 为全场 J 坐标单位向量均值方向的 ICRS HEALPix NSIDE=8 RING 像素，fold 为 SHA256('229fold:'+十进制格号) 视作无符号大端整数后模 5。",
+    "mean": "E、N 是原向量场均值，不减训练中心。I 合并每源总协方差扣公共抽样边际后的余项，含每源内部共享测光；R 为 48 同序参考与系数扰动经权重求和后的样本协方差；X 外参条件项；V=I+R+X。每人权重为1/n。",
+    "model": "S 仅在训练折按 PSD(cov(field_mean,ddof=1)−mean(V)) 计算，负特征值归零。base_ 对应V，plus_对应V+S。没有足够训练支持时不填 S 和预测。",
+    "prediction": "D 为马氏距离。inside68/95 整数，D²≤−2ln(1−p)时取1。area68/95=−2πln(1−p)√det(V)；nll=(logdet(V)+D²+2ln(2π))/2；均用对应的预测阵。"
+  },
+  "06_single.csv / 06_curves.csv": {
+    "scope": "single 每个有效源等权。curves 每场等权。n 是参与统计的观测单元数量（源或场），fields 实用场数，sources 实用源数，parentFields 完整≥10人场数，parentSources 该面板源数，attempted 在最小人数检验前尝试纳入的源数。",
+    "sample": "all/full 全体；one、many、星等上下界子层至少10人。avail_n 在≥10人场中选择支持 n 的全部场，fixed100_n 只在≥100人场，同场按 SHA256('229:'+物理键) 前 n 人嵌套，full 用该集合全部人。aperture_r 为原场中心 r 度以内且≥10人；paired_r 限 0.1度也有≥10人的场。孔径和 N 不当作独立重复；局限于已入本场者，存在边界截断。",
+    "support": "median_r、median_nights 是所选源的中位数，medianN 场人数中位数，median_radius 取各场最远成员半径的中位数。blocks 是 J 大区数，eff=1/Σ份额²，peak 最大份额。single 按所属完整场的大区统计。",
+    "metrics": "E/N 后缀 mean、med、nmad、medSE 为均值、中位数、1.4826MAD、预测标准误中位数。zmed、znmad 对残差除相应标准误。1sig/2sig 为轴向绝对值不大于1/2倍标准误的个数。ISE/RSE/XSE 是分项预测标准误的中位量。vmean 预测协方差均值，emp 去均值实测协方差 ddof=1。",
+    "radial": "rms 为偏差模均方根，p68/p95 为原点距离分位数，dc68/95 先减逐轴中位数，D68/95 为马氏距离分位数。inside68/95 是覆盖个数，over5 为严格 D>5 个数。nll、meanArea68/95 为场或源平均预测得分、平均椭圆面积。",
+    "uncertainty": "E/N_lo/hi 按 J 大区同步重抽 2000 次，种子 229，分位数 0.00625 和 0.99375，适用每类的两主档两轴均值。全样本同分位另列。不同面板不互作独立检验。"
+  },
+  "06_halves.csv": "random 为同一场散列排序交替拆分；exposure 把共用任一物理 SDSS run 或 NSC 曝光的星连通后整组拆，每边至少5人；记录 eligible 合格母场数、fields 实拆场、unavailable 缺席场、left/right 总人数。raw 协方差按场去各自均值，ddof=1，行列分别代表左右半。ref 是两半 48 次同步响应的平均交叉协方差；excess=raw−ref。cross_trace 是 raw 迹，diff_rms 是左右差模 RMS。各轴 lo/hi 及 extra_lo/hi 是 raw 及 excess 的逐量块重抽95%区间。曝光分开仍可能共用夜和网络。",
+  "06_training.csv": "每类、每个方法与折记录 train 训练场数、held 外检场数、trainBlocks 训练区数。status=eligible 需至少30场且≥10区。primary 用外折全部；trim1 去训练集中偏差模最大场；buffer 去邻接 RING8；firstRun 去共用首个早扫；network 去同参考分量；Gaia 的 allVisits 去共享任一早扫/曝光/晚夜，另列单项 guards。*_coupled 为与测试至少有一个同组的训练场数。S 同 field_errors，centerE/N 是训练场均诊断，rawMin/rawMax 为投影前特征值，主折 S 的 lo/hi 是按训练块重抽 95% 分位区间。",
+  "06_scores.csv": "method 同 training。subset=all 主项，majoritySingle 单扫人数至少一半，majorityMulti 其余，atLeast100/under100 按人数。paired_complete 全部原场都有外折预测。delta=plus_nll−base_nll。inside68/95 为比例，_num 为个数，其余为均值。条件于训练折预测，按 J 大区重抽2000次种子229，lo/hi 为逐项2.5/97.5%分位。omitBlock_min/max 为逐块移除后得分差范围。scorePass 需要 delta_hi<0。pass68/pass95 需要更接近名义值或区间包含名义值。meets 要求3项通过、配对完整、至少10区。子层与敏感性只做诊断。",
+  "06_support.json": "subset_A 为200片读入的 A 行数和各角色子集数，physical_support 为 Gaia 实际早扫、晚曝光、夜与物理源的唯一关联记录数、组数、最大占比与有效组数。",
+  "06_galaxy_selection.csv": "200片严格留出星系。bin=lt21、21、22、23分别为 r<21、[21,22)、[22,23)、[23,23.5)，other 其余含缺值。parent 全集，B 七位127，without_star 去星性位后其余六位满足，extra 为 without_star−B。",
+  "06_repeat.csv": "沿用 v2.27 数值精度，按半等 [rlo,rlo+0.5) 分层，star 为严格形态恒星候选，qso 为首次T光谱点源。NSC/SDSS 是留出整夜/整扫的观测减预测 (mas)，late 两半共用所有早端；both 两端均分；single 每个独立早扫单用减全轨 (mas/yr)。unit=source 每源等权后源内均分，row 每行等权；neff 权重有效行数。parent、sampled、used、residuals 分别为母数、抽样人数、实用人数及行数。changed 为相对W0原协方差变动超过1e−8的行数。P68/P95 和中位数为对应权分位。z/pull 为标准化中位与 NMAD。one/two/axis3 为各轴≤1σ、≤2σ、>3σ比例。p_in68/95 与 p_Dgt5 是按同一定义计算的加权比例，count 只在等行权时填实际整数。"
+}

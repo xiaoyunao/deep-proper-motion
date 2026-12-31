@@ -1,0 +1,31 @@
+{
+  "physical_support": {
+    "early_n": {
+      "groups": 529,
+      "rows": 97576,
+      "effective": 271.32564637598625,
+      "peak": 0.01749405591538903
+    },
+    "late_n": {
+      "groups": 16342,
+      "rows": 897590,
+      "effective": 6976.234224114344,
+      "peak": 0.00034091288895821034
+    },
+    "night_n": {
+      "groups": 1425,
+      "rows": 499310,
+      "effective": 516.4907619595848,
+      "peak": 0.007075764555086019
+    }
+  },
+  "subset_A": {
+    "n": 24652137,
+    "k": 200,
+    "strict": 244087,
+    "fresh_point": 19300,
+    "control_point": 84006,
+    "spec": 219200,
+    "strict_held": 244087
+  }
+}

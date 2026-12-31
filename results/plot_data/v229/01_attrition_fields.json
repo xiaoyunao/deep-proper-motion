@@ -1,0 +1,92 @@
+{
+  "version": "v2.29 P1",
+  "purpose": "外部光谱 QSO 测量机会、旧回接损失、局部访次深查及唯一元数据补接试验。所有主表量保持冻结。验证标签增加不能折算成新发现的天体或新测自行。",
+  "lineage": "固定 8dcc5ee352a476fb60d4f8458c313d7ee937b113 的 v2.28 对照。v2.4 旧光谱与 v2.6 Matterhorn 去重增量，v2.9 地基关系，v2.23 归属，v2.27 A 的完整双端 T、W0、repeat、星系网、附加平移为零。v2.28 的机会网格、签发光谱配对、反查和外场面板。复算入口见 scripts/v229/attr_*.py。",
+  "unit": {
+    "opportunity": "外部唯一光谱目标。按原光谱坐标查 0.05° 机会掩膜 (where & 11)==11，保留两边均缺测的目标。机会不保证有合格检测或满足源级签发资格。可用面积仅为整个掩膜的球面面积，未给独立的逐格面积，不可按格数换算。",
+    "band": "外部 reference_r 星等，沿用原测光，不新增消光改正。21、22、23 分别为 [21,22)、[22,23)、[23,23.5)。试验表的 21_23 为前两档合并后重新统计，勿重复累加。与按项目观测 r 选出的共同天体分母不同。",
+    "motion": "ICRS，目录参考历元 J2015.5，E=μα* 含赤纬余弦、N=μδ，mas/yr。QSO 评价真值为零。good 或 ok 表示有解且 hypot(E,N)≤20，bad 或 tail 严格 >20，不用于筛选候选或恒星。",
+    "quad": "历史状态。both 同时有 X、T，onlyX 仅 X，onlyT 仅 T，none 两者均无。X 为 Xiao2025 旧地基配对两轴和有限，T 为原有有效地基关系连到签发 A 且两轴有效。T 无局部参考支持时仍计有解。B 是 A 的下游质量子集。",
+    "keys": "n 为行内唯一光谱目标数，特例在各表说明。by 是拆分维度，value 或 level 是组别。同一个 by 内各组互斥，禁止跨 by、跨重叠样本、跨 all 与 dev/held、跨历史和回放累加。空白或 null 为未定义、不适用或支持不足，missing/unknown 为缺信息，数值零为实计零。"
+  },
+  "association": {
+    "geometry": "在全部 A 对外部光谱坐标的球面搜索中保留半径 1.302″ 内竞争近邻。d 为与原 J 坐标的角距，td 为与签发 T 坐标的角距。前向指光谱到 A，反向指 A 到光谱。两端按距离定次序，缺第二候选时以搜索边界计算间隔下限。",
+    "strict": "双向最近且两向次近差均 >0.3″。外部目标无旧有效地基链接，A 未被光谱占用、无竞争。patch 还要求 d、td 均 ≤0.5″ 并通过 0.5″ 反查唯一性，含反查无重复。仅作光谱标签影子补接，原运动、物理身份和成员均不替换。wide 将两距离限放至 1″，保留 strict，但不另要求旧 0.5″ 反查唯一集，只作敏感性。",
+    "negative": "将光谱坐标沿局部东向偏移 10″，重做相同候选检索及接受步骤。移位命中只提示机会误配，不能识别某一真错配。正式机会率使用 trial 中无 T 且无旧有效地基链接的可试目标。flow 中的负控近邻列不预限此分母。"
+  },
+  "01_attrition_flow.csv": {
+    "grain": "band × quad × first_reason。first_reason 按下列优先级互斥，仅表明最早能实证的状态。其余计数可相互重叠。",
+    "first_reason": {
+      "IN_T": "已在旧 T 验证集中。",
+      "A_LINK": "A 已有解，达到严格补接判据。",
+      "A_AMBIG": "无 T，0.5″ 内有 A 近邻但不满足严格补接。可能是占用、竞争或其他未决问题。",
+      "NO_HIST": "没有旧有效地基链接，不能据此断言无原始观测。",
+      "SINGLE_SDSS": "历史模式仅 SDSS。",
+      "SINGLE_NSC": "历史模式仅 NSC。",
+      "TWO": "两巡天合计两历元，未达到多历元要求。",
+      "ZONE": "已回接归属但扫描区编码非 3。",
+      "OTHER_RULE": "另有已知的主样本资格退出。",
+      "UNKNOWN": "以上原因均不能确定。独立的 CONFLICT 需有明确归属退出证据，本轮近邻冲突只标记，未强作首因。"
+    },
+    "counts": {
+      "X T xok tok xtail ttail": "依次为两目录有解、两目录达标、两目录超尾人数。",
+      "patch newtail delta_ok": "严格新增验证标签、其中超尾、其中达标。patch=newtail+delta_ok。",
+      "negnear neg": "移位光谱有 0.5″ 近邻数及通过全部补接条件数。",
+      "denied wide": "原无 T 且 d≤0.5″ 但未补接的人数、放宽检索敏感性人数。",
+      "rev_ex rev_diff rev_amb": "分别与旧反查额外候选、旧 T 关系未在唯一反查中同人复现、旧反查不唯一记录取目标集合交集。按去重光谱目标计，不能把全局反查行数当成可补回人数。",
+      "linked was_occupied changed": "旧地基关系找回 v2.23 归属、已有地基关系或最近 A 带光谱标记、原 T 与 0.5″ 内最近 A 的身份不同。changed 仅警告，未转移归属。",
+      "reject_conflict failed_margin fail_reverse": "denied 内分别有 A 竞争标志、任一最近间隔 ≤0.3″、反向最近不成立的人数。",
+      "edge_position prev_qual": "d≤0.5″ 但 td>0.5″ 的边缘情况，及签发七位 passes=127 的人数。"
+    }
+  },
+  "01_attrition_strata.csv.gz": {
+    "grain": "by × band × quad × value，计数同 flow。扫描、夜、跨度和边界优先取签发字段，缺时回用历史归属，不能把缺失视作零次。",
+    "by": {
+      "origin": "光谱出处 DR16Q、DESI、两者重合 both 或去重后新增 increment。与 quad 无关。",
+      "qmag": "外部 r 的 0.25 等左边界。",
+      "lat": "绝对银纬，度，[0,30)、[30,60)、[60,91)。",
+      "runclass nightclass spanclass": "SDSS 实际扫描数 0、1、2+，NSC 夜数 0、1、2–3、4–10、11+，联合时基年数按 5、10、15、20 分箱，区间左闭右开。",
+      "coverage survey_edge": "原机会位掩膜十进制值及源的边缘标志。机会内实际 coverage=15。",
+      "support": "历史地基链接及竞争情况。unknown 无旧关系，competition 有竞争标志，isolated 有归属且未标竞争，no_index 旧关系未接回。并非完整的邻星普查。",
+      "fallback": "processed、partial、no_local 分别为 T 局部参考完整、部分、无。no_tagged_T 表示历史无 T 验证标签。",
+      "transition history": "旧链接到归属的模式比较 same_mode、different_mode、no_owner、no_history。history 是原地基模式 joint_multi_epoch、joint_two_epoch、nsc_only、sdss_only 或 no_history。",
+      "density": "以全三档机会的 RING8 格内总人数赋给格内每一目标，对目标做四分位切分，0 最低，3 最高。是光谱机会密度代理。",
+      "separation_class": "最近 J 位置 d，单位角秒。左闭右开，实算边界 0,0.1,0.2,0.3,0.4,0.50000001,1.00000001,1.303。表内端点简写，0.5 与 1 纳入前箱。missing 表示搜索窗内未找到。",
+      "samp": "与 trial.role 一致，dev 偶数格，held 奇数格。"
+    }
+  },
+  "01_attrition_spatial.csv.gz": "同 strata 计数。by=tile，value 为外部光谱 ICRS 坐标 HEALPix NSIDE=8、RING 格号。任一有记录的 band 格合计少于 30 机会时，该格在所有档并为 low_support，不能把合并项作为单格或独立天空块。重抽使用合并前格号。",
+  "01_attrition_reconcile.csv": {
+    "grain": "band × quad × by × value。first_reason 同 flow，history 同原模式且无链接记 none，zone 为 scan_zone 缺失记 −1。match 按顺序 link=patch、wide=仅 0.5″<d≤1″ 的距离箱、ambiguous=denied、other=余者。这里的 wide 不等于 flow.wide。",
+    "counts": "near=d≤0.5″，old=有历史链接，confirmed=linked，prior_primary=历史主样本标志，hasT=原 T，occ=was_occupied，badgap=failed_margin，notback=fail_reverse，competition=reject_conflict，moved=edge_position，patch 同 flow，first_diff=rev_diff，old_unpaired=rev_ex，dup=rev_amb。single=历史单巡天，two=历史双巡天两历元，other_zone=有归属且扫描区非 3，different_mode=新旧模式不同。"
+  },
+  "01_attrition_support.json": "eligible 专指 22–23 等 onlyX 总人数。external_area 为机会掩膜 deg²。origin_bytes、rows、support 是原始访次抽查的输入字节、目标行数、来源块数。reverse 为整个历史反查，rows 是候选行，geometric 是通过唯一性的行，ambiguous 是退出行，unique_ambiguous_q 是其独立光谱目标数。old_mismatch 为旧关系未原样唯一复现数，new 为额外候选数。onlyX22 依次为该档 onlyX 与差异、歧义、额外候选集合的交集。",
+  "01_attrition_trace.csv": {
+    "grain": "仅外部 22≤r<23，来源块两阶段概率抽查，1,569 个目标、56 块。按 by × quad × value 输出。n 与各标记均为未加权人数，ncore 是贡献块数。",
+    "selection": "按机会坐标所在来源块分层。stratum=1×多扫描比例≥0.5的指示量+2×机会数≥全部块中位数的指示量+4×平均赤纬≥30°的指示量。多扫比例用 T 的 runs、缺时原 SDSS 扫描数，均缺不计多扫。每层以种子 229+层号等概率无放回抽最多七块。每块各 quad 内种子 229 无放回抽 onlyX 最多22、none 10、both 12、onlyT 6。",
+    "weights": "入样概率 π=层内抽中块比例×块内该 quad 抽中比例。p_min、p_max 为行内 π 极值，weight=Σw，w=1/π，effective=(Σw)²/Σw²。weight 为估计权重总量，不是母集人数。",
+    "by": "first_reason、samp 同上。single 按回接扫描数分 one、many、unknown。stratum 如上。edge1=距块矩形最近边小于 45″ 的局部角距判据。where 按顺序 no_near=双端无邻测，no_sdss=缺早端，no_nsc=缺晚端，split_or_unresolved=jointgap，not_joint_fit=rejected，joint_fit=bothfit。",
+    "visits": "仅查抽中来源块的历史检测。每一检测分给 0.5″ 内最近抽查光谱位置，未按自行选优。sd0、ns0 为相应端没有近邻曝光，absent 为二者皆无，bothobs 为两端皆有。jointgap 为两端有邻测但未见同一轨迹收齐，rejected 为同轨有两端但未在同轨的实际拟合成员中收齐，bothfit 为同轨两端都有拟合成员。unassigned 为有邻测但都不在轨迹，either_gap 为任一端没有拟合邻测。上述均为位置环境线索，不能代替身份认证。",
+    "flags": "refusal=出现坏或不可用位置拒绝记录，confused=出现多候选、歧义、未解或竞争类拒绝，competition=已有轨迹标竞争，mag=r≥23.5 拒绝，other=其他拒绝。edge1 和 patch 同前。标记可重叠。"
+  },
+  "01_attrition_trace_interval.csv": "每个 quad × metric 的 parent 为该档该格母集数，n 为抽样人数，num 为标记原始人数，weight 同 trace，rate=Σ(w×标记)/Σw，比例 0–1。lo、hi 为按原分层在抽中来源块内有放回同步重抽 2,000 次的 .025/.975 分位，种子 229。只反映该抽样设计下的块间变化，不是 trial 的 RING8 试验区间。",
+  "01_attrition_native.csv": {
+    "grain": "相同抽查名单，按 quad × first_reason × cause 汇总。n 为未加权光谱目标数，cores 为实际出现的来源块数。只对历史地基身份与抽查来源块相同、能回接原轨迹和确切 SDSS 成员者逐检测核对。无回接不能推成无早期资料。",
+    "counts": "nmeas 为可验证早端成员的检测数，等于 badflag（原生质量未过）+no_position（原生通过但位置或时间可用性判据未过，含 TT 时间尺度约束）+no_net（其余通过但无物理参考分量）+fitted（实际用于拟合）。逐检测复算并核实与原拟合成员一致。检测级合计与 n 口径不同。",
+    "cause": "每人按优先级归类。no_exact_early_member 无确切早端成员，fitted 至少一条入拟合，reference 无入拟合且存在无参考记录，time_or_position 其次存在位置或时间问题，flag 仅坏标志，other 其他。同行仍可含不同检测原因。fitted 仅指早端，不保证有联合解。"
+  },
+  "01_attrition_trial.json": "冻结元数据试验定义及外部面板相交。controls 各组为 Gaia 留出、历史高速地基关系、HLC、GPS1+ 等。rows 为面板行，distinct_indexed 为非空不同地基身份，link_overlap 为新增标签与其重合数，near_alternative 为所有机会最近 0.5″ 候选与面板重合的机会数。added_motion、removed_motion 属于实测自行变动。面板可有重合，不相加，零相交不表示所有恒星误配率为零。",
+  "01_attrition_trial_rates.csv": {
+    "grain": "role × band。role=all 全部、dev 偶数 RING8、held 奇数 RING8 留出。opp 包含无测量者。机会与 quad 按旧关系固定。Xgood、Tgood、Xbad、Tbad 同 flow。T_of_Xgood 和 T_of_Xbad 是原 both 中按 T 分的达标与超尾，不限 X 是否超尾。",
+    "migration": "原共同源 Xout_Tin 为 X 超尾 T 达标，Xin_Tout 反向，out_both 两者超尾，in_both 两者达标。四个 new_ 前缀转移列仅在 onlyX 新获 T 标签者统计。",
+    "links": "eligible=原无 T 且历史地基链接为空。near、wide、denied、neg_near、neg 为此分母内的近邻、放宽敏感性、近邻未获严格补接、移位近邻及移位通过。eligible_with_X、neg_with_X 再限 X。new_label=patch，onlyX_link、none_link 按原分母拆分。replay=T+new_label。_good、_bad 分达标和超尾。old_close_disagreement=changed，occupied=was_occupied，removed 原 T 丢失，transferred 原 T 归属转移，physical_added 真实新增自行。标签试验按设计不变更已有解。",
+    "rates": "所有率按每百表示，率差为百分点。delta_solved_pp、delta_good_pp、physical_added_pp 分别为新增标签、其中达标、真实新增的机会率。before_good_pp、after_good_pp、Xgood_pp 分别为原 T、回放 T、X 达标人数/opp×100。net_good_vs_X_pp=回放减 X。before、after、label 的 tail_pct 分母各为 T、replay、new_label。delta_tail_pp 为回放减原有解条件尾率。before、after 的 opp_tail_pp 均以 opp 作分母，delta_opp_tail_pp 为两者之差。old_loss_pct 和 conflict_transfer_pct 以原 T 为分母。",
+    "negative": "neg_per_eligible、neg_per_opp、neg_to_label_pct 分母依次为 eligible、opp、new_label，分子均为 neg，均乘 100。onlyX_neg_to_label_pct=100×neg_with_X/onlyX_link。delta_good_net_control_pp=100×(new_label_good−neg)/opp，仅为按全部负控命中折减的敏感性。neg_one_sided_upper_pct 是 neg/eligible 的单侧 95% 二项上界，neg_per_link_upper_pct 按 eligible/new_label 缩放，可超过 100%，不可解释为确切污染率。",
+    "blocks": "各前缀的 blocks、effective、max_share 为含对应样本的外部 RING8 格数、(Σn)²/Σn² 及最大格占比。_delete_min/max 对每个机会格逐一剔除重算。zero_event_block/link/old_upper_pct 是假设零事件，分别按有补接的格数、补接人数、原 T 人数计算的单侧 95% 独立二项上限，仅作分辨率参考。"
+  },
+  "01_attrition_trial_motion.csv": "role × band × sample。fixed_X、fixed_T、fixed_T_replay 在原 both 身份计算，后两者应逐值相同。added_label 为全部补接的 T，added_label_X/T 只取原 onlyX 的补接人。replay_pair_X/T 为原 both 加补接的 onlyX。old_T、replay_T 为补接前后全体有解。n<30 隐去运动统计。blocks、effective、max_share 同 rates。E、N 为分量中位，mean 为均值，std 为样本标准差，nmad 为 1.4826 倍绝对中位偏差，rho 为两轴 Pearson 相关。P68、P95 为相对零点的二维模长分位，central68、central95 先减分量中位。n_gt20 与 tail_pct 为严格超尾人数和百分率。",
+  "01_attrition_trial_intervals.csv": "role × band × metric。estimate 为 rates 同名率或 motion 对应样本的统计值。T_minus_X 为原共同人的统计量之差，replay_minus_old 限固定原共同人的回放减原值，fixed_P68_gain_pct=100×(1−T/X)。同一档和角色内按外部光谱 RING8 格整块同步有放回重抽，种子 229，2,000 次，valid 为有效次数。少于 1,900 次不报界。lo、hi、one_sided_hi 取 .025、.975、.95 分位。joint_lo、joint_hi 取 .00625、.99375，只对同一统计量的 21、22 两档 × E/N 作为同时 95% 界。其他间隔仅作诊断。",
+  "01_attrition_trial_strata.csv": "role × band × by × level。计数同 trial_rates，sky_blocks 为该组有机会的格数。density 同 strata。near30 为是否在 30″ 内另有本机会母集目标，不能代表全部恒星拥挤度。quarter 为 0.25 等左端。各维单独求和。",
+  "checks": "flow、strata 及 spatial 应分别保留三档 923519、795854、141848 个机会。各档 opp=both+onlyX+onlyT+none。22–23 等 onlyX 为 132885。trial 的 dev 与 held 相加等于 all 的各项计数。正式评价以留出块为准，须净达标率下界>0，且误配、尾率、原共同 P68 恶化上界均≤0 且无身份损害才支持进入后续生产。标签新增不保证真实测量增长。",
+  "01_attrition_components.csv": "仅 X、SINGLE_NSC、time_or_position 的 140 个原物理身份，逐条复核 191 条原生早端。failure 是可能重叠的分量，bad_time 为时间不有限或时间尺度非 TT，bad_xy 为坐标不有限或赤纬越界，missing_sigma 为任一轴非有限，finite_nonpositive_sigma 为有限但非正。rows 为测量数，sources 是涉及身份数。本样本只有时间条件失败。"
+}

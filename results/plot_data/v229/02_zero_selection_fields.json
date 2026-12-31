@@ -1,0 +1,40 @@
+{
+  "version": "v2.29 P2a",
+  "input": "Frozen spectroscopic T parent, v2.28 census/qso.parquet, identity joined with v2.23 private_quality_frozen on the joint_multi_epoch / scan_zone 3 J parent. Signature and counts in 02_zero_selection_check.json. Previous summaries are pinned to 8dcc5ee352a476fb60d4f8458c313d7ee937b113.",
+  "units": {
+    "motion": "mas/yr, ICRS E=mu_alpha*cos(dec), N=mu_delta, J2015.5 positions. No zero-point subtraction. QSO truth=(0,0).",
+    "magnitudes": "project observed r, g-i (obs_gi), mag, no extra extinction correction. Not external spectroscopic-r opportunity denominator.",
+    "bins": "half-open lower inclusive. lt21 r<21, 21 [21,22), 22 [22,23), 23 [23,23.5), 21_23 [21,23), missing nonfinite. Native histogram2d includes last endpoint.",
+    "fractions": "0-1, multiply new-old by 100 for signed percentage points. Dispersion reduction 100*(1-new/old).",
+    "missing": "blank metric = unsupported, not applicable or unmeasured. Cells under 10 identities are omitted from PM trends. Unknown labels are not imputed."
+  },
+  "roles": {
+    "all": "all 2325668 spectroscopic identities irrespective of X",
+    "Xcommon": "finite ground X east and north on the same T and J identity",
+    "first": "frozen fresh_point. Historical test point sources outside seen25/26, no competition, reference use, training or reserve, not a fresh holdout",
+    "control": "clean_spec pointlike control excluding seen25/26",
+    "fresh_other/control_other": "corresponding nonpoint subsets",
+    "role_*": "v2.28 historical role independent of cleaning",
+    "flag_*": "overlapping historical bits. Not disjoint axes. flag_reference_used absent from rows because count is zero. Confirmed, trained, reserve and prior exposure status retained.",
+    "arm": "parent = all of this role and band, B = all seven v2.23 flags pass (127), noStar = (passes & 123) == 123, extra = noStar minus B. Only a sample contrast, no change of PM or catalogue flags.",
+    "bits": ["1 r<23.5", "2 SDSS type set {6}", "4 median NSC CLASS_STAR >=0.8", "8 no competition", "16 not a reference participant", "32 frozen baseline >=10 yr", "64 J variance per axis <=100 (mas/yr)^2"],
+    "star": "v2.7 median of all associated native NSC CLASS_STAR values in [0,1] before restriction to fit_ids. Not limited to r. Missing and invalid shapes excluded from the median. Historical additions resolve duplicate native records separately."
+  },
+  "tables": {
+    "moments": "n identities within parent. X=Xiao2025 DESI, J=historical J, T=complete signed T. TminusJ, XminusT from paired vectors per identity. median, mean, nmad=1.4826*MAD, std_pop population SD, rms_about_median per E/N. rho Pearson. p68/p95 linear percentiles of vector norm about zero. centered68/95 about component medians. n20/frac20 norm strictly >20. On method X or J, in20 = that method <=20 to T>20, out20 reverse. cover_* uses positive definite respective source PM covariance, n valid, sigma median marginal SD, axis68/axis2/axis5tail fractions |residual|<=1/<=2/>5 sigma. ellipse68/95 Mahalanobis squared <= -2 ln(1-prob). n1E/N counts within marginal 1 sigma.",
+    "intervals": "Synchronous repeated block draws within signed J HEALPix RING NSIDE=8 sky of full parent, seed 229, 2000 replicates. blocks occupied, effective=(sum n)^2/sum n^2, max_share largest block. metric TE/TN etc signed component medians, absTN difference of absolute medians evaluated inside each draw, p68/p95/frac20 and axisE/N (T 1-sigma coverage). Hyphen arm = left minus right computed in each draw. lo/hi marginal 2.5%,97.5%. sim_lo/sim_hi 0.625%,99.375%, family of E/N x 21/22 within a layer. contains0, within03 check simultaneous limits inclusively, only PM medians in primary family are decision endpoints. se = bootstrap SD with ddof=1. valid finite replicates.",
+    "delete": "T delete-one-group extrema of E/N medians, P68 and fraction >20, counts and concentration. origin=source block, run and night are first listed archival labels, dom=dominant physical group, sky8=J RING8. Missing forms own category.",
+    "trends": "Per axis level, n, parent within that level. T component medians E,N. TmJ*, XminusT* per-object signed change medians. X*, J* component medians. seE/N where present are descriptive RING8 cluster linearizations of the median, density estimated by (p55-p45)/0.10, separate from source dispersion. Full decision intervals in intervals table.",
+    "independent": "Cold read identity count and audit. star_disagree compares floating archived star to the frozen bit. The stored bit is authoritative.",
+    "decam": "Recomputed colour x secz table for point and other classes. Marginal code -2 = all, code -1 = missing. History secz is v2.12 median valid [1,5] DECam g/r/z secant from confirmation visits only. The control group may lack this diagnostic entirely. Actual independent visit geometry in 03.",
+    "overlap": "B vs extra within noStar. level and keys cumulative exact cells. Upper-level categories below. sky8=RING8, mag_half=floor(2*r), run/night/dom match archived exact keys. cells before overlap, shared both arms present, supported total both arms, parent arm total, n retained, fraction n/parent. Weight each identity by pooled cell n divided by arm cell n, normalize within arm, effective=1/sum(w^2), max_share largest w, max_relative=n*max_share. measures_* weighted mean / inverse-ECDF median, unweighted_common_* ordinary values on the same support. Missing categories retained.",
+    "density": "QSO T, each block ROLE_ARM_X_AXIS, histogram row = x (r or gi), column = T component E or N. Edges x and y explicit. n=missing+finite, finite=out+hidden+sum(nonnegative cells). Cells 1..9 masked with -1 and pooled into hidden.",
+    "stars": "External residual T minus comparison. DR3_apparent uses visit-weighted propagated Gaia five-parameter control prediction. Other external names from frozen v2.28 stellar file. Gaia only r<21. cohort all/T plus Xcommon subsets. Covariance=T+external, ignores shared inputs, not truth-calibrated T error. Contamination unidentifiable without a representative label. neighbour_lt2 counts archived neighbour distance <2 arcsec. No T outlier rejection.",
+    "stars_CI": "Bootstrap as intervals per external and cohort for at least three occupied RING8 blocks. Differences noStar-B observed on the two overlapping populations. Marginal exploratory intervals only.",
+    "cmd": "Derived from 04_clusters_gates. Per layer 'planned' all 15 targets and 'original_gate' that layer's passed rows. on/off raw CMD-selected counts, weighted_off=sum(alpha_i*off_i), net=on-weighted_off and poisson=sqrt(sum(on_i+alpha_i^2*off_i)). nonpositive counts clusters with net<=0, not a contamination probability."
+  },
+  "codes": {
+    "rule": "Codes start at 0, right-side searchsorted into split points. Missing=-1. See categories in 02_zero_selection_check.json for star, latitude (absolute Galactic b_J, degrees), nfit (fit members), r, secz. status and cam are zero-based labels in check.json. c4d DECam, k4m Mosaic3, ksb 90Prime, nan unknown. competition,sd6,pointlike are binary. z from archival DR16Q, nominal and incremental Matterhorn per v228_north.redshifts, conflicts or ambiguous matches missing.",
+    "gi": [0.5,1.5], "z":[1,2], "runs":[2], "nights":[2,5], "baseline":[15]
+  }
+}

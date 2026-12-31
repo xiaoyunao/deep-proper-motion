@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "common": 7,
+    "native": 13,
+    "point": 10
+  },
+  "issued": "2ff18ee3bab1cd3da56ba26ff2d546a1869c5ac5bed87e5dc3c867b1ca1ecffa",
+  "native_pair_coverage": [
+    11808,
+    2815,
+    3890,
+    2171
+  ],
+  "ngc_effects": 27,
+  "signed_covariances": 30,
+  "signed_sample": "A",
+  "verified": [
+    "membership",
+    "signed weights",
+    "tangent axes",
+    "independent noise",
+    "network coherence",
+    "bright-faint shared reference cancellation"
+  ]
+}

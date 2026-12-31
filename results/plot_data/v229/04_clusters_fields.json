@@ -1,0 +1,627 @@
+{
+  "scope": "v2.29 §5.1–2, 15 named fields. T is the complete double-ended v2.27 production fit. No new fit, motion cut or zero-point adjustment. Published means use a different membership definition.",
+  "frozen_history": {
+    "commit": "8dcc5ee352a476fb60d4f8458c313d7ee937b113",
+    "selection": "scripts/v228/v228_stars.py",
+    "inputs": [
+      "results/summary/v228/v228_groups.json",
+      "scripts/v228/table2.csv"
+    ],
+    "x_source": "Xiao2025 V3 DESI only"
+  },
+  "units": {
+    "epoch": "ICRS J2015.5, rotate axes to each cluster centre via shortest-great-circle parallel transport",
+    "angles": "degrees, neighbour separation arcsec",
+    "area": "deg²",
+    "E": "mu_alpha*cos(delta), mas/yr",
+    "N": "mu_delta, mas/yr",
+    "covariance": "(mas/yr)^2",
+    "residual": "measured minus Table 2 Gaia",
+    "photometry": "project observed r and g-i, mag, no additional extinction correction",
+    "intervals": "[lo,hi) except area, gates and matching tolerances as specified",
+    "missing": "empty numeric field or JSON null means unavailable, inapplicable or suppressed, never zero"
+  },
+  "population": {
+    "native": "all signed A in the odd evaluation arm within the control-defined CMD and supported rings, including those with no Xiao match. J and T paired.",
+    "common": "native with reciprocal, unique DESI-row X position at J2015.5 within 1 arcsec and both runner-up gaps >0.3 arcsec",
+    "point": "common with frozen pointlike for both target and side. Not the full seven-bit B cut."
+  },
+  "04_clusters_profile.json": "centre RA/Dec and MWSC radius in degrees, Table 2 published counts, Xiao proper motion, Gaia reference and marginal sigma in E,N order. ebv, distance modulus, [Fe/H] and log age are context, not CMD cuts. Seed 229, 2000 block draws.",
+  "04_clusters_gates.csv": {
+    "key": [
+      "cluster",
+      "layer"
+    ],
+    "definition": "Target on=[0.1,1) R, off=[1.6,sqrt(3.55)) R. Area integrates cos(dec) on a 0.005 degree grid with frozen opportunity mask. Alpha=area_on/area_off. coverage is measured area/geometrical area separately. Net=n_on-alpha*n_off. Poisson noise=sqrt(n_on+alpha^2*n_off). Pass when both coverages>=0.5, n_on>=30, n_off>0 and Z=net/noise>4. All failed cases preserved.",
+    "region_suffixes": {
+      "X": "unique propagated match",
+      "tight": "same with separation <=0.5 arcsec",
+      "control10": "new reciprocal match after 10 arcsec east shift",
+      "rawsame": "same matched DESI row without epoch propagation",
+      "close": "nearest A neighbour <2 arcsec",
+      "multi": "at least two SDSS runs",
+      "B": "passes equals 127",
+      "dropstar": "passes AND 123 equals 123",
+      "support": "status processed, all positions supported"
+    }
+  },
+  "04_clusters_flow.csv": {
+    "key": [
+      "cluster",
+      "arm",
+      "stage"
+    ],
+    "stages": [
+      "in_A: geometric A ring",
+      "opportunity: apply mask",
+      "photometry: 19<=r<23 and -0.4<=g-i<2.4",
+      "odd_evaluation: odd ID suffix",
+      "CMD: selected colour bin in r slice",
+      "X_in_1: nearest ground X within 1 arcsec",
+      "mutual: reciprocal nearest",
+      "common: separation gaps",
+      "point: common pointlike"
+    ],
+    "diagnostics": "single/multi SDSS runs, nights_ge2 corrected NSC nights, run_count distinct first runs, competing signed flag, B and first_no_star 127 and 123 bit requirements, near<2 arcsec. raw_Gaia_near is a native-position neighbour in the replacement rows within 1 arcsec. Gaia_without_common is this tracer without common X. Neither identifies a secure DESI counterpart."
+  },
+  "04_clusters_counts.csv": {
+    "key": [
+      "cluster",
+      "layer",
+      "group",
+      "bin"
+    ],
+    "group": {
+      "mag": "lower edge 19+0.5*bin, width 0.5",
+      "gi": "lower edge -0.4+0.4*bin, width 0.4",
+      "radius": "lower edge bin/4, width R/4, truncated to on/off rings",
+      "neighbour": "0,1,2,3 use edges 0,2,5,10,infinity",
+      "nights": "as neighbour but in NSC nights",
+      "runs": "1, 2, >=3",
+      "sector": "as quadrant below",
+      "status": "catalogue support status",
+      "ref": "reference_used",
+      "point": "pointlike",
+      "quality": "B",
+      "competition": "signed competition flag"
+    },
+    "use": "Disjoint within group only. Absent bins zero. Counts without identities, PMs or individual stellar coordinates. count_difference=n_on-alpha*n_off."
+  },
+  "04_clusters_cmd.json": "r rows, g-i columns. n valid in each arm (odd evaluation and three layers). Within 0.5 mag slices choose 0.2 mag colour bin with largest strictly positive excess on even IDs. No re-optimization. All inputs in bounds. -1 marks hidden positive cells below 5. Total hidden multiplicity in suppressed. No trend inferred from a hidden bin.",
+  "04_clusters_sector.csv": "Four azimuth sectors in local approximation, 0 east toward north, width pi/2. Areas and counts preserve the original totals. Effective area describes geometry, not deblending or photometric completeness.",
+  "04_clusters_motion.csv": {
+    "key": [
+      "cluster",
+      "layer",
+      "variant"
+    ],
+    "variants": {
+      "target": "equal target mean",
+      "side": "equal side mean",
+      "net": "signed target +1 and side -alpha, divide by net",
+      "angular": "separate ratio of effective areas per quadrant, divide by resulting net",
+      "isolated": "net restricted to neighbour>=2 arcsec and no competition"
+    },
+    "eligibility": "Use gates.passed=1 and variant=net for formal comparisons. Retain other positive-net diagnostics. No side mean for n<5. Target hidden where side subtraction could reconstruct such a mean. Missing or nonpositive net does not imply zero motion.",
+    "weights": "effective=1/sum(w^2), maximum=max abs(w), l1=sum abs(w), first_run_peak=max abs(sum w by first SDSS run). Source-level weights, not independent field counts.",
+    "covariance": "T_independent includes repeat and remaining per-source terms, T_shared is the covariance of signed sums of 48 synchronized reference responses per physical network summed across disconnected networks. T_full=T_independent+T_shared. No assumption of independent members for shared terms. External is diagonal marginal reference variance. T_chi2 uses T_full+external and incl. indicators compare to 2D Gaussian chi-square thresholds. Missing J and X joint response prevents a calibrated J ellipse or full X–T covariance. X_diagonal is a marginal, diagonal, independent benchmark only. T_X_sd_min/max are triangle bounds under these marginal variances.",
+    "diagnostics": "*_member=sum of outer products of w*(individual PM - estimated vector). *_max_influence=max length of this vector. one_poisson_side is the linear PM change from one Poisson sigma in side-count normalization at fixed means. Do not add these to T_full as independent noise.",
+    "sensitivity": "ring8 (HEALPix NSIDE=8 RING at J), origin, run (first), quad use synchronous multinomial resampling of occupied blocks. support=occupied count, largest and effective from abs(w) mass. valid=draws with positive net normalization. T_X and T_J are paired vector differences. Marginal .025/.975 quantiles and sample covariance require >=2 blocks and >=100 valid draws. Diagnostic only, not an independent sky interval."
+  },
+  "04_clusters_comparison.json": "One vote per cluster. own=passing set, same_as_L=intersection of passing sets, all_three=fixed common intersection, added=outside historical seven. Norm is length of the bias vector. T_ellipse gives included counts, X coverage is only a diagonal sensitivity. smaller_T counts lower bias norms. Literature means use original membership. Gain=100*(1-T/other). Seven-cluster bootstrap enumerates 7^7 paired sequences via exact multinomial multiplicities. Positive count refers to improvement. Marginal intervals use 2.5 and 97.5 percentiles. No independence correction between nearby clusters.",
+  "04_clusters_check.json": "Independent process on private inputs. Public-only check with python scripts/v229/groups_digest.py results/plot_data/v229. Rebuild comparison from public tables with --emit if absent.",
+  "even_CMD_lower_edges": {
+    "Koposov 2": [
+      [
+        19.0,
+        1.6
+      ],
+      [
+        19.5,
+        0.6
+      ],
+      [
+        20.0,
+        1.4
+      ],
+      [
+        20.5,
+        0.0
+      ],
+      [
+        21.0,
+        0.4
+      ],
+      [
+        21.5,
+        2.2
+      ],
+      [
+        22.0,
+        1.2
+      ],
+      [
+        22.5,
+        1.0
+      ]
+    ],
+    "NGC 2419": [
+      [
+        19.0,
+        0.8
+      ],
+      [
+        19.5,
+        0.8
+      ],
+      [
+        20.0,
+        0.8
+      ],
+      [
+        20.5,
+        0.8
+      ],
+      [
+        21.0,
+        0.8
+      ],
+      [
+        21.5,
+        0.6
+      ],
+      [
+        22.0,
+        0.6
+      ],
+      [
+        22.5,
+        1.0
+      ]
+    ],
+    "NGC 4147": [
+      [
+        19.0,
+        0.6
+      ],
+      [
+        19.5,
+        0.4
+      ],
+      [
+        20.0,
+        0.2
+      ],
+      [
+        20.5,
+        0.2
+      ],
+      [
+        21.0,
+        0.2
+      ],
+      [
+        21.5,
+        0.4
+      ],
+      [
+        22.0,
+        0.6
+      ],
+      [
+        22.5,
+        0.4
+      ]
+    ],
+    "NGC 5024": [
+      [
+        19.0,
+        0.4
+      ],
+      [
+        19.5,
+        0.2
+      ],
+      [
+        20.0,
+        0.2
+      ],
+      [
+        20.5,
+        0.2
+      ],
+      [
+        21.0,
+        0.2
+      ],
+      [
+        21.5,
+        0.4
+      ],
+      [
+        22.0,
+        0.4
+      ],
+      [
+        22.5,
+        0.4
+      ]
+    ],
+    "NGC 5053": [
+      [
+        19.0,
+        0.2
+      ],
+      [
+        19.5,
+        0.2
+      ],
+      [
+        20.0,
+        0.2
+      ],
+      [
+        20.5,
+        0.2
+      ],
+      [
+        21.0,
+        0.2
+      ],
+      [
+        21.5,
+        0.4
+      ],
+      [
+        22.0,
+        0.6
+      ],
+      [
+        22.5,
+        0.6
+      ]
+    ],
+    "NGC 5272": [
+      [
+        19.0,
+        0.2
+      ],
+      [
+        19.5,
+        0.2
+      ],
+      [
+        20.0,
+        0.4
+      ],
+      [
+        20.5,
+        0.4
+      ],
+      [
+        21.0,
+        0.6
+      ],
+      [
+        21.5,
+        0.8
+      ],
+      [
+        22.0,
+        1.0
+      ],
+      [
+        22.5,
+        1.2
+      ]
+    ],
+    "NGC 5466": [
+      [
+        19.0,
+        0.4
+      ],
+      [
+        19.5,
+        0.2
+      ],
+      [
+        20.0,
+        0.2
+      ],
+      [
+        20.5,
+        0.2
+      ],
+      [
+        21.0,
+        0.4
+      ],
+      [
+        21.5,
+        0.4
+      ],
+      [
+        22.0,
+        0.6
+      ],
+      [
+        22.5,
+        0.6
+      ]
+    ],
+    "NGC 5904": [
+      [
+        19.0,
+        0.4
+      ],
+      [
+        19.5,
+        0.4
+      ],
+      [
+        20.0,
+        0.6
+      ],
+      [
+        20.5,
+        0.8
+      ],
+      [
+        21.0,
+        0.8
+      ],
+      [
+        21.5,
+        1.2
+      ],
+      [
+        22.0,
+        1.2
+      ],
+      [
+        22.5,
+        1.4
+      ]
+    ],
+    "NGC 6205": [
+      [
+        19.0,
+        0.4
+      ],
+      [
+        19.5,
+        0.4
+      ],
+      [
+        20.0,
+        0.6
+      ],
+      [
+        20.5,
+        0.6
+      ],
+      [
+        21.0,
+        0.8
+      ],
+      [
+        21.5,
+        1.0
+      ],
+      [
+        22.0,
+        1.2
+      ],
+      [
+        22.5,
+        1.2
+      ]
+    ],
+    "NGC 6229": [
+      [
+        19.0,
+        1.6
+      ],
+      [
+        19.5,
+        0.6
+      ],
+      [
+        20.0,
+        1.2
+      ],
+      [
+        20.5,
+        0.8
+      ],
+      [
+        21.0,
+        0.0
+      ],
+      [
+        21.5,
+        0.2
+      ],
+      [
+        22.0,
+        0.4
+      ],
+      [
+        22.5,
+        0.2
+      ]
+    ],
+    "NGC 6341": [
+      [
+        19.0,
+        0.2
+      ],
+      [
+        19.5,
+        0.4
+      ],
+      [
+        20.0,
+        0.4
+      ],
+      [
+        20.5,
+        0.6
+      ],
+      [
+        21.0,
+        0.6
+      ],
+      [
+        21.5,
+        0.8
+      ],
+      [
+        22.0,
+        1.0
+      ],
+      [
+        22.5,
+        1.4
+      ]
+    ],
+    "NGC 7006": [
+      [
+        19.0,
+        1.0
+      ],
+      [
+        19.5,
+        0.8
+      ],
+      [
+        20.0,
+        0.8
+      ],
+      [
+        20.5,
+        2.2
+      ],
+      [
+        21.0,
+        0.6
+      ],
+      [
+        21.5,
+        0.4
+      ],
+      [
+        22.0,
+        0.4
+      ],
+      [
+        22.5,
+        0.2
+      ]
+    ],
+    "NGC 7078": [
+      [
+        19.0,
+        0.4
+      ],
+      [
+        19.5,
+        0.4
+      ],
+      [
+        20.0,
+        0.4
+      ],
+      [
+        20.5,
+        0.4
+      ],
+      [
+        21.0,
+        0.6
+      ],
+      [
+        21.5,
+        0.8
+      ],
+      [
+        22.0,
+        0.8
+      ],
+      [
+        22.5,
+        0.8
+      ]
+    ],
+    "NGC 7089": [
+      [
+        19.0,
+        0.2
+      ],
+      [
+        19.5,
+        0.2
+      ],
+      [
+        20.0,
+        0.4
+      ],
+      [
+        20.5,
+        0.4
+      ],
+      [
+        21.0,
+        0.6
+      ],
+      [
+        21.5,
+        0.6
+      ],
+      [
+        22.0,
+        0.8
+      ],
+      [
+        22.5,
+        1.2
+      ]
+    ],
+    "Palomar 5": [
+      [
+        19.0,
+        0.6
+      ],
+      [
+        19.5,
+        0.6
+      ],
+      [
+        20.0,
+        0.4
+      ],
+      [
+        20.5,
+        0.4
+      ],
+      [
+        21.0,
+        0.4
+      ],
+      [
+        21.5,
+        0.4
+      ],
+      [
+        22.0,
+        0.6
+      ],
+      [
+        22.5,
+        0.6
+      ]
+    ]
+  },
+  "CMD_note": "From fixed 8dcc5ee v228_groups.json, checked on frozen geometric windows. Pairs [r_lo, (g-i)_lo] in mag, widths 0.5 and 0.2. Missing slices have no positive excess.",
+  "04_clusters_paired.csv": "Supplementary 2000 equal-cluster synchronous draws, PCG64 seed 229. Median or RMS of bias norms. Percentage gain=100*(1-after/before). Lo and hi marginal 95% percentiles. Positive=count gain>0 across draws. Added denotes passing clusters outside the original seven. Use the exact bootstrap in 04_clusters_comparison.json for the original seven. Recheck with python scripts/v229/groups_public.py results/plot_data/v229 or rebuild from the other aggregate tables with --emit if absent."
+}

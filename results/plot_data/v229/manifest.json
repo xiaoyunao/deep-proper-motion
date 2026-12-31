@@ -1,0 +1,530 @@
+{
+  "version": "v2.29",
+  "upstream": "8dcc5ee352a476fb60d4f8458c313d7ee937b113",
+  "release": "v2.27 T / W0 / repeat / galaxy / translation (0,0)",
+  "legacy_sha256": {
+    "results/summary/v228/v228_groups.json": "24c93de8c2523cef2bfcb17afce78f85037a990c358968a25c28553087712194",
+    "results/summary/v228/equal.json": "6e30a8136b9a91f1e7ef1a66c001e89bd389d96fe11f7391cd3cf3f3ee1f63d8",
+    "results/summary/v228/paired_audit.json": "2d4886eb89ea0298684ed0045d55f8c83839dadf19087cace840fe754a01f815",
+    "results/summary/v228/paired_main.json": "d232aef1950090d51796a66fc44229b7a04b741cc6387f7f9d1cbcf386efff4f",
+    "results/summary/v228/ngc5466_direct.json": "891cc1bb9cf5e6532d602437f3218db45533902ef0df70fcc9f63eacbbdff697",
+    "results/summary/v228/ledger.json": "5283ce7feb4c6d833f38474413e73bec4b6c4c914f7b83334df90ce8643e2a42",
+    "results/summary/v228/gaia/gaia.json": "fd9677e7cbacfc150266af9a71551a4f1bcc80d261472c3c66f3e32d815f09e0"
+  },
+  "rows": "CSV data records excluding header; null for JSON/Markdown. See README.md and family dictionaries.",
+  "topics": {
+    "00": "v2.28 audited inventory; v2.29 parent accounting and cold readback",
+    "01": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup",
+    "02": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links",
+    "03": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay",
+    "04": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025",
+    "05": "NGC 5466 frozen photometric lists, synchronized motion draws, comparison field",
+    "06": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+  },
+  "files": [
+    {
+      "path": "00_family.csv",
+      "bytes": 6015,
+      "sha256": "a512e8c5ba5f1dc4c9e76c33559b242d36ee6aa49ce856d22fc5d77599203020",
+      "rows": 81,
+      "source": "v2.28 audited inventory; v2.29 parent accounting and cold readback"
+    },
+    {
+      "path": "00_resources.json",
+      "bytes": 5887,
+      "sha256": "1bafa3cccd1832924e132459f4986201eee1a5e231d0806fe6d9d45de1ebf613",
+      "rows": null,
+      "source": "v2.28 audited inventory; v2.29 parent accounting and cold readback"
+    },
+    {
+      "path": "01_attrition_components.csv",
+      "bytes": 96,
+      "sha256": "0a4c75eeece292f919c4978dcfa6bf79182916e329b23692e92e6000f15089ae",
+      "rows": 4,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_fields.json",
+      "bytes": 17634,
+      "sha256": "4bce00c2ebd19663486b47afcf37f291847799181cd38394983e160770f451f5",
+      "rows": null,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_flow.csv",
+      "bytes": 4036,
+      "sha256": "e350f98681d3fa6b2517f2c16fa301ba34ed324bc6aed527bd87aa998c574d3b",
+      "rows": 48,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_native.csv",
+      "bytes": 738,
+      "sha256": "ffcba5e2b1eda350d2a24dc141b2f0e3ecba317549f1b0167df4275976a0c675",
+      "rows": 15,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_reconcile.csv",
+      "bytes": 11166,
+      "sha256": "154c18a4ac63e82ce4fea7bc890653dcd849424ae167d6fbd621afdcc76aacd1",
+      "rows": 143,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_spatial.csv.gz",
+      "bytes": 49385,
+      "sha256": "c53b463e8f295245472b343cea4970291c46717ae0e3b315d9aa08a32bb7997d",
+      "rows": 3404,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_strata.csv.gz",
+      "bytes": 13248,
+      "sha256": "4f8563cf5fd7a5d72ae4652b4eb43b99bbdb63fdcb3f85b5428c10100144ec4a",
+      "rows": 573,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_support.json",
+      "bytes": 271,
+      "sha256": "cb34b9804f70c87dd7e9c73965695895c4c715edf3c8a8dc0a727934112eefca",
+      "rows": null,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_trace.csv",
+      "bytes": 11718,
+      "sha256": "f7cdc0ec89e7a4d01ed0457033ac42033b59e1a6af4f49dba4729829b0c1b2b4",
+      "rows": 85,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_trace_interval.csv",
+      "bytes": 5370,
+      "sha256": "8e9d554b401e6a7571aae394baae6d7c8524959d1cec9ff357e83337dfa715b4",
+      "rows": 64,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_trial.json",
+      "bytes": 4607,
+      "sha256": "fe3d6ee5356c9ee72b777ed09cc973672c206cbc32fceda51b537b218579964d",
+      "rows": null,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_trial_intervals.csv",
+      "bytes": 51848,
+      "sha256": "2a36e6046ea9e2d6884376f4367c134a373e4cd4d974f44d991892bf3e4b58e3",
+      "rows": 477,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_trial_motion.csv",
+      "bytes": 40659,
+      "sha256": "3d8a49f04e47953ebe214d92baf34077235d5c3d1f48f8ce0baa8f6ac7240c35",
+      "rows": 120,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_trial_rates.csv",
+      "bytes": 14040,
+      "sha256": "489c28531b757bff9b502933e8cbea0939f7d64ec73ec426dabaf3a39930206b",
+      "rows": 12,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "01_attrition_trial_strata.csv",
+      "bytes": 8662,
+      "sha256": "39b023d048bc3ccac8e04efbc5bfa38f1d13325fb8d7801bb5873873c7220a72",
+      "rows": 84,
+      "source": "v2.28 external opportunities; v2.4/v2.6 spectroscopy, historical membership, v2.23 eligibility and signed v2.27 reverse lookup"
+    },
+    {
+      "path": "02_zero_selection_check.json",
+      "bytes": 2075,
+      "sha256": "c442e9319e85c4322d11a0d75128a7b3ca603151338b95ba1cfcfb0d87767152",
+      "rows": null,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_cmd.csv",
+      "bytes": 1713,
+      "sha256": "dd3dd47c84de38a2e013879ae388583a17f20091a6abb007db08156196011ea4",
+      "rows": 18,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_decam.csv",
+      "bytes": 69796,
+      "sha256": "287181bf5f9c96d06f537a252aa009e380b66f82cac24f1911dce7dfb2f679d3",
+      "rows": 555,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_delete.csv",
+      "bytes": 37912,
+      "sha256": "21afc4ad621b376ed12b5379157e7df9c95fb76b6a6f8c91b58fdf92b1e505c4",
+      "rows": 160,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_density.json",
+      "bytes": 371848,
+      "sha256": "2b6c25fd8b28b0323d1c11ad091f355cf7cd8193bba47dec86e721d36fc0df0f",
+      "rows": null,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_fields.json",
+      "bytes": 7307,
+      "sha256": "ddf3956b26fe960da71f7788302d58a5776a2ebd98f142517d033ec504ce1bd9",
+      "rows": null,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_independent.csv",
+      "bytes": 596,
+      "sha256": "14e3452656fedbfafe1ce179105a91361889af8f6e37336e8babeccf5c43d1ba",
+      "rows": 16,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_intervals.csv",
+      "bytes": 191689,
+      "sha256": "a6fc2bd67b4c48854f2292b3fcf540e6b38dd301c61b6c7916aa85cc3fe824bd",
+      "rows": 1104,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_moments.csv.gz",
+      "bytes": 85891,
+      "sha256": "7a8e5b54caa44e90bc115c147738e32f37a4b7269f90ad0f3a606674ccfabfeb",
+      "rows": 456,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_overlap.csv",
+      "bytes": 62944,
+      "sha256": "a08e8edb3cc74fe262788eac1ffffce7ac3e871634786dc1c6802c94943125c4",
+      "rows": 128,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_stars.csv",
+      "bytes": 29431,
+      "sha256": "8e24b9e32903eb89b4afe4aa037ed17fd008b1f2624ec392549e10c987de0016",
+      "rows": 72,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_stars_CI.csv",
+      "bytes": 32708,
+      "sha256": "a1057096ada7a263549d215dcbbe3bd0474923eacbc3c3d07a37493ab879fc35",
+      "rows": 252,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "02_zero_selection_trends.csv.gz",
+      "bytes": 366216,
+      "sha256": "d768a15f55c1c580c48be3bab05ad6a5f7f5699080ba686f3966f38210d2b43e",
+      "rows": 3813,
+      "source": "v2.27 signed A; v2.23 frozen flags, v2.28 spectroscopic and stellar links"
+    },
+    {
+      "path": "03_geometry_sky_contrast.csv",
+      "bytes": 2668,
+      "sha256": "71379b1858a469aafaf847152373fcf795f8edae411303dbdf2e145916ed1cad",
+      "rows": 15,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_covariance.csv",
+      "bytes": 11218,
+      "sha256": "8399983260c917a255cc6db937f76b1b9b433f2faf33ce99c33e5b4d8c9999a0",
+      "rows": 19,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_direction.csv.gz",
+      "bytes": 138296,
+      "sha256": "908a9e6aced6a1c0cbe93679d665233c1ad4caa2e2bda05698d0b1a40be3f3c9",
+      "rows": 4720,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_endpoints.csv.gz",
+      "bytes": 8698,
+      "sha256": "5f8e5a429662db2b89dffd5045dc3c07cd20a535cf7656c61f189f3f5755e3dc",
+      "rows": 30,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_fields.json",
+      "bytes": 8811,
+      "sha256": "4cfa942dc99ff3d745467cc93ed83b7e65eb75e7b6ed6393ca05cb010ff52fb5",
+      "rows": null,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_grid.csv.gz",
+      "bytes": 552748,
+      "sha256": "f7073a382dd8f486140404c600edf1e0370982d19e931222b44b39e64b2bbfc9",
+      "rows": 4678,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_groups.csv.gz",
+      "bytes": 33686,
+      "sha256": "813c05595c5efccbfb2a440094e48f382397dcb06491d8a0a2c95c12ede9c3b4",
+      "rows": 102,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_joint.csv.gz",
+      "bytes": 23414,
+      "sha256": "51b65b79bc2a7467fde362d250d64f50671d86de4e45cb93049be38934162328",
+      "rows": 720,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_observations.json",
+      "bytes": 620240,
+      "sha256": "933e7516ee7d4de94897ca631d9fcdb17580acadb2366f849a0d60007f12c99c",
+      "rows": null,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_pairs.csv.gz",
+      "bytes": 290379,
+      "sha256": "7490ff6d6def34f4659220c928e4592f45286c773cb6fffbe73236803d5b029f",
+      "rows": 344,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_positions.csv.gz",
+      "bytes": 435322,
+      "sha256": "b16ef1b0494e01c7da7c567da0010f6e9c546f5ecde2b91581439b1b81c98f66",
+      "rows": 469,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_roles.csv",
+      "bytes": 5777,
+      "sha256": "d4a0587595a7979ad52b5ab4a77f0dd9807457f1a1f07ead585e9b5939e18968",
+      "rows": 19,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_selection.csv.gz",
+      "bytes": 2513426,
+      "sha256": "b33d8ab4661c0f4642740fdc67e0eb48ff98e8b8eb51e27507b8bb99f9900ba4",
+      "rows": 75714,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_shapes.csv.gz",
+      "bytes": 31973,
+      "sha256": "2eb00b43e586824c7da040ec8f82a7b3eed005a7d6b431bf13be2ba3da673ff5",
+      "rows": 110,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "03_geometry_sky_split.csv",
+      "bytes": 10403,
+      "sha256": "2c231a28ddd6d121601dbe5f15a51847d394f51139a24c54457e8ebcc64e08b5",
+      "rows": 23,
+      "source": "v2.28 signed pairs and medians; v2.29 native exposure and geometry replay"
+    },
+    {
+      "path": "04_clusters_check.json",
+      "bytes": 479,
+      "sha256": "3e9f536d2a4b3c315d84eb53bbdbf7512818e7926c0d1b148527d745349fd680",
+      "rows": null,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_cmd.json",
+      "bytes": 217990,
+      "sha256": "f412a3e38f4424707c28188b89b239ff1fe18c4cb712a9d7b9b5c2609d1983f8",
+      "rows": null,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_comparison.json",
+      "bytes": 55266,
+      "sha256": "7ac4deb201adc6e75e693978288dd63854ce893b6b2431f66baac5d400a79314",
+      "rows": null,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_counts.csv",
+      "bytes": 77448,
+      "sha256": "e445025ad09671795ce6a315283ddd7675c5767008e81d5715714a2be68082a0",
+      "rows": 1635,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_fields.json",
+      "bytes": 14379,
+      "sha256": "c7193ae7928036e2f36053b7e303a79c042e7acdb709801bb344bcb24ade65eb",
+      "rows": null,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_flow.csv",
+      "bytes": 16491,
+      "sha256": "182649e55e22328f665fe00cb0663a4940cf65529baaf3208f6efc466ba372e2",
+      "rows": 270,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_gates.csv",
+      "bytes": 9881,
+      "sha256": "79627917ec5ebdb5fb0f3a5156c61afb7710021cb6c16739315914d1c1263ed6",
+      "rows": 45,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_motion.csv",
+      "bytes": 222803,
+      "sha256": "ba6c09065b063188ab539fb88b46910222b03bef88b3e0ed04aa192e560482c4",
+      "rows": 192,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_paired.csv",
+      "bytes": 3521,
+      "sha256": "dbc8350dcc454e25c1bd0a6ddee8b3da8446e260d5d0633353edeae3c3728338",
+      "rows": 26,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_profile.json",
+      "bytes": 6708,
+      "sha256": "fd46b5ae3d186dbcd42b247ecff1813bc6a5f463e16e36f7e8c5246c1b22417f",
+      "rows": null,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "04_clusters_sector.csv",
+      "bytes": 11659,
+      "sha256": "da717212b594cdcfd1ffd5f772874390831ce3803bb74a7a9819624b6a0af79a",
+      "rows": 180,
+      "source": "v2.28 frozen 15 clusters, signed membership, Gaia references and comparison to Xiao2025"
+    },
+    {
+      "path": "05_ngc5466_fields.json",
+      "bytes": 4189,
+      "sha256": "a946628246045c238e2ea155a32ac81c6d660f09acf950c8969c31920faad974",
+      "rows": null,
+      "source": "NGC 5466 frozen photometric lists, synchronized motion draws, comparison field"
+    },
+    {
+      "path": "05_ngc5466_geometry.json",
+      "bytes": 651,
+      "sha256": "9830169e10321c22d61e0735acb0ef64bc2d14e28eb15b5a21f967b3bb9326db",
+      "rows": null,
+      "source": "NGC 5466 frozen photometric lists, synchronized motion draws, comparison field"
+    },
+    {
+      "path": "05_ngc5466_leave.csv",
+      "bytes": 8011,
+      "sha256": "b5653b679988e58eb5f708c209e5e9c69659f7d961c0e322a211eb3a052c50bc",
+      "rows": 37,
+      "source": "NGC 5466 frozen photometric lists, synchronized motion draws, comparison field"
+    },
+    {
+      "path": "05_ngc5466_models.csv",
+      "bytes": 48823,
+      "sha256": "67c3ad64f8512dca6c7665fab84873f8a02db853b8adf10a18a19c43050b1839",
+      "rows": 81,
+      "source": "NGC 5466 frozen photometric lists, synchronized motion draws, comparison field"
+    },
+    {
+      "path": "05_ngc5466_support.csv",
+      "bytes": 339,
+      "sha256": "6589e10eb4282341120e24054b09552399d63aaf983c9610ce905660ea84ce7d",
+      "rows": 12,
+      "source": "NGC 5466 frozen photometric lists, synchronized motion draws, comparison field"
+    },
+    {
+      "path": "06_curves.csv",
+      "bytes": 140720,
+      "sha256": "804fd178b0f9bf2f67aacd2981fa1ad0ed4e6486e21783cbfc04917e6955407d",
+      "rows": 187,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_definitions.json",
+      "bytes": 8278,
+      "sha256": "ca9338e8f164d89a11697a038e17bda2784c1b3e18cb67b7ed18a6851e6971ef",
+      "rows": null,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_field_errors.csv",
+      "bytes": 2661979,
+      "sha256": "437ed463e22a23579cb002cb908eb73ac03f45573ee6ded7b52dc8143116003a",
+      "rows": 5486,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_galaxy_selection.csv",
+      "bytes": 104,
+      "sha256": "32d5c108275f993c70666ec36de28a236492ef50468172dfc22ca4da8cd5d202",
+      "rows": 5,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_halves.csv",
+      "bytes": 5168,
+      "sha256": "024dde4b5f90671bb78abddc2d88661fbbf54c9863a28f9abab1e186cdd968ac",
+      "rows": 8,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_repeat.csv",
+      "bytes": 30634,
+      "sha256": "910562499b405c16af32d6d800ddc42336f983648de5507aa8c38637225f506b",
+      "rows": 112,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_scores.csv",
+      "bytes": 36693,
+      "sha256": "10389c0e6f7b99d068ef8c4d2d980bac9c4e3ef24672fd4466c13210eb044c9a",
+      "rows": 42,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_single.csv",
+      "bytes": 27254,
+      "sha256": "62ac826ab30746703638a76afe2a023bb5a6e51f4ec836f12c88ba7dc0528282",
+      "rows": 43,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_support.json",
+      "bytes": 629,
+      "sha256": "08c5461fa9a419e5b7c82f3e6b57e7243f78c8e127cc9740de01baa41013170b",
+      "rows": null,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "06_training.csv",
+      "bytes": 32524,
+      "sha256": "16d66803826f9df8b8a7a3a40791457de5409340a5a96cc6fe2ea07dd7af54eb",
+      "rows": 190,
+      "source": "v2.28 stellar controls, v2.27 visits, repeat audit, held galaxies and QSO, cross-fitted field predictions"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4884,
+      "sha256": "1861bdfdaa140c41027fb08ef6dfab7cbd9ab513f6ec2dc42ad05960b9f8d563",
+      "rows": null,
+      "source": "v2.29 numerical handoff"
+    }
+  ]
+}

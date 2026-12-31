@@ -1,0 +1,75 @@
+{
+  "assignment": "External spectroscopic ICRS positions, HEALPix RING NSIDE=8, even dev, odd held. all includes both. External reference_r mag, half-open, no new extinction correction. 21_23 is the union of 21 and 22.",
+  "bands": {
+    "21": [
+      21,
+      22
+    ],
+    "21_23": [
+      21,
+      23
+    ],
+    "22": [
+      22,
+      23
+    ],
+    "23": [
+      23,
+      23.5
+    ]
+  },
+  "chance": "eligible=(no T and external key null). neg and neg_near computed on eligible only after shifting east 10 arcsec. neg uses full identity gates. Ratio neg_to_label_pct is a chance proxy, not contamination truth. delta_good_net_control_pp subtracts every control from the good increment for sensitivity. Negative controls do not alter the denominator or production. wide is 1 arcsec sensitivity only.",
+  "controls": {
+    "gaia_gaia": {
+      "added_motion": 0,
+      "distinct_indexed": 42629,
+      "link_overlap": 0,
+      "near_alternative": 0,
+      "removed_motion": 0,
+      "rows": 42629
+    },
+    "motion_motion": {
+      "added_motion": 0,
+      "distinct_indexed": 346330,
+      "link_overlap": 0,
+      "near_alternative": 0,
+      "removed_motion": 0,
+      "rows": 402911
+    },
+    "stellar_GPS1+": {
+      "added_motion": 0,
+      "distinct_indexed": 2790,
+      "link_overlap": 0,
+      "near_alternative": 0,
+      "removed_motion": 0,
+      "rows": 2790
+    },
+    "stellar_HLC": {
+      "added_motion": 0,
+      "distinct_indexed": 2808,
+      "link_overlap": 0,
+      "near_alternative": 0,
+      "removed_motion": 0,
+      "rows": 2808
+    },
+    "stellar_gaia": {
+      "added_motion": 0,
+      "distinct_indexed": 1612,
+      "link_overlap": 0,
+      "near_alternative": 0,
+      "removed_motion": 0,
+      "rows": 1612
+    }
+  },
+  "controls_note": "Pre-existing signed Gaia and historical stellar panels and high-speed ground links. Compare their non-null unique ground IDs to patch and to any external nearest candidate within 0.5 arcsec. No membership, alias or fit changes. No inference on unregistered stars or neighbours.",
+  "intervals": "Same external blocks resampled jointly within each role and band, with replacement. Empirical linear quantiles .025/.975, .95 one-sided, .00625/.99375 simultaneous for two main magnitude bins x EN per statistic only. Valid gives finite draws. Suppress intervals with fewer than 95% valid.",
+  "motion": "fixed_X, fixed_T and fixed_T_replay use old both identities. added_label covers all relinks, added_label_X/T only relinks in old onlyX. replay_pair_X/T includes old both plus onlyX_link. E/N are signed medians. P68/P95 radial errors from zero, central after removing component medians, NMAD uses 1.4826, rho Pearson. PM moments hidden when n<30. T_minus_X subtracts the paired statistics. Gain 100*(1-T/X). Bootstrap CIs available for fixed medians, radial P68, paired changes and added_label. No new measurement claimed.",
+  "rates": "opp includes missing. X/T are old solution flags. good/bad=at most/greater than 20 among available. replay=unchanged T plus new_label. onlyX_link and none_link refer to prior opportunity cells. new_* transitions concern only X with new link. Xin_Tout denotes prior X at most 20 and T above 20. T_of_Xgood means common with T good, irrespective of X tail, analogously for bad. old_close_disagreement is a warning, not a reassignment. Occupied and denied rows retained in classification.",
+  "replicates": 2000,
+  "seed": 229,
+  "source": "v2.27 T + v2.28 historical spectral census, signed release 2ff18ee3bab1cd3da56ba26ff2d546a1869c5ac5bed87e5dc3c867b1ca1ecffa",
+  "strata": "Repeated margins, do not sum different by keys. density = quartile of total external opportunity count per occupied RING8 cell, weighted by parent row count, 0 lowest. near30=another external opportunity within 30 arcsec (not all field stars). quarter is lower edge of a 0.25 mag bin.",
+  "support": "blocks/effective/max_share summarize counts by RING8. delete_min/max remove one external sky block at a time. Upper percentages are one-sided 95% binomial exact limits under iid assumptions. neg_per_link_upper_pct scales this control rate to label count. zero_event_* are detection limits at zero observed failures, not evidence that errors vanish. No external control proves every new ID.",
+  "trial": "Spectroscopic identity metadata links only. T measurements frozen before and after.",
+  "units": "E=mu_alpha* and N=mu_delta at J2015.5 in mas/yr. QSO truth zero. _pp rate or rate difference in percentage points, _pct in percent. Strict tail hypot(E,N)>20. Null = not applicable or insufficient support."
+}

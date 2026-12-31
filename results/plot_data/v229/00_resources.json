@@ -1,0 +1,260 @@
+{
+  "close": {
+    "cap": 0.4615,
+    "items": 411,
+    "jobs": [
+      [
+        "pilot",
+        "FAILED",
+        19,
+        20,
+        0.0004123263888888889
+      ],
+      [
+        "pilot2",
+        "COMPLETED",
+        86,
+        24,
+        0.0022395833333333334
+      ],
+      [
+        "primary",
+        "FAILED",
+        228,
+        36,
+        0.00890625
+      ],
+      [
+        "full",
+        "FAILED",
+        307,
+        48,
+        0.015989583333333335
+      ],
+      [
+        "decisions",
+        "FAILED",
+        146,
+        32,
+        0.005069444444444444
+      ],
+      [
+        "lineage",
+        "COMPLETED",
+        148,
+        32,
+        0.005138888888888889
+      ],
+      [
+        "measure",
+        "COMPLETED",
+        41,
+        20,
+        0.0008897569444444444
+      ],
+      [
+        "gates",
+        "FAILED",
+        3,
+        8,
+        2.604166666666667e-05
+      ],
+      [
+        "gates2",
+        "COMPLETED",
+        59,
+        8,
+        0.0005121527777777778
+      ],
+      [
+        "finish",
+        "FAILED",
+        19,
+        22,
+        0.00045355902777777777
+      ],
+      [
+        "closure",
+        "COMPLETED",
+        193,
+        22,
+        0.004607204861111111
+      ],
+      [
+        "finalsplit",
+        "COMPLETED",
+        56,
+        8,
+        0.0004861111111111111
+      ]
+    ],
+    "kib": 2119985,
+    "live": [
+      {
+        "q": [
+          0.0,
+          1600.0499999999993
+        ],
+        "raw": [
+          99.0772222222,
+          27415.0263888889
+        ],
+        "recent": [
+          1.6736111111111098,
+          1108.078611111115
+        ],
+        "safe": 97.40361111111108
+      },
+      {
+        "q": [
+          0.0,
+          2991.416666666664
+        ],
+        "raw": [
+          999.9641666667,
+          6012.9963888889
+        ],
+        "recent": [
+          0.0,
+          405.6169444444439
+        ],
+        "safe": 999.9641666666666
+      }
+    ],
+    "other": 0.0,
+    "pilot": 0.002651909722222222,
+    "remaining": 2.6837760416666625,
+    "spent": 0.04473090277777777,
+    "time": "2026-12-31T07:27:31-08:00"
+  },
+  "cold_read_sha256": "f0f938a46dd9d9deff82ffff8561a6a6980242709deecd91b8652b0a85429be6",
+  "conditional_sealed": 10.300833,
+  "definitions": {
+    "jobs": [
+      "phase",
+      "parent_state",
+      "elapsed_seconds",
+      "billing_units",
+      "node_hours"
+    ],
+    "live": "CPU then GPU, each with personal and project pair. raw = allocated minus charged, q = upper bound on active commitments, recent = prior 24h terminal worst-case including other work, possible double overlap with charges for conservative planning only, safe = min after both deductions. Site account is separate from internal balance. No allocation activity authorized by this file.",
+    "sizes": "kib = apportioned KiB. Other sizes in bytes unless otherwise indicated. items include directories. Quota deltas include concurrent writes.",
+    "unit": "shared_interactive CPU, billing_units x elapsed_seconds / 921600. Physical cores = billing_units / 2. Parent allocation only, including failed stages."
+  },
+  "gpu_card_hours": 0,
+  "gpu_node_hours": 0,
+  "local": {
+    "after": [
+      33996800000,
+      332384840
+    ],
+    "allocated": 56565760,
+    "before": [
+      33955840000,
+      331832720
+    ],
+    "count": 160,
+    "logical": 51904832,
+    "seal": {
+      "applied": "2b76f8b86660156b557d47d3b667ea8e1c09aec050732b4584f2d156a81526cb",
+      "intent": "401c614a58e0faa8adeb92b23f8c2ea1ad71e1263fe7f9fc61a8b540c4ba2e05",
+      "links": "55868b1e566d951a56d3931ded3b3e92b5512b9d6dc9e705b8278047eb8b54c1",
+      "owner": "3f2b88828f3943afb65d9197404bc9d0f8a44317499e8d7631c3bb4780a84a2f",
+      "recover": "577d40a7511886c5573e9c069f301eb495d9b267827aff6eee80347dfb346db0"
+    }
+  },
+  "locked": 2,
+  "opened": "2026-12-31T06:56:47-08:00",
+  "opening_ordinary": 2.7285069444444403,
+  "parent_ids_in_order": [
+    64272432,
+    64272579,
+    64272748,
+    64272861,
+    64273014,
+    64273065,
+    64273150,
+    64273189,
+    64273250,
+    64273294,
+    64273323,
+    64273398
+  ],
+  "physical_cpu_core_hours": 5.725555555555554,
+  "quotas_final_used_limit_bytes_items": {
+    "home": [
+      42686926848,
+      42949672960,
+      482499,
+      1000000
+    ],
+    "persistent_project": [
+      2673728859521024,
+      2858730232217600,
+      158413390,
+      180000000
+    ],
+    "scratch": [
+      17688510017536,
+      21990232555520,
+      9172165,
+      10000000
+    ]
+  },
+  "remote": {
+    "after_kib_files": [
+      17273937008,
+      9172146
+    ],
+    "allocated": 3825664,
+    "before_kib_files": [
+      17273938416,
+      9172615
+    ],
+    "count": 472,
+    "logical": 2609463,
+    "retained": 2,
+    "seal": {
+      "after": "9720424df9a6f683a1f52d7e963c72e55b072a9b1aed6f0f56cf30317ef0107c",
+      "before": "038e5565d47ee43c480347aca4a935d888604484a7609b4879a0545ddc345d21",
+      "links": "e81e9504969619aca7c2f5f343f3bed2f7cb2238bc040410ede9448234a79da4",
+      "owner": "a1dcf9a6dae7be0a2286aaa93ec8df65406272b77a9b4fe5b197c6237311aead",
+      "recovered": "09050d50e2d85464ff3cb8cfece1a28786771be702ae0664f47c804fb9fc4676",
+      "removed": "1e913c4817b69a3d0c450856250edfb21ac0472673b8a23d2fed2c88c7b9f0ea"
+    }
+  },
+  "stage_peak_observed_items": 411,
+  "stage_peak_observed_kib": 2120268,
+  "start_live": [
+    {
+      "q": [
+        0.2,
+        1581.9333333333382
+      ],
+      "raw": [
+        99.07722222222219,
+        27415.026388888888
+      ],
+      "recent": [
+        1.1755555555555552,
+        1104.2908333333366
+      ],
+      "safe": 97.70166666666663
+    },
+    {
+      "q": [
+        0.0,
+        2990.3333333333303
+      ],
+      "raw": [
+        999.9641666666666,
+        6012.996388888889
+      ],
+      "recent": [
+        0.0,
+        408.4327777777773
+      ],
+      "safe": 999.9641666666666
+    }
+  ]
+}

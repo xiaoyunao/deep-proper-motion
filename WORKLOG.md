@@ -1,3 +1,7 @@
+# 2027-01-01 · v2.30 同源天空统计
+
+- 先导、配对、签发读取及独立复算通过。scripts/v230，results/plot_data/v230，docs 与 reports/v230_sky.md。检查 check_v230.py --sky、audit_sky.py，19367 个格档，241 组独立核验。签发只读。
+
 # 2026-12-31 · v2.29 暗端与群体平均自行
 
 - 基线 8dcc5ee，核验任务包四件。新增 scripts/v229、docs、reports 和 results/plot_data/v229。执行历史复核、冻结身份、反查、曝光差分、星团权重及留场评分。132,885 个仅 X 全部对账，140 个样本源的 191 条早端记录均未通过时间条件。补标签不改 PM。保留 B 与原签发 T。

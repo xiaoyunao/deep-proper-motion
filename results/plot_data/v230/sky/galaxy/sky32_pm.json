@@ -1,0 +1,44 @@
+{
+  "release": "2ff18ee3bab1cd3da56ba26ff2d546a1869c5ac5bed87e5dc3c867b1ca1ecffa",
+  "grid": "HEALPix NSIDE 32 RING, ra_deg dec_deg, J2015.5",
+  "pm": "T E=mu_alpha* N=mu_delta, mas/yr",
+  "min_n": 10,
+  "bands": [
+    "all incl. missing r",
+    "16<r<21.5",
+    "21<=r<22",
+    "22<=r<23"
+  ],
+  "dispersion": "population std ddof=0, NMAD factor 1.4826",
+  "clip": "each axis, median, std, 3 sigma, maxiters=5, suppress if retained n<10",
+  "script_sha256": "ffbd2cbbdbc617223470b6473e1401814484adc1e2cad4338a4da6a8100bcd89",
+  "reference_sha256": [
+    "ff814bcefe2f5b80b660bb3cc48e73d117a4b6d2ce4076f80d712000b8e3bea0",
+    "b33d8ab4661c0f4642740fdc67e0eb48ff98e8b8eb51e27507b8bb99f9900ba4"
+  ],
+  "totals": {
+    "galaxy": {
+      "all": {
+        "parent": 2608461,
+        "mapped": 2607754,
+        "cells": 4368
+      },
+      "16_21p5": {
+        "parent": 2294884,
+        "mapped": 2294162,
+        "cells": 4355
+      },
+      "21": {
+        "parent": 960103,
+        "mapped": 959109,
+        "cells": 4225
+      },
+      "22": {
+        "parent": 20710,
+        "mapped": 10869,
+        "cells": 673
+      }
+    }
+  },
+  "data_sha256": "aa0e671110c2ffe195a7fcdc645d4f80b9859725c4b1a53ae3461b240e8474b8"
+}

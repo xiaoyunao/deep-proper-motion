@@ -1,0 +1,51 @@
+{
+  "release": "2ff18ee3bab1cd3da56ba26ff2d546a1869c5ac5bed87e5dc3c867b1ca1ecffa",
+  "qso_sha256": "ebfa3daa4604d9dab7935cd45fcd2aade7f19edf1679b60223fabe035f90c88e",
+  "quality_sha256": "7f3e6be6c2b11354a42e03eb7a995ffd1f09764e28c8238a3d50341d239f244f",
+  "pairs_reader_sha256": "790e00352d2d2c59853f5286b59d2c630535ee07ff4c6c2afe7078dcbb511509",
+  "script_sha256": "bcb7ccbf01e50795527a1d10159dc04455beabe05f1723b030fff3c4ec2a9efb",
+  "common_code_sha256": "ffbd2cbbdbc617223470b6473e1401814484adc1e2cad4338a4da6a8100bcd89",
+  "reference_sha256": "d232aef1950090d51796a66fc44229b7a04b741cc6387f7f9d1cbcf386efff4f",
+  "data_sha256": "51c3abca9c4a5446fcf27f92793eaad63eb95745643d6f8127ce23ad4fd5d751",
+  "totals": {
+    "all": {
+      "parent": 1611231,
+      "mapped": 1610833,
+      "cells": 3924
+    },
+    "16_21p5": {
+      "parent": 609478,
+      "mapped": 608889,
+      "cells": 3858
+    },
+    "21": {
+      "parent": 840852,
+      "mapped": 840320,
+      "cells": 3884
+    },
+    "22": {
+      "parent": 505907,
+      "mapped": 505216,
+      "cells": 3787
+    },
+    "21_23": {
+      "parent": 1346759,
+      "mapped": 1346351,
+      "cells": 3914
+    }
+  },
+  "grid": "HEALPix NSIDE 32 RING, frozen J2015.5 ra_deg dec_deg",
+  "min_n": 10,
+  "sample": "joint_multi_epoch scan_zone 3 spec=True; both X components finite; paired by physical_id",
+  "bands": [
+    "all",
+    "16<r<21.5",
+    "21<=r<22",
+    "22<=r<23",
+    "21<=r<23"
+  ],
+  "PM": "X Xiao et al. 2025 and T; E=mu_alpha*, N=mu_delta, mas/yr",
+  "raw": "same IDs on both methods, population std ddof=0, NMAD factor 1.4826",
+  "clip": "independent per method and axis, median/std 3 sigma, maxiters=5, hide if <10",
+  "joint": "per axis intersection of both masks, no reclipping, hide if <10"
+}

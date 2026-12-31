@@ -2,9 +2,15 @@
 
 Galaxy-referenced multi-epoch proper motions from SDSS and NSC DR2.
 
-**[v2.23 catalogue access](docs/catalogue_v223.md)** · [Scientific acceptance](reports/experiment_A_v2.23_catalogue_acceptance.md) · [Evidence and limits](reports/v223_results_discussion_index.md) · [History](reports/v223_experiment_history.md)
+**[Signed T catalogue access](docs/catalogue_v228.md)** · [v2.28 acceptance](reports/v228_decision.md) · [Scientific tables](reports/v228_science_tables.md) · [Figures](reports/v228_figures.md) · [Recovery and verification](docs/reproduction_v228.md)
 
-The private entry point is `v2.23/release.json` under the project scratch root. It indexes the signed v2.12 solution with its v2.22 J/W/E0 decision. The 73,920,227 recommended stellar candidates are a selection from the same table. The selection has no universal stellar-purity guarantee. Read the field and magnitude restrictions before interpreting population means. Source data and individual measurements are not distributed here.
+Use the private `v2.27/release.json` for 262,680,024 joint multi-epoch solutions. Read `E, N` for T in mas/yr. The `pm_e, pm_n` columns retain J. v2.28 preserves the signed solution and checks it against Xiao 2025, spectra, stars and clusters. Account for selection and spatially correlated errors before using group means. The public repository carries research code and aggregate evidence only.
+
+## Historical releases and tests
+
+**[Historical v2.23 catalogue access](docs/catalogue_v223.md)** · [Scientific acceptance](reports/experiment_A_v2.23_catalogue_acceptance.md) · [Evidence and limits](reports/v223_results_discussion_index.md) · [History](reports/v223_experiment_history.md)
+
+The historical J entry point is `v2.23/release.json` under the project scratch root. It indexes the signed v2.12 solution with its v2.22 J/W/E0 decision. The 73,920,227 recommended stellar candidates are a selection from the same table. The selection has no universal stellar-purity guarantee. Read the field and magnitude restrictions before interpreting population means. Source data and individual measurements are not distributed here.
 
 The **v2.12** research catalogue adopts model J. The full reference and source update preserves 902,921,192 identities, including 518,647,598 finite proper motions and 258,785 motion revisions. The common SDSS scan footprint includes 262,680,024 joint multi-epoch solutions. This is experimental research software. Local absolute precision and very short arcs require separate assessment.
 
@@ -12,7 +18,7 @@ The locked QSO control shows a systematic field amplitude of 1.329 → 1.018 mas
 
 [Science](reports/experiment_A_v2.12_unified_calibration.md) · [Figures](reports/v212_figure_facts.md) · [Coefficients](reports/v212_terms.md) · [Tables](reports/v212_science_tables.md) · [Access and method](docs/method_v212.md) · [Manifest](results/summary/v212_release.json) · [Previous decision](reports/experiment_A_v2.11_final_chromatic.md)
 
-[Latest local validation (v2.18)](reports/experiment_A_v2.18_fixed_T.md) · [Scientific figures](reports/v218_figure_facts.md) · [Paired tables](reports/v218_science_tables.md) · [Faint stars](reports/v218_faint_tables.md). The 36 additional fields support a precision gain at r=21–22. The fainter zero points and conditional error coverage remain unresolved. J stays in production.
+[Local validation (v2.18)](reports/experiment_A_v2.18_fixed_T.md) · [Scientific figures](reports/v218_figure_facts.md) · [Paired tables](reports/v218_science_tables.md) · [Faint stars](reports/v218_faint_tables.md). The 36 additional fields support a precision gain at r=21–22. The fainter zero points and conditional error coverage remain unresolved. J remained in production at that stage.
 
 [Prior local validation (v2.17)](reports/experiment_A_v2.17_anchored_local.md) · [Figures](reports/v217_figure_facts.md) · [Paired results](reports/v217_science_tables.md). The anchored local field is an experimental candidate. The signed production catalogue is unchanged.
 

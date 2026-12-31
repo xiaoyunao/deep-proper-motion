@@ -1,0 +1,126 @@
+{
+  "HLC": {
+    "bin_widths": [
+      3,
+      3,
+      2
+    ],
+    "counts_retained_in_image": [
+      {
+        "resid": 1653,
+        "xy": 1726
+      },
+      {
+        "resid": 1691,
+        "xy": 1789
+      }
+    ],
+    "limitations": "HLC uncertainties and shared SDSS observations enter this comparison. No fit to binned data.",
+    "marks": "Median of T minus HLC by 10 mas/yr of T, black +/- NMAD, N >= 20, all common data incl tails.",
+    "max_occupancy": 88,
+    "minimum_occupancy": 5,
+    "n": 2024,
+    "origins": 16,
+    "sample": "v2.26 HLC history physically paired to T and Xiao DESI",
+    "scale": "Spectral_r logarithmic",
+    "xmax": 45.0,
+    "xmin": -45.0
+  },
+  "cluster": {
+    "axis_limit": 8.0,
+    "estimand": "Signed area-subtracted, unweighted CMD common IDs. T 1-sigma includes Table 2 Gaia diagonal above only.",
+    "historical": "Xiao Table 2 minus table Gaia",
+    "independence": "Cluster resampling. Network connections between clusters possible.",
+    "n_networks_in_ngc": 1,
+    "n_on": 2051,
+    "n_side": 526,
+    "ngc": {
+      "common": [
+        191,
+        682
+      ],
+      "comparison": "transported, eight-sector CMD weights, no background subtraction",
+      "denominator": 1609,
+      "errors": "T conditional 1-sigma, shared 48 draws included, no external reference error",
+      "legacy_counts": {
+        "(False, False)": 29,
+        "(False, True)": 59,
+        "(True, False)": 818,
+        "(True, True)": 700
+      },
+      "matched": 1606,
+      "reference": [
+        -5.336,
+        -0.809
+      ]
+    },
+    "order": [
+      "NGC 2419",
+      "Koposov 2",
+      "NGC 4147",
+      "NGC 5024",
+      "NGC 5053",
+      "NGC 5272",
+      "NGC 5466",
+      "Palomar 5",
+      "NGC 5904",
+      "NGC 6205",
+      "NGC 6229",
+      "NGC 6341",
+      "NGC 7006",
+      "NGC 7078",
+      "NGC 7089"
+    ],
+    "qualified": {
+      "NGC 4147": [
+        46,
+        5
+      ],
+      "NGC 5024": [
+        436,
+        99
+      ],
+      "NGC 5053": [
+        134,
+        28
+      ],
+      "NGC 5466": [
+        251,
+        75
+      ],
+      "NGC 7078": [
+        435,
+        115
+      ],
+      "NGC 7089": [
+        496,
+        160
+      ],
+      "Palomar 5": [
+        253,
+        44
+      ]
+    },
+    "support": "CMD odd ID, 19<=observed r<23, exposure >=50% in each annulus, >=30 on, >4 sigma net",
+    "trial_count": 7
+  },
+  "code_sha": "48a8aa691c352370b03227b9ef1798922420442a44d26f8b383412c3a42b653a",
+  "direct_sha": "891cc1bb9cf5e6532d602437f3218db45533902ef0df70fcc9f63eacbbdff697",
+  "groups_sha": "24c93de8c2523cef2bfcb17afce78f85037a990c358968a25c28553087712194",
+  "ngc_side": {
+    "alpha": 1.0011058201082816,
+    "background": [
+      10.0,
+      56.0
+    ],
+    "method": "T using signed area weights only, same CMD common stars, no spatial balancing",
+    "origins": 2,
+    "targets": [
+      191.0,
+      682.0
+    ]
+  },
+  "side_sha": "0ff2a87815d04e39e810b5bb10f8f52ec458706c2b4688c8b80903e45cd83a85",
+  "units": "mas/yr",
+  "version": "v2.27 T, W0, repeat"
+}

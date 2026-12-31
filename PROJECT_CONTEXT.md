@@ -1,3 +1,7 @@
+# v2.28 · 2026-12-31
+
+采用原 [v2.27 签发 T](docs/catalogue_v228.md)，由同一入口读取 262,680,024 个联合多历元解。已保全、冷读和核完三验清理。21–23 等同源光谱 P68 从 Xiao 9.376 到 T 7.448 mas/yr。22–23 等同源更准，外部机会留存却降低。HLC、GPS1+ 证据不同，群体绝对均值仍需局部外参。详见[决议](reports/v228_decision.md)、[图件](reports/v228_figures.md)与[机时和归档](reports/v228_cleanup.md)。不自动重选模型或扩展论文任务。
+
 # v2.27 · 2026-12-30
 
 [正式全域 A](reports/experiment_A_v2.27_catalogue_production.md) · [使用判断](reports/v227_decision.md) · [统计表](reports/v227_science_tables.md) · [读取器](docs/catalogue_v227.md)。唯一新入口 v2.27/release.json，262,680,024 源，238 批 2,266 片，原母表和先前签发只读。固定双端 T、W0、repeat、星系参考，无附加平移。首次 T 点源 QSO 21–22 / 22–23 等 P68 为 5.81 / 9.71 mas/yr，空间 RMS 相对同成员 J 降低 23.5% / 13.0%。群体均值需要相关误差与局部外参。全域指联合多历元 A，不含单巡天和无解行。已完成，不自动扩展。

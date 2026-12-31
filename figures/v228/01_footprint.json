@@ -1,0 +1,98 @@
+{
+  "caption": "01a uses area with an A source in historical multi-epoch joint opportunity divided by registered area, 0.05 degree centres with exact spherical raster weights. 01b uses 100*(A-full)/A. 01b_latitude(a) uses the surviving fraction of strict stellar candidates jointly meeting all four conditions. Empty circles are registered cells without a valid displayed value, including censored counts. In (b) each blue dot is one RING64 cell with the same fallback definition as 01b. Orange segments use the exact parent latitude of all A objects rather than assigning them to pixel centres. 01c counts fresh point-like QSO at RING32 and strict unseen galaxies at RING64 within parent cells having N_A >= 30. A censored nonzero count is included in 1\u201329.",
+  "inputs": {
+    "area.json": "1661ee0cd4f451d5e923218f1d5c074fee1bedd5b5da153c97278f3e6002e270",
+    "area32.csv.gz": "a6b7e9e967b8437a446886ff9209c1d6ea5b089f90d5fccc53234d8b9d44d825",
+    "area64.csv.gz": "347db0696d57d4005f8c1035c6459244212bdfb9fd7109e7a698a3276f9359ce",
+    "checks.json": "47d2e2e79789a19297c0ff97d1802c5a8cee26990e2fa2cb6986d96a6bbd1a19",
+    "held.json": "4ff59c4275955890cb49d01f1f59b536cc80458d719d62f453c4c998ac42d815",
+    "latitude.csv": "ac58850fbefc581a242b20172a1acb1a4d81854aef432491cd504bb3f6123a31",
+    "sky32.csv.gz": "ff814bcefe2f5b80b660bb3cc48e73d117a4b6d2ce4076f80d712000b8e3bea0",
+    "sky64.csv.gz": "671b42de80c02f6f42a1ef56819a9e439910cc456dc0cd9e808cee9abf6ca819",
+    "support.csv.gz": "cf21139bc8a65b454e7a98aabbf3c39186533fa9ff2671dbeecc1d9ce97c6959"
+  },
+  "limits": {
+    "coverage_percent": [
+      0,
+      100
+    ],
+    "fallback_percent_ticks": [
+      0,
+      0.25,
+      1,
+      3,
+      10,
+      30,
+      100
+    ],
+    "min_n": 30
+  },
+  "method": "v2.27 full dual T / W0 / repeat. J2015.5 parent position. HEALPix RING, RING8 counts and Kish effective number by plotted mass. Groups can share observations. No independence assumed.",
+  "plot_code": "3f32768b8f38366a5fb0710e441b41774cc85475428db8e9cf760d686c921d3a",
+  "release": "2ff18ee3bab1cd3da56ba26ff2d546a1869c5ac5bed87e5dc3c867b1ca1ecffa",
+  "sky32": {
+    "area": {
+      "blocks8": 436,
+      "cells": 5383,
+      "covered_deg2": 12729.659869212233,
+      "kish_blocks8": 325.819233185986,
+      "mass": 15062.59412623788,
+      "nside": 32,
+      "registered_without_joint_opp_cells": 655
+    },
+    "fallback": {
+      "blocks8": 406,
+      "cells": 4721,
+      "kish_blocks8": 271.430535067158,
+      "mass": 262640565.0,
+      "nside": 32,
+      "sparse_or_unavailable_cells": 663
+    },
+    "fresh_point": {
+      "blocks8": 406,
+      "cells": 4723,
+      "kish_blocks8": 271.46434939530576,
+      "mass": 262679870.0,
+      "nside": 32
+    }
+  },
+  "sky64": {
+    "fallback": {
+      "<30": {
+        "exact_percent": 8.543522648533957,
+        "sources": 60806651
+      },
+      ">=30": {
+        "exact_percent": 0.6104252292846962,
+        "sources": 201873373
+      },
+      "blocks8": 406,
+      "cells": 17222,
+      "kish_blocks8": 271.42096931493745,
+      "mass": 262643008.0,
+      "nside": 64
+    },
+    "stars_retained": {
+      "blocks8": 406,
+      "cells": 17052,
+      "kish_blocks8": 226.3796215413132,
+      "mass": 88147821.0,
+      "nside": 64,
+      "sparse_or_unavailable_cells": 2881
+    },
+    "strict_held": {
+      "blocks8": 406,
+      "cells": 17230,
+      "kish_blocks8": 271.4634099976605,
+      "mass": 262679091.0,
+      "nside": 64
+    }
+  },
+  "tables": {
+    "01_area_deg2.csv": "d9994800977efad8f1c8f786f7b279f2698276129255edea6a407214f16e2f50",
+    "01_galaxies.csv": "27a785af3e66942d0ad0327eba468bb5d67e48630016c4be27780881ed6ffb63",
+    "01_ladder.csv": "e124a474c985b3fbd441848b86da6e961114db9f14111c128a53daa80e14e768",
+    "01_latitude.csv": "7f3fe5623c24d46df229ab0d19c42b46e1ccd8f87d7ca91c38f008330e134110",
+    "01_stations.csv": "05be6493f01ddcfbb9126a5fb608db73fc71eb22361da375812e5e620fa44098"
+  }
+}

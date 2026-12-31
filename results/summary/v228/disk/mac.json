@@ -1,0 +1,51 @@
+{
+  "first": {
+    "after": [
+      34167238656,
+      333664440
+    ],
+    "allocated": 65888256,
+    "before": [
+      34101379072,
+      333021280
+    ],
+    "delta_free": 65859584,
+    "logical": 65565065,
+    "proof": "819719e50822024083860e47ac7793f75de099046520949250beff6b8b5aa759",
+    "verified": 146
+  },
+  "first_gates": [
+    "e903cd0ff5b2083e56dd3dbdc8ffc1518c88d942f39a9a364827ad08511fec24",
+    "a63b34b53a6dce984aac70f1d22a71f99c7d9fcf9325b6d49d5abb7dad547c7f",
+    "ac3b452155c2d2fe0c6acfaedb5c63a5cf42f34a2dad6a119787c1032cf0ebf2"
+  ],
+  "second": {
+    "after": [
+      34160640000,
+      333670760
+    ],
+    "before": [
+      34078720000,
+      332926880
+    ],
+    "delta_free": 81920000,
+    "previous": "abba1af67b263865fa540fb45639feeef2273e270d51c1cfcd3fdc5c13fbafb3",
+    "totals": {
+      "proof": [
+        146,
+        65565065,
+        65884160
+      ],
+      "stale": [
+        9,
+        9099149,
+        10280960
+      ]
+    }
+  },
+  "second_gates": [
+    "7b2a75de51706eb41e3ac325a0a537cd3bb2092e26cf0704a9795f8492aa5235",
+    "da24942d0b29343b3f4ee9efb93e35c70fca4c36e5074cfee26b344a6bf9e9a2",
+    "b785bed7ac394fa5f8c4cb315f046b1441f77169d7d0f3e369cec9b99e5afe8e"
+  ]
+}

@@ -1,3 +1,10 @@
+# 2026-12-31 · v2.28 目录保全与同源验收
+
+- 从 8e67c0a 接续，冻结 v2.27 T。新增 scripts/v228、docs、reports、匿名数表和图源。执行 protect、census、pairs、recheck、equal、final 和独立复核。2,524 件私有签发文件与读回完整。全域 262,680,024 人。21–23 共同光谱 1,346,759 人，P68 比 Xiao 降 20.56%。HLC 有改善，GPS1+ 无明确收益，小场绝对均值未通过。
+- 修复跨版本读码路径、粗细网格共享内存、隔离环境 PyArrow 及 Gaia 计数大小写。读回原 FITS 核对地基身份。历史缺失成员和星流外参仍有限制。见[流程复核](reports/v228_pipeline_audit.md)与[科学表](reports/v228_science_tables.md)。
+- 公开包独立重绘，复核图 05 末位浮点差异。按块序求和后两种线程配置输出相同，统计判断未变。
+- 三验后移除远端 4,672 件、Mac 历史 155 件及临时见证 146 件。冷读前后同摘要。终账 0.150677 CPU，GPU 0。执行 python3 -B scripts/v228/v228_verify.py，查[进度](docs/progress_v228.md)与[恢复](docs/reproduction_v228.md)。保留依赖，到此交接。
+
 # 2026-12-30 · v2.27 全域 A 签发
 
 - 执行 wide、seal、widegroups、wideaudit、widescore、nights。238 批 2266 片，262680024 唯一身份，分母差集 0。T 校准不变，加入前缀和空间索引，实测局部支持、群体响应和 159482 人夜数差异。
